@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T13:40:00Z",
-  "next_update_note": "Next summary update around 17:35 UTC Dec 4; the feed itself refreshes hourly.",
-  "headline": "Since 09:35 UTC: JetBrains TeamCity CVE-2026-136858 is now exploited in the wild (watchTowr) - patch to 2026.1.7/2026.2.3/2026.3 and restrict /app/agents. Acquia, the Drupal cloud host, says attackers may have copied customer environment variables and stored credentials (Nov 19-27); customers must revoke and reissue them. VulnCheck reports eight OpenEMR flaws exploited since Nov 9 for credential theft and PHP shells; upgrade to 8.5.0. Still top: Veeam VSPC (exploited), Acronis CVE-2026-87887 (KEV), Mitel MiCollab. Moved to watch: Talos UAT-10147, GreenJuliett, Woolworths.",
-  "ai_headline": "No new company-confirmed AI-run breach since 09:35 UTC. New data: 7,596 exposed ARTEX consoles appeared after the tool's GitHub repo was pulled on Oct 8 (8,427 total, ~4,200 online in late November), so the AI attack framework is spreading faster, not slower. DoorDash ('automated AI tools', now also reported by SecurityWeek and The Washington Post), Triple Whale (ARTEX) and the ABA remain the newest confirmed cases. Anthropic's lattice-attack finding is judged not a practical risk by reviewing cryptographers; the Drake secp256k1 claim stays unverified.",
+  "updated_at": "2026-12-04T17:40:00Z",
+  "next_update_note": "Next summary update around 21:35 UTC Dec 4; the feed itself refreshes hourly.",
+  "headline": "Since 13:40 UTC: no new actively exploited flaw or major platform breach. SAP has now confirmed the 'Project Granite' incident (stolen employee tokens used to copy and alter GitHub code) but says it has found no evidence customer business data was accessed. New critical AI-framework CVEs published (no attacks reported): PraisonAI CVE-2026-145055 (CVSS 9.8) and LangChain4j CVE-2026-145153 (CVSS 9.2). Top items unchanged: JetBrains TeamCity CVE-2026-136858 (exploited), Acquia credential exposure, OpenEMR, Veeam VSPC (exploited), Acronis CVE-2026-87887 (KEV), Mitel MiCollab.",
+  "ai_headline": "No new company-confirmed AI-run breach since 13:40 UTC. DoorDash ('automated AI tools'), Triple Whale (ARTEX AI agents) and the ABA remain the newest confirmed cases, and ARTEX deployments keep growing after its takedown (8,427 exposed consoles). New AI-product flaws today: PraisonAI insecure defaults (CVSS 9.8), LangChain4j filter injection (CVSS 9.2) and an OpenClaw delegation bypass that lets a restricted agent enable host command execution - patch these if you run them. The Drake secp256k1 claim stays unverified.",
   "ai_activity": {
-    "overview": "Dec 4, 13:40 UTC. No new company-confirmed AI-run attack since 09:35 UTC. New: The Hacker News/Validin count 8,427 exposed ARTEX consoles, 7,596 first seen after the repo takedown, showing the AI attack framework is spreading quickly. Newest confirmed AI-caused breaches: DoorDash ('automated AI tools'), Triple Whale (ARTEX AI agents) and the ABA's AI-driven outage. Still leading: Sophos' and Have I Been Squatted's ARTEX operators, AWS MadPot, Talos' UAT-10147, Perplexity's Cairn report, GreenJuliett, SOCRadar's Metabase takeovers and stolen cards, Microsoft's CyberStrikeAI ISP intrusion, UK DWP, Canada NEXCOL, College Board, Airbyte and Mitel MiCollab. Unverified: Drake secp256k1 claim. AI products: EDB AIDB MCP CVE-2026-141488 (fixed), fake MCP servers, Copilot 'ReLeak' (patched). Counts: 43 AI-cause, 18 AI-product, 3 AI-impact items (7-day window).",
+    "overview": "Dec 4, 17:40 UTC. No new company-confirmed AI-run attack since 13:40 UTC. Newest confirmed AI-caused breaches: DoorDash ('automated AI tools'), Triple Whale (ARTEX AI agents) and the ABA's AI-driven outage; ARTEX keeps spreading after its takedown (8,427 exposed consoles per The Hacker News/Validin). Still leading: Sophos' and Have I Been Squatted's ARTEX operators, AWS MadPot, Talos' UAT-10147, Perplexity's Cairn report, GreenJuliett, SOCRadar's Metabase takeovers and stolen cards, Microsoft's CyberStrikeAI ISP intrusion, UK DWP, Canada NEXCOL, College Board, Airbyte and Mitel MiCollab. Unverified: Drake secp256k1 claim. AI products: new today PraisonAI CVE-2026-145055, LangChain4j CVE-2026-145153 and OpenClaw CVE-2026-145077 (all fixed, no attacks reported); also EDB AIDB MCP CVE-2026-141488, fake MCP servers, Copilot 'ReLeak' (patched). Counts: 43 AI-cause, 21 AI-product, 3 AI-impact items (7-day window).",
     "counts": {
       "ai_cause": 43,
-      "ai_product_exploited": 18,
+      "ai_product_exploited": 21,
       "ai_impact": 3
     },
     "groups": [
@@ -441,6 +441,39 @@
         "label": "AI products being exploited",
         "items": [
           {
+            "title": "PraisonAI CVE-2026-145055 (CVSS 9.8): insecure defaults across the PraisonAI agent packages - servers bind all interfaces or accept requests without a token",
+            "date": "2026-12-04T17:19:00Z",
+            "summary": "Affects pip praisonai <4.8.0, praisonaiagents and npm praisonai <1.8.0, and praisonai-bot/-browser/-code/-deploy/-mcp/-sandbox <0.2.0; file and fetch helpers also lack confinement and private-address checks. Upgrade; keep agent servers off untrusted networks. No attacks reported.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-145055"
+            ],
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145055",
+            "source": "NVD"
+          },
+          {
+            "title": "LangChain4j CVE-2026-145153 (CVSS 9.2): embedding-store metadata filters can be injected through request JSON or LLM tool output",
+            "date": "2026-12-04T17:19:00Z",
+            "summary": "Non-string filter values are written into pgvector, MariaDB and other store queries unescaped, allowing SQL/query-operator injection. Fixed in 1.5.4-beta11, 1.11.12-beta19, 1.19.4-beta29 and 1.23.0-beta33. No attacks reported.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-145153"
+            ],
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145153",
+            "source": "NVD"
+          },
+          {
+            "title": "OpenClaw CVE-2026-145077 (CVSS 8.8): restricted agents can change configuration via delegation and enable host command execution",
+            "date": "2026-12-04T17:19:00Z",
+            "summary": "Delegation through the openclaw tool applies persistent config changes even when tool policy denies execution and file writes. Fixed in 2026.10.33 and 2026.11.4. No attacks reported.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-145077"
+            ],
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145077",
+            "source": "NVD"
+          },
+          {
             "title": "Malicious AI agent skills: SKILL.md packages hide instructions, scripts and JS payloads that fetch shellcode or plant SSH backdoors",
             "date": "2026-12-04T02:03:00Z",
             "summary": "K7 Labs research mapping the agent-skill attack surface (shared on X). No specific victims named.",
@@ -870,6 +903,7 @@
     }
   ],
   "watch": [
+    "New AI-framework CVEs (NVD, Dec 4; no attacks reported): PraisonAI CVE-2026-145055 (9.8, upgrade praisonai to 4.8.0 / npm 1.8.0), LangChain4j CVE-2026-145153 (9.2, metadata-filter injection), OpenClaw CVE-2026-145077 (8.8, update to 2026.11.4); also ZITADEL CVE-2026-145022 MFA bypass in Login V2 (update to 4.20.5).",
     "CRIU CVE-2026-119614 (CVSS 7.9, NVD Dec 4): a malicious container image can break container isolation during checkpoint/restore via unescaped mount-map keys. Update CRIU when your distro ships the fix; avoid checkpointing untrusted containers.",
     "Xen Orchestra CVE-2026-133469 (Vates; PT dbugs via X, Dec 4): public PoC/exploit reported; details thin. Keep Xen Orchestra off the internet and apply the vendor update.",
     "Anthropic lattice-attack paper (X, Dec 4; already covered): 21 cryptographers reviewed it and called the scale 'galactic' - no risk to today's post-quantum standards; crypto-market panic posts misread it.",
@@ -988,7 +1022,7 @@
     "CISA KEV (Nov 30 additions: Rejetto HFS CVE-2026-61500, since moved to watch, and TYPO3 CMS CVE-2026-125160, a form-upload information leak, deadline Dec 14; apply the TYPO3 security update for it): deadlines for GeoServer CVE-2026-120705/-129243 and Drupal CVE-2026-136716 passed Nov 30; Juniper Session Smart CVE-2026-103406, Xen Orchestra CVE-2026-133469, Danfoss AK-SM 800A and four MiCollab flaws passed Nov 28; next: HFS Dec 3, Mitel CVE-2026-133311 and Danfoss CVE-2025-41450 Dec 9. GeoServer: 3.0.2, 2.28.6 or 2.27.7; Juniper SSR/Conductor: 7.0.5, 7.1.7 or 7.2.3+.",
     "RabbitMQ GHSA-cfvg-5q96-8mhm (CVSS 9.1, CVE pending; The Hacker News Nov 30; no attacks reported): with the management and OAuth2 plugins and a client secret configured, anyone reaching the management port can mint admin tokens that also work on AMQP. Upgrade to 4.4.1 or 4.3.8 (4.2 fix only via Broadcom), or remove management.oauth_client_secret / put auth in front of the management port.",
     "Pacific Blue Cross (BleepingComputer, Nov 30): British Columbia's largest health benefits provider (~1.7M covered) took systems and website offline after a cyber incident; claims paused, disability payments continue. Expect phishing impersonating it.",
-    "SAP 'Project Granite' incident: attackers reportedly stole employees' GitHub tokens and copied and altered SAP source code, possibly using AI agents; SAP paused build pipelines and rotated code-signing keys (moved from focus; no update Nov 30)",
+    "SAP 'Project Granite' incident: SAP now confirms a security incident (Dec 4, via Reuters/GCN) after Der Spiegel reported attackers stole employees' GitHub tokens and copied and altered source code, possibly using AI agents; SAP says no evidence customer business data was accessed and has not named affected repos. Earlier reports: build pipelines paused, code-signing keys rotated. SAP customers: watch SAP security notes for any re-signed or re-released components.",
     "South Korea finance sector (Korea Herald, Chosun Biz, Nov 30): Korea Exchange says malicious code planted ~Nov 27 in its KIND listing-disclosure system exposed names and work phone numbers of 138 disclosure officers; the Korea Financial Investment Association says a weekend attack from Nov 27 (AI believed used, per Chosun Biz) leaked 16 member-firm employees' contact details and was blocked within 10 minutes of an FSI alert. Expect voice phishing aimed at listed-company staff. New Dec 1 (Yonhap Infomax): financial data provider FnGuide detected abnormal access on Nov 29 to Wisereport, Ritamin, QuantiWise and FnSpace; a personal-data leak is suspected (scope unknown); users told to change passwords.",
     "Rackspace Spot (moved from focus): breached Nov 16-17, service ends 23:00 UTC Dec 8. Former users: rotate Spot tokens, kubeconfigs and every credential stored in cluster secrets or volumes.",
     "Palo Alto PAN-OS (moved from focus): AI-assisted China-linked campaign chained PHP2Shell (CVE-2026-109618/109619) with Fragnesia CVE-2026-46300 to root 24 firewalls and a management server; upgrade to fixed builds (e.g. 10.2.18-h15, 11.1.16-h6, 11.2.16-h3, 12.1.10-h6, 12.2.4-h3) and keep management interfaces off the internet.",
