@@ -33,7 +33,7 @@
  {
   "url": "https://x.com/mrkaelx/status/2128930976940048422",
   "author": "mrkaelx",
-  "text": "One leaked key can wipe out months of work.\n\nHere’s the checklist I wish every developer followed before shipping.\n\n1. Add .env, .env.*, *.pem, secrets/ to .gitignore before creating the file\n\n2. Commit a .env.example with empty placeholders\n\n3. Never hardcode keys, always use",
+  "text": "One leaked key can wipe out months of work.\n\nHere’s the checklist I wish every developer followed before shipping.\n\n1. Add .env, .env.*, *.pem, secrets/ to .gitignore before creating the file\n\n2. Commit a .env.example with empty placeholders\n\n3. Never hardcode keys, always use environment variables\n\n4. Install gitleaks or TruffleHog as a pre-commit hook\n\n5. Run a full history scan on existing repos\n\n6. Enable GitHub secret scanning + push protection on every repo\n\n7. If a key hits Git, rotate it immediately\n\n8. Prefer short-lived and least-privilege credentials\n\n9. Use different keys for local, staging, and production\n\n10. Pull secrets from a manager in production (Doppler, Vault, AWS, etc.)\n\n11. Never log environment variables or connection strings\n\n12. Restrict API keys by IP or referrer where possible\n\n13. Only expose public keys on the client and keep secrets on the backend\n\n14. Review git diff --staged before sensitive commits\n\n15. Set up a global gitignore for .env files\n\n16. Use platform secrets for CI/CD instead of files\n\n17. Rotate keys quarterly and when someone leaves the team\n\n18. Fail loudly at startup if required secrets are missing\n\n19. Never paste real keys into Slack, screenshots, or AI chats\n\n20.Treat any secret in Git history as already compromised\n\nBookmark this and share it with the developers on your team who still need it.",
   "created_at": "2026-12-04T19:14:33.000Z",
   "cves": []
  },
@@ -79,9 +79,11 @@
  {
   "url": "https://x.com/rst_cloud/status/2128902395103002988",
   "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nMini Shai-Hulud worm hits openapi-react-query-codegen, spreads across npm, RubyGems, and PyPI | 03-12-2026\nSource: https://t.co/PQ9ShEzuuo\nKey details below ↓\n\n🧑‍💻Actors/Campaigns:\nMini_shai-hulud\n\n💀Threats:\nCredential_harvesting_technique, https://t.co/PD4zvOT3Nk",
+  "text": "#threatreport #MediumCompleteness\nMini Shai-Hulud worm hits openapi-react-query-codegen, spreads across npm, RubyGems, and PyPI | 03-12-2026\nSource: https://t.co/bNRx7kWhmv\nKey details below ↓\n\n🧑‍💻Actors/Campaigns:\nMini_shai-hulud\n\n💀Threats:\nCredential_harvesting_technique, Dead_drop_technique, Supply_chain_technique, \n🎯Victims: Software development\n\n🔓CVEs: CVE-2026-136998  \\[[Vulners](https://t.co/W0dy34YDD7)]\n - CVSS V3.1: *5.6*, \n - Vulners: Exploitation: Unknown\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1020, T1027, T1027.009, T1027.010, T1027.013, T1057, T1059.006, T1059.007, T1059.009, ...\n\n🧨IOCs:\n - File: 17\n - IP: 3\n - Hash: 1\n\n💽Software: Kubernetes, curl, HashiCorp Vault, Microsoft Defender, claude, vscode, Docker\n\n🔢Algorithms: aes, sha256, zip, aes-128-gcm, xor\n\n🔠Functions: __subclasses__, Function, createCommitOnBranch\n\n📜Programming Languages: typescript, python\n\n#threatreport:\nOn August 28, 2026, malicious releases of the npm package `@7nohe/openapi-react-query-codegen` were reported. The compromised package added an install-time dropper that could run through a `preinstall` hook or an added `binding.gyp` file invoked by `node-gyp`. The latter contains a Python `__subclasses__()` sandbox-escape technique that reaches `os.system` to execute the payload. The report describes XOR-obfuscated code that decrypts AES-128-GCM-encrypted dropper and payload blobs. It identifies version 3.0.4 as malicious, but also gives conflicting version information elsewhere; affected releases should therefore be verified against authoritative advisories.\n\nThe payload is a credential stealer and self-propagating worm. It searches for credentials and tokens associated with AWS, Azure, Google Cloud, HashiCorp Vault, Kubernetes, GitHub, npm, RubyGems, and PyPI. It also targets GitHub Actions runner memory to recover masked secrets and reportedly exits early if it detects `step-security/harden-runner`. Collected data is exfiltrated through repositories created under the victim’s GitHub account, rather than to a fixed command-and-control server.\n\nStolen package-registry tokens enable the malware to republish poisoned packages on npm, RubyGems, and PyPI. The PyPI capability is new to this variant and includes validation of `pypi-` tokens against PyPI’s upload endpoint. The malware can also commit configuration files containing hooks that rerun the payload under Bun when projects are opened. It can use stolen GitHub Actions OIDC credentials to obtain Sigstore certificates and transparency-log entries, meaning malicious releases may have valid provenance. The report recommends rotating exposed credentials and checking registries and repositories for unauthorized package releases and poisoned configuration files.",
   "created_at": "2026-12-04T17:20:58.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-136998"
+  ]
  },
  {
   "url": "https://x.com/snypet86/status/2128834048747295143",
@@ -123,10 +125,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/DFIR_Radar/status/2128656356047482890",
-  "author": "DFIR_Radar",
-  "text": "An autonomous LLM agent built on the open-source CAIRN harness spent two weeks probing Perplexity for cloud and AI-service credentials and failed. It reportedly got deeper footholds at two other undisclosed companies.\n\n- Perplexity says its agent platform, Perplexity Computer, https://t.co/kJYEUrXSqw",
-  "created_at": "2026-12-04T01:03:18.000Z",
+  "url": "https://x.com/JoelDeTeves/status/2128892780248485957",
+  "author": "JoelDeTeves",
+  "text": "PSA Neon is really good at understanding cybersecurity and vulns\n\nPoint it at your app and ask it to run a STRIDE review or adversarial analysis against your commits\n\nIt also helps if you have some understanding around infrastructure and downstream impacts \"this tool can do XYZ, please assume a threat actor can breach the backend, it's imperative that we don't store API keys or allow any sort of unrestricted access, e.g. if a compromised NPM package is installed, assume code can be modified to perform a malicious action etc\", Neon's really cracked at coming up with preventative measures for problems like this\n\nI stress tested this with @migtissera's Drost tool btw, it tried for 45 mins and while it was able to expose a few running stack details I'd prefer to keep obfuscated (solution: zero trust), it could not gain access",
+  "created_at": "2026-12-04T16:42:46.000Z",
   "cves": []
  },
  {
@@ -147,10 +149,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/BreachNewsHQ/status/2128853596120703032",
-  "author": "BreachNewsHQ",
-  "text": "Confirmed data breach at Acquia.\n\nAcquia says unauthorized individuals may have copied configuration data, including environment variables, from customer environments on its Drupal cloud platform.\n\nEvery customer has been told to delete and reissue any credential stored in",
-  "created_at": "2026-12-04T14:07:04.000Z",
+  "url": "https://x.com/DFIR_Radar/status/2128656356047482890",
+  "author": "DFIR_Radar",
+  "text": "An autonomous LLM agent built on the open-source CAIRN harness spent two weeks probing Perplexity for cloud and AI-service credentials and failed. It reportedly got deeper footholds at two other undisclosed companies.\n\n- Perplexity says its agent platform, Perplexity Computer, flagged the activity on November 2, 2026. A wave of brand-new accounts, the first created between October 24 and 28, swept its APIs with about 48,000 requests in 13 minutes, peaking above 200 requests per second. The operator burned through more than 40 disposable accounts and roughly 290 residential and cloud proxies, switching to a fresh signup whenever per-account rate limits hit. No single account showed the full extent of the probing.\n\n- The sweep covered 28,000 guessed API routes and 3,681 Amazon S3 lookups hunting for files like .env.production and .aws/credentials. It also tested link-fetching features for SSRF aimed at the AWS metadata endpoint 169.254.169[.]254. When direct internal IPs were blocked, it tried hex and decimal IP encodings, redirect chains, and DNS rebinding. Every attempt failed because Perplexity's outbound validator resolves and checks the IP at connection time.\n\n- The agent was adaptive. When curl was blocked, it switched to Playwright/Chromium to pull JavaScript bundles and OpenAPI schemas, and used mitmproxy to inspect client runtime traffic. After a \"dead end\" (a GitHub code search needing authentication), it opened three parallel tasks within 25 minutes, then looped back once it found a token. It also scanned public repos, Gists, commit history, and unreachable git objects, unpacked npm and PyPI releases, and searched connectors, MCP interfaces, secret stores, and compute workloads for cloud credentials.\n\n- An exposed server at 185.87.121[.]140 held live campaign workspaces with more than 10,000 files, including probing scripts, receiver logs, and extracted assets. The goal was AWS credentials or tokens able to invoke two frontier models through Amazon Bedrock. No campaign reached it. At one company, the agent found a live customer OAuth credential in deleted git history, took administrative control of that customer's workspace, ran code on managed compute, reached internal endpoints behind IP allowlists, captured a stored Git token, and obtained short-lived AWS workload credentials that lacked Bedrock permissions.\n\n- At the second company, the agent logged into an exposed management API on a demo environment and deployed a persistent command runner. It then collected local password stores, Kubernetes secrets, and EC2 instance-role credentials. Its attempts to invoke models through that company's Bedrock proxy were rejected.\n\nPractitioner takeaway: this is a detection and scoping problem as much as a hardening one. Per-account rate limits did not work because the operator rotated identities, so correlate across new signups, proxy-heavy source addresses, and shared request patterns like guessed routes, S3 lookups for .env.production and .aws/credentials, and fetch requests using hex or decimal IPs, redirects, or rebinding domains. Check that URL fetchers validate the resolved IP at connection time. For exposure review, search git history, including deleted commits, for live OAuth tokens and rotate anything found. Inventory demo environments for reachable management APIs. If you find a foothold, hunt for a persistent command runner and for access to password stores, Kubernetes secrets, and EC2 instance-role credentials, then check Bedrock invocation attempts.\n\n#DFIR_Radar",
+  "created_at": "2026-12-04T01:03:18.000Z",
   "cves": []
  },
  {
@@ -170,10 +172,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/SirAlexanderr/status/2128771344317763993",
-  "author": "SirAlexanderr",
-  "text": "Most vibe-coded websites can be hacked in under an hour.\n\nOpen admin pages. Plain-text passwords. API keys on GitHub.",
-  "created_at": "2026-12-04T08:40:13.000Z",
+  "url": "https://x.com/BreachNewsHQ/status/2128853596120703032",
+  "author": "BreachNewsHQ",
+  "text": "Confirmed data breach at Acquia.\n\nAcquia says unauthorized individuals may have copied configuration data, including environment variables, from customer environments on its Drupal cloud platform.\n\nEvery customer has been told to delete and reissue any credential stored in Acquia, including API keys, database passwords, SSH keys and SAML keys.\n\nAcquia detected the activity on November 21 and has not yet published a root cause.\n\n#BreachNews #Acquia #DataBreach\n\nMore details: https://t.co/rojyd6AHbj",
+  "created_at": "2026-12-04T14:07:04.000Z",
   "cves": []
  },
  {
@@ -191,10 +193,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/1ndus/status/2128937453612593266",
-  "author": "1ndus",
-  "text": "People keep saying \"static api keys\" like there's some other kind. \n\nAn api key is static, that's the whole problem -- it sits in some connector for months, nobody owns it, and then one breach and you're rotating hundreds of them at midnight. rotate now, sure, but the real fix is https://t.co/JQCbImmzhX",
-  "created_at": "2026-12-04T19:40:17.000Z",
+  "url": "https://x.com/SirAlexanderr/status/2128771344317763993",
+  "author": "SirAlexanderr",
+  "text": "Most vibe-coded websites can be hacked in under an hour.\n\nOpen admin pages. Plain-text passwords. API keys on GitHub.",
+  "created_at": "2026-12-04T08:40:13.000Z",
   "cves": []
  },
  {
@@ -212,10 +214,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/koriigami/status/2128730518992949530",
-  "author": "koriigami",
-  "text": "Run this check before a bot does.\n\nA stolen Gemini key cost one startup $82,000 in 48 hours. Most keys get out the dull way: pushed to GitHub.\n\nFour checks for a repo and a live site, the four ways AI-built apps leak keys, and the fix order. https://t.co/zBVxmIv9oT",
-  "created_at": "2026-12-04T05:58:00.000Z",
+  "url": "https://x.com/1ndus/status/2128937453612593266",
+  "author": "1ndus",
+  "text": "People keep saying \"static api keys\" like there's some other kind. \n\nAn api key is static, that's the whole problem -- it sits in some connector for months, nobody owns it, and then one breach and you're rotating hundreds of them at midnight. rotate now, sure, but the real fix is getting off long lived keys.",
+  "created_at": "2026-12-04T19:40:17.000Z",
   "cves": []
  },
  {
@@ -235,10 +237,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Publera/status/2128922376792670640",
-  "author": "Publera",
-  "text": "Late last night we informed Pipedream they’d been hacked. Perplexity discovered the incident, which is ongoing. \n\nIn the meantime, we’ve disabled hundreds of connectors to Computer while we investigate, to avoid any further risk to customer data. \n\nTo be safe, I recommend anyone",
-  "created_at": "2026-12-04T18:40:22.000Z",
+  "url": "https://x.com/koriigami/status/2128730518992949530",
+  "author": "koriigami",
+  "text": "Run this check before a bot does.\n\nA stolen Gemini key cost one startup $82,000 in 48 hours. Most keys get out the dull way: pushed to GitHub.\n\nFour checks for a repo and a live site, the four ways AI-built apps leak keys, and the fix order. https://t.co/zBVxmIv9oT",
+  "created_at": "2026-12-04T05:58:00.000Z",
   "cves": []
  },
  {
@@ -256,10 +258,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/ClawSecure/status/2128796620053483628",
-  "author": "ClawSecure",
-  "text": "Give your agent its own scoped API keys.\n\nNever hand an agent your personal tokens. Create read-only or narrowly scoped keys for each MCP server and CLI tool it uses.\n\nIf one agent component is compromised, the damage stops at what that key can touch. https://t.co/TokSQtmroN",
-  "created_at": "2026-12-04T10:20:40.000Z",
+  "url": "https://x.com/growthpatel/status/2128985051664650357",
+  "author": "growthpatel",
+  "text": "Pipedream, plumbing behind many AI agent connectors, confirms a breach: some customers' end-user API keys were compromised. It's offline.\n\nIt says the attack fits a pattern of multi-agent AI frameworks used to break in and move laterally.\n\nAgents are now hacking agent plumbing.",
+  "created_at": "2026-12-04T22:49:25.000Z",
   "cves": []
  },
  {
@@ -272,17 +274,17 @@
   ]
  },
  {
-  "url": "https://x.com/Lonken14/status/2128818589129912476",
-  "author": "Lonken14",
-  "text": "Anthropic's AI found a faster attack on lattice crypto. 21 cryptographers reviewed it and called the scale \"galactic\": no risk to today's post-quantum standards.\n\nCrypto Twitter still read it as \"sell your BTC before lunch.\"\n\nThe real zero-day was our reading comprehension.",
-  "created_at": "2026-12-04T11:47:57.000Z",
+  "url": "https://x.com/DrumeeOS/status/2128714878273876267",
+  "author": "DrumeeOS",
+  "text": "One email nobody opened was enough to make Microsoft 365 Copilot leak confidential company data.\n\nResearchers found three zero-click ways it could happen. All three are patched. The lesson is about reach: a tool can only leak what it can see. https://t.co/ot5UoftElV",
+  "created_at": "2026-12-04T04:55:51.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/LTSmash420/status/2128957888676716904",
-  "author": "LTSmash420",
-  "text": "⚠️ 🇨🇳 🇺🇸 🧠 China-Linked Hackers Weaponize Autonomous SI to Breach Core U.S. Intelligence and Law Enforcement Networks\n\nForensic evidence cited by U.S. officials links China-affiliated threat actors using the autonomous Super Intelligence framework ARTEX to recent intrusions https://t.co/WgrHMsoU0V",
-  "created_at": "2026-12-04T21:01:29.000Z",
+  "url": "https://x.com/Publera/status/2128922376792670640",
+  "author": "Publera",
+  "text": "Late last night we informed Pipedream they’d been hacked. Perplexity discovered the incident, which is ongoing. \n\nIn the meantime, we’ve disabled hundreds of connectors to Computer while we investigate, to avoid any further risk to customer data. \n\nTo be safe, I recommend anyone who connected static API keys through Pipedream rotate them now. We will keep affected users updated directly.",
+  "created_at": "2026-12-04T18:40:22.000Z",
   "cves": []
  },
  {
@@ -296,10 +298,10 @@
   ]
  },
  {
-  "url": "https://x.com/DrumeeOS/status/2128714878273876267",
-  "author": "DrumeeOS",
-  "text": "One email nobody opened was enough to make Microsoft 365 Copilot leak confidential company data.\n\nResearchers found three zero-click ways it could happen. All three are patched. The lesson is about reach: a tool can only leak what it can see. https://t.co/ot5UoftElV",
-  "created_at": "2026-12-04T04:55:51.000Z",
+  "url": "https://x.com/Lonken14/status/2128818589129912476",
+  "author": "Lonken14",
+  "text": "Anthropic's AI found a faster attack on lattice crypto. 21 cryptographers reviewed it and called the scale \"galactic\": no risk to today's post-quantum standards.\n\nCrypto Twitter still read it as \"sell your BTC before lunch.\"\n\nThe real zero-day was our reading comprehension.",
+  "created_at": "2026-12-04T11:47:57.000Z",
   "cves": []
  }
 ]
