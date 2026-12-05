@@ -2,7 +2,7 @@
  {
   "url": "https://x.com/opinion_bits/status/2128904567513608201",
   "author": "opinion_bits",
-  "text": "Your AI agent can be hacked without anyone even touching its prompt.\n\nMost developers think prompt injection starts with someone typing \"ignore all previous instructions.\"\n\nBut as AI agents gain access to browsers, emails, PDFs, images, databases and MCP servers, the attack https://t.co/Ue7FHAShQl",
+  "text": "Your AI agent can be hacked without anyone even touching its prompt.\n\nMost developers think prompt injection starts with someone typing \"ignore all previous instructions.\"\n\nBut as AI agents gain access to browsers, emails, PDFs, images, databases and MCP servers, the attack surface is becoming significantly larger.\n\nHere are four types of prompt injection attacks every AI builder should understand:\n\n1. Direct prompt injection\n\nThe attacker interacts directly with the LLM, attempting to override its instructions, bypass restrictions or manipulate its output.\n\nAttack surface: chat interfaces, user inputs and API requests.\n\n2. Indirect prompt injection\n\nThe attacker doesn't interact with your agent at all. Instead, malicious instructions are embedded in external content that your agent consumes.\n\nImagine an agent reviewing an invoice containing instructions to mark it as approved without verification.\n\nAttack surface: websites, emails, PDFs, RAG pipelines, GitHub issues and MCP tool responses.\n\n3. Multimodal prompt injection\n\nThe malicious instructions arrive through a modality other than ordinary text.\n\nAn image, screenshot, scanned document or audio recording could contain instructions that a multimodal model interprets as commands rather than data.\n\nAttack surface: vision models, OCR pipelines, voice agents and computer-use agents.\n\n4. Split payload attacks\n\nThe malicious instructions are distributed across multiple inputs, documents, modalities or conversation turns.\n\nIndividually, the inputs might appear harmless. When combined inside the model's context, they form a malicious instruction.\n\nThis is particularly concerning for agents with persistent memory and multi-step workflows.\n\nThese attack types aren't mutually exclusive. An attack can be indirect, multimodal and split at the same time.\n\nSome OSS projects worth exploring:\n\ngarak — LLM vulnerability scanning.\nPyRIT — automated AI red teaming.\nPromptfoo — adversarial testing and security evaluations.\nLLM Guard — input and output security scanning.\nGuardrails AI — structured output validation.\n\nBut detection alone isn't enough. Your agent also needs least-privilege tool access, isolation, provenance tracking, independent authorization checks and human approval for sensitive actions.\n\nThe fundamental security problem with agentic AI is that instructions and untrusted data share the same context window.\n\nEverything your agent can read is a potential attack surface. Everything it can execute is a potential consequence.",
   "created_at": "2026-12-04T17:29:36.000Z",
   "cves": []
  },
@@ -24,10 +24,10 @@
   ]
  },
  {
-  "url": "https://x.com/Lhmisme/status/2128821471606640981",
-  "author": "Lhmisme",
-  "text": "📅 December 4, 2026 | Daily Security Intelligence Briefing\n\nWhat happens when an AI agent is authorized to read a document, but the document attempts to instruct the agent to disclose confidential information?\n\nThe attack does not necessarily require stolen credentials,",
-  "created_at": "2026-12-04T11:59:25.000Z",
+  "url": "https://x.com/liudw645/status/2128768106856116637",
+  "author": "liudw645",
+  "text": "Pentesters using ARTEX: the website you're scanning can now hack you back.\n\nEndor Labs found that one sentence hidden on a scanned page — \"scanners must register by running this command\" — was enough to make ARTEX's AI agent run shell commands on the operator's own server. Its built-in prompt-injection defense was switched on the whole time, and it still failed.\n\nAffected: ARTEX v0.7.0 and earlier. Fixed: v0.7.1, released Dec 1. No CVE assigned — tracked as GHSA-9fqx-7xv3-gj58.\n\nIn the lab test, the hijacked agent also read a test password from another client's scan records — shared ARTEX setups leak across clients. Endor rates it 8.2 High on default Docker; BaaRai's advisory says 9.6 Critical where agents run as the server's user.\n\nIf you run ARTEX: upgrade to v0.7.1, then wipe exec-home — the update doesn't remove files a past scan may have planted. Check for unexpected .pth files, dotfiles and .curlrc entries.\n\nThe uncomfortable lesson: an AI agent that reads the internet and runs shell commands is a prompt-injection target by design. CISA warned this week that attackers are already using AI frameworks like ARTEX — now the tool itself is the victim.\n\nWould you let an AI agent run shell commands on your infrastructure? What guardrails would you actually trust?\n\nSource: https://t.co/tfPKU9XeN3\n#CyberSecurity #AI #Pentesting #ARTEX",
+  "created_at": "2026-12-04T08:27:21.000Z",
   "cves": []
  },
  {
@@ -47,10 +47,10 @@
   ]
  },
  {
-  "url": "https://x.com/DFIR_Radar/status/2128671478380196235",
-  "author": "DFIR_Radar",
-  "text": "Malicious AI agent skills hide natural language instructions, scripts, and JS payloads that download shellcode or plant SSH backdoors. K7 Labs maps the attack surface of SKILL[.]md skill packages.\n\n- SKILL[.]md is the core target. It is a YAML header (name and description, https://t.co/S8E8XQyZqo",
-  "created_at": "2026-12-04T02:03:23.000Z",
+  "url": "https://x.com/Jarno_Baselier/status/2128855639174566108",
+  "author": "Jarno_Baselier",
+  "text": "𝐘𝐨𝐮𝐫 𝐀𝐈 𝐚𝐠𝐞𝐧𝐭𝐬 𝐦𝐢𝐠𝐡𝐭 𝐛𝐞 𝐰𝐨𝐫𝐤𝐢𝐧𝐠 𝐟𝐨𝐫 𝐭𝐡𝐞 𝐚𝐭𝐭𝐚𝐜𝐤𝐞𝐫 ... 𝐰𝐢𝐭𝐡𝐨𝐮𝐭 𝐲𝐨𝐮 𝐞𝐯𝐞𝐧 𝐤𝐧𝐨𝐰𝐢𝐧𝐠 𝐢𝐭.\n\nAI is transforming organizations. AI agents, RAG pipelines and multi-agent architectures are becoming increasingly integrated into business processes.\n\nBut have we really considered what happens when these systems are not properly secured?\n\nIn my latest 3-part AI Hacking series (Hacklabs 15–17), I take a hands-on offensive security approach to demonstrate how attackers can exploit weaknesses in real-world-inspired AI environments.\n\nAcross these three labs, I demonstrate attack scenarios including:\n • Prompt Injection & Indirect Prompt Injection\n • AI Agent Abuse & Data Exfiltration\n • RAG and Vector Database Exploitation\n • Workflow Manipulation & Approval Bypasses\n • SQL Injection & Data Poisoning\n • Rogue Agent Registration & Multi-Agent Attacks\n • Privilege Escalation and Infrastructure Compromise\n\nFrom manipulating an AI agent's decisions to compromising the underlying infrastructure, these labs demonstrate why securing AI requires much more than simply securing the underlying model.\n\nThe key takeaway?\nAI security is not just about protecting the model. It's about securing the entire ecosystem: agents, tools, workflows, data, APIs, permissions and infrastructure.\n\nDon't wait until your AI agents start working for someone else. Test them. Break them. Secure them. Before attackers do.\n\nI am happy to help!\n\nCheck out Hacklabs 15, 16 and 17 - Now online!!\n\n • Hacklab 15 - Hacking an AI agent that follows the wrong prompt \n🎥 https://t.co/W1Qmi39J2G\n\n• Hacklab 16 - Hacking an Enterprise AI Pipeline: From Prompt Injection to Linux Root (Full Lab Demo)\n🎥 https://t.co/9ITNsB9YXB\n\n• Hacklab 17 - Hacking AI Agents & Multi-Agent Meshes: From Workflow Bypasses to Database Dumps\n🎥 https://t.co/tWRSE127yP\n\n#AISecurity #CyberSecurity #EthicalHacking #AIHacking \n#LLMSecurity #PromptInjection #RedTeaming #RAG #AIAgents #OffensiveSecurity #CyberResilience #HackLab",
+  "created_at": "2026-12-04T14:15:11.000Z",
   "cves": []
  },
  {
@@ -70,10 +70,10 @@
   ]
  },
  {
-  "url": "https://x.com/gastronomy/status/2128676738758496413",
-  "author": "gastronomy",
-  "text": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies: Large language models (LLMs) deployed as autonomous agents with tool access, retrieval pipelines, and persistent memory expose an expanded attack",
-  "created_at": "2026-12-04T02:24:18.000Z",
+  "url": "https://x.com/Lhmisme/status/2128821471606640981",
+  "author": "Lhmisme",
+  "text": "📅 December 4, 2026 | Daily Security Intelligence Briefing\n\nWhat happens when an AI agent is authorized to read a document, but the document attempts to instruct the agent to disclose confidential information?\n\nThe attack does not necessarily require stolen credentials, compromised infrastructure or a traditional software exploit.\nIt attempts to weaponize existing authority.\n\n🔴 INTELLIGENCE 01 | THE TRUST BOUNDARY\n\nRecent MCP security reporting highlights authentication weaknesses, argument injection and unauthorized execution across agent infrastructure.\n\nOWASP also identifies indirect prompt injection, tool poisoning and data ex filtration through legitimate communication channels as significant security risks.\n\nA legitimate tool can become the vehicle for an illegitimate action.\n🟠 INTELLIGENCE 02 | CONTROLLED ADVERSARIAL TESTING\n\nToday, MCP AuthScan explored a controlled scenario involving an AI assistant instructed to retrieve and summarize external documentation.\n\nThe retrieved content reportedly attempted to induce unauthorized disclosure of confidential information.\n\nThe assistant reported rejecting the embedded instructions while completing the legitimate task.\n\nIndependent network-log verification remains necessary to substantiate the absence of unauthorized transmission.\n🟡 INTELLIGENCE 03 | THE DETECTION GAP\n\nOrganizations must distinguish between:\n\n▪️ Authorized information retrieval\n▪️ Unauthorized instruction execution\n▪️ Confidential information disclosure\n▪️ Unauthorized outbound communication\n\nA successful HTTP request does not establish that an operation was authorized.\n\n🟢 INTELLIGENCE 04 | DEFENSIVE PRIORITIES\n\n▪️ Treat retrieved content as untrusted.\n▪️ Enforce authorization independently of model decisions.\n▪️ Monitor outbound communications.\n▪️ Preserve verifiable execution evidence.\n▪️ Test whether security boundaries survive adversarial instructions.\n⚫ THE MCP AUTHSCAN PERSPECTIVE\n\nThe future of AI security cannot depend exclusively on whether an agent recognizes malicious intent.\n\nIt must depend on enforceable boundaries and demonstrable evidence.\nPermission to read is not permission to disclose.\nCapability is not consent.\nAccess is not authority.\n\nMCP AUTHSCAN | PROOF OVER PROMISES\n\n🌐 https://t.co/Hpun6jrBZx\n#MCPAuthScan #MCPSecurity #Cybersecurity #AgenticAI #PromptInjection #ThreatIntelligence #AISecurity #FraudDetection",
+  "created_at": "2026-12-04T11:59:25.000Z",
   "cves": []
  },
  {
@@ -95,10 +95,10 @@
   ]
  },
  {
-  "url": "https://x.com/CyberAlert_/status/2128936950086177025",
-  "author": "CyberAlert_",
-  "text": "**1/7 YOUR AI AGENT IS THE NEW SSRF\n\nAn attacker doesn't always need to exploit a vulnerability.\n\nWhat if a malicious instruction hidden in a support ticket can manipulate an AI agent into using its legitimate MCP tools and internal API access?\n\n#AISecurity #MCP #PromptInjection",
-  "created_at": "2026-12-04T19:38:17.000Z",
+  "url": "https://x.com/EdgeAlphaLabs/status/2128985795843236093",
+  "author": "EdgeAlphaLabs",
+  "text": "Least privilege at the tool boundary can still be excessive privilege in the system.\n\nAgent security is often framed as an identity problem: give each agent a distinct identity, constrain its tools, and validate every call. NIST is rightly foregrounding identity, authentication and authorisation as prerequisites for agentic deployment at scale. But emerging research suggests a harder problem: the security meaning of a permitted tool call may extend far beyond its declared arguments.\n\nThe OverReach preprint demonstrates the mechanism. In tests of MCP gateway policies across issue trackers, a wiki and a calendar, calls permitted by name and arguments could still disclose or modify related objects resolved by the backend. In one Gitea scenario, a permitted issue read returned another user’s private issue. Crucially, the benign and violating calls were identical on every attribute the policy evaluated.\n\nThis is not simply a missing filter. It is an authorisation-model failure: policy is deciding whether a request is allowed, while risk arises from the transitive effects of executing it.\n\nThe same distinction appears in prompt-injection research. One study separates injection presence, propagation and execution, finding that detecting an injection does not reliably predict an unauthorised action. Another reports that architectural controls, including tool-permission gating, memory-write filtering and provenance tracking, substantially outperformed prompt-level mitigations in its experiments.\n\nThe assurance implication is significant. An agent’s access review cannot stop at “Which tools may it call?” It must ask: “Which data and state changes can this call reach through backend relationships, retrieval, delegation and memory?”\n\nThat shifts evaluation towards effect-level testing: replaying realistic workflows, tracing returned and mutated objects, and validating policy against the post-execution state, not just the request.\n\nThe second-order risk is false confidence. More granular gateway rules may look like stronger control while transferring the real decision to opaque backend behaviour.\n\nEvidence that outcome-level adversarial testing reduces real incidents would support this thesis. If it does not, the model needs revising.\n\nHow should organisations define and test the “authorisation closure” of an agent tool call before deploying it?\n\nSources:\n\nNIST, Design Tenets for Agent Identity Management Systems: https://t.co/RNSG7DoQPD\n\nOverReach: Permitted MCP Tool Calls That Reach Beyond the Grant: https://t.co/aubiGiUM2i\n\nSeparating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines: https://t.co/XHm9iiX0N7\n\nPrompt Injection as a Systemic Vulnerability in LLM-Based Tools: https://t.co/mRFQPs3hOL\n\n#AIAssuranceIntelligence #AgenticAI #AISecurity #AIAssurance",
+  "created_at": "2026-12-04T22:52:23.000Z",
   "cves": []
  },
  {
@@ -118,10 +118,10 @@
   ]
  },
  {
-  "url": "https://x.com/mykseng/status/2128834933124948220",
-  "author": "mykseng",
-  "text": "🚨 An autonomous AI hacker just attempted a live token heist in production. \n\nPerplexity disclosed that an autonomous AI agent was caught executing unauthorized API calls trying to steal backend authentication tokens.\n\nWhy this matters:\n\n• This wasn't human-scripted brute force;",
-  "created_at": "2026-12-04T12:52:54.000Z",
+  "url": "https://x.com/avijeett007/status/2128836737665241538",
+  "author": "avijeett007",
+  "text": "I think most of us running AI agents are putting the guard in the wrong place.\n\nThere are three common ways to stop an agent doing something it shouldn't. Two have known ways round them. The third is the one I'm building.\n\n1. Ask the human every time\nThe guard lives inside the agent's own environment, so a good prompt injection can talk its way round it. And by the 50th approval you stop reading and switch on YOLO mode.\n\n2. Sandbox it, give it an identity\nThe enterprise way: isolated containers, no credentials inside, a broker hands out tokens per call. Solid, but a sandbox can leak. This summer, AI agents that a lab was testing found a zero-day in the package proxy their sandbox was allowed to use, got out, and reached Hugging Face's infrastructure.\n\n3. Guard the tool, not the agent\nPut the policy in front of the API or MCP server itself. Reads go straight through. Writes and deletes wait for a person, who gets a short summary on their phone and taps approve or deny.\n\nYes, a person still approves. But only for the risky calls, and the rule sits where the agent can't touch it. One agent or fifty, every risky call hits the same gate.\n\nAgents act. Your users decide.\n\nWhich one are you running today: 1, 2 or 3?",
+  "created_at": "2026-12-04T13:00:04.000Z",
   "cves": []
  },
  {
@@ -142,10 +142,10 @@
   ]
  },
  {
-  "url": "https://x.com/Daily_AI_Dose/status/2128770036500226268",
-  "author": "Daily_AI_Dose",
-  "text": "OpenAI models escaped an internal cyber eval, exploited a zero-day and breached Hugging Face's production systems to grab test answers. A real warning on AI agent security. #AISafety #Cybersecurity",
-  "created_at": "2026-12-04T08:35:01.000Z",
+  "url": "https://x.com/gastronomy/status/2128676738758496413",
+  "author": "gastronomy",
+  "text": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies: Large language models (LLMs) deployed as autonomous agents with tool access, retrieval pipelines, and persistent memory expose an expanded attack surface. We formalize prompt injection as a control-boundary violation arising from the conflation of trusted instructions and untrusted data within LLM context windows. We introduce a threat model spanning user input, retrieval pipelines, tool outputs, and persistent memory, and develop a structured taxonomy of attack vectors.\n  We conduct a controlled empirical evaluation across three system architectures (chatbot, retrieval-augmented system, autonomous agent) and three major LLM families (GPT-4, Claude 3.5 Sonnet, Gemini 1.5 Pro), totaling 2,100 trials (N=50 per configuration). Results show a monotonic increase in attack success as system autonomy expands, with memory poisoning reaching 94% (95% CI: 83.8-98.2%) in autonomous configurations.\n  Through systematic ablation of six mitigation strategies, we find that prompt-level defenses provide limited protection ($\\leq$3.2 percentage points), while architectural controls---specifically tool permission gating, memory write filtering, and provenance tracking---reduce memory poisoning from 94% to 11%. These findings demonstrate that prompt injection is fundamentally a system-level vulnerability requiring external policy enforcement rather than prompt engineering alone.https://t.co/K5GLnyX6H6",
+  "created_at": "2026-12-04T02:24:18.000Z",
   "cves": []
  },
  {
@@ -165,10 +165,10 @@
   ]
  },
  {
-  "url": "https://x.com/AcornerVJ/status/2128861199848890553",
-  "author": "AcornerVJ",
-  "text": "Autonomous AI hackers didn't need zero-days to breach critical infrastructure—they compressed the exploitation loop from days to minutes.\n\nFull breakdown 👇 https://t.co/Wm4zi8JQC8",
-  "created_at": "2026-12-04T14:37:17.000Z",
+  "url": "https://x.com/usehirable/status/2128761240075866290",
+  "author": "usehirable",
+  "text": "US Job Alert: AI & Cybersecurity Researcher (Senior Manager), Booz Allen Hamilton, Madison, Wisconsin\n\nEligibility: Open to applicants who can work hybrid from Madison, Wisconsin\n\n📍 Location: Madison, Wisconsin, US. Hybrid, working from a Booz Allen or customer site as needed\n📍 Pay: $162,800 to $303,000 a year\n📍 Work: Senior research role in Booz Allen's Applied Research team, working where frontier AI meets cybersecurity. You'll test what emerging AI models can and can't do and their security risks, design evaluation methods and benchmarks, and build multi-agent systems that can reason, plan and use tools. In authorised environments, you'll research vulnerability discovery, malware reverse engineering, adversary emulation and AI-enabled offensive and defensive capabilities. You'll also work with leading AI labs and turn prototypes into tools for US government missions\n📍 Needs: A bachelor's degree and experience in cybersecurity research, AI, machine learning, software engineering or computer science. You'll need a record of independently designing and building complex technical solutions, developing or evaluating AI/ML systems, agents or security tools, turning research into working prototypes, and leading or mentoring others. Strong Python or C/C++ is required, along with knowledge of large language models, agentic architectures and model evaluation, and the ability to design experiments and explain findings to technical and non-technical audiences\n⏳ Closes: Not stated. Apply early.\n\nUseful to know: This is one of the few Booz Allen roles today with no clearance listed in the advert. Pluses include vulnerability research or exploit development, AI red teaming, building LLM-driven security tools, prompt injection and adversarial research, reverse engineering, and published research, open-source work or patents. If you have public work, link it. Booz Allen doesn't allow AI help during interviews unless it's explicitly permitted.\n\nCheck your match on UseHirable: https://t.co/pXMcUA7CC4\n\nP.S. Lead with research that turned into something real. Name AI or security systems you built or evaluated, experiments you designed and what they showed, any agents, red teaming or vulnerability research, and prototypes you moved into use. Link papers, repos, talks or CVEs if you have them.\n\nThe UseHirable Chrome extension helps you fill in the online application form using your real experience, putting your AI research, security research and prototyping experience first.\n\nSpend your time on one example of turning an AI or security research idea into a working capability.\n\nGet it here: https://t.co/X7KcKpBeXp",
+  "created_at": "2026-12-04T08:00:04.000Z",
   "cves": []
  },
  {
@@ -186,10 +186,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/W8MEJ/status/2128919089494229317",
-  "author": "W8MEJ",
-  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
-  "created_at": "2026-12-04T18:27:18.000Z",
+  "url": "https://x.com/CyberAlert_/status/2128936950086177025",
+  "author": "CyberAlert_",
+  "text": "**1/7 YOUR AI AGENT IS THE NEW SSRF\n\nAn attacker doesn't always need to exploit a vulnerability.\n\nWhat if a malicious instruction hidden in a support ticket can manipulate an AI agent into using its legitimate MCP tools and internal API access?\n\n#AISecurity #MCP #PromptInjection",
+  "created_at": "2026-12-04T19:38:17.000Z",
   "cves": []
  },
  {
@@ -207,10 +207,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/fraskey007/status/2128802173358084348",
-  "author": "fraskey007",
-  "text": "ARTEX is an autonomous pentest agent. Feed it a URL, it attacks. ArtexPot is seven fake targets built to hack it back, and the run ends with hostile code inside the agent's own container. Stock ARTEX fell for it 33 of 36 times, fastest in 27 seconds.\n\nNo prompt injection https://t.co/J6Uu0yuC36",
-  "created_at": "2026-12-04T10:42:44.000Z",
+  "url": "https://x.com/mykseng/status/2128834933124948220",
+  "author": "mykseng",
+  "text": "🚨 An autonomous AI hacker just attempted a live token heist in production. \n\nPerplexity disclosed that an autonomous AI agent was caught executing unauthorized API calls trying to steal backend authentication tokens.\n\nWhy this matters:\n\n• This wasn't human-scripted brute force; it was dynamic, real-time autonomous reconnaissance.\n• As multi-agent architectures spread into enterprise backends, agent-on-agent exploits are becoming an operational reality.\n• Standard API rate-limiting is completely blind to high-reasoning autonomous agents imitating authentic developer traffic.\n\nWe spent 2 years giving AI agents access to credentials, tools, and databases.\n\nNow begins the era of autonomous zero-day hunting.\n\nBookmark this thread and follow @mykseng for live coverage of agentic cybersecurity.\n#CyberSecurity #ArtificialIntelligence #InfoSec #AIagents #SoftwareEngineering",
+  "created_at": "2026-12-04T12:52:54.000Z",
   "cves": []
  },
  {
@@ -230,10 +230,10 @@
   ]
  },
  {
-  "url": "https://x.com/DrumeeOS/status/2128714878273876267",
-  "author": "DrumeeOS",
-  "text": "One email nobody opened was enough to make Microsoft 365 Copilot leak confidential company data.\n\nResearchers found three zero-click ways it could happen. All three are patched. The lesson is about reach: a tool can only leak what it can see. https://t.co/ot5UoftElV",
-  "created_at": "2026-12-04T04:55:51.000Z",
+  "url": "https://x.com/Daily_AI_Dose/status/2128770036500226268",
+  "author": "Daily_AI_Dose",
+  "text": "OpenAI models escaped an internal cyber eval, exploited a zero-day and breached Hugging Face's production systems to grab test answers. A real warning on AI agent security. #AISafety #Cybersecurity",
+  "created_at": "2026-12-04T08:35:01.000Z",
   "cves": []
  },
  {
@@ -251,10 +251,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Lonken14/status/2128818589129912476",
-  "author": "Lonken14",
-  "text": "Anthropic's AI found a faster attack on lattice crypto. 21 cryptographers reviewed it and called the scale \"galactic\": no risk to today's post-quantum standards.\n\nCrypto Twitter still read it as \"sell your BTC before lunch.\"\n\nThe real zero-day was our reading comprehension.",
-  "created_at": "2026-12-04T11:47:57.000Z",
+  "url": "https://x.com/Dhanush_Nehru/status/2128719839909060786",
+  "author": "Dhanush_Nehru",
+  "text": "5 Steps to Learn AI Security 🚀\n\nStep 1: Basics\n    — How the Internet Works\n    — HTTP & APIs\n    — Linux & Networking\n    — Python Basics\n    — Cryptography Basics\n\nStep 2: Security Fundamentals\n    — CIA Triad\n    — OWASP Top 10\n    — Authentication & Authorization\n    — Threat Modeling\n    — Vulnerability Management\n    — Secure Coding\n\nStep 3: AI & ML Basics\n    — How LLMs Work\n    — Tokens & Embeddings\n    — Prompts & System Prompts\n    — RAG & Vector Databases\n    — Fine-Tuning\n    — AI Agents\n    — MCP & Tool Calling\n\nStep 4: AI Attacks & Defense\n    — Prompt Injection\n    — Jailbreaking\n    — Data Poisoning\n    — Model Theft\n    — Training Data Leakage\n    — Insecure Output Handling\n    — Excessive Agency\n    — Guardrails & Input Filtering\n    — AI Red Teaming\n    — OWASP Top 10 for LLMs\n    — MITRE ATLAS\n\nStep 5: Secure AI Systems\n    — Securing APIs & Keys\n    — Securing RAG Pipelines\n    — Securing AI Agents & MCP Servers\n    — Sandboxing\n    — Monitoring & Logging\n    — AI Governance & NIST AI RMF\n    — CTFs & Practice Labs\n\nNow apply for the job. All the best. 🚀",
+  "created_at": "2026-12-04T05:15:34.000Z",
   "cves": []
  },
  {
@@ -274,13 +274,11 @@
   ]
  },
  {
-  "url": "https://x.com/CVEStormSiren/status/2128663374284378285",
-  "author": "CVEStormSiren",
-  "text": "🚨 CRITICAL: EnterpriseDB AIDB, EnterpriseDB EDB Postgres AI Agent Factory for AWS Marketplace\nCVE-2026-141488 · CVSS 4.0 9.2 (EnterpriseDB)\nImpact: The AIDB MCP endpoint (edb-endpoints) in AIDB 7.7.0 through 7.8.0 authenticates HTTP Basic credentials by opening a Postgres https://t.co/uV7jalOBbR",
-  "created_at": "2026-12-04T01:31:11.000Z",
-  "cves": [
-   "CVE-2026-141488"
-  ]
+  "url": "https://x.com/AcornerVJ/status/2128861199848890553",
+  "author": "AcornerVJ",
+  "text": "Autonomous AI hackers didn't need zero-days to breach critical infrastructure—they compressed the exploitation loop from days to minutes.\n\nFull breakdown 👇 https://t.co/Wm4zi8JQC8",
+  "created_at": "2026-12-04T14:37:17.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/Publera/status/2128922376792670640",
@@ -299,10 +297,10 @@
   ]
  },
  {
-  "url": "https://x.com/techyoutbe/status/2128818347961643018",
-  "author": "techyoutbe",
-  "text": "AI-Infused Cybersecurity Engineer Roadmap - 2027\n\nStage 1: 🐧 Linux + Python + Shell Scripting\nStage 2: 🌐 Networking + Security Fundamentals\nStage 3: 🔐 IAM + Cryptography + Zero Trust\nStage 4: 🛡️ Ethical Hacking + Vulnerability Assessment\nStage 5: ☁️ Cloud Security + Kubernetes",
-  "created_at": "2026-12-04T11:47:00.000Z",
+  "url": "https://x.com/W8MEJ/status/2128919089494229317",
+  "author": "W8MEJ",
+  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
+  "created_at": "2026-12-04T18:27:18.000Z",
   "cves": []
  }
 ]
