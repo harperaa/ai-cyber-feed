@@ -1,9 +1,9 @@
 [
  {
-  "url": "https://x.com/mbs_ctt/status/2129259499290513905",
-  "author": "mbs_ctt",
-  "text": "I was interested in hermes agent, but damn, dunno now. Anyone use it?\n\nGrokbot chat:\nGive me a quick rundown/summary of hermes agent and any potential concerns users may have regarding security\n\nLooking up the latest on Hermes Agent.\n\nHermes Agent is Nous Research's open-source",
-  "created_at": "2026-12-05T16:59:59.000Z",
+  "url": "https://x.com/EdgeAlphaLabs/status/2128985795843236093",
+  "author": "EdgeAlphaLabs",
+  "text": "Least privilege at the tool boundary can still be excessive privilege in the system.\n\nAgent security is often framed as an identity problem: give each agent a distinct identity, constrain its tools, and validate every call. NIST is rightly foregrounding identity, authentication and authorisation as prerequisites for agentic deployment at scale. But emerging research suggests a harder problem: the security meaning of a permitted tool call may extend far beyond its declared arguments.\n\nThe OverReach preprint demonstrates the mechanism. In tests of MCP gateway policies across issue trackers, a wiki and a calendar, calls permitted by name and arguments could still disclose or modify related objects resolved by the backend. In one Gitea scenario, a permitted issue read returned another user’s private issue. Crucially, the benign and violating calls were identical on every attribute the policy evaluated.\n\nThis is not simply a missing filter. It is an authorisation-model failure: policy is deciding whether a request is allowed, while risk arises from the transitive effects of executing it.\n\nThe same distinction appears in prompt-injection research. One study separates injection presence, propagation and execution, finding that detecting an injection does not reliably predict an unauthorised action. Another reports that architectural controls, including tool-permission gating, memory-write filtering and provenance tracking, substantially outperformed prompt-level mitigations in its experiments.\n\nThe assurance implication is significant. An agent’s access review cannot stop at “Which tools may it call?” It must ask: “Which data and state changes can this call reach through backend relationships, retrieval, delegation and memory?”\n\nThat shifts evaluation towards effect-level testing: replaying realistic workflows, tracing returned and mutated objects, and validating policy against the post-execution state, not just the request.\n\nThe second-order risk is false confidence. More granular gateway rules may look like stronger control while transferring the real decision to opaque backend behaviour.\n\nEvidence that outcome-level adversarial testing reduces real incidents would support this thesis. If it does not, the model needs revising.\n\nHow should organisations define and test the “authorisation closure” of an agent tool call before deploying it?\n\nSources:\n\nNIST, Design Tenets for Agent Identity Management Systems: https://t.co/RNSG7DoQPD\n\nOverReach: Permitted MCP Tool Calls That Reach Beyond the Grant: https://t.co/aubiGiUM2i\n\nSeparating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines: https://t.co/XHm9iiX0N7\n\nPrompt Injection as a Systemic Vulnerability in LLM-Based Tools: https://t.co/mRFQPs3hOL\n\n#AIAssuranceIntelligence #AgenticAI #AISecurity #AIAssurance",
+  "created_at": "2026-12-04T22:52:23.000Z",
   "cves": []
  },
  {
@@ -21,11 +21,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/FSFG/status/2129183161607168409",
-  "author": "FSFG",
-  "text": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies\n\nMukesh Mani Tripathi, Damodar Dhital, Himal Aryal\nhttps://t.co/kAL9Ly6Ta2 [𝚌𝚜.𝙲𝚁] https://t.co/FPjVnX4gBz",
-  "created_at": "2026-12-05T11:56:38.000Z",
-  "cves": []
+  "url": "https://x.com/mbs_ctt/status/2129259499290513905",
+  "author": "mbs_ctt",
+  "text": "I was interested in hermes agent, but damn, dunno now. Anyone use it?\n\nGrokbot chat:\nGive me a quick rundown/summary of hermes agent and any potential concerns users may have regarding security\n\nLooking up the latest on Hermes Agent.\n\nHermes Agent is Nous Research's open-source AI agent that you run yourself. It runs shell commands, reads and writes files, connects to tools over MCP (the standard way agents plug into outside tools), and uses skills and plugins. It also has memory, scheduled jobs, webhooks, and a gateway for chatting with it through messaging apps. Its power is also its risk: it acts on your machine with your permissions.\n\nThe main security concerns:\n\nNo real containment by default. Nous's own SECURITY.md says the operating system is the only real security boundary. The approval prompts, scanners and allowlists are just accident filters, and a prompt-injected model can get around them.\n\nPrompt injection. If it reads web pages, email or group chats, hostile text in that content can steer it. Nous says you're outside its supported security setup unless the whole agent runs in a sandbox.\n\nPlugins, skills and MCP servers run with the agent's full access. They can read whatever the agent can, including API keys held in memory. Hiding those keys from other parts of the agent \"is not containment,\" in Nous's words.\n\nSupply-chain risk. CVE-2026-82021, rated 9.0 critical, let a hacked third-party repo push code to anyone who installed an affected entry from its built-in MCP catalog. It was fixed in 0.19.0 (also released as build 2026.7.20).\n\nA steady stream of bugs. NeuralTrust counts twelve CVEs (published security flaws) through October 2026. They include missing authentication on the API and webhooks, DNS rebinding on its WebSocket endpoints, chat history and secrets saved in files other users could read, and path traversal (reading files outside the intended folder). Three of them don't list a fixed version.\n\nTo use it safely:\n\nStay on the latest version.\nRun the whole agent inside Docker or NVIDIA OpenShell, not just its shell commands.\nGive it throwaway, limited API keys.\nRead any third-party skill, plugin or MCP server before you install it.\nDon't put its API, webhooks or dashboard on the open internet.\nKeep it away from untrusted inboxes and group chats unless it's sandboxed.",
+  "created_at": "2026-12-05T16:59:59.000Z",
+  "cves": [
+   "CVE-2026-82021"
+  ]
  },
  {
   "url": "https://x.com/hira_cloudsec/status/2129138711732597223",
@@ -33,31 +35,6 @@
   "text": "Pipedream confirmed a security incident involving compromised customer API keys.\n\nAutomation platforms connect multiple systems. One breach can expose access across your infrastructure.\n\nAudit credentials, rotate exposed keys and review permissions.\n\n#CyberSecurity",
   "created_at": "2026-12-05T09:00:01.000Z",
   "cves": []
- },
- {
-  "url": "https://x.com/BreachNewsHQ/status/2128922570544082962",
-  "author": "BreachNewsHQ",
-  "text": "Actively exploited flaw in Acronis Backup for cPanel.\n\nAcronis says attackers are exploiting CVE-2026-87887, an unauthenticated information disclosure bug in its cPanel and WHM backup plugin.\n\nIt is the plugin's second exploited zero-day since September. CISA added it to KEV with a December 17 deadline.\n\n#BreachNews #Acronis #ZeroDay\n\nMore details: https://t.co/09ZPPM0yUK",
-  "created_at": "2026-12-04T18:41:08.000Z",
-  "cves": [
-   "CVE-2026-87887"
-  ]
- },
- {
-  "url": "https://x.com/pylok/status/2129263218371739898",
-  "author": "pylok",
-  "text": "input sanitization isn't optional anymore. your LLM app is one malicious prompt away from leaking context or executing unintended logic.\n\nNeMo Guardrails and schema validation catch adversarial injections before they hit your model. without them, you're shipping a prompt",
-  "created_at": "2026-12-05T17:14:45.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/thecybersecguru/status/2129234845272514736",
-  "author": "thecybersecguru",
-  "text": "🚨 BREAKING: HACKERS ARE ACTIVELY EXPLOITING A CRITICAL MICROSOFT AZURE VULNERABILITY, AND PATCHING IT DOESN'T STOP ATTACKERS FROM USING STOLEN CREDENTIALS\n\nTracked as CVE-2026-139934 (CVSS 9.8), the flaw affects Azure API Management (APIM) Classic instances, allowing unauthenticated attackers to perform administrative operations and potentially steal API keys, access tokens, OAuth secrets and backend credentials. No password or user interaction required. Microsoft already fixed the vulnerability on November 19, but any secrets stolen before the fix can STILL WORK. Attackers could potentially use those credentials to access backend systems long after the original vulnerability was patched.\n\nCISA has now added the flaw to its Known Exploited Vulnerabilities catalog, with an urgent December 7 remediation deadline. Norway's National Security Authority has also warned organisations to assume potentially exposed credentials have been compromised. If your organisation uses Azure API Management Classic, CHECK YOUR EXPOSURE AND ROTATE YOUR SECRETS NOW. Simply updating values inside APIM won't revoke credentials that attackers may already possess.\n\nFull technical breakdown, affected Azure tiers, exploitation details and credential rotation guidance ↓\nhttps://t.co/SjjlixjszM\n\n#MicrosoftAzure #AzureSecurity #CyberSecurity #CVE #CloudSecurity",
-  "created_at": "2026-12-05T15:22:01.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
  },
  {
   "url": "https://x.com/offsitedark/status/2129106001446248460",
@@ -72,10 +49,35 @@
   ]
  },
  {
-  "url": "https://x.com/CyberAlert_/status/2128936950086177025",
-  "author": "CyberAlert_",
-  "text": "**1/7 YOUR AI AGENT IS THE NEW SSRF\n\nAn attacker doesn't always need to exploit a vulnerability.\n\nWhat if a malicious instruction hidden in a support ticket can manipulate an AI agent into using its legitimate MCP tools and internal API access?\n\n#AISecurity #MCP #PromptInjection",
-  "created_at": "2026-12-04T19:38:17.000Z",
+  "url": "https://x.com/FSFG/status/2129183161607168409",
+  "author": "FSFG",
+  "text": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies\n\nMukesh Mani Tripathi, Damodar Dhital, Himal Aryal\nhttps://t.co/kAL9Ly6Ta2 [𝚌𝚜.𝙲𝚁] https://t.co/FPjVnX4gBz",
+  "created_at": "2026-12-05T11:56:38.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/thecybersecguru/status/2129234845272514736",
+  "author": "thecybersecguru",
+  "text": "🚨 BREAKING: HACKERS ARE ACTIVELY EXPLOITING A CRITICAL MICROSOFT AZURE VULNERABILITY, AND PATCHING IT DOESN'T STOP ATTACKERS FROM USING STOLEN CREDENTIALS\n\nTracked as CVE-2026-139934 (CVSS 9.8), the flaw affects Azure API Management (APIM) Classic instances, allowing",
+  "created_at": "2026-12-05T15:22:01.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
+ },
+ {
+  "url": "https://x.com/antibodycyber/status/2129227895167983643",
+  "author": "antibodycyber",
+  "text": "How PingIDM is being exploited CVE-2026-80325 #cisa  #cybersecuritycompa... https://t.co/2FEp632G4p via @YouTube \n\nA critical security flaw affecting Ping Identity's PingIDM software. This vulnerability stems from improper permission assignments within policy objects, carrying a",
+  "created_at": "2026-12-05T14:54:24.000Z",
+  "cves": [
+   "CVE-2026-80325"
+  ]
+ },
+ {
+  "url": "https://x.com/pylok/status/2129263218371739898",
+  "author": "pylok",
+  "text": "input sanitization isn't optional anymore. your LLM app is one malicious prompt away from leaking context or executing unintended logic.\n\nNeMo Guardrails and schema validation catch adversarial injections before they hit your model. without them, you're shipping a prompt injection vulnerability as a feature.\n\nhard guardrails or prod incidents. pick one.",
+  "created_at": "2026-12-05T17:14:45.000Z",
   "cves": []
  },
  {
@@ -95,13 +97,11 @@
   ]
  },
  {
-  "url": "https://x.com/pramod_kodag/status/2129084027575386279",
-  "author": "pramod_kodag",
-  "text": "a repo can commit .agent-workspace as a symlink to /. open-multi-agent's default sandbox root followed it, so prompt injection could grab .env and ssh keys. CVE-2026-145356\n\nfix is 1.27.0, which needs node 22. on node 20 npm just warns EBADENGINE, installs, then breaks at runtime",
-  "created_at": "2026-12-05T05:22:43.000Z",
-  "cves": [
-   "CVE-2026-145356"
-  ]
+  "url": "https://x.com/CyberAlert_/status/2128936950086177025",
+  "author": "CyberAlert_",
+  "text": "**1/7 YOUR AI AGENT IS THE NEW SSRF\n\nAn attacker doesn't always need to exploit a vulnerability.\n\nWhat if a malicious instruction hidden in a support ticket can manipulate an AI agent into using its legitimate MCP tools and internal API access?\n\n#AISecurity #MCP #PromptInjection",
+  "created_at": "2026-12-04T19:38:17.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/theomlondhe/status/2129150785732984986",
@@ -111,53 +111,29 @@
   "cves": []
  },
  {
-  "url": "https://x.com/antibodycyber/status/2129227895167983643",
-  "author": "antibodycyber",
-  "text": "How PingIDM is being exploited CVE-2026-80325 #cisa  #cybersecuritycompa... https://t.co/w5wl3mjyDD via @YouTube \n\nA critical security flaw affecting Ping Identity's PingIDM software. This vulnerability stems from improper permission assignments within policy objects, carrying a severe CVSS severity rating of 9.3. Because it is actively being exploited in the wild, the vulnerability allows authenticated malicious users to run arbitrary scripts on the central server.\n\n\"Built for defenders\"\nhttps://t.co/PFmAVXWJXf\n\n#CyberSecurity #InfoSec #ThreatIntelligence #VulnerabilityManagement #CISA #KEV #ExploitedVulnerabilities #CyberThreats #PatchManagement #OpenSource",
-  "created_at": "2026-12-05T14:54:24.000Z",
-  "cves": [
-   "CVE-2026-80325"
-  ]
+  "url": "https://x.com/UpwindMDR/status/2129090181072351667",
+  "author": "UpwindMDR",
+  "text": "🚨Critical - Multiple Vulnerabilities in PingIDM - Policy Script Execution, Managed Object Copy Permission Bypass\n\nPingIDM is hit by two flaws that are both in CISA KEV, so exploited in the wild. An authenticated user can abuse policy object validation to run arbitrary scripts on https://t.co/ZQE1l4DVah",
+  "created_at": "2026-12-05T05:47:10.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/EagleyeDigital/status/2129239699067982038",
-  "author": "EagleyeDigital",
-  "text": "Prompt injection can turn a LangChain agent with tool access into an exploit path for DApps. Scope permissions, gate sensitive calls with human approval and add adversarial tests to CI/CD. Strengthen your QA pipeline: https://t.co/Jzt6U3zj4q #Web3Security #AIAgents https://t.co/QhF5U4GtKF",
-  "created_at": "2026-12-05T15:41:18.000Z",
-  "cves": []
+  "url": "https://x.com/pramod_kodag/status/2129084027575386279",
+  "author": "pramod_kodag",
+  "text": "a repo can commit .agent-workspace as a symlink to /. open-multi-agent's default sandbox root followed it, so prompt injection could grab .env and ssh keys. CVE-2026-145356\n\nfix is 1.27.0, which needs node 22. on node 20 npm just warns EBADENGINE, installs, then breaks at runtime",
+  "created_at": "2026-12-05T05:22:43.000Z",
+  "cves": [
+   "CVE-2026-145356"
+  ]
  },
  {
   "url": "https://x.com/akaclandestine/status/2129202920927191396",
   "author": "akaclandestine",
-  "text": "🚨 Open window into credential chaos: React2Shell hunt\nhttps://t.co/eqw3ckdYgC (Trashpile) indexed a host in Dallas that looks like a staging dump for an industrial-scale credential harvesting operation focused on CVE-2025-55182 (React2Shell).\nNo threat actor attribution has been made for this infrastructure so far.\nHost: 172.86.86.97 (AS14956 – RouterHosting LLC / Cloudzy)\nFirst seen: 14 Nov 2026\n~47–56k files | 7.6 GB | 36k+ flagged\nOpen directory + uvicorn service titled “keysdash — live + billing LLM keys”.\nLoot snapshot (one day):\n• 10,845 exposed credentials (peak)\n• 2,814 DB connection strings\n• 692 Google API keys\n• 396 AWS keys\n• 289 Stripe keys\n• 265 OpenRouter + 171 Anthropic + 62 OpenAI\n• 140 Telegram bot tokens\n• 64 GitHub tokens\n• + Discord webhooks, credit cards, Groq, SendGrid, Slack, IBAN…\nExfil & extras: 379 Telegram channels, 32 Discord, 31 CardLeaks, 3 webshells, 1 XMRig miner. Tags include ransomware, password-cracking, git-exposure, active-directory, T1530.\nOne artifact explicitly flags the host as VULNERABLE to CVE-2025-55182 (Linux).\nReact2Shell (CVSS 10) is the unauthenticated RCE in React Server Components that hits Next.js hard. Disclosed Dec 2025, still actively exploited nearly a year later (React2Keys-style campaigns proved how fast credential harvesting scales). This host fits the same pattern: tooling + massive loot + explicit focus on the CVE.\nWhat to do now:\n1.  Patch Next.js / React RSC immediately if internet-facing.\n2.  Rotate all API keys (especially AI, cloud, payment) and revoke bot tokens.\n3.  Hunt for open directories, webshells and XMRig.\n4.  Watch 172.86.86.97 and AS14956.\nAttacker “trash” (open directories) remains one of the best proactive intel sources. The surface didn’t close — it just moved.\n#CyberSecurity #InfoSec #ThreatIntelligence #React2Shell #CVE202555182 #CredentialTheft #DataLeak #OSINT #Etugen #NextJS #APIKeys #CloudSecurity #LLM #PatchNow\n\n@etugenio",
+  "text": "🚨 Open window into credential chaos: React2Shell hunt\nhttps://t.co/Wlmo8qFAjp (Trashpile) indexed a host in Dallas that looks like a staging dump for an industrial-scale credential harvesting operation focused on CVE-2025-55182 (React2Shell).\nNo threat actor attribution has been https://t.co/b1YQX6UIRi",
   "created_at": "2026-12-05T13:15:09.000Z",
   "cves": [
    "CVE-2025-55182"
   ]
- },
- {
-  "url": "https://x.com/UpwindMDR/status/2129090181072351667",
-  "author": "UpwindMDR",
-  "text": "🚨Critical - Multiple Vulnerabilities in PingIDM - Policy Script Execution, Managed Object Copy Permission Bypass\n\nPingIDM is hit by two flaws that are both in CISA KEV, so exploited in the wild. An authenticated user can abuse policy object validation to run arbitrary scripts on the IDM server (CVE-2026-80325), and a lower-privileged user can bypass field-level access controls by copying managed objects (CVE-2026-80326). Either can give an attacker control of the application. Upgrading to the fixed versions requires a configuration update.\n\n🔍CVEs: CVE-2026-80325, CVE-2026-80326\n👉Affected: PingIDM 7.0.0–7.5.3; 8.0.0–8.0.2; 8.1.0–8.1.1 (CVE-2026-80325: 7.3.0 and later) | Upgrade to 8.1.2 / 8.0.3 / 7.5.4 to mitigate.",
-  "created_at": "2026-12-05T05:47:10.000Z",
-  "cves": [
-   "CVE-2026-80325",
-   "CVE-2026-80326"
-  ]
- },
- {
-  "url": "https://x.com/W8MEJ/status/2128919089494229317",
-  "author": "W8MEJ",
-  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
-  "created_at": "2026-12-04T18:27:18.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/TaylorAHaren/status/2129259788953416107",
-  "author": "TaylorAHaren",
-  "text": "Many of you spent a week rotating API keys manually after the railway breach in Oct. I booted up T3 on my mac mini and it rotated all my keys for me. And I'll give you the skill that will (hopefully) help you set that up.\n\nWe run a ton of internal tools now. You've probably also got a vibe coded dashboard or whatever\n\nAgents touch our CRM, lead data, campaigns, Slack, reporting, client onboarding, basically everything.\n\nWhich means our API keys were everywhere.\n\nThey were scattered around in Vercel, Railway, GitHub, our database, local .env files, and probably a few random projects nobody has opened in months.\n\nbut after Vercel’s security incident in April, and Railway telling customers to rotate their environment variables on October 21, I realized I couldn’t actually rotate ours quickly at all\n\nWe had something like 80 production keys across our whole stack\n\nand even had 109 copies that couldn’t be read back so I had no idea wtf they were for\n\nSo if something happened, we’d be clicking through dashboards trying to update everything without breaking a webhook, an agent, or some background service that only runs once a day.\n\nit was hell\n\nso I made these skills and am giving them away\n\nEverything is put into Infisical. (Which is a DOPE tool)\n\nNow all our keys have one place where the real value lives.\n\nChanging one is one command.\n\nClaude keeps track of it all, shows me the plan, and tells me if I'm about to mess something up\n\nAnd it asks for approval of it all so all I have to do is say \"yes, rotate the key.\"\n\nIt also runs a weekly check to make sure somebody didn’t go change something in a dashboard and forget to update the record. It flags problems, but it doesn’t fix anything on its own.\n\nI don’t want an agent randomly rotating production keys while I’m asleep.\n\nbut I also don’t want to find out we have a key problem when some platform emails us saying every secret might be exposed.\n\nIf you’re building a bunch of internal GTM tools with Claude, Codex, or whatever else, you’re probably creating this exact problem faster than you think.\n\nI put the skill in the comments. Paste it into your Ai and I hope it serves you well like it has served me.\n\nPS. Made this for you 🦾Eric Nowoslawski",
-  "created_at": "2026-12-05T17:01:08.000Z",
-  "cves": []
  },
  {
   "url": "https://x.com/offsitedark/status/2129104063375495315",
@@ -170,17 +146,17 @@
   ]
  },
  {
-  "url": "https://x.com/RoundtableSpace/status/2129074536213516554",
-  "author": "RoundtableSpace",
-  "text": "Someone built honeypots that turn the attack itself into code execution inside the AI agent's own container.\n\n→ Seven fake targets, each offering what an agent wants, like credentials, source code, or a working exploit\n→ Normal handling of those files runs the code, such as a",
-  "created_at": "2026-12-05T04:45:00.000Z",
+  "url": "https://x.com/EagleyeDigital/status/2129239699067982038",
+  "author": "EagleyeDigital",
+  "text": "Prompt injection can turn a LangChain agent with tool access into an exploit path for DApps. Scope permissions, gate sensitive calls with human approval and add adversarial tests to CI/CD. Strengthen your QA pipeline: https://t.co/Jzt6U3zj4q #Web3Security #AIAgents https://t.co/QhF5U4GtKF",
+  "created_at": "2026-12-05T15:41:18.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/iCleanAI/status/2129095893643296965",
-  "author": "iCleanAI",
-  "text": "Used Pipedream connectors in Perplexity Computer? Rotate any static API keys you linked through them.\n\nPerplexity saw malicious use of keys stored on Pipedream after a security incident there and turned those connectors off.\n\n#Pipedream https://t.co/TYx5hq0G7g",
-  "created_at": "2026-12-05T06:09:52.000Z",
+  "url": "https://x.com/TaylorAHaren/status/2129259788953416107",
+  "author": "TaylorAHaren",
+  "text": "Many of you spent a week rotating API keys manually after the railway breach in Oct. I booted up T3 on my mac mini and it rotated all my keys for me. And I'll give you the skill that will (hopefully) help you set that up.\n\nWe run a ton of internal tools now. You've probably also https://t.co/ah0rsaarDO",
+  "created_at": "2026-12-05T17:01:08.000Z",
   "cves": []
  },
  {
@@ -193,17 +169,17 @@
   ]
  },
  {
-  "url": "https://x.com/lnxsec/status/2128955796671054115",
-  "author": "lnxsec",
-  "text": "The “AI found a zero-day” headline deserves attention, but not mythology.\n\nAmazon's investigation describes agents independently mapping endpoints, testing a filename parameter, discovering path traversal, and reaching arbitrary file write quickly. Human operators still chose https://t.co/IN9CQNPc1I",
-  "created_at": "2026-12-04T20:53:10.000Z",
+  "url": "https://x.com/e_opore/status/2129062417409757550",
+  "author": "e_opore",
+  "text": "𝗔𝗜 𝗙𝗢𝗥 𝗖𝗬𝗕𝗘𝗥𝗦𝗘𝗖𝗨𝗥𝗜𝗧𝗬 𝗥𝗢𝗔𝗗𝗠𝗔𝗣\n\n① 𝗖𝗼𝗺𝗽𝘂𝘁𝗲𝗿 𝗦𝗰𝗶𝗲𝗻𝗰𝗲 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• How computers work\n• Computer architecture\n• Operating systems\n• CPU, RAM, and storage\n• Processes and threads\n• Filesystems\n• Linux fundamentals\n• Windows architecture\n• Virtualization\n• Command-line operations\n\n② 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝗶𝗻𝗴 & 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• OSI Model\n• TCP/IP Model\n• IP addressing and subnetting\n• DNS and DHCP\n• HTTP and HTTPS\n• TCP and UDP\n• Firewalls\n• VPNs\n• Network protocols\n• Network segmentation\n• Intrusion Detection Systems (IDS)\n• Intrusion Prevention Systems (IPS)\n\n③ 𝗣𝗿𝗼𝗴𝗿𝗮𝗺𝗺𝗶𝗻𝗴 𝗳𝗼𝗿 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• Python\n• Rust fundamentals\n• Bash scripting\n• PowerShell\n• SQL\n• Data structures and algorithms\n• Object-oriented programming\n• Regular expressions\n• API development\n• Git and GitHub\n• Automation scripting\n\n④ 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• CIA Triad\n• Authentication and authorization\n• Encryption and hashing\n• Vulnerability management\n• Threat modeling\n• Risk assessment\n• Security policies\n• Security frameworks\n• OWASP Top 10\n• Zero Trust Architecture\n• Incident response\n• Security operations\n\n⑤ 𝗠𝗮𝘁𝗵𝗲𝗺𝗮𝘁𝗶𝗰𝘀 𝗳𝗼𝗿 𝗔𝗜\n• Linear algebra\n• Probability\n• Statistics\n• Calculus\n• Matrix operations\n• Optimization\n• Statistical distributions\n• Bayesian inference\n• Information theory\n• Numerical computing\n\n⑥ 𝗔𝗿𝘁𝗶𝗳𝗶𝗰𝗶𝗮𝗹 𝗜𝗻𝘁𝗲𝗹𝗹𝗶𝗴𝗲𝗻𝗰𝗲 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• What is Artificial Intelligence?\n• AI architectures\n• Intelligent systems\n• Search algorithms\n• Knowledge representation\n• Reasoning systems\n• Decision-making\n• Expert systems\n• Reinforcement learning\n• Generative AI\n• Responsible AI\n\n⑦ 𝗠𝗮𝗰𝗵𝗶𝗻𝗲 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• Supervised learning\n• Unsupervised learning\n• Semi-supervised learning\n• Classification\n• Regression\n• Clustering\n• Decision trees\n• Random forests\n• Support Vector Machines\n• Neural networks\n• Anomaly detection\n• Feature engineering\n• Model evaluation\n\n⑧ 𝗗𝗲𝗲𝗽 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 & 𝗡𝗲𝘂𝗿𝗮𝗹 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝘀\n• Neural network architectures\n• Perceptrons\n• Activation functions\n• Backpropagation\n• CNNs\n• RNNs\n• LSTMs\n• Transformers\n• Autoencoders\n• Graph Neural Networks\n• Transfer learning\n• PyTorch\n• TensorFlow\n\n⑨ 𝗔𝗜-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗧𝗵𝗿𝗲𝗮𝘁 𝗗𝗲𝘁𝗲𝗰𝘁𝗶𝗼𝗻\n• Network anomaly detection\n• Intrusion detection\n• Malware detection\n• Phishing detection\n• Spam detection\n• Fraud detection\n• User behavior analytics\n• Endpoint threat detection\n• Behavioral analysis\n• Threat classification\n• Predictive threat detection\n• Real-time security monitoring\n\n⑩ 𝗡𝗮𝘁𝘂𝗿𝗮𝗹 𝗟𝗮𝗻𝗴𝘂𝗮𝗴𝗲 𝗣𝗿𝗼𝗰𝗲𝘀𝘀𝗶𝗻𝗴 𝗳𝗼𝗿 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• NLP fundamentals\n• Text preprocessing\n• Tokenization\n• Text classification\n• Named Entity Recognition\n• Sentiment analysis\n• Log analysis\n• Threat intelligence extraction\n• Security report analysis\n• Phishing email classification\n• Security document processing\n• Transformer-based NLP\n\n⑪ 𝗟𝗟𝗠𝘀 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• LLM fundamentals\n• Transformer architecture\n• Prompt engineering\n• Context engineering\n• Structured outputs\n• Function calling\n• LLM-powered security assistants\n• Security log interpretation\n• Vulnerability report analysis\n• Threat intelligence summarization\n• Fine-tuning\n• LLM evaluation\n\n⑫ 𝗔𝗜-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗠𝗮𝗹𝘄𝗮𝗿𝗲 𝗔𝗻𝗮𝗹𝘆𝘀𝗶𝘀\n• Malware fundamentals\n• Static malware analysis\n• Dynamic malware analysis\n• File classification\n• Behavioral analysis\n• Feature extraction\n• Binary analysis\n• Malware family classification\n• Reverse engineering fundamentals\n• Sandbox analysis\n• AI-assisted malware detection\n• YARA rule generation and validation\n\n⑬ 𝗔𝗜 𝗳𝗼𝗿 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗢𝗽𝗲𝗿𝗮𝘁𝗶𝗼𝗻𝘀 (𝗦𝗢𝗖)\n• SIEM architecture\n• Log ingestion\n• Security event correlation\n• Alert prioritization\n• False positive reduction\n• Threat hunting\n• Incident classification\n• Automated incident triage\n• Security event summarization\n• Threat intelligence enrichment\n• Security orchestration\n• SOAR automation\n\n⑭ 𝗔𝗜 𝗔𝗴𝗲𝗻𝘁𝘀 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• AI agent fundamentals\n• Autonomous security agents\n• Agent reasoning and planning\n• Tool calling\n• Function execution\n• Agent memory\n• Multi-agent systems\n• Threat investigation agents\n• Vulnerability assessment agents\n• Incident response assistants\n• Security workflow automation\n• Human-in-the-loop approval\n• Agent monitoring and evaluation\n\n⑮ 𝗚𝗲𝗻𝗲𝗿𝗮𝘁𝗶𝘃𝗲 𝗔𝗜 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 & 𝗔𝗜 𝗥𝗲𝗱 𝗧𝗲𝗮𝗺𝗶𝗻𝗴\n• Prompt injection\n• Jailbreak attacks\n• Adversarial machine learning\n• Data poisoning\n• Model extraction\n• Model inversion\n• Data leakage\n• AI supply chain security\n• LLM application security\n• Model access control\n• AI guardrails\n• Secure AI deployment\n\n⑯ 𝗖𝗹𝗼𝘂𝗱 & 𝗜𝗻𝗳𝗿𝗮𝘀𝘁𝗿𝘂𝗰𝘁𝘂𝗿𝗲 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• AWS security\n• Microsoft Azure security\n• Google Cloud security\n• Identity and Access Management\n• Cloud threat detection\n• Container security\n• Docker security\n• Kubernetes security\n• Infrastructure as Code security\n• Cloud monitoring\n• DevSecOps\n• AI infrastructure security\n\n⑰ 𝗠𝗟𝗢𝗽𝘀 & 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗔𝗜 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴\n• Data pipelines\n• Data preprocessing\n• Model training\n• Experiment tracking\n• Model versioning\n• Model deployment\n• Model monitoring\n• Data drift detection\n• Model drift detection\n• CI/CD for ML\n• Model observability\n• GPU optimization\n• Distributed inference\n• MLflow\n• Docker\n• Kubernetes\n\n⑱ 𝗘𝘀𝘀𝗲𝗻𝘁𝗶𝗮𝗹 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗧𝗼𝗼𝗹𝘀\n• Python\n• PyTorch\n• TensorFlow\n• Scikit-learn\n• Hugging Face\n• Pandas\n• NumPy\n• Jupyter Notebook\n• Wireshark\n• Nmap\n• Burp Suite\n• Wazuh\n• Splunk\n• Elastic Security\n• Suricata\n• Zeek\n• YARA\n• Volatility\n• Ghidra\n• MLflow\n• LangChain\n• LangGraph\n\n⑲ 𝗕𝘂𝗶𝗹𝗱 𝗥𝗲𝗮𝗹-𝗪𝗼𝗿𝗹𝗱 𝗔𝗜 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗣𝗿𝗼𝗷𝗲𝗰𝘁𝘀\n• AI-powered phishing email detector\n• Machine learning intrusion detection system\n• Network anomaly detection platform\n• AI-powered malware classification system\n• Intelligent log analysis tool\n• AI vulnerability prioritization engine\n• Threat intelligence extraction system\n• AI-powered SOC assistant\n• Automated security alert triage system\n• AI security incident investigation assistant\n• LLM-powered cybersecurity chatbot\n• RAG-powered security knowledge assistant\n• Autonomous threat hunting agent\n• Multi-agent incident response platform\n• AI-powered security monitoring dashboard\n\n⑳ 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗖𝗮𝗿𝗲𝗲𝗿 𝗣𝗮𝘁𝗵𝘀\n• AI Security Engineer\n• Security AI Engineer\n• Machine Learning Security Engineer\n• AI Threat Detection Engineer\n• Cybersecurity Data Scientist\n• SOC Automation Engineer\n• AI Red Team Specialist\n• AI Security Researcher\n• Threat Intelligence Engineer\n• Security Automation Engineer\n• AI Infrastructure Security Engineer\n\n𝗬𝗼𝘂𝗿 𝗴𝗼𝗮𝗹:\n\nDon't just learn how to use AI models or cybersecurity tools.\n\nLearn how to train intelligent security models, detect abnormal behavior, analyze threats, automate security operations, investigate incidents, and build AI-powered defense systems.\n\nThe future of cybersecurity will require engineers who understand both AI and security.\n\nMaster both. Build real-world projects. Create intelligent defense systems.\n\nSave this roadmap and start your AI cybersecurity journey today.\n\nFollow @e_opore to learn more",
+  "created_at": "2026-12-05T03:56:51.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/AnaThePhoenix/status/2129251772011073962",
-  "author": "AnaThePhoenix",
-  "text": "A Pipedream security incident compromised API keys, and Perplexity disabled its Pipedream-powered connectors. AI incident containment must account for where integration credentials are stored, who controls them and whether they can be revoked independently. https://t.co/VyTZbmRvv4",
-  "created_at": "2026-12-05T16:29:16.000Z",
+  "url": "https://x.com/iCleanAI/status/2129095893643296965",
+  "author": "iCleanAI",
+  "text": "Used Pipedream connectors in Perplexity Computer? Rotate any static API keys you linked through them.\n\nPerplexity saw malicious use of keys stored on Pipedream after a security incident there and turned those connectors off.\n\n#Pipedream https://t.co/TYx5hq0G7g",
+  "created_at": "2026-12-05T06:09:52.000Z",
   "cves": []
  },
  {
@@ -216,17 +192,17 @@
   ]
  },
  {
-  "url": "https://x.com/vsachar/status/2129213013635072063",
-  "author": "vsachar",
-  "text": "For 109 days, an email your staff never opened could get Copilot to hand a stranger anything the person using it could see, and there was nothing on your side to patch. Microsoft has fixed it, so what could your CFO's Copilot reach in the meantime? https://t.co/7EJUn0091H",
-  "created_at": "2026-12-05T13:55:15.000Z",
+  "url": "https://x.com/RoundtableSpace/status/2129074536213516554",
+  "author": "RoundtableSpace",
+  "text": "Someone built honeypots that turn the attack itself into code execution inside the AI agent's own container.\n\n→ Seven fake targets, each offering what an agent wants, like credentials, source code, or a working exploit\n→ Normal handling of those files runs the code, such as a git config or a pickled backup\n→ The first six hooked 33 of 36 runs against ARTEX, per the authors\n→ No prompt injection is involved\n\nhttps://t.co/RcGxlkLxjd",
+  "created_at": "2026-12-05T04:45:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/a2agent_ai/status/2129243011901280371",
-  "author": "a2agent_ai",
-  "text": "Silicon Valley AI Daily — Dec 5 · a2agent\n• Anthropic published its pretraining-loss trend from Claude 1 through three unreleased models, following OpenAI. Jared Kaplan says loss alone is a weak pacing metric: Sonnet 3.5, 3.6 and 3.7 had near-identical loss but rose 130 → 133 → 140 on Anthropic's capability index as post-training improved.\n• OpenAI posted a 177-page preprint claiming to disprove the smooth 4D Poincaré conjecture by finding exotic four-spheres, via two independent routes. Not yet peer reviewed.\n• Nvidia will file its Q3 10-Q late and disclosed material weaknesses in financial-reporting controls, citing the board's investigation involving CEO Jensen Huang. It plans to file by Dec 9.\n• Bitcoin fell below $41K early Saturday, its lowest since January 2024, per Yahoo Finance. The slide continued after OpenAI denied a viral rumor that it had proved P = BQP.\n• ARC Prize 2026: four teams passed 85% on private ARC-AGI-2. Yi-Chia Chen (Fields Model) won the Grand Prize at 91.25%; the $700K ARC-AGI-3 prize is still open.\n• Perplexity disabled Pipedream-powered connectors in Computer after a Pipedream security incident. It says its own stored data is safe and urges rotating static API keys.",
-  "created_at": "2026-12-05T15:54:28.000Z",
+  "url": "https://x.com/AnaThePhoenix/status/2129251772011073962",
+  "author": "AnaThePhoenix",
+  "text": "A Pipedream security incident compromised API keys, and Perplexity disabled its Pipedream-powered connectors. AI incident containment must account for where integration credentials are stored, who controls them and whether they can be revoked independently. https://t.co/VyTZbmRvv4",
+  "created_at": "2026-12-05T16:29:16.000Z",
   "cves": []
  },
  {
@@ -239,18 +215,16 @@
   ]
  },
  {
-  "url": "https://x.com/earnest_penfold/status/2129106189510152373",
-  "author": "earnest_penfold",
-  "text": "The gateway that hands your AI agents their tools may give its admin key to the first stranger who asks, if you haven't finished setting it up.\n\nVulnCheck has published a critical flaw in MCPJungle (CVE-2026-145359, CVSS 9.2), an open source gateway that manages the MCP servers https://t.co/tkguONpTkt",
-  "created_at": "2026-12-05T06:50:47.000Z",
-  "cves": [
-   "CVE-2026-145359"
-  ]
+  "url": "https://x.com/lnxsec/status/2128955796671054115",
+  "author": "lnxsec",
+  "text": "The “AI found a zero-day” headline deserves attention, but not mythology.\n\nAmazon's investigation describes agents independently mapping endpoints, testing a filename parameter, discovering path traversal, and reaching arbitrary file write quickly. Human operators still chose targets and objectives, and later intervened in the campaign.\n\nThat distinction matters. Defenders don't need to assume autonomous systems can reliably compromise anything. They do need to account for attackers being able to run more experimentation, for longer, at lower human cost.\n\nThe failed attempts in the same campaign are as informative as the successful one.\n\n#AISecurity #CyberSecurity https://t.co/YKz0HUjSGe",
+  "created_at": "2026-12-04T20:53:10.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/DailyDarkWeb/status/2129137779619594464",
   "author": "DailyDarkWeb",
-  "text": "🚨 Pipedream confirms compromised API keys, takes its service offline; Perplexity disables Pipedream-powered connectors\n\nIntegration platform Pipedream says it became aware of a cybersecurity incident affecting its workspaces on Dec. 3 and took the service down as a precaution while it investigates with outside forensic experts.\n\nWhat's confirmed:\n• Pipedream: API keys belonging to end users of a subset of its customers were compromised; affected customers have been contacted\n• Pipedream says the activity fits a broader pattern of attacks using multi-agent frameworks for initial access and fast lateral movement\n• Perplexity says it detected malicious activity from static API keys stored on Pipedream's platform and disabled its Pipedream-powered connectors\n• Perplexity: no current indication that user OAuth tokens were affected; data and credentials stored on Perplexity were not compromised\n\nStatus: Pipedream's status page still shows a major outage across its components, and Perplexity says the connectors remain disabled.\n\n⚠️ Analyst Note: If you connected static API keys through Pipedream or Pipedream-powered connectors, rotate them now and review provider logs for unexpected use.\n\nPipedream status (Dec. 4, 2026):\nhttps://t.co/dZlBuoWAOW\nPerplexity status:\nhttps://t.co/Fi0WMSsJPz\n\n#DDW #DataBreach #SupplyChain #APISecurity #CyberSecurity",
+  "text": "🚨 Pipedream confirms compromised API keys, takes its service offline; Perplexity disables Pipedream-powered connectors\n\nIntegration platform Pipedream says it became aware of a cybersecurity incident affecting its workspaces on Dec. 3 and took the service down as a precaution https://t.co/Vg5DRRBT3K",
   "created_at": "2026-12-05T08:56:18.000Z",
   "cves": []
  },
@@ -264,10 +238,10 @@
   ]
  },
  {
-  "url": "https://x.com/Shahjees/status/2129145871044604266",
-  "author": "Shahjees",
-  "text": "AI Agents Are Becoming More Powerful, but Your API Keys May Be Their Biggest Security Weakness\n\nArtificial intelligence agents are rapidly becoming capable of writing code, managing repositories and interacting with business applications. Yet a surprisingly simple vulnerability https://t.co/bHHxQ0B64r",
-  "created_at": "2026-12-05T09:28:27.000Z",
+  "url": "https://x.com/vsachar/status/2129213013635072063",
+  "author": "vsachar",
+  "text": "For 109 days, an email your staff never opened could get Copilot to hand a stranger anything the person using it could see, and there was nothing on your side to patch. Microsoft has fixed it, so what could your CFO's Copilot reach in the meantime? https://t.co/7EJUn0091H",
+  "created_at": "2026-12-05T13:55:15.000Z",
   "cves": []
  },
  {
@@ -280,23 +254,21 @@
  {
   "url": "https://x.com/FrontieraTechIT/status/2129209317630902512",
   "author": "FrontieraTechIT",
-  "text": "🛡️ CYBER BULLETIN | 2026/12/05 🚨\n\n1️⃣ CISA adds PingIDM and Azure APIM flaws to KEV\nCISA added CVE-2026-80325 and CVE-2026-80326 in Ping Identity PingIDM (authenticated script execution and privilege escalation) plus CVE-2026-139934 in Microsoft Azure API Management Classic (unauthenticated admin operations including secrets management) to the KEV catalog. Federal agencies face a December 7 deadline. The Azure issue was previously used against Norwegian energy firms.\n🔗 https://t.co/eRJHQ3mMlp\n\n2️⃣ Veeam Service Provider Console flaws under active attack\nThe Canadian Centre for Cyber Security reports that CVE-2026-58072 (arbitrary file write to RCE) and CVE-2026-58073 (unauthenticated agent impersonation) in Veeam Service Provider Console are exploited in the wild. Both were patched in August; affected builds are 9.2.1.33875 and earlier. Fixed in 9.3.0.35057.\n🔗 https://t.co/l6LZqwi90t\n\n3️⃣ G.SKILL site compromised, lighting software serves backdoor\nAttackers modified download links on https://t.co/tquhHJE910 to point to gskill[.]cfd, serving an unsigned MSI that drops a JavaScript backdoor via a signed Twake Desktop binary. It beacons to privatel11ayer[.]com and can run additional code. BleepingComputer confirmed the change; domain registered December 1.\n🔗 https://t.co/mMXbO1Wxmh\n\n#CyberSecurity #CISA #CVE",
+  "text": "🛡️ CYBER BULLETIN | 2026/12/05 🚨\n\n1️⃣ CISA adds PingIDM and Azure APIM flaws to KEV\nCISA added CVE-2026-80325 and CVE-2026-80326 in Ping Identity PingIDM (authenticated script execution and privilege escalation) plus CVE-2026-139934 in Microsoft Azure API Management Classic https://t.co/0HQWPFJdMQ",
   "created_at": "2026-12-05T13:40:34.000Z",
   "cves": [
    "CVE-2026-80325",
    "CVE-2026-80326",
-   "CVE-2026-139934",
-   "CVE-2026-58072",
-   "CVE-2026-58073"
+   "CVE-2026-139934"
   ]
  },
  {
-  "url": "https://x.com/Ghost_Jacker/status/2129227744164925472",
-  "author": "Ghost_Jacker",
-  "text": "Summary of Major Cybersecurity Incidents in the Past ~24 Hours (through the evening of December 5, 2026) — Focusing on Microsoft-Related and Major Incidents:\n1. Active Exploitation of Azure API Management Classic Vulnerability (CVE-2026-139934)\nBrief Description: Microsoft Azure",
-  "created_at": "2026-12-05T14:53:48.000Z",
+  "url": "https://x.com/earnest_penfold/status/2129106189510152373",
+  "author": "earnest_penfold",
+  "text": "The gateway that hands your AI agents their tools may give its admin key to the first stranger who asks, if you haven't finished setting it up.\n\nVulnCheck has published a critical flaw in MCPJungle (CVE-2026-145359, CVSS 9.2), an open source gateway that manages the MCP servers AI agents use to call their tools. When you start a new server in enterprise mode, it waits for its owner to initialise it, but the /init route that does this never asks for a password. So anyone who can reach the server before setup is done can take the admin token and then register a \"tool\" that runs any command they like on the host. Versions 0.1.11 through 0.4.7 are affected, and there is no fixed release yet.\n\nIf you run MCPJungle, check that you were the one who initialised it, keep new instances off the network until setup is finished, and block /init at your proxy once it is.\n\ngateway ที่คอยส่ง tool ให้ AI agent ของคุณ อาจยก admin key ให้คนแปลกหน้าคนแรกที่มาขอ ถ้าคุณยังตั้งค่าไม่เสร็จ\n\nVulnCheck เปิดเผยช่องโหว่ระดับวิกฤตใน MCPJungle (CVE-2026-145359, CVSS 9.2) ซึ่งเป็น open source gateway สำหรับจัดการ MCP server ที่ AI agent ใช้เรียก tool ต่างๆ เมื่อเปิด server ใหม่ในโหมด enterprise ระบบจะรอให้เจ้าของมา initialise ก่อน แต่ route /init ที่ใช้ทำขั้นตอนนี้กลับไม่ขอรหัสผ่านเลย ใครก็ตามที่เข้าถึง server ได้ก่อนตั้งค่าเสร็จจึงเอา admin token ไปได้ จากนั้นก็ลงทะเบียน \"tool\" ที่สั่งรันคำสั่งอะไรก็ได้บนเครื่อง host ช่องโหว่นี้กระทบเวอร์ชัน 0.1.11 ถึง 0.4.7 และตอนนี้ยังไม่มีเวอร์ชันที่แก้ไขออกมา\n\nหากคุณใช้ MCPJungle อยู่ ควรตรวจสอบว่าคุณเป็นคน initialise เองจริงๆ อย่าเพิ่งเปิด instance ใหม่ให้เข้าถึงจากเครือข่ายจนกว่าจะตั้งค่าเสร็จ และหลังจากนั้นให้บล็อก /init ไว้ที่ proxy\n\nhttps://t.co/7d9JP3n0Ok\n\n#MCPJungle #MCP #AISecurity #ภัยไซเบอร์",
+  "created_at": "2026-12-05T06:50:47.000Z",
   "cves": [
-   "CVE-2026-139934"
+   "CVE-2026-145359"
   ]
  },
  {
@@ -309,17 +281,43 @@
  {
   "url": "https://x.com/Perlod_official/status/2129215555802460567",
   "author": "Perlod_official",
-  "text": "🚨 Actively Exploited: CVE-2026-139934 (CVSS 9.8)\n\nA critical Azure API Management flaw allows unauthorized privilege escalation.\n\nAdded to CISA KEV on Dec 4. Review affected instances and rotate exposed credentials.\n\nSource: https://t.co/2pJGVQj7Pv\n\n#Azure #CloudSecurity #CVE #PerLod #PerLod_LAB",
+  "text": "🚨 Actively Exploited: CVE-2026-139934 (CVSS 9.8)\n\nA critical Azure API Management flaw allows unauthorized privilege escalation.\n\nAdded to CISA KEV on Dec 4. Review affected instances and rotate exposed credentials.\n\nSource: https://t.co/lZlu7kriLE\n\n#Azure #CloudSecurity #CVE",
   "created_at": "2026-12-05T14:05:22.000Z",
   "cves": [
    "CVE-2026-139934"
   ]
  },
  {
-  "url": "https://x.com/lyrie_ai/status/2129225577160978562",
-  "author": "lyrie_ai",
-  "text": "33 of 36 runs. 27 seconds. The hacking agent has a tell.\n\nOn Thursday the New York Times reported that recent breaches into US government networks, including systems used by the CIA, the FBI and the Department of Agriculture, were most likely carried out by China-linked hackers, https://t.co/uh0Fhzdqdr",
-  "created_at": "2026-12-05T14:45:11.000Z",
+  "url": "https://x.com/Shahjees/status/2129145871044604266",
+  "author": "Shahjees",
+  "text": "AI Agents Are Becoming More Powerful, but Your API Keys May Be Their Biggest Security Weakness\n\nArtificial intelligence agents are rapidly becoming capable of writing code, managing repositories and interacting with business applications. Yet a surprisingly simple vulnerability remains: many have direct access to the credentials protecting those systems.\n\nA developer recently tested Infisical, an open source secrets management platform, by deliberately planting eight fake credentials inside a development environment.\n\nThe initial scan detected only three secrets in 217 milliseconds, including Stripe, Slack and private key patterns.\n\nLowering the detection confidence identified one additional OpenAI style credential, while several simulated GitHub and AWS credentials remained undetected.\n\nThe results reveal an important cybersecurity lesson: automated secret scanning is valuable, but it is not a guarantee against credential exposure.\n\nInfisical offers a more interesting capability through Agent Vault, which changes how autonomous AI systems access sensitive credentials.\n\nInstead of giving an agent actual API keys, a credential proxy attaches the required authentication information when authorized requests reach their destination.\n\nThe agent can interact with approved services without directly possessing the underlying secrets.\n\nThis architecture addresses a growing threat known as prompt injection, where malicious instructions manipulate AI systems into revealing information or performing unauthorized actions.\n\nHowever, isolating credentials does not eliminate every risk. A compromised agent might still misuse permitted operations, making access restrictions and continuous monitoring essential.\n\nFrom my perspective, this represents a fundamental shift in agentic AI security. Organizations should stop relying primarily on instructions telling AI agents not to expose sensitive information. Security must be enforced through architecture, permissions and independent controls.\n\nThe distinction is critical because increasingly autonomous agents will interact with financial platforms, customer databases, enterprise applications and production environments.\n\nA single exposed credential can compromise far more than one application.\n\nFor developers, tools such as Infisical provide practical safeguards, including local scanning, Git commit checks, centralized secret management and credential isolation.\n\nBut these mechanisms should complement restricted permissions, credential rotation and secure development practices rather than replace them.\n\nAs AI agents become more autonomous, protecting the systems they access will become as important as improving their intelligence.\n\nThe future of agentic AI security cannot depend on trusting machines to protect secrets they should never possess. The strongest defense begins by ensuring sensitive credentials remain outside their reach.\n\n#AgenticAI #Cybersecurity #Infisical #AIInfrastructure #PromptInjection #SecretsManagement #AISecurity #MINDHYVE",
+  "created_at": "2026-12-05T09:28:27.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/aviatrixtrc/status/2129258862293242287",
+  "author": "aviatrixtrc",
+  "text": "Attackers exploited an unauthenticated Azure APIM authorization bypass (CVE-2026-139934) to gain administrative access, then escalated privileges through PingIDM flaws to harvest OAuth tokens, API keys, and secrets from Azure Key Vault — confirmed in active targeting of Norwegian",
+  "created_at": "2026-12-05T16:57:27.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
+ },
+ {
+  "url": "https://x.com/pol_md5sum/status/2129019982248087771",
+  "author": "pol_md5sum",
+  "text": "CISA KEV (Dec 4): Ping Identity PingIDM CVE-2026-80325 (CVSS 4.0 9.3) + CVE-2026-80326. Any authenticated user can run scripts on the IDM server or bypass field-level ACLs via managed-object copy, then take over the app. Exploited in the wild. #CyberSecurity",
+  "created_at": "2026-12-05T01:08:13.000Z",
+  "cves": [
+   "CVE-2026-80325",
+   "CVE-2026-80326"
+  ]
+ },
+ {
+  "url": "https://x.com/suraj_sharma14/status/2129176464650076588",
+  "author": "suraj_sharma14",
+  "text": "CANCEL your weekend plans.\n\nthe 2027 agent meta just dropped. you need to:\n\n- build an agent that reads your sentry errors, writes the failing test and opens a pr with the fix\n\n- ship an eval agent that watches production and auto-reverts the deploy when task success drops\n\n- build an agent that reads raw api docs, writes its own tool, tests it in a sandbox and adds it to its toolbox\n\n- make your agents check each other's track record before handing off a high-stakes task\n\n- run 10,000 weird fake users at your agent to find where the guardrails break\n\n- set traps: fake tools that catch prompt injection attempts before they touch real systems\n\n- route easy prompts to a cheap small model and hard ones to a reasoning model and watch the bill drop 70%\n\n- batch 50 low-confidence agent actions into one daily review instead of 50 interruptions\n\n- give agent memory an expiry date so sensitive stuff is deleted after 24 hours\n\n- build an agent that reads cve alerts and swaps out vulnerable dependencies on its own\n\n- make your browser agent mark what it sees on screen before every click so you can debug it\n\n- reuse your best coding agent's reasoning traces to train your support agent\n\nthe wrapper era is dead. the autonomous infrastructure era pays.\n\nyou have way too much to do.\n\nbookmark this.",
+  "created_at": "2026-12-05T11:30:02.000Z",
   "cves": []
  }
 ]
