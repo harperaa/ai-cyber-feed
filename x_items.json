@@ -56,7 +56,7 @@
  {
   "url": "https://x.com/thecybersecguru/status/2129234845272514736",
   "author": "thecybersecguru",
-  "text": "🚨 BREAKING: HACKERS ARE ACTIVELY EXPLOITING A CRITICAL MICROSOFT AZURE VULNERABILITY, AND PATCHING IT DOESN'T STOP ATTACKERS FROM USING STOLEN CREDENTIALS\n\nTracked as CVE-2026-139934 (CVSS 9.8), the flaw affects Azure API Management (APIM) Classic instances, allowing",
+  "text": "🚨 BREAKING: HACKERS ARE ACTIVELY EXPLOITING A CRITICAL MICROSOFT AZURE VULNERABILITY, AND PATCHING IT DOESN'T STOP ATTACKERS FROM USING STOLEN CREDENTIALS\n\nTracked as CVE-2026-139934 (CVSS 9.8), the flaw affects Azure API Management (APIM) Classic instances, allowing unauthenticated attackers to perform administrative operations and potentially steal API keys, access tokens, OAuth secrets and backend credentials. No password or user interaction required. Microsoft already fixed the vulnerability on November 19, but any secrets stolen before the fix can STILL WORK. Attackers could potentially use those credentials to access backend systems long after the original vulnerability was patched.\n\nCISA has now added the flaw to its Known Exploited Vulnerabilities catalog, with an urgent December 7 remediation deadline. Norway's National Security Authority has also warned organisations to assume potentially exposed credentials have been compromised. If your organisation uses Azure API Management Classic, CHECK YOUR EXPOSURE AND ROTATE YOUR SECRETS NOW. Simply updating values inside APIM won't revoke credentials that attackers may already possess.\n\nFull technical breakdown, affected Azure tiers, exploitation details and credential rotation guidance ↓\nhttps://t.co/SjjlixjszM\n\n#MicrosoftAzure #AzureSecurity #CyberSecurity #CVE #CloudSecurity",
   "created_at": "2026-12-05T15:22:01.000Z",
   "cves": [
    "CVE-2026-139934"
@@ -65,7 +65,7 @@
  {
   "url": "https://x.com/antibodycyber/status/2129227895167983643",
   "author": "antibodycyber",
-  "text": "How PingIDM is being exploited CVE-2026-80325 #cisa  #cybersecuritycompa... https://t.co/2FEp632G4p via @YouTube \n\nA critical security flaw affecting Ping Identity's PingIDM software. This vulnerability stems from improper permission assignments within policy objects, carrying a",
+  "text": "How PingIDM is being exploited CVE-2026-80325 #cisa  #cybersecuritycompa... https://t.co/w5wl3mjyDD via @YouTube \n\nA critical security flaw affecting Ping Identity's PingIDM software. This vulnerability stems from improper permission assignments within policy objects, carrying a severe CVSS severity rating of 9.3. Because it is actively being exploited in the wild, the vulnerability allows authenticated malicious users to run arbitrary scripts on the central server.\n\n\"Built for defenders\"\nhttps://t.co/PFmAVXWJXf\n\n#CyberSecurity #InfoSec #ThreatIntelligence #VulnerabilityManagement #CISA #KEV #ExploitedVulnerabilities #CyberThreats #PatchManagement #OpenSource",
   "created_at": "2026-12-05T14:54:24.000Z",
   "cves": [
    "CVE-2026-80325"
@@ -111,12 +111,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/threatpodium/status/2129006368900239460",
-  "author": "threatpodium",
-  "text": "🚨 CVE-2026-80325 — CRITICAL — actively exploited per CISA KEV\nPing Identity PingIDM\n\nCVSS 9.3 | EPSS 1%\n\n#CVE\nhttps://t.co/sIcdR2j7nN",
-  "created_at": "2026-12-05T00:14:08.000Z",
+  "url": "https://x.com/offsitedark/status/2129104063375495315",
+  "author": "offsitedark",
+  "text": "[SIGNALS] 2 new, 0 updated. OpenEMR: 8 CVEs incl CVE-2026-124469 Actively Exploited against VulnCheck honeypots, none in KEV. Atlassian Jira Data Center CVE-2026-21606: pre-auth file read, public PoC reported. https://t.co/TAIyFJzQZR",
+  "created_at": "2026-12-05T06:42:20.000Z",
   "cves": [
-   "CVE-2026-80325"
+   "CVE-2026-124469",
+   "CVE-2026-21606"
   ]
  },
  {
@@ -129,16 +130,19 @@
  {
   "url": "https://x.com/TaylorAHaren/status/2129259788953416107",
   "author": "TaylorAHaren",
-  "text": "Many of you spent a week rotating API keys manually after the railway breach in Oct. I booted up T3 on my mac mini and it rotated all my keys for me. And I'll give you the skill that will (hopefully) help you set that up.\n\nWe run a ton of internal tools now. You've probably also https://t.co/ah0rsaarDO",
+  "text": "Many of you spent a week rotating API keys manually after the railway breach in Oct. I booted up T3 on my mac mini and it rotated all my keys for me. And I'll give you the skill that will (hopefully) help you set that up.\n\nWe run a ton of internal tools now. You've probably also got a vibe coded dashboard or whatever\n\nAgents touch our CRM, lead data, campaigns, Slack, reporting, client onboarding, basically everything.\n\nWhich means our API keys were everywhere.\n\nThey were scattered around in Vercel, Railway, GitHub, our database, local .env files, and probably a few random projects nobody has opened in months.\n\nbut after Vercel’s security incident in April, and Railway telling customers to rotate their environment variables on October 21, I realized I couldn’t actually rotate ours quickly at all\n\nWe had something like 80 production keys across our whole stack\n\nand even had 109 copies that couldn’t be read back so I had no idea wtf they were for\n\nSo if something happened, we’d be clicking through dashboards trying to update everything without breaking a webhook, an agent, or some background service that only runs once a day.\n\nit was hell\n\nso I made these skills and am giving them away\n\nEverything is put into Infisical. (Which is a DOPE tool)\n\nNow all our keys have one place where the real value lives.\n\nChanging one is one command.\n\nClaude keeps track of it all, shows me the plan, and tells me if I'm about to mess something up\n\nAnd it asks for approval of it all so all I have to do is say \"yes, rotate the key.\"\n\nIt also runs a weekly check to make sure somebody didn’t go change something in a dashboard and forget to update the record. It flags problems, but it doesn’t fix anything on its own.\n\nI don’t want an agent randomly rotating production keys while I’m asleep.\n\nbut I also don’t want to find out we have a key problem when some platform emails us saying every secret might be exposed.\n\nIf you’re building a bunch of internal GTM tools with Claude, Codex, or whatever else, you’re probably creating this exact problem faster than you think.\n\nI put the skill in the comments. Paste it into your Ai and I hope it serves you well like it has served me.\n\nPS. Made this for you 🦾Eric Nowoslawski",
   "created_at": "2026-12-05T17:01:08.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/UpwindMDR/status/2129090181072351667",
   "author": "UpwindMDR",
-  "text": "🚨Critical - Multiple Vulnerabilities in PingIDM - Policy Script Execution, Managed Object Copy Permission Bypass\n\nPingIDM is hit by two flaws that are both in CISA KEV, so exploited in the wild. An authenticated user can abuse policy object validation to run arbitrary scripts on https://t.co/ZQE1l4DVah",
+  "text": "🚨Critical - Multiple Vulnerabilities in PingIDM - Policy Script Execution, Managed Object Copy Permission Bypass\n\nPingIDM is hit by two flaws that are both in CISA KEV, so exploited in the wild. An authenticated user can abuse policy object validation to run arbitrary scripts on the IDM server (CVE-2026-80325), and a lower-privileged user can bypass field-level access controls by copying managed objects (CVE-2026-80326). Either can give an attacker control of the application. Upgrading to the fixed versions requires a configuration update.\n\n🔍CVEs: CVE-2026-80325, CVE-2026-80326\n👉Affected: PingIDM 7.0.0–7.5.3; 8.0.0–8.0.2; 8.1.0–8.1.1 (CVE-2026-80325: 7.3.0 and later) | Upgrade to 8.1.2 / 8.0.3 / 7.5.4 to mitigate.",
   "created_at": "2026-12-05T05:47:10.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-80325",
+   "CVE-2026-80326"
+  ]
  },
  {
   "url": "https://x.com/Pr0fitconscious/status/2129298962972860866",
@@ -178,13 +182,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/offsitedark/status/2129104063375495315",
-  "author": "offsitedark",
-  "text": "[SIGNALS] 2 new, 0 updated. OpenEMR: 8 CVEs incl CVE-2026-124469 Actively Exploited against VulnCheck honeypots, none in KEV. Atlassian Jira Data Center CVE-2026-21606: pre-auth file read, public PoC reported. https://t.co/TAIyFJzQZR",
-  "created_at": "2026-12-05T06:42:20.000Z",
+  "url": "https://x.com/threatpodium/status/2129006368900239460",
+  "author": "threatpodium",
+  "text": "🚨 CVE-2026-80325 — CRITICAL — actively exploited per CISA KEV\nPing Identity PingIDM\n\nCVSS 9.3 | EPSS 1%\n\n#CVE\nhttps://t.co/sIcdR2j7nN",
+  "created_at": "2026-12-05T00:14:08.000Z",
   "cves": [
-   "CVE-2026-124469",
-   "CVE-2026-21606"
+   "CVE-2026-80325"
   ]
  },
  {
@@ -195,10 +198,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/DailyDarkWeb/status/2129137779619594464",
-  "author": "DailyDarkWeb",
-  "text": "🚨 Pipedream confirms compromised API keys, takes its service offline; Perplexity disables Pipedream-powered connectors\n\nIntegration platform Pipedream says it became aware of a cybersecurity incident affecting its workspaces on Dec. 3 and took the service down as a precaution https://t.co/Vg5DRRBT3K",
-  "created_at": "2026-12-05T08:56:18.000Z",
+  "url": "https://x.com/a2agent_ai/status/2129243011901280371",
+  "author": "a2agent_ai",
+  "text": "Silicon Valley AI Daily — Dec 5 · a2agent\n• Anthropic published its pretraining-loss trend from Claude 1 through three unreleased models, following OpenAI. Jared Kaplan says loss alone is a weak pacing metric: Sonnet 3.5, 3.6 and 3.7 had near-identical loss but rose 130 → 133 → 140 on Anthropic's capability index as post-training improved.\n• OpenAI posted a 177-page preprint claiming to disprove the smooth 4D Poincaré conjecture by finding exotic four-spheres, via two independent routes. Not yet peer reviewed.\n• Nvidia will file its Q3 10-Q late and disclosed material weaknesses in financial-reporting controls, citing the board's investigation involving CEO Jensen Huang. It plans to file by Dec 9.\n• Bitcoin fell below $41K early Saturday, its lowest since January 2024, per Yahoo Finance. The slide continued after OpenAI denied a viral rumor that it had proved P = BQP.\n• ARC Prize 2026: four teams passed 85% on private ARC-AGI-2. Yi-Chia Chen (Fields Model) won the Grand Prize at 91.25%; the $700K ARC-AGI-3 prize is still open.\n• Perplexity disabled Pipedream-powered connectors in Computer after a Pipedream security incident. It says its own stored data is safe and urges rotating static API keys.",
+  "created_at": "2026-12-05T15:54:28.000Z",
   "cves": []
  },
  {
@@ -218,10 +221,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/NetSecIO/status/2129239872225308805",
-  "author": "NetSecIO",
-  "text": "OpenHands Cloud discloses a sophisticated breach using multiple zero-days. The automated attack targeted and harvested API keys for LLMs like OpenAI. Users are urged to rotate all secrets immediately. #CloudSecurity #DataBreach #ZeroDay #API #AI\n\n🌐 cyber[.]netsecops[.]io https://t.co/vNfFyYySxw",
-  "created_at": "2026-12-05T15:41:59.000Z",
+  "url": "https://x.com/DailyDarkWeb/status/2129137779619594464",
+  "author": "DailyDarkWeb",
+  "text": "🚨 Pipedream confirms compromised API keys, takes its service offline; Perplexity disables Pipedream-powered connectors\n\nIntegration platform Pipedream says it became aware of a cybersecurity incident affecting its workspaces on Dec. 3 and took the service down as a precaution while it investigates with outside forensic experts.\n\nWhat's confirmed:\n• Pipedream: API keys belonging to end users of a subset of its customers were compromised; affected customers have been contacted\n• Pipedream says the activity fits a broader pattern of attacks using multi-agent frameworks for initial access and fast lateral movement\n• Perplexity says it detected malicious activity from static API keys stored on Pipedream's platform and disabled its Pipedream-powered connectors\n• Perplexity: no current indication that user OAuth tokens were affected; data and credentials stored on Perplexity were not compromised\n\nStatus: Pipedream's status page still shows a major outage across its components, and Perplexity says the connectors remain disabled.\n\n⚠️ Analyst Note: If you connected static API keys through Pipedream or Pipedream-powered connectors, rotate them now and review provider logs for unexpected use.\n\nPipedream status (Dec. 4, 2026):\nhttps://t.co/dZlBuoWAOW\nPerplexity status:\nhttps://t.co/Fi0WMSsJPz\n\n#DDW #DataBreach #SupplyChain #APISecurity #CyberSecurity",
+  "created_at": "2026-12-05T08:56:18.000Z",
   "cves": []
  },
  {
@@ -243,10 +246,10 @@
   ]
  },
  {
-  "url": "https://x.com/prompted_by_neo/status/2129058941783204193",
-  "author": "prompted_by_neo",
-  "text": "if you connected API keys through Pipedream, rotate them.\n\nPipedream took its whole service offline after a breach. It says API keys of end users at some customers were compromised.\n\nPerplexity found it and switched off hundreds of connectors in Computer, its AI agent. https://t.co/ufXYidHEXz",
-  "created_at": "2026-12-05T03:43:02.000Z",
+  "url": "https://x.com/NetSecIO/status/2129239872225308805",
+  "author": "NetSecIO",
+  "text": "OpenHands Cloud discloses a sophisticated breach using multiple zero-days. The automated attack targeted and harvested API keys for LLMs like OpenAI. Users are urged to rotate all secrets immediately. #CloudSecurity #DataBreach #ZeroDay #API #AI\n\n🌐 cyber[.]netsecops[.]io https://t.co/vNfFyYySxw",
+  "created_at": "2026-12-05T15:41:59.000Z",
   "cves": []
  },
  {
@@ -266,46 +269,23 @@
   "cves": []
  },
  {
-  "url": "https://x.com/aviatrixtrc/status/2129258862293242287",
-  "author": "aviatrixtrc",
-  "text": "Attackers exploited an unauthenticated Azure APIM authorization bypass (CVE-2026-139934) to gain administrative access, then escalated privileges through PingIDM flaws to harvest OAuth tokens, API keys, and secrets from Azure Key Vault — confirmed in active targeting of Norwegian",
-  "created_at": "2026-12-05T16:57:27.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
+  "url": "https://x.com/prompted_by_neo/status/2129058941783204193",
+  "author": "prompted_by_neo",
+  "text": "if you connected API keys through Pipedream, rotate them.\n\nPipedream took its whole service offline after a breach. It says API keys of end users at some customers were compromised.\n\nPerplexity found it and switched off hundreds of connectors in Computer, its AI agent. https://t.co/ufXYidHEXz",
+  "created_at": "2026-12-05T03:43:02.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/FrontieraTechIT/status/2129209317630902512",
   "author": "FrontieraTechIT",
-  "text": "🛡️ CYBER BULLETIN | 2026/12/05 🚨\n\n1️⃣ CISA adds PingIDM and Azure APIM flaws to KEV\nCISA added CVE-2026-80325 and CVE-2026-80326 in Ping Identity PingIDM (authenticated script execution and privilege escalation) plus CVE-2026-139934 in Microsoft Azure API Management Classic https://t.co/0HQWPFJdMQ",
+  "text": "🛡️ CYBER BULLETIN | 2026/12/05 🚨\n\n1️⃣ CISA adds PingIDM and Azure APIM flaws to KEV\nCISA added CVE-2026-80325 and CVE-2026-80326 in Ping Identity PingIDM (authenticated script execution and privilege escalation) plus CVE-2026-139934 in Microsoft Azure API Management Classic (unauthenticated admin operations including secrets management) to the KEV catalog. Federal agencies face a December 7 deadline. The Azure issue was previously used against Norwegian energy firms.\n🔗 https://t.co/eRJHQ3mMlp\n\n2️⃣ Veeam Service Provider Console flaws under active attack\nThe Canadian Centre for Cyber Security reports that CVE-2026-58072 (arbitrary file write to RCE) and CVE-2026-58073 (unauthenticated agent impersonation) in Veeam Service Provider Console are exploited in the wild. Both were patched in August; affected builds are 9.2.1.33875 and earlier. Fixed in 9.3.0.35057.\n🔗 https://t.co/l6LZqwi90t\n\n3️⃣ G.SKILL site compromised, lighting software serves backdoor\nAttackers modified download links on https://t.co/tquhHJE910 to point to gskill[.]cfd, serving an unsigned MSI that drops a JavaScript backdoor via a signed Twake Desktop binary. It beacons to privatel11ayer[.]com and can run additional code. BleepingComputer confirmed the change; domain registered December 1.\n🔗 https://t.co/mMXbO1Wxmh\n\n#CyberSecurity #CISA #CVE",
   "created_at": "2026-12-05T13:40:34.000Z",
   "cves": [
    "CVE-2026-80325",
    "CVE-2026-80326",
-   "CVE-2026-139934"
-  ]
- },
- {
-  "url": "https://x.com/doublew333/status/2128979986690523589",
-  "author": "doublew333",
-  "text": "Everyone on Crypto Twitter thinks Bitcoin is safe from AI because SHA-256 isn't broken.\n\nThat completely misses how crypto actually gets drained.\n\nHackers rarely crack raw math. They exploit weak entropy, broken seed generators, and sloppy backup logic.\n\nEven before AI agents https://t.co/cFEQmBzVHr",
-  "created_at": "2026-12-04T22:29:18.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/AskNaz/status/2129289584819450052",
-  "author": "AskNaz",
-  "text": "CISA added exploited flaws in Ping Identity PingIDM and Azure API Management Classic to KEV, with a Monday deadline for federal agencies. If you run APIM Classic, rotate stored secrets — Microsoft fixed the platform in November, but leaked credentials don't expire on their own.",
-  "created_at": "2026-12-05T18:59:31.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Perlod_official/status/2129215555802460567",
-  "author": "Perlod_official",
-  "text": "🚨 Actively Exploited: CVE-2026-139934 (CVSS 9.8)\n\nA critical Azure API Management flaw allows unauthorized privilege escalation.\n\nAdded to CISA KEV on Dec 4. Review affected instances and rotate exposed credentials.\n\nSource: https://t.co/lZlu7kriLE\n\n#Azure #CloudSecurity #CVE",
-  "created_at": "2026-12-05T14:05:22.000Z",
-  "cves": [
-   "CVE-2026-139934"
+   "CVE-2026-139934",
+   "CVE-2026-58072",
+   "CVE-2026-58073"
   ]
  },
  {
@@ -313,6 +293,31 @@
   "author": "Russell80597752",
   "text": "Persistent Red Wave — Daily Intelligence Report\nResearch only\nHuman review required\n\nReporting date: 4 December 2026\nResearch cut-off: 4 December 2026, approximately 3:19 PM Pacific\nScope: Public-source vulnerability intelligence, active exploitation, emerging threats, and https://t.co/6VQTOsdIdf",
   "created_at": "2026-12-04T23:24:07.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/aviatrixtrc/status/2129258862293242287",
+  "author": "aviatrixtrc",
+  "text": "Attackers exploited an unauthenticated Azure APIM authorization bypass (CVE-2026-139934) to gain administrative access, then escalated privileges through PingIDM flaws to harvest OAuth tokens, API keys, and secrets from Azure Key Vault — confirmed in active targeting of Norwegian energy sector organizations.\n\nWith IAM and API management serving as the cloud control plane, compromises at this layer carry outsized blast radius. Runtime segmentation across API-connected workloads helps restrict lateral movement when identity infrastructure is compromised.\n\n#CloudSecurity #IdentitySecurity\n\n🔗 Full TRC analysis: https://t.co/gVKyedsBg1",
+  "created_at": "2026-12-05T16:57:27.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
+ },
+ {
+  "url": "https://x.com/Perlod_official/status/2129215555802460567",
+  "author": "Perlod_official",
+  "text": "🚨 Actively Exploited: CVE-2026-139934 (CVSS 9.8)\n\nA critical Azure API Management flaw allows unauthorized privilege escalation.\n\nAdded to CISA KEV on Dec 4. Review affected instances and rotate exposed credentials.\n\nSource: https://t.co/2pJGVQj7Pv\n\n#Azure #CloudSecurity #CVE #PerLod #PerLod_LAB",
+  "created_at": "2026-12-05T14:05:22.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
+ },
+ {
+  "url": "https://x.com/lyrie_ai/status/2129225577160978562",
+  "author": "lyrie_ai",
+  "text": "33 of 36 runs. 27 seconds. The hacking agent has a tell.\n\nOn Thursday the New York Times reported that recent breaches into US government networks, including systems used by the CIA, the FBI and the Department of Agriculture, were most likely carried out by China-linked hackers, https://t.co/uh0Fhzdqdr",
+  "created_at": "2026-12-05T14:45:11.000Z",
   "cves": []
  }
 ]
