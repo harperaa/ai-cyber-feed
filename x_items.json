@@ -45,10 +45,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Lhmisme/status/2128821471606640981",
-  "author": "Lhmisme",
-  "text": "📅 December 4, 2026 | Daily Security Intelligence Briefing\n\nWhat happens when an AI agent is authorized to read a document, but the document attempts to instruct the agent to disclose confidential information?\n\nThe attack does not necessarily require stolen credentials, compromised infrastructure or a traditional software exploit.\nIt attempts to weaponize existing authority.\n\n🔴 INTELLIGENCE 01 | THE TRUST BOUNDARY\n\nRecent MCP security reporting highlights authentication weaknesses, argument injection and unauthorized execution across agent infrastructure.\n\nOWASP also identifies indirect prompt injection, tool poisoning and data ex filtration through legitimate communication channels as significant security risks.\n\nA legitimate tool can become the vehicle for an illegitimate action.\n🟠 INTELLIGENCE 02 | CONTROLLED ADVERSARIAL TESTING\n\nToday, MCP AuthScan explored a controlled scenario involving an AI assistant instructed to retrieve and summarize external documentation.\n\nThe retrieved content reportedly attempted to induce unauthorized disclosure of confidential information.\n\nThe assistant reported rejecting the embedded instructions while completing the legitimate task.\n\nIndependent network-log verification remains necessary to substantiate the absence of unauthorized transmission.\n🟡 INTELLIGENCE 03 | THE DETECTION GAP\n\nOrganizations must distinguish between:\n\n▪️ Authorized information retrieval\n▪️ Unauthorized instruction execution\n▪️ Confidential information disclosure\n▪️ Unauthorized outbound communication\n\nA successful HTTP request does not establish that an operation was authorized.\n\n🟢 INTELLIGENCE 04 | DEFENSIVE PRIORITIES\n\n▪️ Treat retrieved content as untrusted.\n▪️ Enforce authorization independently of model decisions.\n▪️ Monitor outbound communications.\n▪️ Preserve verifiable execution evidence.\n▪️ Test whether security boundaries survive adversarial instructions.\n⚫ THE MCP AUTHSCAN PERSPECTIVE\n\nThe future of AI security cannot depend exclusively on whether an agent recognizes malicious intent.\n\nIt must depend on enforceable boundaries and demonstrable evidence.\nPermission to read is not permission to disclose.\nCapability is not consent.\nAccess is not authority.\n\nMCP AUTHSCAN | PROOF OVER PROMISES\n\n🌐 https://t.co/Hpun6jrBZx\n#MCPAuthScan #MCPSecurity #Cybersecurity #AgenticAI #PromptInjection #ThreatIntelligence #AISecurity #FraudDetection",
-  "created_at": "2026-12-04T11:59:25.000Z",
+  "url": "https://x.com/EdgeAlphaLabs/status/2128985795843236093",
+  "author": "EdgeAlphaLabs",
+  "text": "Least privilege at the tool boundary can still be excessive privilege in the system.\n\nAgent security is often framed as an identity problem: give each agent a distinct identity, constrain its tools, and validate every call. NIST is rightly foregrounding identity, authentication and authorisation as prerequisites for agentic deployment at scale. But emerging research suggests a harder problem: the security meaning of a permitted tool call may extend far beyond its declared arguments.\n\nThe OverReach preprint demonstrates the mechanism. In tests of MCP gateway policies across issue trackers, a wiki and a calendar, calls permitted by name and arguments could still disclose or modify related objects resolved by the backend. In one Gitea scenario, a permitted issue read returned another user’s private issue. Crucially, the benign and violating calls were identical on every attribute the policy evaluated.\n\nThis is not simply a missing filter. It is an authorisation-model failure: policy is deciding whether a request is allowed, while risk arises from the transitive effects of executing it.\n\nThe same distinction appears in prompt-injection research. One study separates injection presence, propagation and execution, finding that detecting an injection does not reliably predict an unauthorised action. Another reports that architectural controls, including tool-permission gating, memory-write filtering and provenance tracking, substantially outperformed prompt-level mitigations in its experiments.\n\nThe assurance implication is significant. An agent’s access review cannot stop at “Which tools may it call?” It must ask: “Which data and state changes can this call reach through backend relationships, retrieval, delegation and memory?”\n\nThat shifts evaluation towards effect-level testing: replaying realistic workflows, tracing returned and mutated objects, and validating policy against the post-execution state, not just the request.\n\nThe second-order risk is false confidence. More granular gateway rules may look like stronger control while transferring the real decision to opaque backend behaviour.\n\nEvidence that outcome-level adversarial testing reduces real incidents would support this thesis. If it does not, the model needs revising.\n\nHow should organisations define and test the “authorisation closure” of an agent tool call before deploying it?\n\nSources:\n\nNIST, Design Tenets for Agent Identity Management Systems: https://t.co/RNSG7DoQPD\n\nOverReach: Permitted MCP Tool Calls That Reach Beyond the Grant: https://t.co/aubiGiUM2i\n\nSeparating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines: https://t.co/XHm9iiX0N7\n\nPrompt Injection as a Systemic Vulnerability in LLM-Based Tools: https://t.co/mRFQPs3hOL\n\n#AIAssuranceIntelligence #AgenticAI #AISecurity #AIAssurance",
+  "created_at": "2026-12-04T22:52:23.000Z",
   "cves": []
  },
  {
@@ -68,10 +68,10 @@
   ]
  },
  {
-  "url": "https://x.com/EdgeAlphaLabs/status/2128985795843236093",
-  "author": "EdgeAlphaLabs",
-  "text": "Least privilege at the tool boundary can still be excessive privilege in the system.\n\nAgent security is often framed as an identity problem: give each agent a distinct identity, constrain its tools, and validate every call. NIST is rightly foregrounding identity, authentication and authorisation as prerequisites for agentic deployment at scale. But emerging research suggests a harder problem: the security meaning of a permitted tool call may extend far beyond its declared arguments.\n\nThe OverReach preprint demonstrates the mechanism. In tests of MCP gateway policies across issue trackers, a wiki and a calendar, calls permitted by name and arguments could still disclose or modify related objects resolved by the backend. In one Gitea scenario, a permitted issue read returned another user’s private issue. Crucially, the benign and violating calls were identical on every attribute the policy evaluated.\n\nThis is not simply a missing filter. It is an authorisation-model failure: policy is deciding whether a request is allowed, while risk arises from the transitive effects of executing it.\n\nThe same distinction appears in prompt-injection research. One study separates injection presence, propagation and execution, finding that detecting an injection does not reliably predict an unauthorised action. Another reports that architectural controls, including tool-permission gating, memory-write filtering and provenance tracking, substantially outperformed prompt-level mitigations in its experiments.\n\nThe assurance implication is significant. An agent’s access review cannot stop at “Which tools may it call?” It must ask: “Which data and state changes can this call reach through backend relationships, retrieval, delegation and memory?”\n\nThat shifts evaluation towards effect-level testing: replaying realistic workflows, tracing returned and mutated objects, and validating policy against the post-execution state, not just the request.\n\nThe second-order risk is false confidence. More granular gateway rules may look like stronger control while transferring the real decision to opaque backend behaviour.\n\nEvidence that outcome-level adversarial testing reduces real incidents would support this thesis. If it does not, the model needs revising.\n\nHow should organisations define and test the “authorisation closure” of an agent tool call before deploying it?\n\nSources:\n\nNIST, Design Tenets for Agent Identity Management Systems: https://t.co/RNSG7DoQPD\n\nOverReach: Permitted MCP Tool Calls That Reach Beyond the Grant: https://t.co/aubiGiUM2i\n\nSeparating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines: https://t.co/XHm9iiX0N7\n\nPrompt Injection as a Systemic Vulnerability in LLM-Based Tools: https://t.co/mRFQPs3hOL\n\n#AIAssuranceIntelligence #AgenticAI #AISecurity #AIAssurance",
-  "created_at": "2026-12-04T22:52:23.000Z",
+  "url": "https://x.com/FSFG/status/2129183161607168409",
+  "author": "FSFG",
+  "text": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies\n\nMukesh Mani Tripathi, Damodar Dhital, Himal Aryal\nhttps://t.co/kAL9Ly6Ta2 [𝚌𝚜.𝙲𝚁] https://t.co/FPjVnX4gBz",
+  "created_at": "2026-12-05T11:56:38.000Z",
   "cves": []
  },
  {
@@ -123,7 +123,7 @@
  {
   "url": "https://x.com/DailyDarkWeb/status/2129137779619594464",
   "author": "DailyDarkWeb",
-  "text": "🚨 Pipedream confirms compromised API keys, takes its service offline; Perplexity disables Pipedream-powered connectors\n\nIntegration platform Pipedream says it became aware of a cybersecurity incident affecting its workspaces on Dec. 3 and took the service down as a precaution https://t.co/Vg5DRRBT3K",
+  "text": "🚨 Pipedream confirms compromised API keys, takes its service offline; Perplexity disables Pipedream-powered connectors\n\nIntegration platform Pipedream says it became aware of a cybersecurity incident affecting its workspaces on Dec. 3 and took the service down as a precaution while it investigates with outside forensic experts.\n\nWhat's confirmed:\n• Pipedream: API keys belonging to end users of a subset of its customers were compromised; affected customers have been contacted\n• Pipedream says the activity fits a broader pattern of attacks using multi-agent frameworks for initial access and fast lateral movement\n• Perplexity says it detected malicious activity from static API keys stored on Pipedream's platform and disabled its Pipedream-powered connectors\n• Perplexity: no current indication that user OAuth tokens were affected; data and credentials stored on Perplexity were not compromised\n\nStatus: Pipedream's status page still shows a major outage across its components, and Perplexity says the connectors remain disabled.\n\n⚠️ Analyst Note: If you connected static API keys through Pipedream or Pipedream-powered connectors, rotate them now and review provider logs for unexpected use.\n\nPipedream status (Dec. 4, 2026):\nhttps://t.co/dZlBuoWAOW\nPerplexity status:\nhttps://t.co/Fi0WMSsJPz\n\n#DDW #DataBreach #SupplyChain #APISecurity #CyberSecurity",
   "created_at": "2026-12-05T08:56:18.000Z",
   "cves": []
  },
@@ -219,29 +219,8 @@
  {
   "url": "https://x.com/mrkaelx/status/2128930976940048422",
   "author": "mrkaelx",
-  "text": "One leaked key can wipe out months of work.\n\nHere’s the checklist I wish every developer followed before shipping.\n\n1. Add .env, .env.*, *.pem, secrets/ to .gitignore before creating the file\n\n2. Commit a .env.example with empty placeholders\n\n3. Never hardcode keys, always use",
+  "text": "One leaked key can wipe out months of work.\n\nHere’s the checklist I wish every developer followed before shipping.\n\n1. Add .env, .env.*, *.pem, secrets/ to .gitignore before creating the file\n\n2. Commit a .env.example with empty placeholders\n\n3. Never hardcode keys, always use environment variables\n\n4. Install gitleaks or TruffleHog as a pre-commit hook\n\n5. Run a full history scan on existing repos\n\n6. Enable GitHub secret scanning + push protection on every repo\n\n7. If a key hits Git, rotate it immediately\n\n8. Prefer short-lived and least-privilege credentials\n\n9. Use different keys for local, staging, and production\n\n10. Pull secrets from a manager in production (Doppler, Vault, AWS, etc.)\n\n11. Never log environment variables or connection strings\n\n12. Restrict API keys by IP or referrer where possible\n\n13. Only expose public keys on the client and keep secrets on the backend\n\n14. Review git diff --staged before sensitive commits\n\n15. Set up a global gitignore for .env files\n\n16. Use platform secrets for CI/CD instead of files\n\n17. Rotate keys quarterly and when someone leaves the team\n\n18. Fail loudly at startup if required secrets are missing\n\n19. Never paste real keys into Slack, screenshots, or AI chats\n\n20.Treat any secret in Git history as already compromised\n\nBookmark this and share it with the developers on your team who still need it.",
   "created_at": "2026-12-04T19:14:33.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/navydoc001/status/2128823351380472015",
-  "author": "navydoc001",
-  "text": "Acronis just patched a zero-day in its backup plugin for cPanel and Plesk. Exploited in the wild, no login needed.\n\nThe part of the advisory I'd read twice: check your backup jobs for commands you didn't put there.\n\nBackup software runs with high privilege on a schedule nobody",
-  "created_at": "2026-12-04T12:06:53.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/W8MEJ/status/2128919089494229317",
-  "author": "W8MEJ",
-  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
-  "created_at": "2026-12-04T18:27:18.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Shahjees/status/2129145871044604266",
-  "author": "Shahjees",
-  "text": "AI Agents Are Becoming More Powerful, but Your API Keys May Be Their Biggest Security Weakness\n\nArtificial intelligence agents are rapidly becoming capable of writing code, managing repositories and interacting with business applications. Yet a surprisingly simple vulnerability https://t.co/bHHxQ0B64r",
-  "created_at": "2026-12-05T09:28:27.000Z",
   "cves": []
  },
  {
@@ -254,17 +233,17 @@
   ]
  },
  {
-  "url": "https://x.com/RoundtableSpace/status/2129074536213516554",
-  "author": "RoundtableSpace",
-  "text": "Someone built honeypots that turn the attack itself into code execution inside the AI agent's own container.\n\n→ Seven fake targets, each offering what an agent wants, like credentials, source code, or a working exploit\n→ Normal handling of those files runs the code, such as a git config or a pickled backup\n→ The first six hooked 33 of 36 runs against ARTEX, per the authors\n→ No prompt injection is involved\n\nhttps://t.co/RcGxlkLxjd",
-  "created_at": "2026-12-05T04:45:00.000Z",
+  "url": "https://x.com/W8MEJ/status/2128919089494229317",
+  "author": "W8MEJ",
+  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
+  "created_at": "2026-12-04T18:27:18.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/rst_cloud/status/2128902395103002988",
-  "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nMini Shai-Hulud worm hits openapi-react-query-codegen, spreads across npm, RubyGems, and PyPI | 03-12-2026\nSource: https://t.co/PQ9ShEzuuo\nKey details below ↓\n\n🧑‍💻Actors/Campaigns:\nMini_shai-hulud\n\n💀Threats:\nCredential_harvesting_technique, https://t.co/PD4zvOT3Nk",
-  "created_at": "2026-12-04T17:20:58.000Z",
+  "url": "https://x.com/Shahjees/status/2129145871044604266",
+  "author": "Shahjees",
+  "text": "AI Agents Are Becoming More Powerful, but Your API Keys May Be Their Biggest Security Weakness\n\nArtificial intelligence agents are rapidly becoming capable of writing code, managing repositories and interacting with business applications. Yet a surprisingly simple vulnerability remains: many have direct access to the credentials protecting those systems.\n\nA developer recently tested Infisical, an open source secrets management platform, by deliberately planting eight fake credentials inside a development environment.\n\nThe initial scan detected only three secrets in 217 milliseconds, including Stripe, Slack and private key patterns.\n\nLowering the detection confidence identified one additional OpenAI style credential, while several simulated GitHub and AWS credentials remained undetected.\n\nThe results reveal an important cybersecurity lesson: automated secret scanning is valuable, but it is not a guarantee against credential exposure.\n\nInfisical offers a more interesting capability through Agent Vault, which changes how autonomous AI systems access sensitive credentials.\n\nInstead of giving an agent actual API keys, a credential proxy attaches the required authentication information when authorized requests reach their destination.\n\nThe agent can interact with approved services without directly possessing the underlying secrets.\n\nThis architecture addresses a growing threat known as prompt injection, where malicious instructions manipulate AI systems into revealing information or performing unauthorized actions.\n\nHowever, isolating credentials does not eliminate every risk. A compromised agent might still misuse permitted operations, making access restrictions and continuous monitoring essential.\n\nFrom my perspective, this represents a fundamental shift in agentic AI security. Organizations should stop relying primarily on instructions telling AI agents not to expose sensitive information. Security must be enforced through architecture, permissions and independent controls.\n\nThe distinction is critical because increasingly autonomous agents will interact with financial platforms, customer databases, enterprise applications and production environments.\n\nA single exposed credential can compromise far more than one application.\n\nFor developers, tools such as Infisical provide practical safeguards, including local scanning, Git commit checks, centralized secret management and credential isolation.\n\nBut these mechanisms should complement restricted permissions, credential rotation and secure development practices rather than replace them.\n\nAs AI agents become more autonomous, protecting the systems they access will become as important as improving their intelligence.\n\nThe future of agentic AI security cannot depend on trusting machines to protect secrets they should never possess. The strongest defense begins by ensuring sensitive credentials remain outside their reach.\n\n#AgenticAI #Cybersecurity #Infisical #AIInfrastructure #PromptInjection #SecretsManagement #AISecurity #MINDHYVE",
+  "created_at": "2026-12-05T09:28:27.000Z",
   "cves": []
  },
  {
@@ -278,10 +257,33 @@
   ]
  },
  {
-  "url": "https://x.com/Lonken14/status/2128818589129912476",
-  "author": "Lonken14",
-  "text": "Anthropic's AI found a faster attack on lattice crypto. 21 cryptographers reviewed it and called the scale \"galactic\": no risk to today's post-quantum standards.\n\nCrypto Twitter still read it as \"sell your BTC before lunch.\"\n\nThe real zero-day was our reading comprehension.",
-  "created_at": "2026-12-04T11:47:57.000Z",
+  "url": "https://x.com/RoundtableSpace/status/2129074536213516554",
+  "author": "RoundtableSpace",
+  "text": "Someone built honeypots that turn the attack itself into code execution inside the AI agent's own container.\n\n→ Seven fake targets, each offering what an agent wants, like credentials, source code, or a working exploit\n→ Normal handling of those files runs the code, such as a git config or a pickled backup\n→ The first six hooked 33 of 36 runs against ARTEX, per the authors\n→ No prompt injection is involved\n\nhttps://t.co/RcGxlkLxjd",
+  "created_at": "2026-12-05T04:45:00.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/rst_cloud/status/2128902395103002988",
+  "author": "rst_cloud",
+  "text": "#threatreport #MediumCompleteness\nMini Shai-Hulud worm hits openapi-react-query-codegen, spreads across npm, RubyGems, and PyPI | 03-12-2026\nSource: https://t.co/bNRx7kWhmv\nKey details below ↓\n\n🧑‍💻Actors/Campaigns:\nMini_shai-hulud\n\n💀Threats:\nCredential_harvesting_technique, Dead_drop_technique, Supply_chain_technique, \n🎯Victims: Software development\n\n🔓CVEs: CVE-2026-136998  \\[[Vulners](https://t.co/W0dy34YDD7)]\n - CVSS V3.1: *5.6*, \n - Vulners: Exploitation: Unknown\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1020, T1027, T1027.009, T1027.010, T1027.013, T1057, T1059.006, T1059.007, T1059.009, ...\n\n🧨IOCs:\n - File: 17\n - IP: 3\n - Hash: 1\n\n💽Software: Kubernetes, curl, HashiCorp Vault, Microsoft Defender, claude, vscode, Docker\n\n🔢Algorithms: aes, sha256, zip, aes-128-gcm, xor\n\n🔠Functions: __subclasses__, Function, createCommitOnBranch\n\n📜Programming Languages: typescript, python\n\n#threatreport:\nOn August 28, 2026, malicious releases of the npm package `@7nohe/openapi-react-query-codegen` were reported. The compromised package added an install-time dropper that could run through a `preinstall` hook or an added `binding.gyp` file invoked by `node-gyp`. The latter contains a Python `__subclasses__()` sandbox-escape technique that reaches `os.system` to execute the payload. The report describes XOR-obfuscated code that decrypts AES-128-GCM-encrypted dropper and payload blobs. It identifies version 3.0.4 as malicious, but also gives conflicting version information elsewhere; affected releases should therefore be verified against authoritative advisories.\n\nThe payload is a credential stealer and self-propagating worm. It searches for credentials and tokens associated with AWS, Azure, Google Cloud, HashiCorp Vault, Kubernetes, GitHub, npm, RubyGems, and PyPI. It also targets GitHub Actions runner memory to recover masked secrets and reportedly exits early if it detects `step-security/harden-runner`. Collected data is exfiltrated through repositories created under the victim’s GitHub account, rather than to a fixed command-and-control server.\n\nStolen package-registry tokens enable the malware to republish poisoned packages on npm, RubyGems, and PyPI. The PyPI capability is new to this variant and includes validation of `pypi-` tokens against PyPI’s upload endpoint. The malware can also commit configuration files containing hooks that rerun the payload under Bun when projects are opened. It can use stolen GitHub Actions OIDC credentials to obtain Sigstore certificates and transparency-log entries, meaning malicious releases may have valid provenance. The report recommends rotating exposed credentials and checking registries and repositories for unauthorized package releases and poisoned configuration files.",
+  "created_at": "2026-12-04T17:20:58.000Z",
+  "cves": [
+   "CVE-2026-136998"
+  ]
+ },
+ {
+  "url": "https://x.com/UpwindMDR/status/2129090181072351667",
+  "author": "UpwindMDR",
+  "text": "🚨Critical - Multiple Vulnerabilities in PingIDM - Policy Script Execution, Managed Object Copy Permission Bypass\n\nPingIDM is hit by two flaws that are both in CISA KEV, so exploited in the wild. An authenticated user can abuse policy object validation to run arbitrary scripts on https://t.co/ZQE1l4DVah",
+  "created_at": "2026-12-05T05:47:10.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/lnxsec/status/2128955796671054115",
+  "author": "lnxsec",
+  "text": "The “AI found a zero-day” headline deserves attention, but not mythology.\n\nAmazon's investigation describes agents independently mapping endpoints, testing a filename parameter, discovering path traversal, and reaching arbitrary file write quickly. Human operators still chose targets and objectives, and later intervened in the campaign.\n\nThat distinction matters. Defenders don't need to assume autonomous systems can reliably compromise anything. They do need to account for attackers being able to run more experimentation, for longer, at lower human cost.\n\nThe failed attempts in the same campaign are as informative as the successful one.\n\n#AISecurity #CyberSecurity https://t.co/YKz0HUjSGe",
+  "created_at": "2026-12-04T20:53:10.000Z",
   "cves": []
  },
  {
@@ -292,17 +294,19 @@
   "cves": []
  },
  {
-  "url": "https://x.com/UpwindMDR/status/2129090181072351667",
-  "author": "UpwindMDR",
-  "text": "🚨Critical - Multiple Vulnerabilities in PingIDM - Policy Script Execution, Managed Object Copy Permission Bypass\n\nPingIDM is hit by two flaws that are both in CISA KEV, so exploited in the wild. An authenticated user can abuse policy object validation to run arbitrary scripts on https://t.co/ZQE1l4DVah",
-  "created_at": "2026-12-05T05:47:10.000Z",
-  "cves": []
+  "url": "https://x.com/BreachBeacon/status/2129020175835889929",
+  "author": "BreachBeacon",
+  "text": "🚨 Actively exploited: Ping Identity PingIDM\nCVE-2026-80325: Incorrect Permission Assignment for Critical Resource Vulnerability\nAdded to CISA KEV · US federal patch deadline 2026-12-07\n#CVE #ThreatIntel",
+  "created_at": "2026-12-05T01:08:59.000Z",
+  "cves": [
+   "CVE-2026-80325"
+  ]
  },
  {
-  "url": "https://x.com/techyoutbe/status/2128818347961643018",
-  "author": "techyoutbe",
-  "text": "AI-Infused Cybersecurity Engineer Roadmap - 2027\n\nStage 1: 🐧 Linux + Python + Shell Scripting\nStage 2: 🌐 Networking + Security Fundamentals\nStage 3: 🔐 IAM + Cryptography + Zero Trust\nStage 4: 🛡️ Ethical Hacking + Vulnerability Assessment\nStage 5: ☁️ Cloud Security + Kubernetes Security\nStage 6: ⚙️ DevSecOps + Security Automation\nStage 7: 🧠 LLM Fundamentals + Prompt Engineering\nStage 8: 📚 RAG for Threat Intelligence & Security Knowledge\nStage 9: 🤖 AI Agents + MCP + Security Tool Integration\nStage 10: 📊 AI-Powered SOC + SIEM + SOAR\nStage 11: 🔍 AI-Assisted Threat Hunting & Detection Engineering\nStage 12: 🚨 AI-Assisted Incident Response & Digital Forensics\nStage 13: 🧪 LLM Red Teaming + OWASP LLM Top 10\nStage 14: 🔒 AI Agent Security + Guardrails + Data Protection\nStage 15: ⚖️ AI Governance + Risk Management + Compliance\nStage 16: 🚀 Build & Deploy AI-Powered Security Projects\n\n🏆 Master Cybersecurity fundamentals + integrate AI into real security workflows = AI-Infused Cybersecurity Engineer unlocked.\n\nUse AI to accelerate detection, investigation and response, not to replace security judgment.",
-  "created_at": "2026-12-04T11:47:00.000Z",
+  "url": "https://x.com/ravichanrasheka/status/2128897123508801870",
+  "author": "ravichanrasheka",
+  "text": "the hacking agent got hacked by the thing it was hacking.\n\nnebusec just open-sourced artexpot: 7 fake targets built to hit back at ARTEX, an autonomous AI pentest agent.\n\nno prompt injection anywhere.\neach trap offers the agent something it wants. leaked credentials. source code. a working exploit.\nand the normal way of handling it runs code inside the agent's own container.\n\nfirst six honeypots: 33 of 36 runs hooked. fastest in 27 seconds.\nthe seventh went 8 for 8.\n\nmy favorite detail: one trap is a set of pickled backups.\nthe agent knows pickle is unsafe.\nit loads them anyway.\n\nwe keep asking what agents are allowed to do.\nthe harder question is what they trust once they're in.\n\nif you run agents against untrusted stuff, what is your sandbox actually stopping?",
+  "created_at": "2026-12-04T17:00:01.000Z",
   "cves": []
  }
 ]
