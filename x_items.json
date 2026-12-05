@@ -16,7 +16,7 @@
  {
   "url": "https://x.com/UpwindMDR/status/2128832505834766665",
   "author": "UpwindMDR",
-  "text": "🚨 CRITICAL (ACTIVELY EXPLOITED) - Veeam Service Provider Console Flaws Chained for Pre-Auth RCE (CVE-2026-58073 &amp; CVE-2026-58072)\n\nTwo critical vulnerabilities (KB4893) in Veeam Service Provider Console (VSPC) are being actively exploited in the wild, letting unauthenticated https://t.co/HQ2OUmBXX6",
+  "text": "🚨 CRITICAL (ACTIVELY EXPLOITED) - Veeam Service Provider Console Flaws Chained for Pre-Auth RCE (CVE-2026-58073 & CVE-2026-58072)\n\nTwo critical vulnerabilities (KB4893) in Veeam Service Provider Console (VSPC) are being actively exploited in the wild, letting unauthenticated attackers chain agent impersonation with arbitrary file writes for Remote Code Execution.\n\n• Agent Impersonation (CVE-2026-58073): With strict certificate validation disabled by default on TCP port 9999, an unauthenticated attacker with a valid agent GUID can connect via a self-signed cert and steal the agent's legitimate certificate and private key. \n• Path Traversal to RCE (CVE-2026-58072): Using stolen agent credentials, the file-upload handler trusts client-supplied paths, allowing arbitrary file writes (e.g., to the IIS web root) for RCE on the VSPC server.\n\n👉 Affected / Remediation: Affects VSPC <= 9.2.1.33875 (all v9 builds prior to 9.3). Upgrade immediately to VSPC 9.3.0.35057 or later, restrict TCP port 9999 to authorized agent networks, and re-enroll affected agents if compromise is suspected.",
   "created_at": "2026-12-04T12:43:15.000Z",
   "cves": [
    "CVE-2026-58073",
@@ -40,7 +40,7 @@
  {
   "url": "https://x.com/ptdbugs/status/2128797117531443594",
   "author": "ptdbugs",
-  "text": "A PoC/exploit has been discovered for vulnerability CVE-2026-133469\nPT ID: PT-2026-156843\nRead on dbugs: https://t.co/MiPi8oT9sg\n\nVendor: Vatesfr\nProducts:\n• Xen Orchestra\n• Xo Server\nDescription: XO (Xen Orchestra) is a solution to visualize, manage, backup and delegate your",
+  "text": "A PoC/exploit has been discovered for vulnerability CVE-2026-133469\nPT ID: PT-2026-156843\nRead on dbugs: https://t.co/5f6ePBvETF\n\nVendor: Vatesfr\nProducts:\n• Xen Orchestra\n• Xo Server\nDescription: XO (Xen Orchestra) is a solution to visualize, manage, backup and delegate your XCP-ng (or XenServer) infrastructure. Prior to 6.9.2 and 6.10.1, REST cookie parsing turns authenticationToken=j:%7B%7D into {}. REST authentication passes that object to the XO token provider without requiring a string. The token collection treats {} as an unfiltered lookup and returns its first token; the provider authenticates as that token's owner if it is unexpired. The authenticated /rest/v0/users/me/authentication_tokens route then returns reusable login token IDs. This vulnerability is actively exploited in the wild. This vulnerability is fixed in 6.9.2 and 6.10.1.\n\nLink: https://t.co/8zzNMN482I",
   "created_at": "2026-12-04T10:22:38.000Z",
   "cves": [
    "CVE-2026-133469"
@@ -109,7 +109,7 @@
  {
   "url": "https://x.com/BreachNewsHQ/status/2128922570544082962",
   "author": "BreachNewsHQ",
-  "text": "Actively exploited flaw in Acronis Backup for cPanel.\n\nAcronis says attackers are exploiting CVE-2026-87887, an unauthenticated information disclosure bug in its cPanel and WHM backup plugin.\n\nIt is the plugin's second exploited zero-day since September. CISA added it to KEV with",
+  "text": "Actively exploited flaw in Acronis Backup for cPanel.\n\nAcronis says attackers are exploiting CVE-2026-87887, an unauthenticated information disclosure bug in its cPanel and WHM backup plugin.\n\nIt is the plugin's second exploited zero-day since September. CISA added it to KEV with a December 17 deadline.\n\n#BreachNews #Acronis #ZeroDay\n\nMore details: https://t.co/09ZPPM0yUK",
   "created_at": "2026-12-04T18:41:08.000Z",
   "cves": [
    "CVE-2026-87887"
@@ -130,13 +130,15 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Ern97a/status/2128861898598695036",
-  "author": "Ern97a",
-  "text": "Two critical Veeam Service Provider Console flaws patched in August, CVE-2026-58072 and CVE-2026-58073, are now exploited in the wild, per Canada's Cyber Centre. One gives low-priv users RCE, the other leaks agent credentials. Fix: 9.3.0.35057.\nhttps://t.co/gYNaLFn7Kq",
-  "created_at": "2026-12-04T14:40:03.000Z",
+  "url": "https://x.com/offsitedark/status/2129106001446248460",
+  "author": "offsitedark",
+  "text": "[SIGNALS] 4 new, 1 updated. Azure API Management Classic CVE-2026-139934: Actively Exploited, KEV. PingIDM CVE-2026-80325 and CVE-2026-80326: Actively Exploited, KEV, due Dec 7. ZKTeco BioTime Pro CVE-2026-118323: pre-auth RCE, Disclosed, fixed in 2.0.2. https://t.co/TAIyFJAoPp",
+  "created_at": "2026-12-05T06:50:02.000Z",
   "cves": [
-   "CVE-2026-58072",
-   "CVE-2026-58073"
+   "CVE-2026-139934",
+   "CVE-2026-80325",
+   "CVE-2026-80326",
+   "CVE-2026-118323"
   ]
  },
  {
@@ -154,12 +156,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/2civicswaresoft/status/2128798431326183801",
-  "author": "2civicswaresoft",
-  "text": "🚨 Breaking: Acronis just pushed emergency patches for a zero-day flaw (CVE-2026-87887, CVSS 7.5) in its cPanel/WHM &amp; Plesk backup plugins—actively exploited by unauthenticated attackers. Patch to v1.9.3.1031 / v1.8.12.659 now. #Cybersecurity #InfoSec  https://t.co/Lu8bDKPVct",
-  "created_at": "2026-12-04T10:27:51.000Z",
+  "url": "https://x.com/Ern97a/status/2128861898598695036",
+  "author": "Ern97a",
+  "text": "Two critical Veeam Service Provider Console flaws patched in August, CVE-2026-58072 and CVE-2026-58073, are now exploited in the wild, per Canada's Cyber Centre. One gives low-priv users RCE, the other leaks agent credentials. Fix: 9.3.0.35057.\nhttps://t.co/gYNaLFn7Kq",
+  "created_at": "2026-12-04T14:40:03.000Z",
   "cves": [
-   "CVE-2026-87887"
+   "CVE-2026-58072",
+   "CVE-2026-58073"
   ]
  },
  {
@@ -177,11 +180,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/NoBSTech42/status/2128898576369557830",
-  "author": "NoBSTech42",
-  "text": "A Cacti zero-day is being exploited in the wild. Apply the 1.2.31 maintenance patch, turn off guest access, and put Cacti behind a VPN or allowlist until 1.2.32 ships. https://t.co/e0MK41Td8M",
-  "created_at": "2026-12-04T17:05:48.000Z",
-  "cves": []
+  "url": "https://x.com/2civicswaresoft/status/2128798431326183801",
+  "author": "2civicswaresoft",
+  "text": "🚨 Breaking: Acronis just pushed emergency patches for a zero-day flaw (CVE-2026-87887, CVSS 7.5) in its cPanel/WHM &amp; Plesk backup plugins—actively exploited by unauthenticated attackers. Patch to v1.9.3.1031 / v1.8.12.659 now. #Cybersecurity #InfoSec  https://t.co/Lu8bDKPVct",
+  "created_at": "2026-12-04T10:27:51.000Z",
+  "cves": [
+   "CVE-2026-87887"
+  ]
  },
  {
   "url": "https://x.com/mykseng/status/2128834933124948220",
@@ -198,10 +203,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/nielsehs/status/2128752628179800261",
-  "author": "nielsehs",
-  "text": "Mitel MiCollab zero-day, MISA-2026-0015\n\nYour phone and collaboration server is under attack, and there is no patch yet.\n\nMitel says critical flaws in MiCollab 10.3 (10.3.0.18) and earlier, and MiVB SVI R2.1.0.9-2 and earlier, are being actively exploited (advisory https://t.co/D8dfTVUyFO",
-  "created_at": "2026-12-04T07:25:51.000Z",
+  "url": "https://x.com/NoBSTech42/status/2128898576369557830",
+  "author": "NoBSTech42",
+  "text": "A Cacti zero-day is being exploited in the wild. Apply the 1.2.31 maintenance patch, turn off guest access, and put Cacti behind a VPN or allowlist until 1.2.32 ships. https://t.co/e0MK41Td8M",
+  "created_at": "2026-12-04T17:05:48.000Z",
   "cves": []
  },
  {
@@ -219,13 +224,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/VulnHero_Alert/status/2128749893330112691",
-  "author": "VulnHero_Alert",
-  "text": "CVE-2026-90436 is actively exploited and listed in CISA KEV. Apache Axis 1.x deserialization flaw allows unauthenticated RCE (CVSS 9.8). Patch exposed systems immediately. 🚨🔒\n\n#CVE #Apache #CISAKEV #CyberSecurity #InfoSec #VulnerabilityManagement\n\nhttps://t.co/SU3QxfrUVS https://t.co/z5WxPODjfa",
-  "created_at": "2026-12-04T07:14:59.000Z",
-  "cves": [
-   "CVE-2026-90436"
-  ]
+  "url": "https://x.com/nielsehs/status/2128752628179800261",
+  "author": "nielsehs",
+  "text": "Mitel MiCollab zero-day, MISA-2026-0015\n\nYour phone and collaboration server is under attack, and there is no patch yet.\n\nMitel says critical flaws in MiCollab 10.3 (10.3.0.18) and earlier, and MiVB SVI R2.1.0.9-2 and earlier, are being actively exploited (advisory MISA-2026-0015, Dec 2). It lists no CVE IDs. Security updates are in development.\n\nHOL reports that last month's MiCollab patch does not cover this, and that NHS England sees a high likelihood of further exploitation. Unknown: the flaws, the attacker and compromise indicators.\n\n1) Find every MiCollab and MiVB SVI, with build numbers.\n2) Check which answer from the internet.\n3) Apply the hardening in KB000129466. Mitel warns it is service impacting, so book the window.\n4) Track the advisory ID: a CVE-based scan has nothing to match.\n\nWho approves the service impact today? #infosec #CISO\n\nhttps://t.co/IbtflVvJtH",
+  "created_at": "2026-12-04T07:25:51.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/pramod_kodag/status/2129084027575386279",
@@ -246,7 +249,7 @@
  {
   "url": "https://x.com/navydoc001/status/2128823351380472015",
   "author": "navydoc001",
-  "text": "Acronis just patched a zero-day in its backup plugin for cPanel and Plesk. Exploited in the wild, no login needed.\n\nThe part of the advisory I'd read twice: check your backup jobs for commands you didn't put there.\n\nBackup software runs with high privilege on a schedule nobody",
+  "text": "Acronis just patched a zero-day in its backup plugin for cPanel and Plesk. Exploited in the wild, no login needed.\n\nThe part of the advisory I'd read twice: check your backup jobs for commands you didn't put there.\n\nBackup software runs with high privilege on a schedule nobody watches.\n\nAudit what your backups run, not just whether they ran.",
   "created_at": "2026-12-04T12:06:53.000Z",
   "cves": []
  },
@@ -274,10 +277,10 @@
   ]
  },
  {
-  "url": "https://x.com/e_opore/status/2129062417409757550",
-  "author": "e_opore",
-  "text": "𝗔𝗜 𝗙𝗢𝗥 𝗖𝗬𝗕𝗘𝗥𝗦𝗘𝗖𝗨𝗥𝗜𝗧𝗬 𝗥𝗢𝗔𝗗𝗠𝗔𝗣\n\n① 𝗖𝗼𝗺𝗽𝘂𝘁𝗲𝗿 𝗦𝗰𝗶𝗲𝗻𝗰𝗲 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• How computers work\n• Computer architecture\n• Operating systems\n• CPU, RAM, and storage\n• Processes and threads\n• Filesystems\n• Linux fundamentals\n• Windows architecture\n• Virtualization\n• Command-line operations\n\n② 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝗶𝗻𝗴 & 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• OSI Model\n• TCP/IP Model\n• IP addressing and subnetting\n• DNS and DHCP\n• HTTP and HTTPS\n• TCP and UDP\n• Firewalls\n• VPNs\n• Network protocols\n• Network segmentation\n• Intrusion Detection Systems (IDS)\n• Intrusion Prevention Systems (IPS)\n\n③ 𝗣𝗿𝗼𝗴𝗿𝗮𝗺𝗺𝗶𝗻𝗴 𝗳𝗼𝗿 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• Python\n• Rust fundamentals\n• Bash scripting\n• PowerShell\n• SQL\n• Data structures and algorithms\n• Object-oriented programming\n• Regular expressions\n• API development\n• Git and GitHub\n• Automation scripting\n\n④ 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• CIA Triad\n• Authentication and authorization\n• Encryption and hashing\n• Vulnerability management\n• Threat modeling\n• Risk assessment\n• Security policies\n• Security frameworks\n• OWASP Top 10\n• Zero Trust Architecture\n• Incident response\n• Security operations\n\n⑤ 𝗠𝗮𝘁𝗵𝗲𝗺𝗮𝘁𝗶𝗰𝘀 𝗳𝗼𝗿 𝗔𝗜\n• Linear algebra\n• Probability\n• Statistics\n• Calculus\n• Matrix operations\n• Optimization\n• Statistical distributions\n• Bayesian inference\n• Information theory\n• Numerical computing\n\n⑥ 𝗔𝗿𝘁𝗶𝗳𝗶𝗰𝗶𝗮𝗹 𝗜𝗻𝘁𝗲𝗹𝗹𝗶𝗴𝗲𝗻𝗰𝗲 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• What is Artificial Intelligence?\n• AI architectures\n• Intelligent systems\n• Search algorithms\n• Knowledge representation\n• Reasoning systems\n• Decision-making\n• Expert systems\n• Reinforcement learning\n• Generative AI\n• Responsible AI\n\n⑦ 𝗠𝗮𝗰𝗵𝗶𝗻𝗲 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• Supervised learning\n• Unsupervised learning\n• Semi-supervised learning\n• Classification\n• Regression\n• Clustering\n• Decision trees\n• Random forests\n• Support Vector Machines\n• Neural networks\n• Anomaly detection\n• Feature engineering\n• Model evaluation\n\n⑧ 𝗗𝗲𝗲𝗽 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 & 𝗡𝗲𝘂𝗿𝗮𝗹 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝘀\n• Neural network architectures\n• Perceptrons\n• Activation functions\n• Backpropagation\n• CNNs\n• RNNs\n• LSTMs\n• Transformers\n• Autoencoders\n• Graph Neural Networks\n• Transfer learning\n• PyTorch\n• TensorFlow\n\n⑨ 𝗔𝗜-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗧𝗵𝗿𝗲𝗮𝘁 𝗗𝗲𝘁𝗲𝗰𝘁𝗶𝗼𝗻\n• Network anomaly detection\n• Intrusion detection\n• Malware detection\n• Phishing detection\n• Spam detection\n• Fraud detection\n• User behavior analytics\n• Endpoint threat detection\n• Behavioral analysis\n• Threat classification\n• Predictive threat detection\n• Real-time security monitoring\n\n⑩ 𝗡𝗮𝘁𝘂𝗿𝗮𝗹 𝗟𝗮𝗻𝗴𝘂𝗮𝗴𝗲 𝗣𝗿𝗼𝗰𝗲𝘀𝘀𝗶𝗻𝗴 𝗳𝗼𝗿 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• NLP fundamentals\n• Text preprocessing\n• Tokenization\n• Text classification\n• Named Entity Recognition\n• Sentiment analysis\n• Log analysis\n• Threat intelligence extraction\n• Security report analysis\n• Phishing email classification\n• Security document processing\n• Transformer-based NLP\n\n⑪ 𝗟𝗟𝗠𝘀 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• LLM fundamentals\n• Transformer architecture\n• Prompt engineering\n• Context engineering\n• Structured outputs\n• Function calling\n• LLM-powered security assistants\n• Security log interpretation\n• Vulnerability report analysis\n• Threat intelligence summarization\n• Fine-tuning\n• LLM evaluation\n\n⑫ 𝗔𝗜-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗠𝗮𝗹𝘄𝗮𝗿𝗲 𝗔𝗻𝗮𝗹𝘆𝘀𝗶𝘀\n• Malware fundamentals\n• Static malware analysis\n• Dynamic malware analysis\n• File classification\n• Behavioral analysis\n• Feature extraction\n• Binary analysis\n• Malware family classification\n• Reverse engineering fundamentals\n• Sandbox analysis\n• AI-assisted malware detection\n• YARA rule generation and validation\n\n⑬ 𝗔𝗜 𝗳𝗼𝗿 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗢𝗽𝗲𝗿𝗮𝘁𝗶𝗼𝗻𝘀 (𝗦𝗢𝗖)\n• SIEM architecture\n• Log ingestion\n• Security event correlation\n• Alert prioritization\n• False positive reduction\n• Threat hunting\n• Incident classification\n• Automated incident triage\n• Security event summarization\n• Threat intelligence enrichment\n• Security orchestration\n• SOAR automation\n\n⑭ 𝗔𝗜 𝗔𝗴𝗲𝗻𝘁𝘀 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• AI agent fundamentals\n• Autonomous security agents\n• Agent reasoning and planning\n• Tool calling\n• Function execution\n• Agent memory\n• Multi-agent systems\n• Threat investigation agents\n• Vulnerability assessment agents\n• Incident response assistants\n• Security workflow automation\n• Human-in-the-loop approval\n• Agent monitoring and evaluation\n\n⑮ 𝗚𝗲𝗻𝗲𝗿𝗮𝘁𝗶𝘃𝗲 𝗔𝗜 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 & 𝗔𝗜 𝗥𝗲𝗱 𝗧𝗲𝗮𝗺𝗶𝗻𝗴\n• Prompt injection\n• Jailbreak attacks\n• Adversarial machine learning\n• Data poisoning\n• Model extraction\n• Model inversion\n• Data leakage\n• AI supply chain security\n• LLM application security\n• Model access control\n• AI guardrails\n• Secure AI deployment\n\n⑯ 𝗖𝗹𝗼𝘂𝗱 & 𝗜𝗻𝗳𝗿𝗮𝘀𝘁𝗿𝘂𝗰𝘁𝘂𝗿𝗲 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• AWS security\n• Microsoft Azure security\n• Google Cloud security\n• Identity and Access Management\n• Cloud threat detection\n• Container security\n• Docker security\n• Kubernetes security\n• Infrastructure as Code security\n• Cloud monitoring\n• DevSecOps\n• AI infrastructure security\n\n⑰ 𝗠𝗟𝗢𝗽𝘀 & 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗔𝗜 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴\n• Data pipelines\n• Data preprocessing\n• Model training\n• Experiment tracking\n• Model versioning\n• Model deployment\n• Model monitoring\n• Data drift detection\n• Model drift detection\n• CI/CD for ML\n• Model observability\n• GPU optimization\n• Distributed inference\n• MLflow\n• Docker\n• Kubernetes\n\n⑱ 𝗘𝘀𝘀𝗲𝗻𝘁𝗶𝗮𝗹 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗧𝗼𝗼𝗹𝘀\n• Python\n• PyTorch\n• TensorFlow\n• Scikit-learn\n• Hugging Face\n• Pandas\n• NumPy\n• Jupyter Notebook\n• Wireshark\n• Nmap\n• Burp Suite\n• Wazuh\n• Splunk\n• Elastic Security\n• Suricata\n• Zeek\n• YARA\n• Volatility\n• Ghidra\n• MLflow\n• LangChain\n• LangGraph\n\n⑲ 𝗕𝘂𝗶𝗹𝗱 𝗥𝗲𝗮𝗹-𝗪𝗼𝗿𝗹𝗱 𝗔𝗜 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗣𝗿𝗼𝗷𝗲𝗰𝘁𝘀\n• AI-powered phishing email detector\n• Machine learning intrusion detection system\n• Network anomaly detection platform\n• AI-powered malware classification system\n• Intelligent log analysis tool\n• AI vulnerability prioritization engine\n• Threat intelligence extraction system\n• AI-powered SOC assistant\n• Automated security alert triage system\n• AI security incident investigation assistant\n• LLM-powered cybersecurity chatbot\n• RAG-powered security knowledge assistant\n• Autonomous threat hunting agent\n• Multi-agent incident response platform\n• AI-powered security monitoring dashboard\n\n⑳ 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗖𝗮𝗿𝗲𝗲𝗿 𝗣𝗮𝘁𝗵𝘀\n• AI Security Engineer\n• Security AI Engineer\n• Machine Learning Security Engineer\n• AI Threat Detection Engineer\n• Cybersecurity Data Scientist\n• SOC Automation Engineer\n• AI Red Team Specialist\n• AI Security Researcher\n• Threat Intelligence Engineer\n• Security Automation Engineer\n• AI Infrastructure Security Engineer\n\n𝗬𝗼𝘂𝗿 𝗴𝗼𝗮𝗹:\n\nDon't just learn how to use AI models or cybersecurity tools.\n\nLearn how to train intelligent security models, detect abnormal behavior, analyze threats, automate security operations, investigate incidents, and build AI-powered defense systems.\n\nThe future of cybersecurity will require engineers who understand both AI and security.\n\nMaster both. Build real-world projects. Create intelligent defense systems.\n\nSave this roadmap and start your AI cybersecurity journey today.\n\nFollow @e_opore to learn more",
-  "created_at": "2026-12-05T03:56:51.000Z",
+  "url": "https://x.com/W8MEJ/status/2128919089494229317",
+  "author": "W8MEJ",
+  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
+  "created_at": "2026-12-04T18:27:18.000Z",
   "cves": []
  },
  {
@@ -297,10 +300,10 @@
   ]
  },
  {
-  "url": "https://x.com/W8MEJ/status/2128919089494229317",
-  "author": "W8MEJ",
-  "text": "Regex prompt-injection classifiers fail two ways at once:\n1. Base64 / homoglyph / multi-turn split payloads bypass token filters\n2. Classifier false positives block legitimate security &amp; compiler diffs containing exploit strings https://t.co/BDy8FXFYbR",
-  "created_at": "2026-12-04T18:27:18.000Z",
+  "url": "https://x.com/e_opore/status/2129062417409757550",
+  "author": "e_opore",
+  "text": "𝗔𝗜 𝗙𝗢𝗥 𝗖𝗬𝗕𝗘𝗥𝗦𝗘𝗖𝗨𝗥𝗜𝗧𝗬 𝗥𝗢𝗔𝗗𝗠𝗔𝗣\n\n① 𝗖𝗼𝗺𝗽𝘂𝘁𝗲𝗿 𝗦𝗰𝗶𝗲𝗻𝗰𝗲 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• How computers work\n• Computer architecture\n• Operating systems\n• CPU, RAM, and storage\n• Processes and threads\n• Filesystems\n• Linux fundamentals\n• Windows architecture\n• Virtualization\n• Command-line operations\n\n② 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝗶𝗻𝗴 & 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• OSI Model\n• TCP/IP Model\n• IP addressing and subnetting\n• DNS and DHCP\n• HTTP and HTTPS\n• TCP and UDP\n• Firewalls\n• VPNs\n• Network protocols\n• Network segmentation\n• Intrusion Detection Systems (IDS)\n• Intrusion Prevention Systems (IPS)\n\n③ 𝗣𝗿𝗼𝗴𝗿𝗮𝗺𝗺𝗶𝗻𝗴 𝗳𝗼𝗿 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• Python\n• Rust fundamentals\n• Bash scripting\n• PowerShell\n• SQL\n• Data structures and algorithms\n• Object-oriented programming\n• Regular expressions\n• API development\n• Git and GitHub\n• Automation scripting\n\n④ 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• CIA Triad\n• Authentication and authorization\n• Encryption and hashing\n• Vulnerability management\n• Threat modeling\n• Risk assessment\n• Security policies\n• Security frameworks\n• OWASP Top 10\n• Zero Trust Architecture\n• Incident response\n• Security operations\n\n⑤ 𝗠𝗮𝘁𝗵𝗲𝗺𝗮𝘁𝗶𝗰𝘀 𝗳𝗼𝗿 𝗔𝗜\n• Linear algebra\n• Probability\n• Statistics\n• Calculus\n• Matrix operations\n• Optimization\n• Statistical distributions\n• Bayesian inference\n• Information theory\n• Numerical computing\n\n⑥ 𝗔𝗿𝘁𝗶𝗳𝗶𝗰𝗶𝗮𝗹 𝗜𝗻𝘁𝗲𝗹𝗹𝗶𝗴𝗲𝗻𝗰𝗲 𝗙𝘂𝗻𝗱𝗮𝗺𝗲𝗻𝘁𝗮𝗹𝘀\n• What is Artificial Intelligence?\n• AI architectures\n• Intelligent systems\n• Search algorithms\n• Knowledge representation\n• Reasoning systems\n• Decision-making\n• Expert systems\n• Reinforcement learning\n• Generative AI\n• Responsible AI\n\n⑦ 𝗠𝗮𝗰𝗵𝗶𝗻𝗲 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• Supervised learning\n• Unsupervised learning\n• Semi-supervised learning\n• Classification\n• Regression\n• Clustering\n• Decision trees\n• Random forests\n• Support Vector Machines\n• Neural networks\n• Anomaly detection\n• Feature engineering\n• Model evaluation\n\n⑧ 𝗗𝗲𝗲𝗽 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 & 𝗡𝗲𝘂𝗿𝗮𝗹 𝗡𝗲𝘁𝘄𝗼𝗿𝗸𝘀\n• Neural network architectures\n• Perceptrons\n• Activation functions\n• Backpropagation\n• CNNs\n• RNNs\n• LSTMs\n• Transformers\n• Autoencoders\n• Graph Neural Networks\n• Transfer learning\n• PyTorch\n• TensorFlow\n\n⑨ 𝗔𝗜-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗧𝗵𝗿𝗲𝗮𝘁 𝗗𝗲𝘁𝗲𝗰𝘁𝗶𝗼𝗻\n• Network anomaly detection\n• Intrusion detection\n• Malware detection\n• Phishing detection\n• Spam detection\n• Fraud detection\n• User behavior analytics\n• Endpoint threat detection\n• Behavioral analysis\n• Threat classification\n• Predictive threat detection\n• Real-time security monitoring\n\n⑩ 𝗡𝗮𝘁𝘂𝗿𝗮𝗹 𝗟𝗮𝗻𝗴𝘂𝗮𝗴𝗲 𝗣𝗿𝗼𝗰𝗲𝘀𝘀𝗶𝗻𝗴 𝗳𝗼𝗿 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• NLP fundamentals\n• Text preprocessing\n• Tokenization\n• Text classification\n• Named Entity Recognition\n• Sentiment analysis\n• Log analysis\n• Threat intelligence extraction\n• Security report analysis\n• Phishing email classification\n• Security document processing\n• Transformer-based NLP\n\n⑪ 𝗟𝗟𝗠𝘀 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• LLM fundamentals\n• Transformer architecture\n• Prompt engineering\n• Context engineering\n• Structured outputs\n• Function calling\n• LLM-powered security assistants\n• Security log interpretation\n• Vulnerability report analysis\n• Threat intelligence summarization\n• Fine-tuning\n• LLM evaluation\n\n⑫ 𝗔𝗜-𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗠𝗮𝗹𝘄𝗮𝗿𝗲 𝗔𝗻𝗮𝗹𝘆𝘀𝗶𝘀\n• Malware fundamentals\n• Static malware analysis\n• Dynamic malware analysis\n• File classification\n• Behavioral analysis\n• Feature extraction\n• Binary analysis\n• Malware family classification\n• Reverse engineering fundamentals\n• Sandbox analysis\n• AI-assisted malware detection\n• YARA rule generation and validation\n\n⑬ 𝗔𝗜 𝗳𝗼𝗿 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗢𝗽𝗲𝗿𝗮𝘁𝗶𝗼𝗻𝘀 (𝗦𝗢𝗖)\n• SIEM architecture\n• Log ingestion\n• Security event correlation\n• Alert prioritization\n• False positive reduction\n• Threat hunting\n• Incident classification\n• Automated incident triage\n• Security event summarization\n• Threat intelligence enrichment\n• Security orchestration\n• SOAR automation\n\n⑭ 𝗔𝗜 𝗔𝗴𝗲𝗻𝘁𝘀 𝗳𝗼𝗿 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• AI agent fundamentals\n• Autonomous security agents\n• Agent reasoning and planning\n• Tool calling\n• Function execution\n• Agent memory\n• Multi-agent systems\n• Threat investigation agents\n• Vulnerability assessment agents\n• Incident response assistants\n• Security workflow automation\n• Human-in-the-loop approval\n• Agent monitoring and evaluation\n\n⑮ 𝗚𝗲𝗻𝗲𝗿𝗮𝘁𝗶𝘃𝗲 𝗔𝗜 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 & 𝗔𝗜 𝗥𝗲𝗱 𝗧𝗲𝗮𝗺𝗶𝗻𝗴\n• Prompt injection\n• Jailbreak attacks\n• Adversarial machine learning\n• Data poisoning\n• Model extraction\n• Model inversion\n• Data leakage\n• AI supply chain security\n• LLM application security\n• Model access control\n• AI guardrails\n• Secure AI deployment\n\n⑯ 𝗖𝗹𝗼𝘂𝗱 & 𝗜𝗻𝗳𝗿𝗮𝘀𝘁𝗿𝘂𝗰𝘁𝘂𝗿𝗲 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆\n• AWS security\n• Microsoft Azure security\n• Google Cloud security\n• Identity and Access Management\n• Cloud threat detection\n• Container security\n• Docker security\n• Kubernetes security\n• Infrastructure as Code security\n• Cloud monitoring\n• DevSecOps\n• AI infrastructure security\n\n⑰ 𝗠𝗟𝗢𝗽𝘀 & 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗔𝗜 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴\n• Data pipelines\n• Data preprocessing\n• Model training\n• Experiment tracking\n• Model versioning\n• Model deployment\n• Model monitoring\n• Data drift detection\n• Model drift detection\n• CI/CD for ML\n• Model observability\n• GPU optimization\n• Distributed inference\n• MLflow\n• Docker\n• Kubernetes\n\n⑱ 𝗘𝘀𝘀𝗲𝗻𝘁𝗶𝗮𝗹 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗧𝗼𝗼𝗹𝘀\n• Python\n• PyTorch\n• TensorFlow\n• Scikit-learn\n• Hugging Face\n• Pandas\n• NumPy\n• Jupyter Notebook\n• Wireshark\n• Nmap\n• Burp Suite\n• Wazuh\n• Splunk\n• Elastic Security\n• Suricata\n• Zeek\n• YARA\n• Volatility\n• Ghidra\n• MLflow\n• LangChain\n• LangGraph\n\n⑲ 𝗕𝘂𝗶𝗹𝗱 𝗥𝗲𝗮𝗹-𝗪𝗼𝗿𝗹𝗱 𝗔𝗜 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗣𝗿𝗼𝗷𝗲𝗰𝘁𝘀\n• AI-powered phishing email detector\n• Machine learning intrusion detection system\n• Network anomaly detection platform\n• AI-powered malware classification system\n• Intelligent log analysis tool\n• AI vulnerability prioritization engine\n• Threat intelligence extraction system\n• AI-powered SOC assistant\n• Automated security alert triage system\n• AI security incident investigation assistant\n• LLM-powered cybersecurity chatbot\n• RAG-powered security knowledge assistant\n• Autonomous threat hunting agent\n• Multi-agent incident response platform\n• AI-powered security monitoring dashboard\n\n⑳ 𝗔𝗜 & 𝗖𝘆𝗯𝗲𝗿𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗖𝗮𝗿𝗲𝗲𝗿 𝗣𝗮𝘁𝗵𝘀\n• AI Security Engineer\n• Security AI Engineer\n• Machine Learning Security Engineer\n• AI Threat Detection Engineer\n• Cybersecurity Data Scientist\n• SOC Automation Engineer\n• AI Red Team Specialist\n• AI Security Researcher\n• Threat Intelligence Engineer\n• Security Automation Engineer\n• AI Infrastructure Security Engineer\n\n𝗬𝗼𝘂𝗿 𝗴𝗼𝗮𝗹:\n\nDon't just learn how to use AI models or cybersecurity tools.\n\nLearn how to train intelligent security models, detect abnormal behavior, analyze threats, automate security operations, investigate incidents, and build AI-powered defense systems.\n\nThe future of cybersecurity will require engineers who understand both AI and security.\n\nMaster both. Build real-world projects. Create intelligent defense systems.\n\nSave this roadmap and start your AI cybersecurity journey today.\n\nFollow @e_opore to learn more",
+  "created_at": "2026-12-05T03:56:51.000Z",
   "cves": []
  }
 ]
