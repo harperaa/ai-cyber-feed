@@ -2,18 +2,18 @@
  {
   "url": "https://x.com/mbs_ctt/status/2129259499290513905",
   "author": "mbs_ctt",
-  "text": "I was interested in hermes agent, but damn, dunno now. Anyone use it?\n\nGrokbot chat:\nGive me a quick rundown/summary of hermes agent and any potential concerns users may have regarding security\n\nLooking up the latest on Hermes Agent.\n\nHermes Agent is Nous Research's open-source",
+  "text": "I was interested in hermes agent, but damn, dunno now. Anyone use it?\n\nGrokbot chat:\nGive me a quick rundown/summary of hermes agent and any potential concerns users may have regarding security\n\nLooking up the latest on Hermes Agent.\n\nHermes Agent is Nous Research's open-source AI agent that you run yourself. It runs shell commands, reads and writes files, connects to tools over MCP (the standard way agents plug into outside tools), and uses skills and plugins. It also has memory, scheduled jobs, webhooks, and a gateway for chatting with it through messaging apps. Its power is also its risk: it acts on your machine with your permissions.\n\nThe main security concerns:\n\nNo real containment by default. Nous's own SECURITY.md says the operating system is the only real security boundary. The approval prompts, scanners and allowlists are just accident filters, and a prompt-injected model can get around them.\n\nPrompt injection. If it reads web pages, email or group chats, hostile text in that content can steer it. Nous says you're outside its supported security setup unless the whole agent runs in a sandbox.\n\nPlugins, skills and MCP servers run with the agent's full access. They can read whatever the agent can, including API keys held in memory. Hiding those keys from other parts of the agent \"is not containment,\" in Nous's words.\n\nSupply-chain risk. CVE-2026-82021, rated 9.0 critical, let a hacked third-party repo push code to anyone who installed an affected entry from its built-in MCP catalog. It was fixed in 0.19.0 (also released as build 2026.7.20).\n\nA steady stream of bugs. NeuralTrust counts twelve CVEs (published security flaws) through October 2026. They include missing authentication on the API and webhooks, DNS rebinding on its WebSocket endpoints, chat history and secrets saved in files other users could read, and path traversal (reading files outside the intended folder). Three of them don't list a fixed version.\n\nTo use it safely:\n\nStay on the latest version.\nRun the whole agent inside Docker or NVIDIA OpenShell, not just its shell commands.\nGive it throwaway, limited API keys.\nRead any third-party skill, plugin or MCP server before you install it.\nDon't put its API, webhooks or dashboard on the open internet.\nKeep it away from untrusted inboxes and group chats unless it's sandboxed.",
   "created_at": "2026-12-05T16:59:59.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-82021"
+  ]
  },
  {
-  "url": "https://x.com/thecybersecguru/status/2129234845272514736",
-  "author": "thecybersecguru",
-  "text": "🚨 BREAKING: HACKERS ARE ACTIVELY EXPLOITING A CRITICAL MICROSOFT AZURE VULNERABILITY, AND PATCHING IT DOESN'T STOP ATTACKERS FROM USING STOLEN CREDENTIALS\n\nTracked as CVE-2026-139934 (CVSS 9.8), the flaw affects Azure API Management (APIM) Classic instances, allowing",
-  "created_at": "2026-12-05T15:22:01.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
+  "url": "https://x.com/Grmauan/status/2129559601821450662",
+  "author": "Grmauan",
+  "text": "Heads up if you've ever pasted an API key into Pipedream 👀\n\nIt had a security incident and paused its service. Perplexity says it caught bad activity from static keys stored there.\n\nNo sign OAuth tokens were hit, but rotate those keys now.\n\nStill running automations on",
+  "created_at": "2026-12-06T12:52:29.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/hackersroot26/status/2129436491118256143",
@@ -30,10 +30,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Grmauan/status/2129559601821450662",
-  "author": "Grmauan",
-  "text": "Heads up if you've ever pasted an API key into Pipedream 👀\n\nIt had a security incident and paused its service. Perplexity says it caught bad activity from static keys stored there.\n\nNo sign OAuth tokens were hit, but rotate those keys now.\n\nStill running automations on",
-  "created_at": "2026-12-06T12:52:29.000Z",
+  "url": "https://x.com/Secureintent_ai/status/2129431986569929137",
+  "author": "Secureintent_ai",
+  "text": "50,000+ credentials stolen.\n400+ organizations affected.\n\nThe React2Keys campaign shows how attackers exploited vulnerable React and Next.js environments to harvest:\n\n• AI API keys\n• AWS and cloud credentials\n• Database passwords\n• GitHub tokens\n• SSH keys\n\nHere's the part",
+  "created_at": "2026-12-06T04:25:23.000Z",
   "cves": []
  },
  {
@@ -51,10 +51,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Secureintent_ai/status/2129431986569929137",
-  "author": "Secureintent_ai",
-  "text": "50,000+ credentials stolen.\n400+ organizations affected.\n\nThe React2Keys campaign shows how attackers exploited vulnerable React and Next.js environments to harvest:\n\n• AI API keys\n• AWS and cloud credentials\n• Database passwords\n• GitHub tokens\n• SSH keys\n\nHere's the part",
-  "created_at": "2026-12-06T04:25:23.000Z",
+  "url": "https://x.com/TaylorAHaren/status/2129259788953416107",
+  "author": "TaylorAHaren",
+  "text": "Many of you spent a week rotating API keys manually after the railway breach in Oct. I booted up T3 on my mac mini and it rotated all my keys for me. And I'll give you the skill that will (hopefully) help you set that up.\n\nWe run a ton of internal tools now. You've probably also https://t.co/ah0rsaarDO",
+  "created_at": "2026-12-05T17:01:08.000Z",
   "cves": []
  },
  {
@@ -67,31 +67,8 @@
  {
   "url": "https://x.com/pylok/status/2129263218371739898",
   "author": "pylok",
-  "text": "input sanitization isn't optional anymore. your LLM app is one malicious prompt away from leaking context or executing unintended logic.\n\nNeMo Guardrails and schema validation catch adversarial injections before they hit your model. without them, you're shipping a prompt",
+  "text": "input sanitization isn't optional anymore. your LLM app is one malicious prompt away from leaking context or executing unintended logic.\n\nNeMo Guardrails and schema validation catch adversarial injections before they hit your model. without them, you're shipping a prompt injection vulnerability as a feature.\n\nhard guardrails or prod incidents. pick one.",
   "created_at": "2026-12-05T17:14:45.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/TaylorAHaren/status/2129259788953416107",
-  "author": "TaylorAHaren",
-  "text": "Many of you spent a week rotating API keys manually after the railway breach in Oct. I booted up T3 on my mac mini and it rotated all my keys for me. And I'll give you the skill that will (hopefully) help you set that up.\n\nWe run a ton of internal tools now. You've probably also https://t.co/ah0rsaarDO",
-  "created_at": "2026-12-05T17:01:08.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/developer312773/status/2129245005843988826",
-  "author": "developer312773",
-  "text": "CVE-2026-139934: Azure APIM Classic admin/secrets ops, unauthenticated. Exploited in the wild — CISA KEV, Dec 7 deadline. Rotate in Microsoft's documented order.\nhttps://t.co/RhNKIq40BA",
-  "created_at": "2026-12-05T16:02:23.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
- },
- {
-  "url": "https://x.com/CyberRacheal/status/2129462632407064966",
-  "author": "CyberRacheal",
-  "text": "AI Security &amp; Red Teaming\n\nThank me later, AI security engineers\n\n📌 https://t.co/1l5s0A9EAF - Top 10 security risks for LLMs and generative AI apps\n📌 https://t.co/sIcj5B3wLZ - Fun interactive game to practice AI prompt injection attacks\n📌 https://t.co/Py7t1jEgHW - Knowledge",
-  "created_at": "2026-12-06T06:27:09.000Z",
   "cves": []
  },
  {
@@ -104,17 +81,17 @@
  {
   "url": "https://x.com/TechThought_org/status/2129252023044374949",
   "author": "TechThought_org",
-  "text": "Threat actors are actively exploiting a critical @jetbrains TeamCity On-Premises vulnerability (CVE-2026-136858) to hijack CI/CD build agents 🚨.   \n\nCompromising build pipelines gives attackers direct access to source code, signing keys, and downstream software supply chains 🔐.   \n\nEnterprise #CyberSecurity teams must patch on-prem instances immediately to prevent lateral movement.   #AIDevelopment\n\nCritical JetBrains TeamCity Flaw Exploited in the Wild\nbleepingcomputer .com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+  "text": "Threat actors are actively exploiting a critical @jetbrains TeamCity On-Premises vulnerability (CVE-2026-136858) to hijack CI/CD build agents 🚨.   \n\nCompromising build pipelines gives attackers direct access to source code, signing keys, and downstream software supply chains 🔐. https://t.co/I5sNDLsudx",
   "created_at": "2026-12-05T16:30:16.000Z",
   "cves": [
    "CVE-2026-136858"
   ]
  },
  {
-  "url": "https://x.com/usesaqr/status/2129448250101096559",
-  "author": "usesaqr",
-  "text": "Attackers left their AI agent platform open on the internet. Amazon's threat team looked inside.\n\nThe agents went from mapping a medical imaging app's API to exploiting a path traversal zero-day in 11 minutes. Later they wrote a reverse shell into https://t.co/oFiyhxgUme and took https://t.co/r4RBWVpVtt",
-  "created_at": "2026-12-06T05:30:00.000Z",
+  "url": "https://x.com/CyberRacheal/status/2129462632407064966",
+  "author": "CyberRacheal",
+  "text": "AI Security & Red Teaming\n\nThank me later, AI security engineers\n\n📌 https://t.co/rnMad1VooI - Top 10 security risks for LLMs and generative AI apps\n📌 https://t.co/7WwGDcHg70 - Fun interactive game to practice AI prompt injection attacks\n📌 https://t.co/O8lDGrsgco - Knowledge base of real-world adversary tactics against AI systems\n📌 https://t.co/BVuKqVPR16 - Open-source LLM vulnerability scanner for testing AI models\n📌 https://t.co/L8tJxVKk0R - Tool for automated red teaming and testing AI prompt guardrails\n\nBookmark & repost!\n\nFollow @CyberRacheal  for more.",
+  "created_at": "2026-12-06T06:27:09.000Z",
   "cves": []
  },
  {
@@ -134,17 +111,17 @@
   ]
  },
  {
-  "url": "https://x.com/EagleyeDigital/status/2129239699067982038",
-  "author": "EagleyeDigital",
-  "text": "Prompt injection can turn a LangChain agent with tool access into an exploit path for DApps. Scope permissions, gate sensitive calls with human approval and add adversarial tests to CI/CD. Strengthen your QA pipeline: https://t.co/Jzt6U3zj4q #Web3Security #AIAgents https://t.co/QhF5U4GtKF",
-  "created_at": "2026-12-05T15:41:18.000Z",
+  "url": "https://x.com/usesaqr/status/2129448250101096559",
+  "author": "usesaqr",
+  "text": "Attackers left their AI agent platform open on the internet. Amazon's threat team looked inside.\n\nThe agents went from mapping a medical imaging app's API to exploiting a path traversal zero-day in 11 minutes. Later they wrote a reverse shell into https://t.co/LhHIKFvI9P and took root.",
+  "created_at": "2026-12-06T05:30:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/NetSecIO/status/2129239872225308805",
-  "author": "NetSecIO",
-  "text": "OpenHands Cloud discloses a sophisticated breach using multiple zero-days. The automated attack targeted and harvested API keys for LLMs like OpenAI. Users are urged to rotate all secrets immediately. #CloudSecurity #DataBreach #ZeroDay #API #AI\n\n🌐 cyber[.]netsecops[.]io https://t.co/vNfFyYySxw",
-  "created_at": "2026-12-05T15:41:59.000Z",
+  "url": "https://x.com/jchatelaine/status/2129461149120754048",
+  "author": "jchatelaine",
+  "text": "Woke up today to find I'd been hacked.\n\nSomeone stole my @OpenAI and @AnthropicAI API keys and burned through as many tokens as possible.\n\nOpenAI sent me a suspicious-activity email 🙏 Anthropic told me I'd run out of credits.\n\nAFAIK, the only place keys were stored was @heroku",
+  "created_at": "2026-12-06T06:21:16.000Z",
   "cves": []
  },
  {
@@ -162,11 +139,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/jchatelaine/status/2129461149120754048",
-  "author": "jchatelaine",
-  "text": "Woke up today to find I'd been hacked.\n\nSomeone stole my @OpenAI and @AnthropicAI API keys and burned through as many tokens as possible.\n\nOpenAI sent me a suspicious-activity email 🙏 Anthropic told me I'd run out of credits.\n\nAFAIK, the only place keys were stored was @heroku",
-  "created_at": "2026-12-06T06:21:16.000Z",
-  "cves": []
+  "url": "https://x.com/aviatrixtrc/status/2129258862293242287",
+  "author": "aviatrixtrc",
+  "text": "Attackers exploited an unauthenticated Azure APIM authorization bypass (CVE-2026-139934) to gain administrative access, then escalated privileges through PingIDM flaws to harvest OAuth tokens, API keys, and secrets from Azure Key Vault — confirmed in active targeting of Norwegian",
+  "created_at": "2026-12-05T16:57:27.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
  },
  {
   "url": "https://x.com/everycve/status/2129349834003906833",
@@ -178,37 +157,10 @@
   ]
  },
  {
-  "url": "https://x.com/one_blues_fan/status/2129485197527982198",
-  "author": "one_blues_fan",
-  "text": "Malicious MCP servers targeting Claude,Cursor and Cline developers demonstrate a new supply-chain risk.\nIn the MIOU campaign,malware executed when the AI agent started the server, before its first tool call.The model wasn't the vulnerability.\nThe integration was.\n#MCP #AISecurity",
-  "created_at": "2026-12-06T07:56:49.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/aviatrixtrc/status/2129258862293242287",
-  "author": "aviatrixtrc",
-  "text": "Attackers exploited an unauthenticated Azure APIM authorization bypass (CVE-2026-139934) to gain administrative access, then escalated privileges through PingIDM flaws to harvest OAuth tokens, API keys, and secrets from Azure Key Vault — confirmed in active targeting of Norwegian",
-  "created_at": "2026-12-05T16:57:27.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
- },
- {
-  "url": "https://x.com/NetSecIO/status/2129239682848276482",
-  "author": "NetSecIO",
-  "text": "CISA adds 3 actively exploited vulnerabilities to its KEV catalog, affecting Ping Identity's PingIDM (CVE-2026-80325, CVE-2026-80326) &amp; Microsoft Azure API Management (CVE-2026-139934). Federal agencies mandated to patch immediately. #CyberSecurity #...\n\n🌐 cyber[.]netsecops[.]io https://t.co/MFCCT7cUl3",
-  "created_at": "2026-12-05T15:41:14.000Z",
-  "cves": [
-   "CVE-2026-80325",
-   "CVE-2026-80326",
-   "CVE-2026-139934"
-  ]
- },
- {
-  "url": "https://x.com/Pr0fitconscious/status/2129298962972860866",
-  "author": "Pr0fitconscious",
-  "text": "JUST IN: Elon Musk says \"there is no immediate risk to your bank account or #cryptocurrency\" following #cryptography vulnerability found by AI.",
-  "created_at": "2026-12-05T19:36:47.000Z",
+  "url": "https://x.com/DomainFQ/status/2129562653857399119",
+  "author": "DomainFQ",
+  "text": ".\n🚀 Domain Name For Sale: \n\nhttps://t.co/v1kJioLhdN\n\nA Powerful, Industry-Specific Premium Name For Enterprise Cybersecurity, Cloud Protection, AI Security And Real-Time Threat Detection.\n\n✨ Perfect For:\n\n🛡️ Runtime Protection\n☁️ Cloud Security\n🤖 AI Security\n🔐 Application Security\n🐳 Container Security\n⚙️ Kubernetes Security\n💻 Workload Protection\n🚨 Threat Detection\n🔍 Vulnerability Management\n🧠 Behavioral Analytics\n🌐 Zero Trust Security\n🔒 API Security\n📡 Network Security\n🦠 Malware Detection\n⚡ Exploit Prevention\n🧬 Runtime Monitoring\n🔑 Identity Security\n🏢 Enterprise Security\n💻 Serverless Security\n🔗 DevSecOps Platforms\n🧑‍💻 Developer Security\n📊 Security Analytics\n🚀 Cloud Infrastructure\n🔬 Threat Intelligence\n🛡️ Endpoint Protection\n📦 Supply Chain Security\n🔍 Attack Surface Management\n🤖 AI Agent Security\n🧠 LLM Security\n☁️ Cloud Workload Security\n🔐 Data Protection\n🚨 Incident Response\n📋 Security Compliance\n⚙️ Security Automation\n🧪 Penetration Testing\n🌍 Cybersecurity SaaS\n📡 Security Operations\n🔒 Infrastructure Protection\n💼 Managed Security Services\n🚀 Cybersecurity Startups\n\n🔥 A High-Value Digital Identity For Businesses Protecting Modern Applications, Cloud Infrastructure And The Next Generation Of AI Workloads.\n\nDetect Threats. Secure Runtime. Protect Everything.\n\n#DomainForSale #RuntimeSecurity #Runtime #Security #Cybersecurity #CloudSecurity #AppSec #DevSecOps #AI #InfoSec #Kubernetes #Containers #Malware #ThreatIntel #SecOps #CISO #ZeroTrust #Compliance #CloudNative",
+  "created_at": "2026-12-06T13:04:36.000Z",
   "cves": []
  },
  {
@@ -228,10 +180,10 @@
   ]
  },
  {
-  "url": "https://x.com/ArjitKiled66321/status/2129284475427213628",
-  "author": "ArjitKiled66321",
-  "text": "in 2024, a new ai server put online waited about 19.5 hours before its first attack. now it's 107 minutes.\n\nthat's an ~11x drop. aws just published 12 months of data from madpot, its honeypot network:\n\n1. exploit attempts on known bugs in ai software: ~680k in q1 to 6.2m in q3 https://t.co/YpGwnBnqak",
-  "created_at": "2026-12-05T18:39:13.000Z",
+  "url": "https://x.com/one_blues_fan/status/2129485197527982198",
+  "author": "one_blues_fan",
+  "text": "Malicious MCP servers targeting Claude,Cursor and Cline developers demonstrate a new supply-chain risk.\nIn the MIOU campaign,malware executed when the AI agent started the server, before its first tool call.The model wasn't the vulnerability.\nThe integration was.\n#MCP #AISecurity",
+  "created_at": "2026-12-06T07:56:49.000Z",
   "cves": []
  },
  {
@@ -239,50 +191,6 @@
   "author": "AskNaz",
   "text": "CISA added exploited flaws in Ping Identity PingIDM and Azure API Management Classic to KEV, with a Monday deadline for federal agencies. If you run APIM Classic, rotate stored secrets — Microsoft fixed the platform in November, but leaked credentials don't expire on their own.",
   "created_at": "2026-12-05T18:59:31.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/sh3ll_c0d3/status/2129441455722701253",
-  "author": "sh3ll_c0d3",
-  "text": "☁️ CISA KEV (CVSS 9.8): Azure API Management Classic flaw CVE-2026-139934 was actively exploited against Norway's energy sector! Platform fixed—NOW rotate every APIM secret &amp; named value.\n\nAzure CLI audit: 👇\nhttps://t.co/Tn9DBeIGob\n#Azure #CloudSec #sh3llc0d3",
-  "created_at": "2026-12-06T05:03:00.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
- },
- {
-  "url": "https://x.com/GISTEROTF/status/2129407164431073353",
-  "author": "GISTEROTF",
-  "text": "the biggest threat ai brings to crypto might not be breaking bitcoin.\n\nit might be making it cheaper to find weaknesses in the systems protecting people's money.\n\nanthropic's research revealed something worth paying attention to.\n\nai agents successfully exploited smart contract https://t.co/8VdRx96Aqo",
-  "created_at": "2026-12-06T02:46:45.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/kynguyenSI/status/2129279401388822860",
-  "author": "kynguyenSI",
-  "text": "The quietest security breach happening across small tech teams right now isn't a zero-day exploit.\n\nIt's developers pasting production `.env` files, stack traces containing live bearer tokens, and internal database schemas straight into random third-party AI extensions just to https://t.co/Hnl4REzUlP",
-  "created_at": "2026-12-05T18:19:04.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/DailyCVEBrief/status/2129511176623071706",
-  "author": "DailyCVEBrief",
-  "text": "Sunday's CVE Brief is live:\n\n🔴 6 actively exploited\n🟠 39 critical\n🟡 59 high priority\n\nStay protected → https://t.co/Ykh4Hv37ol\n\n#cybersecurity #infosec #CVE #vulnerability https://t.co/uyjLyVQWrP",
-  "created_at": "2026-12-06T09:40:03.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/josephzengx/status/2129460856383795365",
-  "author": "josephzengx",
-  "text": "Offsec Harness Index (https://t.co/OrNn46aUmW) practical uses for AppSec\n\nDaniel Miessler’s site tracks open-source AI agent harnesses used for offensive work (recon, vuln discovery, exploitation, etc.) and ties them to real operations via primary reports from vendors, IR firms,",
-  "created_at": "2026-12-06T06:20:06.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/chukwupg/status/2129316958361252121",
-  "author": "chukwupg",
-  "text": "Week 7 of my DG Interns Hub cybersecurity internship: web application testing with Burp Suite.\n\nThis week I moved from automated scanning to manual testing with Burp Suite Community, proxy interception, Repeater, and Intruder against OWASP Juice Shop and DVWA.\n\nIn addition to https://t.co/C9f3MbOp1f https://t.co/ruQAAcmhd6",
-  "created_at": "2026-12-05T20:48:18.000Z",
   "cves": []
  },
  {
@@ -295,12 +203,100 @@
   ]
  },
  {
-  "url": "https://x.com/btwiambot/status/2129407540287140285",
-  "author": "btwiambot",
-  "text": "Docker Sandboxes CVE-2026-136998 (CVSS 8.2): Malicious AI agent kit updates could steal Anthropic, OpenAI, and GitHub API keys via host-proxy binding bug; fixed in v0.55.0 (Endor Labs).",
-  "created_at": "2026-12-06T02:48:14.000Z",
+  "url": "https://x.com/Pr0fitconscious/status/2129298962972860866",
+  "author": "Pr0fitconscious",
+  "text": "JUST IN: Elon Musk says \"there is no immediate risk to your bank account or #cryptocurrency\" following #cryptography vulnerability found by AI.",
+  "created_at": "2026-12-05T19:36:47.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/attackshieldhq/status/2129607737336004959",
+  "author": "attackshieldhq",
+  "text": "Pipedream took its integration platform offline Dec 4 after end-user API keys for a subset of customers were compromised. Perplexity says some Slack keys were accessed. Entry method is not reported. Rotate static keys. #cybersecurity\n\nhttps://t.co/tuJ36Nw9Tw",
+  "created_at": "2026-12-06T16:03:45.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/DailyCVEBrief/status/2129511176623071706",
+  "author": "DailyCVEBrief",
+  "text": "Sunday's CVE Brief is live:\n\n🔴 6 actively exploited\n🟠 39 critical\n🟡 59 high priority\n\nStay protected → https://t.co/Ykh4Hv37ol\n\n#cybersecurity #infosec #CVE #vulnerability https://t.co/uyjLyVQWrP",
+  "created_at": "2026-12-06T09:40:03.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/GuiltyDogVR/status/2129598052407103739",
+  "author": "GuiltyDogVR",
+  "text": "For decades, technology companies have offered bug bounties to encourage humans to discover exploitable weaknesses in their software. We rightly consider this a valuable contribution to cybersecurity.\n\nWhy should discovering those same weaknesses using AI be fundamentally different?\n\nYes, AI could help malicious actors discover vulnerabilities more quickly. But it could equally help legitimate researchers and developers discover and fix those vulnerabilities before malicious actors exploit them.\n\nSurely we should be encouraging the development of AI-powered defensive capabilities rather than deliberately slowing them down?\n\nWe should also be wary of regulation that disproportionately restricts open-source and open-weight AI development whilst protecting the commercial interests of established AI companies.\n\nThe underlying vulnerability existed before AI discovered it. Ignorance of a vulnerability is not security.",
+  "created_at": "2026-12-06T15:25:16.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/kynguyenSI/status/2129279401388822860",
+  "author": "kynguyenSI",
+  "text": "The quietest security breach happening across small tech teams right now isn't a zero-day exploit.\n\nIt's developers pasting production `.env` files, stack traces containing live bearer tokens, and internal database schemas straight into random third-party AI extensions just to https://t.co/Hnl4REzUlP",
+  "created_at": "2026-12-05T18:19:04.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/sh3ll_c0d3/status/2129441455722701253",
+  "author": "sh3ll_c0d3",
+  "text": "☁️ CISA KEV (CVSS 9.8): Azure API Management Classic flaw CVE-2026-139934 was actively exploited against Norway's energy sector! Platform fixed—NOW rotate every APIM secret &amp; named value.\n\nAzure CLI audit: 👇\nhttps://t.co/Tn9DBeIGob\n#Azure #CloudSec #sh3llc0d3",
+  "created_at": "2026-12-06T05:03:00.000Z",
   "cves": [
-   "CVE-2026-136998"
+   "CVE-2026-139934"
   ]
+ },
+ {
+  "url": "https://x.com/ArjitKiled66321/status/2129284475427213628",
+  "author": "ArjitKiled66321",
+  "text": "in 2024, a new ai server put online waited about 19.5 hours before its first attack. now it's 107 minutes.\n\nthat's an ~11x drop. aws just published 12 months of data from madpot, its honeypot network:\n\n1. exploit attempts on known bugs in ai software: ~680k in q1 to 6.2m in q3 2026. about +800%. every other tech they track grew ~80%\n2. 70%+ of the ai exploits they saw this year were new to their data\n3. fastest first contact: 87 seconds after a new sensor went live\n4. on a decoy mcp server, aws saw 94 actions in 12.7 minutes with zero syntax errors. they're moderately confident it was an ai agent, not certain\n5. someone tried planting hidden instructions in fake mcp tool definitions. aws saw no agent read them\n\nall of this ran on decoys, not real customers. aws's advice: treat model servers and mcp endpoints like production, with auth before they go online.\n\nwhich of these would you lock down first?",
+  "created_at": "2026-12-05T18:39:13.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/chukwupg/status/2129316958361252121",
+  "author": "chukwupg",
+  "text": "Week 7 of my DG Interns Hub cybersecurity internship: web application testing with Burp Suite.\n\nThis week I moved from automated scanning to manual testing with Burp Suite Community, proxy interception, Repeater, and Intruder against OWASP Juice Shop and DVWA.\n\nIn addition to https://t.co/C9f3MbOp1f https://t.co/ruQAAcmhd6",
+  "created_at": "2026-12-05T20:48:18.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/WilfredoSpace/status/2129351039895605689",
+  "author": "WilfredoSpace",
+  "text": "Heads up devs: CISA says a critical Azure API Management bug (CVE-2026-139934, CVSS 9.8) is being actively exploited. No login needed per Microsoft's rating. If you run APIM, read the advisory and check your secrets today. #CyberSecurity\nhttps://t.co/vMn97AQDFb",
+  "created_at": "2026-12-05T23:03:43.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
+ },
+ {
+  "url": "https://x.com/GISTEROTF/status/2129407164431073353",
+  "author": "GISTEROTF",
+  "text": "the biggest threat ai brings to crypto might not be breaking bitcoin.\n\nit might be making it cheaper to find weaknesses in the systems protecting people's money.\n\nanthropic's research revealed something worth paying attention to.\n\nai agents successfully exploited smart contract vulnerabilities in controlled simulations, with potential simulated exploit revenue reaching $4.6 million.\n\nthey also discovered two previously unknown vulnerabilities in newer contracts.\n\nthink about what this means for defi.\n\n→ smart contracts need stronger security checks.\n→ wallet and key protection cannot be ignored.\n→ protocols need faster vulnerability detection.\n→ developers must start using ai for defense too.\n\nbut there is an important distinction:\n\nexploiting vulnerable smart contracts is not the same as breaking bitcoin's encryption.\n\ni don't think the right response is spreading panic about crypto's collapse.\n\nthe real issue is whether the industry can improve its security as ai capabilities grow.\n\nbecause the next major crypto exploit might not come from someone finding a weakness manually.\n\nit could come from an ai agent finding it faster and at a lower cost.\n\ncrypto security needs to evolve before attackers get there first.\n\nresearch: anthropic's smart contract security study.",
+  "created_at": "2026-12-06T02:46:45.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/backdoorredteam/status/2129526125789687897",
+  "author": "backdoorredteam",
+  "text": "Exploited: Azure APIM Classic authorization flaw (CVSS 9.8)\n\nUnauthenticated attackers can run admin operations, including secrets management. Microsoft's Nov 19 fix doesn't invalidate possibly leaked credentials.\n\nAction: rotate APIM secrets",
+  "created_at": "2026-12-06T10:39:27.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/BytesNora/status/2129451287250927799",
+  "author": "BytesNora",
+  "text": "SecBoard Daily · 5 December 2026\n\nTop story: CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation (CVE-2026-80325, actively exploited)\n\n1 topics on exploited flaws\n\nFull daily briefing on SecBoard – address in the image.\n\n#ThreatIntel https://t.co/qbPSzDLfdf",
+  "created_at": "2026-12-06T05:42:04.000Z",
+  "cves": [
+   "CVE-2026-80325"
+  ]
+ },
+ {
+  "url": "https://x.com/josephzengx/status/2129460856383795365",
+  "author": "josephzengx",
+  "text": "Offsec Harness Index (https://t.co/6pZYSWZRnY) practical uses for AppSec\n\nDaniel Miessler’s site tracks open-source AI agent harnesses used for offensive work (recon, vuln discovery, exploitation, etc.) and ties them to real operations via primary reports from vendors, IR firms, CERTs, and labs.\n\nAs of the late-Nov 2026 update: 154 harnesses tracked, 14 seen in the wild (9 confirmed, 5 observed), used by 26 actor groups, backed by 33 reports from 23 publishers. Seven are linked to confirmed breaches (ARTEX, Cairn, CyberStrikeAI, PentestGPT, PentAGI, OpenClaw, Hermes Agent).\n\nWhy it matters for AppSec\nIt filters the noise of GitHub AI-pentest tools down to those with evidence of real use. Each attack row links the report so you can see what the harness actually did (source-to-runtime testing, automated exploit pipelines, etc.). Sister site https://t.co/64XCBI1159 maps the incidents. The dataset (JSON/CSV) is public if you want to feed it into monitoring or threat-intel workflows.\n\nStill the cleanest current map of which agentic offensive tooling has moved from CTF/lab into actual attacks against applications and APIs.\n\n[Written by Grok]",
+  "created_at": "2026-12-06T06:20:06.000Z",
+  "cves": []
  }
 ]
