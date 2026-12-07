@@ -172,10 +172,10 @@
   ]
  },
  {
-  "url": "https://x.com/keysquidx/status/2129577712423420082",
-  "author": "keysquidx",
-  "text": "A platform that holds API keys for thousands of apps got broken into this week. The attacker didn't just look at the keys. They used them.\n\nHere's what happened at Pipedream, in plain English.\n\nPipedream is an integration platform. You give it API keys (Slack, Google, your own tools) so your workflows and AI agents can act for you. That makes it a vault of other people's keys.\n\nOn Dec 4 Pipedream took its entire service offline. Based on Pipedream's own updates, this is the chain:\n\n1. Dec 2: an attacker exploited a vulnerability to get into Pipedream's development environment and a copy of some of its code. Pipedream says it caught and closed this the same day.\n\n2. Dec 3: the attacker used a separate flaw in the Workspace Invitation system to join a limited number of customer workspaces.\n\n3. Inside those workspaces they took static API keys belonging to end users of a subset of Pipedream's customers.\n\n4. They used those keys to make calls to third-party systems for some end users. Perplexity says a small number of its customers' Slack keys were reached.\n\n5. Perplexity spotted malicious activity from those keys overnight and alerted Pipedream. Pipedream went fully offline and Perplexity switched off its Pipedream-powered connectors.\n\nPipedream says the attack looks consistent with a broader pattern of attacks using multi-agent frameworks to get in and move fast. Still unknown: the technical details of both flaws, how many keys and customers are affected, which other services were hit, and when the service returns. The investigation is ongoing, so details may change.\n\nWhy this matters if you're a dev or a small team:\n\nEvery tool you connect with a static API key is now holding a copy of that key. You don't control their security, their invite flow or their dev environment. If they get hit, your key works for the attacker exactly like it works for you, until you rotate it.\n\nNotice what caught it: not the platform, a customer watching its own key usage.\n\nHow to avoid this:\n\n• Prefer OAuth or short-lived tokens over static keys whenever a tool offers both. Perplexity says there's no current indication OAuth tokens were affected.\n• Give every key the smallest scope it needs. A read-only key can't post to your Slack.\n• Keep a list of every place each key lives. When a vendor gets hit, you need to know what to rotate in minutes.\n• Rotate at the source, not just in the tool. Revoke the old key at Slack, OpenAI, Stripe, wherever it was issued.\n• Turn on usage alerts and IP restrictions at your providers where they exist. That's how this one got noticed.\n• Review connected apps every month and remove the ones you no longer use.\n• If you used Pipedream with static keys: rotate them now and check your provider logs.\n\nWhere Keysquid fits: it would not have stopped a breach inside someone else's platform. What it does is keep your keys out of code and CI, encrypted so we can't read them, and rotate them on a schedule, so a stolen key has a short life and \"rotate everything\" is one action instead of a weekend.\n\nHonest question: if a tool you use got breached tonight, how long would it take you to rotate every key you gave it?",
-  "created_at": "2026-12-06T14:04:26.000Z",
+  "url": "https://x.com/attackshieldhq/status/2129607737336004959",
+  "author": "attackshieldhq",
+  "text": "Pipedream took its integration platform offline Dec 4 after end-user API keys for a subset of customers were compromised. Perplexity says some Slack keys were accessed. Entry method is not reported. Rotate static keys. #cybersecurity\n\nhttps://t.co/tuJ36Nw9Tw",
+  "created_at": "2026-12-06T16:03:45.000Z",
   "cves": []
  },
  {
@@ -195,10 +195,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/attackshieldhq/status/2129607737336004959",
-  "author": "attackshieldhq",
-  "text": "Pipedream took its integration platform offline Dec 4 after end-user API keys for a subset of customers were compromised. Perplexity says some Slack keys were accessed. Entry method is not reported. Rotate static keys. #cybersecurity\n\nhttps://t.co/tuJ36Nw9Tw",
-  "created_at": "2026-12-06T16:03:45.000Z",
+  "url": "https://x.com/ArthurXBT1/status/2129781661231382826",
+  "author": "ArthurXBT1",
+  "text": "🚨 BREAKING: South Korea’s NHN Cloud confirmed a cyberattack on its Gwangju data center — home to the National AI Data Center — after attackers exploited a flaw in NVIDIA GPU drivers to implant malware.\n\n• Attack vector: hackers breached shared container environments via GPU driver vulnerabilities, compromising the underlying hypervisor and establishing unauthorized external communications on customer virtual servers.\n• Containment & status: NHN Cloud isolated transit nodes, suspended its operations-management API, revoked leaked credentials, and reported the breach to KISA — noting no personal data leaks are confirmed yet.\n• Market & infra read: coming days after FBI warnings on automated cyberattacks and Friday's $1.1T US tech rout, hardware-level AI cloud security is fast becoming a critical bottleneck.\n\nAs AI data centers scale globally, is infrastructure security becoming the biggest hidden vulnerability in the AI trade?",
+  "created_at": "2026-12-07T03:34:52.000Z",
   "cves": []
  },
  {
@@ -221,10 +221,10 @@
   ]
  },
  {
-  "url": "https://x.com/ArthurXBT1/status/2129781661231382826",
-  "author": "ArthurXBT1",
-  "text": "🚨 BREAKING: South Korea’s NHN Cloud confirmed a cyberattack on its Gwangju data center — home to the National AI Data Center — after attackers exploited a flaw in NVIDIA GPU drivers to implant malware.\n\n• Attack vector: hackers breached shared container environments via GPU driver vulnerabilities, compromising the underlying hypervisor and establishing unauthorized external communications on customer virtual servers.\n• Containment & status: NHN Cloud isolated transit nodes, suspended its operations-management API, revoked leaked credentials, and reported the breach to KISA — noting no personal data leaks are confirmed yet.\n• Market & infra read: coming days after FBI warnings on automated cyberattacks and Friday's $1.1T US tech rout, hardware-level AI cloud security is fast becoming a critical bottleneck.\n\nAs AI data centers scale globally, is infrastructure security becoming the biggest hidden vulnerability in the AI trade?",
-  "created_at": "2026-12-07T03:34:52.000Z",
+  "url": "https://x.com/mathieu_brglt/status/2129925365866844550",
+  "author": "mathieu_brglt",
+  "text": "HashiCorp’s release credentials have been compromised. If you’re using Terraform or Vault, you should pay attention\n\nOn December 5, attackers used two HashiCorp bot accounts to target 12 GitHub repositories, stealing CI/CD credentials from at least 6.\n\nThe stolen credentials appear to include:\n\n→ Production release keys\n→ Signing service credentials\n→ Terraform Registry tokens\n→ GitHub and Artifactory tokens\n\nThe biggest concern is that attackers could potentially publish malicious releases with legitimate signatures.\n\nNo malicious release has been identified so far, but until HashiCorp confirms credential rotation:\n\n• Pin your provider versions\n• Commit your Terraform lock files\n• Pause automatic dependency upgrades\n• Avoid installing releases published from December 5 onwards\n\nA valid signature alone may no longer be enough to trust a new release\n\nhttps://t.co/PQ3vIJxziw",
+  "created_at": "2026-12-07T13:05:53.000Z",
   "cves": []
  },
  {
@@ -244,11 +244,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/mathieu_brglt/status/2129925365866844550",
-  "author": "mathieu_brglt",
-  "text": "HashiCorp’s release credentials have been compromised. If you’re using Terraform or Vault, you should pay attention\n\nOn December 5, attackers used two HashiCorp bot accounts to target 12 GitHub repositories, stealing CI/CD credentials from at least 6.\n\nThe stolen credentials appear to include:\n\n→ Production release keys\n→ Signing service credentials\n→ Terraform Registry tokens\n→ GitHub and Artifactory tokens\n\nThe biggest concern is that attackers could potentially publish malicious releases with legitimate signatures.\n\nNo malicious release has been identified so far, but until HashiCorp confirms credential rotation:\n\n• Pin your provider versions\n• Commit your Terraform lock files\n• Pause automatic dependency upgrades\n• Avoid installing releases published from December 5 onwards\n\nA valid signature alone may no longer be enough to trust a new release\n\nhttps://t.co/PQ3vIJxziw",
-  "created_at": "2026-12-07T13:05:53.000Z",
-  "cves": []
+  "url": "https://x.com/mykseng/status/2129848391257538846",
+  "author": "mykseng",
+  "text": "🚨 CISA just dropped a mandatory emergency order for all US federal agencies: Rotate secrets by December 7.\n\nA critical improper authorization vulnerability in Microsoft Azure API Management Classic (CVE-2026-139934) allows remote, unauthenticated attackers to execute administrative operations and access backend secrets:\n\n• CISA issued Binding Operational Directive (BOD) 26-04 with a strict 3-day deadline.\n• Microsoft deployed a platform fix, but warned teams that downstream secrets must be manually rotated.\n• Real-world intrusions have already targeted industrial energy networks.\n\nIf you run Azure APIM Classic in production, audit your downstream API keys and rotate credentials immediately.\n\nBookmark this PSA and follow @[YourHandle] for live cybersecurity signals.\n\n#CyberSecurity #Azure #DevOps #CloudSecurity #InfoSec #Microsoft",
+  "created_at": "2026-12-07T08:00:01.000Z",
+  "cves": [
+   "CVE-2026-139934"
+  ]
  },
  {
   "url": "https://x.com/quantoriam1/status/2129849815395930473",
@@ -267,13 +269,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/mykseng/status/2129848391257538846",
-  "author": "mykseng",
-  "text": "🚨 CISA just dropped a mandatory emergency order for all US federal agencies: Rotate secrets by December 7.\n\nA critical improper authorization vulnerability in Microsoft Azure API Management Classic (CVE-2026-139934) allows remote, unauthenticated attackers to execute administrative operations and access backend secrets:\n\n• CISA issued Binding Operational Directive (BOD) 26-04 with a strict 3-day deadline.\n• Microsoft deployed a platform fix, but warned teams that downstream secrets must be manually rotated.\n• Real-world intrusions have already targeted industrial energy networks.\n\nIf you run Azure APIM Classic in production, audit your downstream API keys and rotate credentials immediately.\n\nBookmark this PSA and follow @[YourHandle] for live cybersecurity signals.\n\n#CyberSecurity #Azure #DevOps #CloudSecurity #InfoSec #Microsoft",
-  "created_at": "2026-12-07T08:00:01.000Z",
-  "cves": [
-   "CVE-2026-139934"
-  ]
+  "url": "https://x.com/undercode_news/status/2129891656086475165",
+  "author": "undercode_news",
+  "text": "⚡️ HashiCorp Supply Chain Attack Exposes Release Signing Keys Across 12 #GitHub Repositories + Video\n\n-Fact Checker: ✅: 4 ❌: 1 || 4/5 → Score: 80% 🦾\n-Prediction: 📈 3 Positive | 📉 1 Negative\n\nhttps://t.co/ISy7kUsnpd",
+  "created_at": "2026-12-07T10:51:56.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/undercode_news/status/2129901247155352004",
@@ -290,10 +290,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/undercode_news/status/2129891656086475165",
-  "author": "undercode_news",
-  "text": "⚡️ HashiCorp Supply Chain Attack Exposes Release Signing Keys Across 12 #GitHub Repositories + Video\n\n-Fact Checker: ✅: 4 ❌: 1 || 4/5 → Score: 80% 🦾\n-Prediction: 📈 3 Positive | 📉 1 Negative\n\nhttps://t.co/ISy7kUsnpd",
-  "created_at": "2026-12-07T10:51:56.000Z",
+  "url": "https://x.com/BreachNewsHQ/status/2129933872099889327",
+  "author": "BreachNewsHQ",
+  "text": "Confirmed data breach at Pipedream.\n\nAn attacker exploited a Workspace Invitation flaw to join customer workspaces and steal static API keys.\n\nThe Workday-owned platform has been offline since December 4, and Perplexity says some customers' Slack API keys were reached.\n\n#BreachNews #Pipedream #DataBreach\n\nMore details: https://t.co/iJLUSBUbXD",
+  "created_at": "2026-12-07T13:39:42.000Z",
   "cves": []
  },
  {
