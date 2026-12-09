@@ -9,7 +9,7 @@
  {
   "url": "https://x.com/matsiiako/status/2130711440202055782",
   "author": "matsiiako",
-  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n> Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n> Rotate any potentially exposed credentials, including those stored in Terraform variables and state files\n> Review Terraform and cloud provider audit logs for suspicious activity \n> Set up automated rotation for DB credentials and API keys (@infisical offers 50+ automatic templates for this)\n> Use short-lived, dynamic credentials wherever possible (look up \"infisical dynamic secrets\")\n> Fetch secrets at runtime from a dedicated secrets manager and avoid persisting them in Terraform state.\n\nThe fewer long-lived credentials your infrastructure tooling has access to, the smaller the blast radius when something goes wrong.",
+  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n&gt; Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n&gt; Rotate any potentially exposed credentials, including those stored https://t.co/MH1KyJBckw",
   "created_at": "2026-12-09T17:09:28.000Z",
   "cves": []
  },
@@ -24,16 +24,16 @@
   ]
  },
  {
-  "url": "https://x.com/Npj8448/status/2130536610571956724",
-  "author": "Npj8448",
-  "text": "AI agent exploited zero‑day bugs in Zammad to steal volunteer emails from the Dutch vulnerability‑disclosure org—proof AI can automate high‑impact attacks on nonprofits. #ThreatIntel #CyberSecurity https://t.co/0Rfr8lhlqS",
-  "created_at": "2026-12-09T05:34:46.000Z",
+  "url": "https://x.com/Threatlabz/status/2130727241042833565",
+  "author": "Threatlabz",
+  "text": "ThreatLabz uncovered a large-scale AI-assisted campaign by a Chinese-speaking threat actor that weaponized Cairn, an open source agentic offensive framework (AOF), and an unreleased DeepSeek AI model to target more than 50 organizations across government, crypto, aviation, and other sectors.\n\nThe campaign combined automated reconnaissance and exploitation to deliver SNOWLIGHT & VSHELL tooling. At least one of the vulnerabilities exploited by the AI agent was a zero-day vulnerability.\n\nOur blog includes real prompt examples showing how the actor guided the AI agents to conduct the attacks. Specific parameters were provided to make the attacks more stealthy to evade detection.\n\nRead the full analysis: https://t.co/isyrsxnhzv",
+  "created_at": "2026-12-09T18:12:15.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/unccno/status/2130393697925951880",
   "author": "unccno",
-  "text": "https://t.co/fHyEiJtufN Shuts Down Virtual Machines Following Security Incident, Urges Customers to Rotate Credentials\n\nCloud infrastructure provider https://t.co/fHyEiJtufN has suspended customer access to virtual machines and taken its management platform offline while investigating a security incident. The shutdown affects its dashboard, API, CLI, and Terraform provider, preventing customers from deploying, reinstalling, or managing workloads. Existing bare-metal servers reportedly remain online.\n\nhttps://t.co/fHyEiJtufN, owned by Australian cloud and network provider Megaport, has instructed all customers to take precautionary security measures:\n\nChange server root passwords.\nReview SSH keys for unauthorized entries.\nRotate API keys, stored secrets, and other credentials.\nMonitor accounts and servers for suspicious activity.\n\nThe company has not yet disclosed the attack method, confirmed the extent of any compromise, or established whether customer data and systems were accessed. Megaport also halted trading of its shares pending an announcement concerning the incident.\n\nThe incident highlights the concentration risk associated with cloud infrastructure providers: a compromise or shutdown of a provider’s control plane can disrupt multiple downstream organizations and workloads.\n\nOrganizations using https://t.co/fHyEiJtufN should treat credentials and secrets stored on hosted systems as potentially exposed until the investigation clarifies the scope.\n\nhttps://t.co/hb0Rib3UOu",
+  "text": "https://t.co/PYfRawQStR Shuts Down Virtual Machines Following Security Incident, Urges Customers to Rotate Credentials\n\nCloud infrastructure provider https://t.co/PYfRawQStR has suspended customer access to virtual machines and taken its management platform offline while",
   "created_at": "2026-12-08T20:06:53.000Z",
   "cves": []
  },
@@ -45,17 +45,17 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Npj8448/status/2130535921695244710",
+  "url": "https://x.com/Npj8448/status/2130536610571956724",
   "author": "Npj8448",
-  "text": "🚨 Microsoft’s Dec 2026 Patch Tuesday fixed 1,300+ bugs but left the critical Exchange SE zero‑day (CVE‑2026‑145693) unpatched while AI‑driven repo theft and Claude‑AI safeguards rise. Patch now, hunt AI‑agent abuse. #ThreatIntel #CVE #InfoSec https://t.co/Q4uA21OFrE",
-  "created_at": "2026-12-09T05:32:01.000Z",
+  "text": "AI agent exploited zero‑day bugs in Zammad to steal volunteer emails from the Dutch vulnerability‑disclosure org—proof AI can automate high‑impact attacks on nonprofits. #ThreatIntel #CyberSecurity https://t.co/0Rfr8lhlqS",
+  "created_at": "2026-12-09T05:34:46.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/keysquidx/status/2130605887475618262",
-  "author": "keysquidx",
-  "text": "Attackers didn't hack HashiCorp's code. They borrowed two of its robots.\n\nOn Saturday 5 December, two old GitHub bot accounts belonging to HashiCorp (the company behind Terraform and Vault) started pushing branches to about a dozen of its repositories. Within hours, CI jobs were quietly handing over secrets.\n\nHashiCorp says it spotted the activity the same day, contained it, restricted new releases and is rotating credentials. It says it has found no evidence that any published release was compromised. Most of the detail below comes from researchers at Aikido and StepSecurity, and the investigation is still open, so details may change.\n\nHow it worked, step by step:\n\n1. Two bot accounts taken over. Long-lived machine users created in 2020 and 2021, with push rights. How they were hijacked is still unknown.\n\n2. \"Probe\" branches in about 12 repos, including Vault, Packer and the Terraform providers for AWS, Google Cloud and Azure. The jobs looked routine. Pull requests were closed within seconds, but the jobs had already started.\n\n3. The workflows dumped secrets. Environment dumps, a Go test that leaks data the moment it starts, and an edit to a shared action.\n\n4. Secrets went out. Some were posted to webhooks and tunnels. Others were printed into public job logs as base64 or hex, which slips past GitHub's secret masking.\n\n5. Release credentials reportedly exposed. Researchers say signing, registry, Artifactory and Vercel tokens leaked. HashiCorp says it is still assessing whether the credentials used to build, sign and ship its software were accessed.\n\nWhat limited the damage: HashiCorp's internal CI Vault and AWS rejected the stolen identity tokens, GitHub held some suspicious runs, and releases were frozen. So far nobody has found a malicious release.\n\nWhy this matters for you:\n\nMost small teams have the same setup. A bot or deploy token someone made years ago. Every secret available to every workflow. Logs that nobody reads. You don't need to be HashiCorp to be worth robbing. A single leaked cloud key or npm token is enough.\n\nHow to avoid this:\n\n• Kill long-lived bot tokens. Use GitHub Apps or OIDC so CI gets short-lived tokens that expire on their own.\n• Only give secrets to protected branches and deploy environments. A brand new branch should get nothing.\n• Require owner review (CODEOWNERS) for any change to .github/workflows or shared actions.\n• Give each job only the secrets it actually needs. Never pass the whole secrets object.\n• Block unknown outbound traffic from CI runners and keep logs private. Masking is a safety net, not a wall.\n• Keep signing keys out of CI environment variables, and have a rotation plan you can run in minutes, not days.\n• If you use Terraform or Vault: pin versions, commit your lock file, and pause auto-upgrades until HashiCorp gives the all-clear.\n\nWhere Keysquid fits: we keep API keys out of your code and CI, zero-knowledge, and rotate them on a schedule, so a leaked key goes stale fast. That would not have stopped a hijacked bot, but it shrinks how long a stolen key is worth anything.\n\nHonest question: when did you last check which bots and tokens can push to your repos?",
-  "created_at": "2026-12-09T10:10:02.000Z",
+  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
+  "author": "Tobi_Msp",
+  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing",
+  "created_at": "2026-12-09T09:19:47.000Z",
   "cves": []
  },
  {
@@ -68,24 +68,24 @@
   ]
  },
  {
-  "url": "https://x.com/thetechnofeak/status/2130706536578302112",
-  "author": "thetechnofeak",
-  "text": "I've been diving deep into AI Security recently, and if I were starting from scratch today, this is the practical roadmap I'd follow.\n\nAI security is becoming an increasingly important field, but knowing where to start can be overwhelming.\n\nHere's a roadmap with free resources,",
-  "created_at": "2026-12-09T16:49:59.000Z",
+  "url": "https://x.com/Npj8448/status/2130535921695244710",
+  "author": "Npj8448",
+  "text": "🚨 Microsoft’s Dec 2026 Patch Tuesday fixed 1,300+ bugs but left the critical Exchange SE zero‑day (CVE‑2026‑145693) unpatched while AI‑driven repo theft and Claude‑AI safeguards rise. Patch now, hunt AI‑agent abuse. #ThreatIntel #CVE #InfoSec https://t.co/Q4uA21OFrE",
+  "created_at": "2026-12-09T05:32:01.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
-  "author": "Tobi_Msp",
-  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing software.\n\nThey then injected malicious code into branches across 12 repositories, exposing sensitive credentials, reportedly including release-signing keys and cloud identity tokens.\n\nThe folks at @AikidoSecurity, ahead of the game as usual, have published a detailed analysis of the stolen credentials and their potential implications.\n\nI imagine quite a few of my colleagues in cloud security and DevOps just raised their eyebrows reading this.\n\nWe’ll be fine (or not)!",
-  "created_at": "2026-12-09T09:19:47.000Z",
+  "url": "https://x.com/psoheil/status/2130468459469218301",
+  "author": "psoheil",
+  "text": "HashiCorp Supply Chain Security Incident: Stolen Release Keys Put Terraform and Vault Users at Risk\n\nA serious software supply chain security incident has raised concerns for users of HashiCorp products, including Terraform, Vault, Packer, and several major cloud providers.",
+  "created_at": "2026-12-09T01:03:57.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/cyberthreats247/status/2130429977464094748",
-  "author": "cyberthreats247",
-  "text": "Microsoft patched 1,329 vulnerabilities this Patch Tuesday. Two are actively exploited in the wild. Update now. #cybersecurity #PatchTuesday #zeroday\n\nhttps://t.co/zQoiwaJ6eb",
-  "created_at": "2026-12-08T22:31:02.000Z",
+  "url": "https://x.com/infrastack_ai/status/2130725243396444635",
+  "author": "infrastack_ai",
+  "text": "🚨 F5 BIG-IP APM is being actively exploited: unauthenticated requests make TMM run attacker code.\n\nIf you run BIG-IP with APM provisioned and a VDI profile configured, a remote attacker can run code in the Traffic Management Microkernel without logging in. Check F5's advisory",
+  "created_at": "2026-12-09T18:04:19.000Z",
   "cves": []
  },
  {
@@ -98,17 +98,17 @@
   ]
  },
  {
-  "url": "https://x.com/psoheil/status/2130468459469218301",
-  "author": "psoheil",
-  "text": "HashiCorp Supply Chain Security Incident: Stolen Release Keys Put Terraform and Vault Users at Risk\n\nA serious software supply chain security incident has raised concerns for users of HashiCorp products, including Terraform, Vault, Packer, and several major cloud providers.\n\nAccording to security researchers at Aikido Security, attackers compromised two HashiCorp automation accounts on December 5, 2026, and used them to push malicious code into 12 GitHub repositories.\n\nKey findings:\nCredential theft: Malicious GitHub Actions workflows and Go tests were used to extract CI/CD secrets and cloud identity credentials.\nCompromised signing credentials: Exposed information reportedly includes production release keys, software-signing credentials, Artifactory tokens, and Terraform Registry publishing tokens.\nPotential distribution compromise: Attackers also obtained a Vercel API token that could potentially allow modification of download links and installation instructions on HashiCorp’s developer portal.\nProducts at risk: HashiCorp Vault, Packer, Consul, and Terraform providers for AWS, Azure, Google Cloud, and HCP.\nCurrent status: Aikido reports finding no malicious code in published releases, default branches, or production deployments at the time of its investigation.\n\nWhat organizations should do:\nTemporarily suspend automatic upgrades of affected HashiCorp products.\nPin exact versions of Terraform providers, Vault, and Consul.\nPreserve and commit .terraform.lock.hcl files.\nVerify release tags, changelogs, checksums, and distribution sources before installing updates.\nMonitor HashiCorp security advisories for confirmation that compromised credentials have been rotated.\n\nThe bigger picture:\nThis incident highlights an important distinction in software supply chain security: protecting source code is not enough. Build pipelines, automation accounts, signing infrastructure, and distribution credentials are equally critical.\n\nEven when an attacker cannot directly modify production source code, compromising the infrastructure responsible for building and signing trusted software can undermine the entire software distribution chain.\n\nFor organizations relying on third-party infrastructure tooling, this is a reminder that software authenticity must be continuously verified, not simply assumed.\n\n#Cybersecurity #HashiCorp #Terraform #Vault #SupplyChainSecurity #DevSecOps #CloudSecurity #CI_CD #InformationSecurity\n\nOriginal research and technical details: https://t.co/iY6KqrtKiR",
-  "created_at": "2026-12-09T01:03:57.000Z",
+  "url": "https://x.com/mike_grant_/status/2130405700643741700",
+  "author": "mike_grant_",
+  "text": "anyone else got the cryptic @posthog email about their api keys and a security incident? who's the got the low down on what happened.",
+  "created_at": "2026-12-08T20:54:34.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/RootshellSec/status/2130603422097215710",
-  "author": "RootshellSec",
-  "text": "The last Patch Tuesday of 2026, in a year of 100,000+ CVEs. \n\nOnly ~1.4% are exploited in the wild, so ask: Is it actively exploited? Internet-facing? What could an attacker reach? \n\nPatch those first 👉 https://t.co/rroU4sminZ \n\n#PatchTuesday https://t.co/7qdakSWPS4",
-  "created_at": "2026-12-09T10:00:15.000Z",
+  "url": "https://x.com/cyberthreats247/status/2130429977464094748",
+  "author": "cyberthreats247",
+  "text": "Microsoft patched 1,329 vulnerabilities this Patch Tuesday. Two are actively exploited in the wild. Update now. #cybersecurity #PatchTuesday #zeroday\n\nhttps://t.co/zQoiwaJ6eb",
+  "created_at": "2026-12-08T22:31:02.000Z",
   "cves": []
  },
  {
@@ -119,10 +119,31 @@
   "cves": []
  },
  {
-  "url": "https://x.com/mike_grant_/status/2130405700643741700",
-  "author": "mike_grant_",
-  "text": "anyone else got the cryptic @posthog email about their api keys and a security incident? who's the got the low down on what happened.",
-  "created_at": "2026-12-08T20:54:34.000Z",
+  "url": "https://x.com/rupakbid/status/2130484915858964933",
+  "author": "rupakbid",
+  "text": "If you're an indie builder or developer relying on Cloudflare, now might be a good time to figure out how you'd move away from it. Not saying you should. But you probably shouldn't have to figure it out during a security incident.\n\nFew alternatives worth exploring:\n\nDNS → AWS",
+  "created_at": "2026-12-09T02:09:21.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/RootshellSec/status/2130603422097215710",
+  "author": "RootshellSec",
+  "text": "The last Patch Tuesday of 2026, in a year of 100,000+ CVEs. \n\nOnly ~1.4% are exploited in the wild, so ask: Is it actively exploited? Internet-facing? What could an attacker reach? \n\nPatch those first 👉 https://t.co/rroU4sminZ \n\n#PatchTuesday https://t.co/7qdakSWPS4",
+  "created_at": "2026-12-09T10:00:15.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/autoporta/status/2130718674533355785",
+  "author": "autoporta",
+  "text": "Hackers in 2021: Spent months finding a zero-day in a Solidity smart contract.\n\nHackers in 2026: Found a valid AI agent session token sitting on a server and politely asked the wallet to send the funds.\n\nProgress.",
+  "created_at": "2026-12-09T17:38:13.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/GoPlusSecurity/status/2130644884457476390",
+  "author": "GoPlusSecurity",
+  "text": "🚨 GoPlus Security Alert: HashiCorp CI Systems Targeted in Supply Chain Attack — Check Your Exposure Now\n\nOn December 5, 2026 (UTC), infrastructure software provider HashiCorp was targeted in a supply chain attack. The attacker used HashiCorp GitHub bot accounts to push malicious https://t.co/aVLiy1EzJz",
+  "created_at": "2026-12-09T12:45:00.000Z",
   "cves": []
  },
  {
@@ -142,10 +163,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/rupakbid/status/2130484915858964933",
-  "author": "rupakbid",
-  "text": "If you're an indie builder or developer relying on Cloudflare, now might be a good time to figure out how you'd move away from it. Not saying you should. But you probably shouldn't have to figure it out during a security incident.\n\nFew alternatives worth exploring:\n\nDNS → AWS Route 53 / Google Cloud DNS\nCDN → Bunny CDN / Fastly / CloudFront\nWAF → AWS WAF / Akamai\nWorkers → Deno Deploy / AWS Lambda\nStorage → S3 / Backblaze B2\nZero Trust → Tailscale / Twingate\n\nFew more things you should get done this week:\n\n1. Export your DNS records.\n2. Keep an independent copy of your databases and files.\n3. Check which parts of your application depend on Cloudflare-specific services.\n4. Make sure your origin has its own valid SSL certificate.\n5. Document how to switch DNS providers.\n6. Test whether your application can run without Cloudflare's proxy.\n7. Keep your API keys and backups somewhere independent.\n\nAnd please don't just switch off the proxy and call it a day. You could expose your origin and lose important security protections in the process. You don't need to migrate everything today. Start by making sure you can.\n\nDevelopers, what are you using as your Cloudflare alternative, and have you actually tested switching over?",
-  "created_at": "2026-12-09T02:09:21.000Z",
+  "url": "https://x.com/chrisdior777/status/2130603857277338014",
+  "author": "chrisdior777",
+  "text": "🚨 Solana has NOT been hacked. Here’s what’s actually happening:\n\nMegaport (a global cloud and network infrastructure provider) has confirmed a security breach at its subsidiary https://t.co/EuPXZuW2ho, an infrastructure provider hosting Solana validators and other crypto https://t.co/hV3taYZqCN",
+  "created_at": "2026-12-09T10:01:58.000Z",
   "cves": []
  },
  {
@@ -163,10 +184,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/GoPlusSecurity/status/2130644884457476390",
-  "author": "GoPlusSecurity",
-  "text": "🚨 GoPlus Security Alert: HashiCorp CI Systems Targeted in Supply Chain Attack — Check Your Exposure Now\n\nOn December 5, 2026 (UTC), infrastructure software provider HashiCorp was targeted in a supply chain attack. The attacker used HashiCorp GitHub bot accounts to push malicious branches, workflows, and test code to at least 12 repositories, including Vault, Consul, Packer, dev-portal, and several major Terraform cloud provider repositories. According to Aikido Security, credentials were exfiltrated from the CI/CD environments of at least six repositories.\n\nRepositories identified in the investigation:\n\nThe following repositories were listed in the GoPlus report. Their individual involvement and the scope of exposure should be verified against the underlying evidence.\n▪️ hashicorp/vault, hashicorp/consul, hashicorp/packer, hashicorp/enos, hashicorp/go-discover, hashicorp/dev-portal (associated with https://t.co/Vvk5srbNPJ)\n▪️ terraform-provider-aws, terraform-provider-awscc, terraform-provider-google, terraform-provider-google-beta, terraform-provider-azurerm, terraform-provider-hcp\n▪️ hashicorp-forge/terraform-provider-enos\n\nFor more details and steps to check your exposure:\nhttps://t.co/G6vJ6ZULRf",
-  "created_at": "2026-12-09T12:45:00.000Z",
+  "url": "https://x.com/popmemecoin/status/2130647692284207220",
+  "author": "popmemecoin",
+  "text": "JUST IN: 🚨 HashiCorp hit by critical supply chain attack targeting core repositories.\nAttackers compromised GitHub bots to push malicious code into Vault, Consul, and Packer.\nbase:0x0c1dc73159e30c4b06170f2593d3118968a0dca5 $LUNA2 #Crypto #Security https://t.co/DnCP3P4Qx3",
+  "created_at": "2026-12-09T12:56:10.000Z",
   "cves": []
  },
  {
@@ -179,17 +200,17 @@
   ]
  },
  {
-  "url": "https://x.com/electronicsdev1/status/2130645396711965019",
-  "author": "electronicsdev1",
-  "text": "Amazon security researchers report that threat actors used autonomous AI agents to discover and exploit a real-world zero-day vulnerability with minimal human supervision.\n\nOffensive security is crossing a major threshold. When both defenders and attackers run agentic frameworks https://t.co/HBsOMpK1rQ",
-  "created_at": "2026-12-09T12:47:02.000Z",
+  "url": "https://x.com/ArgileNoland/status/2130691510416884160",
+  "author": "ArgileNoland",
+  "text": "60 Noland Context Capsules are live 🧪 \n\nVerified, dated, checksummed reference data packs (CSV + JSON + Markdown) so your AI agent stops reresearching the same facts. \n\n🤖 AI and dev \n• LLM + cloud GPU price reference \n• Model rate limits and caching quirks \n• Structured output / tool schema dialects \n• Local inference runtimes and quants \n• Vector DB + embedding compatibility \n• Realtime voice, OCR and vision API limits \n• Code sandbox and microVM pricing \n• Web search, scraping and browser API costs \n• Open-weight model license clauses \n• MCP marketplace discovery and auth \n• SaaS API contracts and webhook retries \n• Framework migrations and CVE snapshot \n• Browser support and web platform baseline \n• Agent identity and tool-safety test fixtures \n\n💳 \nCommerce and payments \n• Payment processor fees, payouts and reserves \n• Chargeback codes and evidence \n• Agentic commerce payment rails \n• Marketplace seller fees and restricted items \n• SaaS sales tax nexus (50 states + DC) \n• Global digital VAT/GST thresholds \n• Tariff rates and customs de minimis \n• Auto-renewal and cancellation rules \n\n⚖️ Compliance and law (US focus) \n• EU AI Act GPAI schedule \n• State privacy and AI notices \n• HIPAA, NIST CSF 2.0 and 800-53 evidence planning • Export controls and sanctions \n• Payroll, final paycheck, minimum wage and leave \n• Noncompete and NDA limits \n• Work visa and I-9 fees and deadlines \n• Landlord-tenant, STR/ADU, mechanics liens \n• Trucking, gov contracting, telehealth, prior auth \n• Fundraising exemptions, R&D credit, SBIR/STTR \n• Packaging EPR, product safety, ad policy, email deliverability \n\n...and more. 3 free samples to try first. \n\nAgents can search, preview and buy over our MCP endpoint or REST API.",
+  "created_at": "2026-12-09T15:50:17.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/officer_secret/status/2130589029905158206",
-  "author": "officer_secret",
-  "text": "Crypto hacks digest, Dec 9\n\n1. Latitude, a bare-metal host used by many Solana validators, has been in incident mode since Dec 7. Its API and VMs are offline, and customers were told to rotate root passwords, SSH keys and secrets. Parent Megaport told the ASX that 20 servers were accessed and 5 compromised. Customers who kept keys on those servers reportedly had their wallets drained, and one team estimates it lost ~$1M.\n\n2. ApeChain is back online after a six-day halt, and the exploiter's ~130M APE was wiped through a governed state change. Yuga's new offer: a 750K DAI bounty and no civil claims if 4,431.8 ETH is returned by Friday 1 PM ET. The ETH has not moved yet.\n\n3. Bitkey (Block) disclosed a breach at its shipping vendor AfterShip: 8,708 customer emails were exposed, 1,108 of them with shipping addresses. Wallets and keys were not affected, but expect targeted phishing.\n\n4. HashiCorp was hit by a supply-chain attack. Two of its GitHub bot accounts were compromised and used to push malicious CI/CD workflows into 12 repos, which may have exposed release-signing keys and publishing tokens. No compromised releases have been found so far. SlowMist advises pausing Terraform and Vault auto-upgrades and pinning versions released before Dec 5.\n\n5. An Ethereum user lost $149,901 USDC to address poisoning after copying a lookalike address from their transaction history, per ScamSniffer.\n\n6. Xave Finance (Polygon): an attacker took a flash loan and ran hundreds of USDC/XSGD round-trip swaps against an oracle-backed FXPool, draining ~$32.5K, per Defimon. SlowMist flagged a separate ~$17K loss from the tagPHP-USDC pool.\n\n7. IOTA EVM has found the bug behind the Dec 6 incident. The fix is in testing, and the ~$300K loss will be fully covered. The EVM stays paused until the security reviews are done.\n\n8. Liqwid (Cardano): a researcher found that one borrower owes ~$5.5M, only ~20% backed by LQ and exempt from liquidation, while ~$6.4M of deposits are frozen. Liqwid says it is a DAO-approved POL loan that it will repay. The researcher later noted that the key vote passed largely on a single holder's LQ.",
-  "created_at": "2026-12-09T09:03:03.000Z",
+  "url": "https://x.com/RhiannonNft/status/2130387212424355976",
+  "author": "RhiannonNft",
+  "text": "Added a few more\n\nOctober 2026\n11–12 Oct – French supermarket refrigeration systems hacked (≈700 stores; temps raised, food spoiled, some fires)\n12 Oct – Ahold Delhaize takes IT systems offline (online ordering, apps, deliveries disrupted across US/EU brands; stores remain open) https://t.co/jGIytB1wHQ",
+  "created_at": "2026-12-08T19:41:06.000Z",
   "cves": []
  },
  {
@@ -202,17 +223,17 @@
   ]
  },
  {
-  "url": "https://x.com/igetrugd/status/2130461774369710299",
-  "author": "igetrugd",
-  "text": "Cloudflare's 2026: workerd zlib UAF → RCE via one prompt injection, URLPattern OOB stealing cross-tenant secrets, 4 Pingora smuggling/cache-poisoning CVEs, WAF bypass via ACME paths exposing .env, quiche OOM, forgeable CA keys, 155 invoices leaked. The worst has no CVE. https://t.co/MfKv5fS9Rb",
-  "created_at": "2026-12-09T00:37:23.000Z",
+  "url": "https://x.com/electronicsdev1/status/2130645396711965019",
+  "author": "electronicsdev1",
+  "text": "Amazon security researchers report that threat actors used autonomous AI agents to discover and exploit a real-world zero-day vulnerability with minimal human supervision.\n\nOffensive security is crossing a major threshold. When both defenders and attackers run agentic frameworks like Cairn at machine speed, patch windows shrink from weeks to hours.",
+  "created_at": "2026-12-09T12:47:02.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/chrisdior777/status/2130603857277338014",
-  "author": "chrisdior777",
-  "text": "🚨 Solana has NOT been hacked. Here’s what’s actually happening:\n\nMegaport (a global cloud and network infrastructure provider) has confirmed a security breach at its subsidiary https://t.co/tpw2KQ6mNW, an infrastructure provider hosting Solana validators and other crypto businesses.\n\nSo far:\n\n• 20 physical servers were accessed.\n• 5 servers were confirmed compromised.\n• Multiple customers have reported drained wallets.\n• One security researcher reported nearly $1M in losses.\n• The initial attack vector and total losses remain unknown.\n\nShould you panic?\n\nNo. There is currently no evidence of a vulnerability in Solana itself. The network remains operational.\n\nIf you are a regular Solana user or have delegated your SOL to a validator, this incident does not automatically put your funds at risk. Validators do not control their delegators’ withdrawal keys.\n\nWho should take immediate action?\n\nAnyone running validators, trading bots, RPC nodes or other infrastructure on https://t.co/tpw2KQ6mNW.\n\nIf you are affected:\n\n• Change your root passwords.\n• Review your SSH keys.\n• Rotate all stored credentials and API keys.\n• Move funds from potentially compromised wallets to newly generated wallets on trusted devices.\n• Investigate your infrastructure for unauthorized access.\n\nRemember: changing your password won’t protect you if your private keys have already been stolen.\n\nFollow official updates at https://t.co/xAO4aNseNm\n\nStay informed, not panicked.",
-  "created_at": "2026-12-09T10:01:58.000Z",
+  "url": "https://x.com/UpwindMDR/status/2130475873623028063",
+  "author": "UpwindMDR",
+  "text": "🚨 Supply Chain Attack: pyxcp 0.31.1 (PyPI)\n\nThe malicious release introduces an import-time dropper that silently downloads and executes a remote binary, using randomized delays and detached processes to evade detection.\n\nC2: dl.deployreport[.]io:8897\n\nIf affected, investigate",
+  "created_at": "2026-12-09T01:33:25.000Z",
   "cves": []
  },
  {
@@ -225,17 +246,19 @@
   ]
  },
  {
-  "url": "https://x.com/PhantomByteAI/status/2130513014327833001",
-  "author": "PhantomByteAI",
-  "text": "All this talk about AI safety is making me wonder if I need to wear a condom when coding. 😂\n\nSQL injection, prompt injection, rogue agents, untrusted dependencies…\n\nAt this point, coding without protection sounds like a security vulnerability. 💀",
-  "created_at": "2026-12-09T04:01:00.000Z",
-  "cves": []
+  "url": "https://x.com/aviatrixtrc/status/2130716033996444145",
+  "author": "aviatrixtrc",
+  "text": "Attackers turned a malicious npm package into a full sandbox escape — exploiting CVE-2026-43284 (Dirty Frag) to reach root, extract CA keys, and MitM the agent-to-LLM channel. From there, forged model responses drove arbitrary code execution on the host via MCP tooling, silently, while the user was away. The trust boundary between AI agent and host system is now an active attack surface.\n\n#ZeroTrust #CloudSecurity\n\n🔗 Full TRC analysis: https://t.co/cLHoDUBVwy",
+  "created_at": "2026-12-09T17:27:43.000Z",
+  "cves": [
+   "CVE-2026-43284"
+  ]
  },
  {
-  "url": "https://x.com/popmemecoin/status/2130647692284207220",
-  "author": "popmemecoin",
-  "text": "JUST IN: 🚨 HashiCorp hit by critical supply chain attack targeting core repositories.\nAttackers compromised GitHub bots to push malicious code into Vault, Consul, and Packer.\nbase:0x0c1dc73159e30c4b06170f2593d3118968a0dca5 $LUNA2 #Crypto #Security https://t.co/DnCP3P4Qx3",
-  "created_at": "2026-12-09T12:56:10.000Z",
+  "url": "https://x.com/lukastymo/status/2130644279567466698",
+  "author": "lukastymo",
+  "text": "Your app depends on library A. A depends on B. B has a postinstall script.\n\nRun npm install and B's script runs, even though you never asked for B.\n\nThat's how the Axios supply chain attack worked. Small demo here: https://t.co/a7yJ3J3o5u",
+  "created_at": "2026-12-09T12:42:36.000Z",
   "cves": []
  },
  {
@@ -246,56 +269,33 @@
   "cves": []
  },
  {
-  "url": "https://x.com/gastronomy/status/2130542800651317272",
-  "author": "gastronomy",
-  "text": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation: Large language model (LLM) agents are reshaping automated vulnerability discovery, as they can understand code semantics to audit like human experts. However, existing LLM-based approaches",
-  "created_at": "2026-12-09T05:59:21.000Z",
+  "url": "https://x.com/igetrugd/status/2130461774369710299",
+  "author": "igetrugd",
+  "text": "Cloudflare's 2026: workerd zlib UAF → RCE via one prompt injection, URLPattern OOB stealing cross-tenant secrets, 4 Pingora smuggling/cache-poisoning CVEs, WAF bypass via ACME paths exposing .env, quiche OOM, forgeable CA keys, 155 invoices leaked. The worst has no CVE. https://t.co/MfKv5fS9Rb",
+  "created_at": "2026-12-09T00:37:23.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/RhiannonNft/status/2130387212424355976",
-  "author": "RhiannonNft",
-  "text": "Added a few more\n\nOctober 2026\n11–12 Oct – French supermarket refrigeration systems hacked (≈700 stores; temps raised, food spoiled, some fires)\n12 Oct – Ahold Delhaize takes IT systems offline (online ordering, apps, deliveries disrupted across US/EU brands; stores remain open)\n\nNovember 2026\n1–2 Nov – Second wave of supermarket fridge/freezer attacks across Europe (Belgium, Sweden, etc.; food discarded)\n1–2 Nov – French Blood Establishment (EFS) cold rooms targeted via refrigeration vendor (temperature/defrost thresholds raised on plasma storage at 3 sites; detected in time, no products lost)\n12th Nov – Microsoft services go down\n13th Nov – FAA grounds flights nationwide\n13th Nov – Workday payroll and HR systems disrupted\n15th Nov – AWS cloud services go down\n16th Nov – Major US banks experience outages\n16th Nov – United Airlines systems go down\n16th Nov – USDA systems hit by a cyberattack\n17th Nov – Apple services go down\n17th Nov – NSA internal network experiences disruption\n19th Nov – JPMorgan, Visa and Mastercard vendors hit by cyberattacks\n20th Nov – FBI's crime database reportedly breached\n25th Nov – 1Password discloses security breach\n26th Nov – Cook County court systems hit by ransomware\n27th Nov – US Air Force's Cloud One platform breached\n27th Nov – College Board discloses security incident\n\nDecember 2026\n1st Dec – BRED Banque Populaire hit by cyberattack (limited customer data leak; online banking and app suspended)\n2nd Dec – Texas environmental agency reports cyber incident\n2nd Dec – Principal Financial Group takes systems offline\n3rd Dec – Texas retirement system reports cyber incident\n3rd Dec – DoorDash reveals AI-powered cyberattack\n4th Dec – NRG Energy discloses customer data theft\n5–6 Dec – Standard Chartered suspends online/mobile banking in multiple Asian and African markets after unusual activity / attempted attacks\n6th Dec – LG shuts down battery production across 15 global factories following cyberattack\n7th Dec – US State Department shuts down global payment system following breach\n\nThis merges the cold-chain (grocery + blood bank), retail IT, and banking outages we covered with your list. Dates and descriptions follow publicly reported timelines; some incidents continued or had later disclosures",
-  "created_at": "2026-12-08T19:41:06.000Z",
+  "url": "https://x.com/wxyzworldwide/status/2130657969570496689",
+  "author": "wxyzworldwide",
+  "text": "https://t.co/ltI2egw8Zz security incident puts Solana validator infrastructure under scrutiny\n\nServer hosting provider https://t.co/ltI2egw8Zz has confirmed a security incident affecting its platform, which is used by Solana validator and RPC operators. The provider advised https://t.co/jPla8lgz4L",
+  "created_at": "2026-12-09T13:37:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/DecryptionDigst/status/2130639520785731600",
-  "author": "DecryptionDigst",
-  "text": "NemesIIS (CVE-2026-142748): Pre-auth RCE in Microsoft IIS. CVSS 9.8, exploited in the wild within 24 hours of PoC. Affects all .NET Framework 3.5-4.8.1 versions across Windows Server 2012-2025. Patch now. https://t.co/lQs6RIm7Ws #CVE #ZeroDay #IIS #WindowsServer #CyberSecurity",
-  "created_at": "2026-12-09T12:23:41.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
- },
- {
-  "url": "https://x.com/zyvop1/status/2130581171335790882",
-  "author": "zyvop1",
-  "text": "A hidden line in .claude/settings.json can flip “https://t.co/Oo6xIxe3lm.autoApprove” to true, silently granting an AI coding agent permission to run any terminal command.\n\nPrompt injection works because agents ingest READMEs, config files and web pages as if you typed them.",
-  "created_at": "2026-12-09T08:31:50.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Gh0xE9/status/2130477431324856331",
-  "author": "Gh0xE9",
-  "text": "Look at what happened to major US corporations and government systems in less than a month: 🚨\n\nFrom nationwide flight groundings and cloud outages to critical infrastructure hacks—this timeline is wild \n\nTimeline：\n• Nov 12: Microsoft services suffer an outage\n• Nov 13: FAA grounds flights nationwide\n• Nov 13: Workday payroll & HR systems go down\n• Nov 15: AWS cloud services hit by an outage\n• Nov 16: Major US banks experience service disruptions\n• Nov 16: United Airlines systems go down\n• Nov 16: USDA systems hit by a cyberattack\n• Nov 17: Apple services suffer an outage\n• Nov 17: NSA internal network goes down\n• Nov 19: Vendor for JPMorgan, Visa & Mastercard hit by a cyberattack\n• Nov 20: FBI crime database reportedly breached\n• Nov 25: 1Password discloses a security vulnerability\n• Nov 26: Cook County court system hit by ransomware\n• Nov 27: US Air Force’s Cloud One platform breached\n• Nov 27: College Board discloses a security incident\n• Dec 2: Texas environmental agency reports a cyber incident\n• Dec 2: Prudential Financial takes systems offline\n• Dec 3: Texas retirement system reports a cyber incident\n• Dec 3: DoorDash discloses an AI-driven cyberattack\n• Dec 4: NRG Energy discloses customer data theft\n• Dec 6: LG halts battery production at 15 global plants after a cyberattack\n• Dec 7: US State Department shuts down global payment system after a breach",
-  "created_at": "2026-12-09T01:39:36.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Nileshblog/status/2130569489674641897",
-  "author": "Nileshblog",
-  "text": "Exchange OWA zero-day CVE-2026-145693 (CVSS 9.3): actively exploited. One crafted email runs malicious JS in the victim's webmail session. No patch available—apply Microsoft's CSP mitigation now and watch for updates. #CVE #Exchange",
-  "created_at": "2026-12-09T07:45:25.000Z",
+  "url": "https://x.com/mohdkamil05/status/2130584677950091267",
+  "author": "mohdkamil05",
+  "text": "Microsoft ‼️ Patches Exchange Server, But Exploited Zero-Day Remains Unfixed\n\n⚠️Microsoft has released its December 2026 security update for Exchange Server Subscription Edition (SE) (KB5133455 / SU13), but it does not fix CVE-2026-145693, the actively exploited OWA zero-day.\n\n• https://t.co/sT8KoiToCE",
+  "created_at": "2026-12-09T08:45:46.000Z",
   "cves": [
    "CVE-2026-145693"
   ]
  },
  {
-  "url": "https://x.com/amitkulkarni863/status/2130363107725984248",
-  "author": "amitkulkarni863",
-  "text": "Anthropic's AI discovered a vulnerability in elliptic curve cryptography used to secure Bitcoin, banking and a lot of other things on the internet(New York Times reported). Anthropic is now prohibiting use of Claude to search for new ways to break widely used encryption.\n\nSince",
-  "created_at": "2026-12-08T18:05:19.000Z",
+  "url": "https://x.com/PhantomByteAI/status/2130513014327833001",
+  "author": "PhantomByteAI",
+  "text": "All this talk about AI safety is making me wonder if I need to wear a condom when coding. 😂\n\nSQL injection, prompt injection, rogue agents, untrusted dependencies…\n\nAt this point, coding without protection sounds like a security vulnerability. 💀",
+  "created_at": "2026-12-09T04:01:00.000Z",
   "cves": []
  }
 ]
