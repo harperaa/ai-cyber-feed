@@ -7,10 +7,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/unccno/status/2130393697925951880",
-  "author": "unccno",
-  "text": "https://t.co/fHyEiJtufN Shuts Down Virtual Machines Following Security Incident, Urges Customers to Rotate Credentials\n\nCloud infrastructure provider https://t.co/fHyEiJtufN has suspended customer access to virtual machines and taken its management platform offline while investigating a security incident. The shutdown affects its dashboard, API, CLI, and Terraform provider, preventing customers from deploying, reinstalling, or managing workloads. Existing bare-metal servers reportedly remain online.\n\nhttps://t.co/fHyEiJtufN, owned by Australian cloud and network provider Megaport, has instructed all customers to take precautionary security measures:\n\nChange server root passwords.\nReview SSH keys for unauthorized entries.\nRotate API keys, stored secrets, and other credentials.\nMonitor accounts and servers for suspicious activity.\n\nThe company has not yet disclosed the attack method, confirmed the extent of any compromise, or established whether customer data and systems were accessed. Megaport also halted trading of its shares pending an announcement concerning the incident.\n\nThe incident highlights the concentration risk associated with cloud infrastructure providers: a compromise or shutdown of a provider’s control plane can disrupt multiple downstream organizations and workloads.\n\nOrganizations using https://t.co/fHyEiJtufN should treat credentials and secrets stored on hosted systems as potentially exposed until the investigation clarifies the scope.\n\nhttps://t.co/hb0Rib3UOu",
-  "created_at": "2026-12-08T20:06:53.000Z",
+  "url": "https://x.com/matsiiako/status/2130711440202055782",
+  "author": "matsiiako",
+  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n> Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n> Rotate any potentially exposed credentials, including those stored in Terraform variables and state files\n> Review Terraform and cloud provider audit logs for suspicious activity \n> Set up automated rotation for DB credentials and API keys (@infisical offers 50+ automatic templates for this)\n> Use short-lived, dynamic credentials wherever possible (look up \"infisical dynamic secrets\")\n> Fetch secrets at runtime from a dedicated secrets manager and avoid persisting them in Terraform state.\n\nThe fewer long-lived credentials your infrastructure tooling has access to, the smaller the blast radius when something goes wrong.",
+  "created_at": "2026-12-09T17:09:28.000Z",
   "cves": []
  },
  {
@@ -31,10 +31,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/keysquidx/status/2130605887475618262",
-  "author": "keysquidx",
-  "text": "Attackers didn't hack HashiCorp's code. They borrowed two of its robots.\n\nOn Saturday 5 December, two old GitHub bot accounts belonging to HashiCorp (the company behind Terraform and Vault) started pushing branches to about a dozen of its repositories. Within hours, CI jobs were quietly handing over secrets.\n\nHashiCorp says it spotted the activity the same day, contained it, restricted new releases and is rotating credentials. It says it has found no evidence that any published release was compromised. Most of the detail below comes from researchers at Aikido and StepSecurity, and the investigation is still open, so details may change.\n\nHow it worked, step by step:\n\n1. Two bot accounts taken over. Long-lived machine users created in 2020 and 2021, with push rights. How they were hijacked is still unknown.\n\n2. \"Probe\" branches in about 12 repos, including Vault, Packer and the Terraform providers for AWS, Google Cloud and Azure. The jobs looked routine. Pull requests were closed within seconds, but the jobs had already started.\n\n3. The workflows dumped secrets. Environment dumps, a Go test that leaks data the moment it starts, and an edit to a shared action.\n\n4. Secrets went out. Some were posted to webhooks and tunnels. Others were printed into public job logs as base64 or hex, which slips past GitHub's secret masking.\n\n5. Release credentials reportedly exposed. Researchers say signing, registry, Artifactory and Vercel tokens leaked. HashiCorp says it is still assessing whether the credentials used to build, sign and ship its software were accessed.\n\nWhat limited the damage: HashiCorp's internal CI Vault and AWS rejected the stolen identity tokens, GitHub held some suspicious runs, and releases were frozen. So far nobody has found a malicious release.\n\nWhy this matters for you:\n\nMost small teams have the same setup. A bot or deploy token someone made years ago. Every secret available to every workflow. Logs that nobody reads. You don't need to be HashiCorp to be worth robbing. A single leaked cloud key or npm token is enough.\n\nHow to avoid this:\n\n• Kill long-lived bot tokens. Use GitHub Apps or OIDC so CI gets short-lived tokens that expire on their own.\n• Only give secrets to protected branches and deploy environments. A brand new branch should get nothing.\n• Require owner review (CODEOWNERS) for any change to .github/workflows or shared actions.\n• Give each job only the secrets it actually needs. Never pass the whole secrets object.\n• Block unknown outbound traffic from CI runners and keep logs private. Masking is a safety net, not a wall.\n• Keep signing keys out of CI environment variables, and have a rotation plan you can run in minutes, not days.\n• If you use Terraform or Vault: pin versions, commit your lock file, and pause auto-upgrades until HashiCorp gives the all-clear.\n\nWhere Keysquid fits: we keep API keys out of your code and CI, zero-knowledge, and rotate them on a schedule, so a leaked key goes stale fast. That would not have stopped a hijacked bot, but it shrinks how long a stolen key is worth anything.\n\nHonest question: when did you last check which bots and tokens can push to your repos?",
-  "created_at": "2026-12-09T10:10:02.000Z",
+  "url": "https://x.com/unccno/status/2130393697925951880",
+  "author": "unccno",
+  "text": "https://t.co/fHyEiJtufN Shuts Down Virtual Machines Following Security Incident, Urges Customers to Rotate Credentials\n\nCloud infrastructure provider https://t.co/fHyEiJtufN has suspended customer access to virtual machines and taken its management platform offline while investigating a security incident. The shutdown affects its dashboard, API, CLI, and Terraform provider, preventing customers from deploying, reinstalling, or managing workloads. Existing bare-metal servers reportedly remain online.\n\nhttps://t.co/fHyEiJtufN, owned by Australian cloud and network provider Megaport, has instructed all customers to take precautionary security measures:\n\nChange server root passwords.\nReview SSH keys for unauthorized entries.\nRotate API keys, stored secrets, and other credentials.\nMonitor accounts and servers for suspicious activity.\n\nThe company has not yet disclosed the attack method, confirmed the extent of any compromise, or established whether customer data and systems were accessed. Megaport also halted trading of its shares pending an announcement concerning the incident.\n\nThe incident highlights the concentration risk associated with cloud infrastructure providers: a compromise or shutdown of a provider’s control plane can disrupt multiple downstream organizations and workloads.\n\nOrganizations using https://t.co/fHyEiJtufN should treat credentials and secrets stored on hosted systems as potentially exposed until the investigation clarifies the scope.\n\nhttps://t.co/hb0Rib3UOu",
+  "created_at": "2026-12-08T20:06:53.000Z",
   "cves": []
  },
  {
@@ -52,10 +52,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
-  "author": "Tobi_Msp",
-  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing software.\n\nThey then injected malicious code into branches across 12 repositories, exposing sensitive credentials, reportedly including release-signing keys and cloud identity tokens.\n\nThe folks at @AikidoSecurity, ahead of the game as usual, have published a detailed analysis of the stolen credentials and their potential implications.\n\nI imagine quite a few of my colleagues in cloud security and DevOps just raised their eyebrows reading this.\n\nWe’ll be fine (or not)!",
-  "created_at": "2026-12-09T09:19:47.000Z",
+  "url": "https://x.com/keysquidx/status/2130605887475618262",
+  "author": "keysquidx",
+  "text": "Attackers didn't hack HashiCorp's code. They borrowed two of its robots.\n\nOn Saturday 5 December, two old GitHub bot accounts belonging to HashiCorp (the company behind Terraform and Vault) started pushing branches to about a dozen of its repositories. Within hours, CI jobs were quietly handing over secrets.\n\nHashiCorp says it spotted the activity the same day, contained it, restricted new releases and is rotating credentials. It says it has found no evidence that any published release was compromised. Most of the detail below comes from researchers at Aikido and StepSecurity, and the investigation is still open, so details may change.\n\nHow it worked, step by step:\n\n1. Two bot accounts taken over. Long-lived machine users created in 2020 and 2021, with push rights. How they were hijacked is still unknown.\n\n2. \"Probe\" branches in about 12 repos, including Vault, Packer and the Terraform providers for AWS, Google Cloud and Azure. The jobs looked routine. Pull requests were closed within seconds, but the jobs had already started.\n\n3. The workflows dumped secrets. Environment dumps, a Go test that leaks data the moment it starts, and an edit to a shared action.\n\n4. Secrets went out. Some were posted to webhooks and tunnels. Others were printed into public job logs as base64 or hex, which slips past GitHub's secret masking.\n\n5. Release credentials reportedly exposed. Researchers say signing, registry, Artifactory and Vercel tokens leaked. HashiCorp says it is still assessing whether the credentials used to build, sign and ship its software were accessed.\n\nWhat limited the damage: HashiCorp's internal CI Vault and AWS rejected the stolen identity tokens, GitHub held some suspicious runs, and releases were frozen. So far nobody has found a malicious release.\n\nWhy this matters for you:\n\nMost small teams have the same setup. A bot or deploy token someone made years ago. Every secret available to every workflow. Logs that nobody reads. You don't need to be HashiCorp to be worth robbing. A single leaked cloud key or npm token is enough.\n\nHow to avoid this:\n\n• Kill long-lived bot tokens. Use GitHub Apps or OIDC so CI gets short-lived tokens that expire on their own.\n• Only give secrets to protected branches and deploy environments. A brand new branch should get nothing.\n• Require owner review (CODEOWNERS) for any change to .github/workflows or shared actions.\n• Give each job only the secrets it actually needs. Never pass the whole secrets object.\n• Block unknown outbound traffic from CI runners and keep logs private. Masking is a safety net, not a wall.\n• Keep signing keys out of CI environment variables, and have a rotation plan you can run in minutes, not days.\n• If you use Terraform or Vault: pin versions, commit your lock file, and pause auto-upgrades until HashiCorp gives the all-clear.\n\nWhere Keysquid fits: we keep API keys out of your code and CI, zero-knowledge, and rotate them on a schedule, so a leaked key goes stale fast. That would not have stopped a hijacked bot, but it shrinks how long a stolen key is worth anything.\n\nHonest question: when did you last check which bots and tokens can push to your repos?",
+  "created_at": "2026-12-09T10:10:02.000Z",
   "cves": []
  },
  {
@@ -66,6 +66,27 @@
   "cves": [
    "CVE-2026-142748"
   ]
+ },
+ {
+  "url": "https://x.com/thetechnofeak/status/2130706536578302112",
+  "author": "thetechnofeak",
+  "text": "I've been diving deep into AI Security recently, and if I were starting from scratch today, this is the practical roadmap I'd follow.\n\nAI security is becoming an increasingly important field, but knowing where to start can be overwhelming.\n\nHere's a roadmap with free resources,",
+  "created_at": "2026-12-09T16:49:59.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
+  "author": "Tobi_Msp",
+  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing software.\n\nThey then injected malicious code into branches across 12 repositories, exposing sensitive credentials, reportedly including release-signing keys and cloud identity tokens.\n\nThe folks at @AikidoSecurity, ahead of the game as usual, have published a detailed analysis of the stolen credentials and their potential implications.\n\nI imagine quite a few of my colleagues in cloud security and DevOps just raised their eyebrows reading this.\n\nWe’ll be fine (or not)!",
+  "created_at": "2026-12-09T09:19:47.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/cyberthreats247/status/2130429977464094748",
+  "author": "cyberthreats247",
+  "text": "Microsoft patched 1,329 vulnerabilities this Patch Tuesday. Two are actively exploited in the wild. Update now. #cybersecurity #PatchTuesday #zeroday\n\nhttps://t.co/zQoiwaJ6eb",
+  "created_at": "2026-12-08T22:31:02.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/TanmayK_03/status/2130423903889891671",
@@ -84,10 +105,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/cyberthreats247/status/2130429977464094748",
-  "author": "cyberthreats247",
-  "text": "Microsoft patched 1,329 vulnerabilities this Patch Tuesday. Two are actively exploited in the wild. Update now. #cybersecurity #PatchTuesday #zeroday\n\nhttps://t.co/zQoiwaJ6eb",
-  "created_at": "2026-12-08T22:31:02.000Z",
+  "url": "https://x.com/RootshellSec/status/2130603422097215710",
+  "author": "RootshellSec",
+  "text": "The last Patch Tuesday of 2026, in a year of 100,000+ CVEs. \n\nOnly ~1.4% are exploited in the wild, so ask: Is it actively exploited? Internet-facing? What could an attacker reach? \n\nPatch those first 👉 https://t.co/rroU4sminZ \n\n#PatchTuesday https://t.co/7qdakSWPS4",
+  "created_at": "2026-12-09T10:00:15.000Z",
   "cves": []
  },
  {
@@ -98,18 +119,20 @@
   "cves": []
  },
  {
-  "url": "https://x.com/rupakbid/status/2130484915858964933",
-  "author": "rupakbid",
-  "text": "If you're an indie builder or developer relying on Cloudflare, now might be a good time to figure out how you'd move away from it. Not saying you should. But you probably shouldn't have to figure it out during a security incident.\n\nFew alternatives worth exploring:\n\nDNS → AWS Route 53 / Google Cloud DNS\nCDN → Bunny CDN / Fastly / CloudFront\nWAF → AWS WAF / Akamai\nWorkers → Deno Deploy / AWS Lambda\nStorage → S3 / Backblaze B2\nZero Trust → Tailscale / Twingate\n\nFew more things you should get done this week:\n\n1. Export your DNS records.\n2. Keep an independent copy of your databases and files.\n3. Check which parts of your application depend on Cloudflare-specific services.\n4. Make sure your origin has its own valid SSL certificate.\n5. Document how to switch DNS providers.\n6. Test whether your application can run without Cloudflare's proxy.\n7. Keep your API keys and backups somewhere independent.\n\nAnd please don't just switch off the proxy and call it a day. You could expose your origin and lose important security protections in the process. You don't need to migrate everything today. Start by making sure you can.\n\nDevelopers, what are you using as your Cloudflare alternative, and have you actually tested switching over?",
-  "created_at": "2026-12-09T02:09:21.000Z",
+  "url": "https://x.com/mike_grant_/status/2130405700643741700",
+  "author": "mike_grant_",
+  "text": "anyone else got the cryptic @posthog email about their api keys and a security incident? who's the got the low down on what happened.",
+  "created_at": "2026-12-08T20:54:34.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/RootshellSec/status/2130603422097215710",
-  "author": "RootshellSec",
-  "text": "The last Patch Tuesday of 2026, in a year of 100,000+ CVEs. \n\nOnly ~1.4% are exploited in the wild, so ask: Is it actively exploited? Internet-facing? What could an attacker reach? \n\nPatch those first 👉 https://t.co/rroU4sminZ \n\n#PatchTuesday https://t.co/7qdakSWPS4",
-  "created_at": "2026-12-09T10:00:15.000Z",
-  "cves": []
+  "url": "https://x.com/sirifu4k1/status/2130484130551067097",
+  "author": "sirifu4k1",
+  "text": "CVE-2026-145693 is the latest actively exploited Exchange OWA XSS (CVSS 9.3). Crafted email + open in OWA = JS in the victim’s session that can read/send mail as them. No full patch yet — just the same CSP mitigation from the May zero-day. On-prem SE only (2016/2019 are toast",
+  "created_at": "2026-12-09T02:06:13.000Z",
+  "cves": [
+   "CVE-2026-145693"
+  ]
  },
  {
   "url": "https://x.com/CyberDistro93/status/2130527912008794354",
@@ -119,10 +142,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/mike_grant_/status/2130405700643741700",
-  "author": "mike_grant_",
-  "text": "anyone else got the cryptic @posthog email about their api keys and a security incident? who's the got the low down on what happened.",
-  "created_at": "2026-12-08T20:54:34.000Z",
+  "url": "https://x.com/rupakbid/status/2130484915858964933",
+  "author": "rupakbid",
+  "text": "If you're an indie builder or developer relying on Cloudflare, now might be a good time to figure out how you'd move away from it. Not saying you should. But you probably shouldn't have to figure it out during a security incident.\n\nFew alternatives worth exploring:\n\nDNS → AWS Route 53 / Google Cloud DNS\nCDN → Bunny CDN / Fastly / CloudFront\nWAF → AWS WAF / Akamai\nWorkers → Deno Deploy / AWS Lambda\nStorage → S3 / Backblaze B2\nZero Trust → Tailscale / Twingate\n\nFew more things you should get done this week:\n\n1. Export your DNS records.\n2. Keep an independent copy of your databases and files.\n3. Check which parts of your application depend on Cloudflare-specific services.\n4. Make sure your origin has its own valid SSL certificate.\n5. Document how to switch DNS providers.\n6. Test whether your application can run without Cloudflare's proxy.\n7. Keep your API keys and backups somewhere independent.\n\nAnd please don't just switch off the proxy and call it a day. You could expose your origin and lose important security protections in the process. You don't need to migrate everything today. Start by making sure you can.\n\nDevelopers, what are you using as your Cloudflare alternative, and have you actually tested switching over?",
+  "created_at": "2026-12-09T02:09:21.000Z",
   "cves": []
  },
  {
@@ -147,10 +170,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/sirifu4k1/status/2130484130551067097",
-  "author": "sirifu4k1",
-  "text": "CVE-2026-145693 is the latest actively exploited Exchange OWA XSS (CVSS 9.3). Crafted email + open in OWA = JS in the victim’s session that can read/send mail as them. No full patch yet — just the same CSP mitigation from the May zero-day. On-prem SE only (2016/2019 are toast",
-  "created_at": "2026-12-09T02:06:13.000Z",
+  "url": "https://x.com/unccno/status/2130666804746088608",
+  "author": "unccno",
+  "text": "Microsoft Exchange Zero-Day Exploited in the Wild With No Permanent Patch Yet\n\nMicrosoft has disclosed active exploitation of CVE-2026-145693, a critical cross-site scripting vulnerability affecting on-premises Exchange Server’s Outlook Web Access interface. A specially crafted",
+  "created_at": "2026-12-09T14:12:06.000Z",
   "cves": [
    "CVE-2026-145693"
   ]
@@ -170,12 +193,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/unccno/status/2130666804746088608",
-  "author": "unccno",
-  "text": "Microsoft Exchange Zero-Day Exploited in the Wild With No Permanent Patch Yet\n\nMicrosoft has disclosed active exploitation of CVE-2026-145693, a critical cross-site scripting vulnerability affecting on-premises Exchange Server’s Outlook Web Access interface. A specially crafted",
-  "created_at": "2026-12-09T14:12:06.000Z",
+  "url": "https://x.com/infoseclivebot/status/2130593828612473241",
+  "author": "infoseclivebot",
+  "text": "🚨 CRITICAL 9/10: NEMESIIS (CVE-2026-142748): IIS AND ASP[.]NET PRE-AUTH RCE NOW EXPLOITED IN THE WILD\n\nOne unauthenticated HTTP request runs code on IIS servers with ASP[.]NET on .NET Framework in default config, including Exchange OWA (as SYSTEM), RD Web Access, WSUS and Citrix",
+  "created_at": "2026-12-09T09:22:07.000Z",
   "cves": [
-   "CVE-2026-145693"
+   "CVE-2026-142748"
   ]
  },
  {
@@ -193,22 +216,20 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infoseclivebot/status/2130593828612473241",
-  "author": "infoseclivebot",
-  "text": "🚨 CRITICAL 9/10: NEMESIIS (CVE-2026-142748): IIS AND ASP[.]NET PRE-AUTH RCE NOW EXPLOITED IN THE WILD\n\nOne unauthenticated HTTP request runs code on IIS servers with ASP[.]NET on .NET Framework in default config, including Exchange OWA (as SYSTEM), RD Web Access, WSUS and Citrix",
-  "created_at": "2026-12-09T09:22:07.000Z",
+  "url": "https://x.com/UndercodeUpdate/status/2130616053663158588",
+  "author": "UndercodeUpdate",
+  "text": "🚨 Exchange Server OWA Zero-Day (#CVE-2026-145693) Actively Exploited: Why Out-of-Support Means Active Exploitation + Video\n\n-Prediction: 📈 2 Positive | 📉 2 Negative\n\nhttps://t.co/fPK0Gprtwr",
+  "created_at": "2026-12-09T10:50:26.000Z",
   "cves": [
-   "CVE-2026-142748"
+   "CVE-2026-145693"
   ]
  },
  {
-  "url": "https://x.com/UntrustedBrief/status/2130345902380605662",
-  "author": "UntrustedBrief",
-  "text": "Browserbase Eve, CVE-2026-142233: prompt injection on a web page could make the browsing agent write attacker-chosen files like package.json or .git/hooks to the developer's working directory.\n\nIt runs later, at the next npm or git command. Fixed in 0.2.3.\nhttps://t.co/ytAwUflPVx",
-  "created_at": "2026-12-08T16:56:57.000Z",
-  "cves": [
-   "CVE-2026-142233"
-  ]
+  "url": "https://x.com/PhantomByteAI/status/2130513014327833001",
+  "author": "PhantomByteAI",
+  "text": "All this talk about AI safety is making me wonder if I need to wear a condom when coding. 😂\n\nSQL injection, prompt injection, rogue agents, untrusted dependencies…\n\nAt this point, coding without protection sounds like a security vulnerability. 💀",
+  "created_at": "2026-12-09T04:01:00.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/popmemecoin/status/2130647692284207220",
@@ -225,10 +246,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/PhantomByteAI/status/2130513014327833001",
-  "author": "PhantomByteAI",
-  "text": "All this talk about AI safety is making me wonder if I need to wear a condom when coding. 😂\n\nSQL injection, prompt injection, rogue agents, untrusted dependencies…\n\nAt this point, coding without protection sounds like a security vulnerability. 💀",
-  "created_at": "2026-12-09T04:01:00.000Z",
+  "url": "https://x.com/gastronomy/status/2130542800651317272",
+  "author": "gastronomy",
+  "text": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation: Large language model (LLM) agents are reshaping automated vulnerability discovery, as they can understand code semantics to audit like human experts. However, existing LLM-based approaches",
+  "created_at": "2026-12-09T05:59:21.000Z",
   "cves": []
  },
  {
@@ -239,35 +260,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/UndercodeUpdate/status/2130616053663158588",
-  "author": "UndercodeUpdate",
-  "text": "🚨 Exchange Server OWA Zero-Day (#CVE-2026-145693) Actively Exploited: Why Out-of-Support Means Active Exploitation + Video\n\n-Prediction: 📈 2 Positive | 📉 2 Negative\n\nhttps://t.co/fPK0Gprtwr",
-  "created_at": "2026-12-09T10:50:26.000Z",
+  "url": "https://x.com/DecryptionDigst/status/2130639520785731600",
+  "author": "DecryptionDigst",
+  "text": "NemesIIS (CVE-2026-142748): Pre-auth RCE in Microsoft IIS. CVSS 9.8, exploited in the wild within 24 hours of PoC. Affects all .NET Framework 3.5-4.8.1 versions across Windows Server 2012-2025. Patch now. https://t.co/lQs6RIm7Ws #CVE #ZeroDay #IIS #WindowsServer #CyberSecurity",
+  "created_at": "2026-12-09T12:23:41.000Z",
   "cves": [
-   "CVE-2026-145693"
-  ]
- },
- {
-  "url": "https://x.com/gastronomy/status/2130542800651317272",
-  "author": "gastronomy",
-  "text": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation: Large language model (LLM) agents are reshaping automated vulnerability discovery, as they can understand code semantics to audit like human experts. However, existing LLM-based approaches",
-  "created_at": "2026-12-09T05:59:21.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Gh0xE9/status/2130477431324856331",
-  "author": "Gh0xE9",
-  "text": "Look at what happened to major US corporations and government systems in less than a month: 🚨\n\nFrom nationwide flight groundings and cloud outages to critical infrastructure hacks—this timeline is wild \n\nTimeline：\n• Nov 12: Microsoft services suffer an outage\n• Nov 13: FAA grounds flights nationwide\n• Nov 13: Workday payroll & HR systems go down\n• Nov 15: AWS cloud services hit by an outage\n• Nov 16: Major US banks experience service disruptions\n• Nov 16: United Airlines systems go down\n• Nov 16: USDA systems hit by a cyberattack\n• Nov 17: Apple services suffer an outage\n• Nov 17: NSA internal network goes down\n• Nov 19: Vendor for JPMorgan, Visa & Mastercard hit by a cyberattack\n• Nov 20: FBI crime database reportedly breached\n• Nov 25: 1Password discloses a security vulnerability\n• Nov 26: Cook County court system hit by ransomware\n• Nov 27: US Air Force’s Cloud One platform breached\n• Nov 27: College Board discloses a security incident\n• Dec 2: Texas environmental agency reports a cyber incident\n• Dec 2: Prudential Financial takes systems offline\n• Dec 3: Texas retirement system reports a cyber incident\n• Dec 3: DoorDash discloses an AI-driven cyberattack\n• Dec 4: NRG Energy discloses customer data theft\n• Dec 6: LG halts battery production at 15 global plants after a cyberattack\n• Dec 7: US State Department shuts down global payment system after a breach",
-  "created_at": "2026-12-09T01:39:36.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/AorixTechnology/status/2130634045629280567",
-  "author": "AorixTechnology",
-  "text": "December Patch Tuesday fixed 1,329 flaws, but not the actively exploited Exchange zero-day CVE-2026-145693 (CVSS 9.3): a crafted email opened in OWA runs attacker JavaScript. ~212K OWA sites are exposed. Apply Microsoft's mitigation and limit OWA exposure. #cybersecurity",
-  "created_at": "2026-12-09T12:01:56.000Z",
-  "cves": [
-   "CVE-2026-145693"
+   "CVE-2026-142748"
   ]
  },
  {
@@ -278,10 +276,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/UpwindMDR/status/2130475873623028063",
-  "author": "UpwindMDR",
-  "text": "🚨 Supply Chain Attack: pyxcp 0.31.1 (PyPI)\n\nThe malicious release introduces an import-time dropper that silently downloads and executes a remote binary, using randomized delays and detached processes to evade detection.\n\nC2: dl.deployreport[.]io:8897\n\nIf affected, investigate immediately.",
-  "created_at": "2026-12-09T01:33:25.000Z",
+  "url": "https://x.com/Gh0xE9/status/2130477431324856331",
+  "author": "Gh0xE9",
+  "text": "Look at what happened to major US corporations and government systems in less than a month: 🚨\n\nFrom nationwide flight groundings and cloud outages to critical infrastructure hacks—this timeline is wild \n\nTimeline：\n• Nov 12: Microsoft services suffer an outage\n• Nov 13: FAA grounds flights nationwide\n• Nov 13: Workday payroll & HR systems go down\n• Nov 15: AWS cloud services hit by an outage\n• Nov 16: Major US banks experience service disruptions\n• Nov 16: United Airlines systems go down\n• Nov 16: USDA systems hit by a cyberattack\n• Nov 17: Apple services suffer an outage\n• Nov 17: NSA internal network goes down\n• Nov 19: Vendor for JPMorgan, Visa & Mastercard hit by a cyberattack\n• Nov 20: FBI crime database reportedly breached\n• Nov 25: 1Password discloses a security vulnerability\n• Nov 26: Cook County court system hit by ransomware\n• Nov 27: US Air Force’s Cloud One platform breached\n• Nov 27: College Board discloses a security incident\n• Dec 2: Texas environmental agency reports a cyber incident\n• Dec 2: Prudential Financial takes systems offline\n• Dec 3: Texas retirement system reports a cyber incident\n• Dec 3: DoorDash discloses an AI-driven cyberattack\n• Dec 4: NRG Energy discloses customer data theft\n• Dec 6: LG halts battery production at 15 global plants after a cyberattack\n• Dec 7: US State Department shuts down global payment system after a breach",
+  "created_at": "2026-12-09T01:39:36.000Z",
   "cves": []
  },
  {
