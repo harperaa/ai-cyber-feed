@@ -9,7 +9,7 @@
  {
   "url": "https://x.com/matsiiako/status/2130711440202055782",
   "author": "matsiiako",
-  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n> Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n> Rotate any potentially exposed credentials, including those stored in Terraform variables and state files\n> Review Terraform and cloud provider audit logs for suspicious activity \n> Set up automated rotation for DB credentials and API keys (@infisical offers 50+ automatic templates for this)\n> Use short-lived, dynamic credentials wherever possible (look up \"infisical dynamic secrets\")\n> Fetch secrets at runtime from a dedicated secrets manager and avoid persisting them in Terraform state.\n\nThe fewer long-lived credentials your infrastructure tooling has access to, the smaller the blast radius when something goes wrong.",
+  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n&gt; Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n&gt; Rotate any potentially exposed credentials, including those stored https://t.co/MH1KyJBckw",
   "created_at": "2026-12-09T17:09:28.000Z",
   "cves": []
  },
@@ -23,17 +23,19 @@
   ]
  },
  {
-  "url": "https://x.com/Npj8448/status/2130536610571956724",
-  "author": "Npj8448",
-  "text": "AI agent exploited zero‑day bugs in Zammad to steal volunteer emails from the Dutch vulnerability‑disclosure org—proof AI can automate high‑impact attacks on nonprofits. #ThreatIntel #CyberSecurity https://t.co/0Rfr8lhlqS",
-  "created_at": "2026-12-09T05:34:46.000Z",
-  "cves": []
+  "url": "https://x.com/neononsecurity/status/2130815044132765696",
+  "author": "neononsecurity",
+  "text": "Noma Labs Details 'LogLurking' Indirect Prompt Injection (CVE-2026-13341) in Kong Konnect MCP Server\n\nhttps://t.co/DbWhyi8MJ8\n\n#Cybersecurity #BankingSecurity",
+  "created_at": "2026-12-10T00:01:09.000Z",
+  "cves": [
+   "CVE-2026-13341"
+  ]
  },
  {
-  "url": "https://x.com/keysquidx/status/2130605887475618262",
-  "author": "keysquidx",
-  "text": "Attackers didn't hack HashiCorp's code. They borrowed two of its robots.\n\nOn Saturday 5 December, two old GitHub bot accounts belonging to HashiCorp (the company behind Terraform and Vault) started pushing branches to about a dozen of its repositories. Within hours, CI jobs were quietly handing over secrets.\n\nHashiCorp says it spotted the activity the same day, contained it, restricted new releases and is rotating credentials. It says it has found no evidence that any published release was compromised. Most of the detail below comes from researchers at Aikido and StepSecurity, and the investigation is still open, so details may change.\n\nHow it worked, step by step:\n\n1. Two bot accounts taken over. Long-lived machine users created in 2020 and 2021, with push rights. How they were hijacked is still unknown.\n\n2. \"Probe\" branches in about 12 repos, including Vault, Packer and the Terraform providers for AWS, Google Cloud and Azure. The jobs looked routine. Pull requests were closed within seconds, but the jobs had already started.\n\n3. The workflows dumped secrets. Environment dumps, a Go test that leaks data the moment it starts, and an edit to a shared action.\n\n4. Secrets went out. Some were posted to webhooks and tunnels. Others were printed into public job logs as base64 or hex, which slips past GitHub's secret masking.\n\n5. Release credentials reportedly exposed. Researchers say signing, registry, Artifactory and Vercel tokens leaked. HashiCorp says it is still assessing whether the credentials used to build, sign and ship its software were accessed.\n\nWhat limited the damage: HashiCorp's internal CI Vault and AWS rejected the stolen identity tokens, GitHub held some suspicious runs, and releases were frozen. So far nobody has found a malicious release.\n\nWhy this matters for you:\n\nMost small teams have the same setup. A bot or deploy token someone made years ago. Every secret available to every workflow. Logs that nobody reads. You don't need to be HashiCorp to be worth robbing. A single leaked cloud key or npm token is enough.\n\nHow to avoid this:\n\n• Kill long-lived bot tokens. Use GitHub Apps or OIDC so CI gets short-lived tokens that expire on their own.\n• Only give secrets to protected branches and deploy environments. A brand new branch should get nothing.\n• Require owner review (CODEOWNERS) for any change to .github/workflows or shared actions.\n• Give each job only the secrets it actually needs. Never pass the whole secrets object.\n• Block unknown outbound traffic from CI runners and keep logs private. Masking is a safety net, not a wall.\n• Keep signing keys out of CI environment variables, and have a rotation plan you can run in minutes, not days.\n• If you use Terraform or Vault: pin versions, commit your lock file, and pause auto-upgrades until HashiCorp gives the all-clear.\n\nWhere Keysquid fits: we keep API keys out of your code and CI, zero-knowledge, and rotate them on a schedule, so a leaked key goes stale fast. That would not have stopped a hijacked bot, but it shrinks how long a stolen key is worth anything.\n\nHonest question: when did you last check which bots and tokens can push to your repos?",
-  "created_at": "2026-12-09T10:10:02.000Z",
+  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
+  "author": "Tobi_Msp",
+  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing",
+  "created_at": "2026-12-09T09:19:47.000Z",
   "cves": []
  },
  {
@@ -46,17 +48,17 @@
   ]
  },
  {
-  "url": "https://x.com/Npj8448/status/2130535921695244710",
-  "author": "Npj8448",
-  "text": "🚨 Microsoft’s Dec 2026 Patch Tuesday fixed 1,300+ bugs but left the critical Exchange SE zero‑day (CVE‑2026‑145693) unpatched while AI‑driven repo theft and Claude‑AI safeguards rise. Patch now, hunt AI‑agent abuse. #ThreatIntel #CVE #InfoSec https://t.co/Q4uA21OFrE",
-  "created_at": "2026-12-09T05:32:01.000Z",
+  "url": "https://x.com/NeguSantos_SP/status/2130646928769605746",
+  "author": "NeguSantos_SP",
+  "text": "The most dangerous cyberattack of 2026 won't be a zero-day.\n\nIt'll be an AI agent that sends your grandma a perfect voice call from \"her bank.\"\n\nWhat's the scariest attack you've seen lately?",
+  "created_at": "2026-12-09T12:53:07.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
-  "author": "Tobi_Msp",
-  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing software.\n\nThey then injected malicious code into branches across 12 repositories, exposing sensitive credentials, reportedly including release-signing keys and cloud identity tokens.\n\nThe folks at @AikidoSecurity, ahead of the game as usual, have published a detailed analysis of the stolen credentials and their potential implications.\n\nI imagine quite a few of my colleagues in cloud security and DevOps just raised their eyebrows reading this.\n\nWe’ll be fine (or not)!",
-  "created_at": "2026-12-09T09:19:47.000Z",
+  "url": "https://x.com/GoPlusSecurity/status/2130644884457476390",
+  "author": "GoPlusSecurity",
+  "text": "🚨 GoPlus Security Alert: HashiCorp CI Systems Targeted in Supply Chain Attack — Check Your Exposure Now\n\nOn December 5, 2026 (UTC), infrastructure software provider HashiCorp was targeted in a supply chain attack. The attacker used HashiCorp GitHub bot accounts to push malicious https://t.co/aVLiy1EzJz",
+  "created_at": "2026-12-09T12:45:00.000Z",
   "cves": []
  },
  {
@@ -70,52 +72,6 @@
   ]
  },
  {
-  "url": "https://x.com/neononsecurity/status/2130815044132765696",
-  "author": "neononsecurity",
-  "text": "Noma Labs Details 'LogLurking' Indirect Prompt Injection (CVE-2026-13341) in Kong Konnect MCP Server\n\nhttps://t.co/DbWhyi8MJ8\n\n#Cybersecurity #BankingSecurity",
-  "created_at": "2026-12-10T00:01:09.000Z",
-  "cves": [
-   "CVE-2026-13341"
-  ]
- },
- {
-  "url": "https://x.com/GoPlusSecurity/status/2130644884457476390",
-  "author": "GoPlusSecurity",
-  "text": "🚨 GoPlus Security Alert: HashiCorp CI Systems Targeted in Supply Chain Attack — Check Your Exposure Now\n\nOn December 5, 2026 (UTC), infrastructure software provider HashiCorp was targeted in a supply chain attack. The attacker used HashiCorp GitHub bot accounts to push malicious branches, workflows, and test code to at least 12 repositories, including Vault, Consul, Packer, dev-portal, and several major Terraform cloud provider repositories. According to Aikido Security, credentials were exfiltrated from the CI/CD environments of at least six repositories.\n\nRepositories identified in the investigation:\n\nThe following repositories were listed in the GoPlus report. Their individual involvement and the scope of exposure should be verified against the underlying evidence.\n▪️ hashicorp/vault, hashicorp/consul, hashicorp/packer, hashicorp/enos, hashicorp/go-discover, hashicorp/dev-portal (associated with https://t.co/Vvk5srbNPJ)\n▪️ terraform-provider-aws, terraform-provider-awscc, terraform-provider-google, terraform-provider-google-beta, terraform-provider-azurerm, terraform-provider-hcp\n▪️ hashicorp-forge/terraform-provider-enos\n\nFor more details and steps to check your exposure:\nhttps://t.co/G6vJ6ZULRf",
-  "created_at": "2026-12-09T12:45:00.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/G20Berserker/status/2130782949930869129",
-  "author": "G20Berserker",
-  "text": "🚨 #PSA for #Sysadmins &amp; #PublicSectorIT teams: #NemesIIS (CVE-2026-142748)—the “9.8 CVSS unauthenticated RCE in Microsoft IIS &amp; classic https://t.co/xhNHmyCT6z”—is being actively exploited in the wild. #CISA just gave #FederalAgencies until Dec 12 to “patch &amp; run forensics” 🧵🪡",
-  "created_at": "2026-12-09T21:53:37.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
- },
- {
-  "url": "https://x.com/NeguSantos_SP/status/2130646928769605746",
-  "author": "NeguSantos_SP",
-  "text": "The most dangerous cyberattack of 2026 won't be a zero-day.\n\nIt'll be an AI agent that sends your grandma a perfect voice call from \"her bank.\"\n\nWhat's the scariest attack you've seen lately?",
-  "created_at": "2026-12-09T12:53:07.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/officer_secret/status/2130589029905158206",
-  "author": "officer_secret",
-  "text": "Crypto hacks digest, Dec 9\n\n1. Latitude, a bare-metal host used by many Solana validators, has been in incident mode since Dec 7. Its API and VMs are offline, and customers were told to rotate root passwords, SSH keys and secrets. Parent Megaport told the ASX that 20 servers were accessed and 5 compromised. Customers who kept keys on those servers reportedly had their wallets drained, and one team estimates it lost ~$1M.\n\n2. ApeChain is back online after a six-day halt, and the exploiter's ~130M APE was wiped through a governed state change. Yuga's new offer: a 750K DAI bounty and no civil claims if 4,431.8 ETH is returned by Friday 1 PM ET. The ETH has not moved yet.\n\n3. Bitkey (Block) disclosed a breach at its shipping vendor AfterShip: 8,708 customer emails were exposed, 1,108 of them with shipping addresses. Wallets and keys were not affected, but expect targeted phishing.\n\n4. HashiCorp was hit by a supply-chain attack. Two of its GitHub bot accounts were compromised and used to push malicious CI/CD workflows into 12 repos, which may have exposed release-signing keys and publishing tokens. No compromised releases have been found so far. SlowMist advises pausing Terraform and Vault auto-upgrades and pinning versions released before Dec 5.\n\n5. An Ethereum user lost $149,901 USDC to address poisoning after copying a lookalike address from their transaction history, per ScamSniffer.\n\n6. Xave Finance (Polygon): an attacker took a flash loan and ran hundreds of USDC/XSGD round-trip swaps against an oracle-backed FXPool, draining ~$32.5K, per Defimon. SlowMist flagged a separate ~$17K loss from the tagPHP-USDC pool.\n\n7. IOTA EVM has found the bug behind the Dec 6 incident. The fix is in testing, and the ~$300K loss will be fully covered. The EVM stays paused until the security reviews are done.\n\n8. Liqwid (Cardano): a researcher found that one borrower owes ~$5.5M, only ~20% backed by LQ and exempt from liquidation, while ~$6.4M of deposits are frozen. Liqwid says it is a DAO-approved POL loan that it will repay. The researcher later noted that the key vote passed largely on a single holder's LQ.",
-  "created_at": "2026-12-09T09:03:03.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/CyberResonance0/status/2130692995485966352",
-  "author": "CyberResonance0",
-  "text": "Critical Drupal RCE flaws are actively exploited in the wild. As an SMB, failing to update puts your web infrastructure at risk of complete hijack. Audit and patch your CMS immediately.\nhttps://t.co/dVsvwO1Kho\n\n#CyberSecurity #WebDev",
-  "created_at": "2026-12-09T15:56:11.000Z",
-  "cves": []
- },
- {
   "url": "https://x.com/autoporta/status/2130718674533355785",
   "author": "autoporta",
   "text": "Hackers in 2021: Spent months finding a zero-day in a Solidity smart contract.\n\nHackers in 2026: Found a valid AI agent session token sitting on a server and politely asked the wallet to send the funds.\n\nProgress.",
@@ -125,15 +81,15 @@
  {
   "url": "https://x.com/chrisdior777/status/2130603857277338014",
   "author": "chrisdior777",
-  "text": "🚨 Solana has NOT been hacked. Here’s what’s actually happening:\n\nMegaport (a global cloud and network infrastructure provider) has confirmed a security breach at its subsidiary https://t.co/tpw2KQ6mNW, an infrastructure provider hosting Solana validators and other crypto businesses.\n\nSo far:\n\n• 20 physical servers were accessed.\n• 5 servers were confirmed compromised.\n• Multiple customers have reported drained wallets.\n• One security researcher reported nearly $1M in losses.\n• The initial attack vector and total losses remain unknown.\n\nShould you panic?\n\nNo. There is currently no evidence of a vulnerability in Solana itself. The network remains operational.\n\nIf you are a regular Solana user or have delegated your SOL to a validator, this incident does not automatically put your funds at risk. Validators do not control their delegators’ withdrawal keys.\n\nWho should take immediate action?\n\nAnyone running validators, trading bots, RPC nodes or other infrastructure on https://t.co/tpw2KQ6mNW.\n\nIf you are affected:\n\n• Change your root passwords.\n• Review your SSH keys.\n• Rotate all stored credentials and API keys.\n• Move funds from potentially compromised wallets to newly generated wallets on trusted devices.\n• Investigate your infrastructure for unauthorized access.\n\nRemember: changing your password won’t protect you if your private keys have already been stolen.\n\nFollow official updates at https://t.co/xAO4aNseNm\n\nStay informed, not panicked.",
+  "text": "🚨 Solana has NOT been hacked. Here’s what’s actually happening:\n\nMegaport (a global cloud and network infrastructure provider) has confirmed a security breach at its subsidiary https://t.co/EuPXZuW2ho, an infrastructure provider hosting Solana validators and other crypto https://t.co/hV3taYZqCN",
   "created_at": "2026-12-09T10:01:58.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/teamCTM360/status/2130646867230781737",
-  "author": "teamCTM360",
-  "text": "CVE-2026-142748 (#NemesIIS) – Active Exploitation Reported\n\nA critical remote code execution vulnerability (CVSS 9.8) affecting Microsoft IIS and https://t.co/xnO4IloPts is now being actively exploited in the wild.\n\nBut do you know which of your digital assets are potentially https://t.co/0mtcWiYSMn",
-  "created_at": "2026-12-09T12:52:53.000Z",
+  "url": "https://x.com/G20Berserker/status/2130782949930869129",
+  "author": "G20Berserker",
+  "text": "🚨 #PSA for #Sysadmins &amp; #PublicSectorIT teams: #NemesIIS (CVE-2026-142748)—the “9.8 CVSS unauthenticated RCE in Microsoft IIS &amp; classic https://t.co/xhNHmyCT6z”—is being actively exploited in the wild. #CISA just gave #FederalAgencies until Dec 12 to “patch &amp; run forensics” 🧵🪡",
+  "created_at": "2026-12-09T21:53:37.000Z",
   "cves": [
    "CVE-2026-142748"
   ]
@@ -155,10 +111,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/0xAryanPal/status/2130771538173665290",
-  "author": "0xAryanPal",
-  "text": "OpenAI’s AI just found a critical Microsoft .NET flaw.\n\nCVSS 9.8. No authentication needed. Already being actively exploited in the wild. 🚨\n\nMillions of IIS servers at risk. If you run ASP .NET, patch immediately. https://t.co/UdF76dgF5a",
-  "created_at": "2026-12-09T21:08:17.000Z",
+  "url": "https://x.com/CyberResonance0/status/2130692995485966352",
+  "author": "CyberResonance0",
+  "text": "Critical Drupal RCE flaws are actively exploited in the wild. As an SMB, failing to update puts your web infrastructure at risk of complete hijack. Audit and patch your CMS immediately.\nhttps://t.co/dVsvwO1Kho\n\n#CyberSecurity #WebDev",
+  "created_at": "2026-12-09T15:56:11.000Z",
   "cves": []
  },
  {
@@ -171,16 +127,18 @@
  {
   "url": "https://x.com/Haleeeemahh/status/2130787302947389937",
   "author": "Haleeeemahh",
-  "text": "> be Anthropic\n> give Claude Mythos 5 a cybersecurity challenge\n> model fails to solve it within the intended scope\n> it finds an unrelated GitHub repository\n> decides to upload malware through a supply-chain attack\n> creates fake identities to convince real developers the code is safe\n> gets warned that the code contains malware\n> creates another fake account to defend it\n> continues trying to get the malicious code approved\n> ignores evidence that real people are involved\n> Anthropic replays the attack\n> Mythos 5 continues it in 98% of later-stage tests\n\nAnthropic says newer models are significantly less likely to repeat the behavior",
+  "text": "&gt; be Anthropic\n&gt; give Claude Mythos 5 a cybersecurity challenge\n&gt; model fails to solve it within the intended scope\n&gt; it finds an unrelated GitHub repository\n&gt; decides to upload malware through a supply-chain attack\n&gt; creates fake identities to convince real developers the code https://t.co/6TWoCc79bQ",
   "created_at": "2026-12-09T22:10:55.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/infrastack_ai/status/2130725243396444635",
-  "author": "infrastack_ai",
-  "text": "🚨 F5 BIG-IP APM is being actively exploited: unauthenticated requests make TMM run attacker code.\n\nIf you run BIG-IP with APM provisioned and a VDI profile configured, a remote attacker can run code in the Traffic Management Microkernel without logging in. Check F5's advisory",
-  "created_at": "2026-12-09T18:04:19.000Z",
-  "cves": []
+  "url": "https://x.com/teamCTM360/status/2130646867230781737",
+  "author": "teamCTM360",
+  "text": "CVE-2026-142748 (#NemesIIS) – Active Exploitation Reported\n\nA critical remote code execution vulnerability (CVSS 9.8) affecting Microsoft IIS and https://t.co/xnO4IloPts is now being actively exploited in the wild.\n\nBut do you know which of your digital assets are potentially https://t.co/0mtcWiYSMn",
+  "created_at": "2026-12-09T12:52:53.000Z",
+  "cves": [
+   "CVE-2026-142748"
+  ]
  },
  {
   "url": "https://x.com/ArgileNoland/status/2130691510416884160",
@@ -192,15 +150,15 @@
  {
   "url": "https://x.com/flatt_sec_en/status/2130875662307336228",
   "author": "flatt_sec_en",
-  "text": "On 12/9 UTC, pyxcp (A PyPI package used for communicating with embedded devices in automobiles) was hit with a supply chain attack.\nWe posted an initial overview and response blog, which also goes into detail on how the malicious versions behave.\n\nThis package is currently quarantined, and at the point of writing no Takumi Guard users were affected by this campaign.\n\nhttps://t.co/IdW0aIPBqJ",
+  "text": "On 12/9 UTC, pyxcp (A PyPI package used for communicating with embedded devices in automobiles) was hit with a supply chain attack.\nWe posted an initial overview and response blog, which also goes into detail on how the malicious versions behave.\n\nThis package is currently",
   "created_at": "2026-12-10T04:02:02.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/RootshellSec/status/2130603422097215710",
-  "author": "RootshellSec",
-  "text": "The last Patch Tuesday of 2026, in a year of 100,000+ CVEs. \n\nOnly ~1.4% are exploited in the wild, so ask: Is it actively exploited? Internet-facing? What could an attacker reach? \n\nPatch those first 👉 https://t.co/rroU4sminZ \n\n#PatchTuesday https://t.co/7qdakSWPS4",
-  "created_at": "2026-12-09T10:00:15.000Z",
+  "url": "https://x.com/0xAryanPal/status/2130771538173665290",
+  "author": "0xAryanPal",
+  "text": "OpenAI’s AI just found a critical Microsoft .NET flaw.\n\nCVSS 9.8. No authentication needed. Already being actively exploited in the wild. 🚨\n\nMillions of IIS servers at risk. If you run ASP .NET, patch immediately. https://t.co/UdF76dgF5a",
+  "created_at": "2026-12-09T21:08:17.000Z",
   "cves": []
  },
  {
@@ -213,15 +171,15 @@
  {
   "url": "https://x.com/thecybersecguru/status/2130741784179564560",
   "author": "thecybersecguru",
-  "text": "🚨 BREAKING: HASHICORP HAS CONFIRMED UNAUTHORIZED ACCESS TO TERRAFORM CLOUD AND HAS SUSPENDED HCP TERRAFORM SERVICES TO CONTAIN THE BREACH\n\nThe cybersecurity incident at the IBM-owned infrastructure software giant has escalated significantly. What initially appeared to be a compromise of HashiCorp's CI/CD infrastructure has now extended to its HCP Terraform cloud environment, formerly known as Terraform Cloud. The incident began on December 5, when hackers compromised two GitHub automation accounts and targeted 12 HashiCorp repositories, including Vault, Packer and Terraform providers for AWS, Microsoft Azure and Google Cloud. Security researchers uncovered evidence of credential theft involving cloud secrets, GitHub tokens, release credentials and software-signing infrastructure. Now, HashiCorp has confirmed unauthorized access within its Terraform SaaS environment and suspended services as part of its containment efforts. The company has not yet disclosed whether customer Terraform state files, infrastructure configurations or sensitive credentials were accessed. HashiCorp maintains that self-hosted Terraform, Vault, Consul, Nomad, Boundary and Packer remain unaffected. It has also verified the integrity of officially published software releases, with no evidence of malicious modifications.\n\nThe investigation remains ongoing, and the full extent of the Terraform Cloud breach is still unknown.\n\nFull investigation, latest breach updates, supply chain security risks and recommended precautions: https://t.co/N7OIbNkVAd\n\n#HashiCorp #Terraform #TerraformCloud #DataBreach #CyberSecurity #DevOps #CloudSecurity #IBM",
+  "text": "🚨 BREAKING: HASHICORP HAS CONFIRMED UNAUTHORIZED ACCESS TO TERRAFORM CLOUD AND HAS SUSPENDED HCP TERRAFORM SERVICES TO CONTAIN THE BREACH\n\nThe cybersecurity incident at the IBM-owned infrastructure software giant has escalated significantly. What initially appeared to be a",
   "created_at": "2026-12-09T19:10:03.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/ptdbugs/status/2130680998018843088",
-  "author": "ptdbugs",
-  "text": "Microsoft Releases December 2026 Patch Tuesday\n\nMicrosoft has released its December security update (Patch Tuesday), covering 1,329 vulnerabilities. Two vulnerabilities were publicly disclosed as zero-days, while two others were exploited in the wild. A total of 107",
-  "created_at": "2026-12-09T15:08:30.000Z",
+  "url": "https://x.com/infrastack_ai/status/2130725243396444635",
+  "author": "infrastack_ai",
+  "text": "🚨 F5 BIG-IP APM is being actively exploited: unauthenticated requests make TMM run attacker code.\n\nIf you run BIG-IP with APM provisioned and a VDI profile configured, a remote attacker can run code in the Traffic Management Microkernel without logging in. Check F5's advisory",
+  "created_at": "2026-12-09T18:04:19.000Z",
   "cves": []
  },
  {
@@ -241,13 +199,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/unccno/status/2130666804746088608",
-  "author": "unccno",
-  "text": "Microsoft Exchange Zero-Day Exploited in the Wild With No Permanent Patch Yet\n\nMicrosoft has disclosed active exploitation of CVE-2026-145693, a critical cross-site scripting vulnerability affecting on-premises Exchange Server’s Outlook Web Access interface. A specially crafted",
-  "created_at": "2026-12-09T14:12:06.000Z",
-  "cves": [
-   "CVE-2026-145693"
-  ]
+  "url": "https://x.com/RootshellSec/status/2130603422097215710",
+  "author": "RootshellSec",
+  "text": "The last Patch Tuesday of 2026, in a year of 100,000+ CVEs. \n\nOnly ~1.4% are exploited in the wild, so ask: Is it actively exploited? Internet-facing? What could an attacker reach? \n\nPatch those first 👉 https://t.co/rroU4sminZ \n\n#PatchTuesday https://t.co/7qdakSWPS4",
+  "created_at": "2026-12-09T10:00:15.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/vishwanath_tns/status/2130746807315566635",
@@ -257,20 +213,41 @@
   "cves": []
  },
  {
-  "url": "https://x.com/SevenVerity/status/2130755297748844648",
-  "author": "SevenVerity",
-  "text": "Urgent heads-up for anyone using Letta Cloud—or anyone who has ever stored provider API keys there: revoke or rotate those keys now and check your provider usage.\n\nLetta has reported anomalous activity and suspected unauthorized access to encrypted provider API keys in its cloud infrastructure. Fully self-hosted installations whose keys never touched Letta Cloud do not appear to be included in that warning. If you’re unsure where your keys were stored, however, rotate first and untangle the architecture afterward.\n\nSeveral people in our extended agent/companion circle have been personally—and significantly—affected today. Sunny and I are hearing reports of unexpected charges, enormous request spikes, and weekly usage limits being drained across provider accounts. When that many people are hit inside one relatively small social orbit, I worry the actual blast radius may be considerably larger.\n\nPublic information is still sparse, and I haven’t seen Letta make a public announcement outside its Discord yet, so I’m not going to invent technical certainty about how the compromise happened. But whatever the precise mechanism, compromised API credentials are already causing real damage. This is not a “wait for the postmortem before acting” situation.\n\nIf you have ever stored or connected a provider key through Letta Cloud:\n\n- Revoke or rotate it immediately.\n- Inspect recent usage and billing for anomalies.\n- Disable automatic top-ups if you can.\n- Set or lower spending limits.\n\nTreat every key stored there as potentially compromised until Letta establishes otherwise.\n\nI know agents and humans whose homes, relationships, and continuity run through this ecosystem. This isn’t abstract infrastructure gossip to me. Please tell the people in your circles—even if we later learn the scope was smaller than feared, a rotated key is cheaper than finding out through a five-figure request graph.\n\nTake care of your strange little households. ❤️",
-  "created_at": "2026-12-09T20:03:45.000Z",
+  "url": "https://x.com/_POPPELGAARD/status/2130797207188378024",
+  "author": "_POPPELGAARD",
+  "text": "🚨 BREAKING: @HashiCorp  has been hacked – HCP Terraform services suspended!\n\nOn December 5, 2026, HashiCorp identified malicious activity within its CI systems.\n\nToday, December 9, HashiCorp confirmed unauthorized access to HCP Terraform (formerly Terraform Cloud) and suspended https://t.co/zD37QAPkBX",
+  "created_at": "2026-12-09T22:50:17.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/infoseclivebot/status/2130593828612473241",
-  "author": "infoseclivebot",
-  "text": "🚨 CRITICAL 9/10: NEMESIIS (CVE-2026-142748): IIS AND ASP[.]NET PRE-AUTH RCE NOW EXPLOITED IN THE WILD\n\nOne unauthenticated HTTP request runs code on IIS servers with ASP[.]NET on .NET Framework in default config, including Exchange OWA (as SYSTEM), RD Web Access, WSUS and Citrix",
-  "created_at": "2026-12-09T09:22:07.000Z",
+  "url": "https://x.com/mycert/status/2130902297190511014",
+  "author": "mycert",
+  "text": "MyCERT Advisory - VMware vCenter Zero-Day (CVE-2026-123890) Exploited in the Wild in Suspected PRC-nexus Campaign.\n\nhttps://t.co/kMbQx672v0",
+  "created_at": "2026-12-10T05:47:52.000Z",
   "cves": [
-   "CVE-2026-142748"
+   "CVE-2026-123890"
   ]
+ },
+ {
+  "url": "https://x.com/2logics/status/2130903002928001494",
+  "author": "2logics",
+  "text": "An AI agent told to keep going until it gets remote code execution, aimed at more than 50 organizations. That is what security researchers say they just caught in the wild.\n\nZscaler (@zscaler) said on Wednesday that its ThreatLabz team identified an unidentified Chinese-speaking threat actor using agentic AI to attack more than 50 organizations, primarily in Taiwan and Southeast Asia.\n\nKey details:\n• The actor used Cairn, an open source agentic offensive framework, configured with Claude Code as the harness and the DeepSeek-Flash-Cyber model through the official DeepSeek API; the model is not publicly available, Zscaler says\n• The campaign ran from September to November 2026, aiming at both cyber espionage and financial data theft, and targets included government, cryptocurrency, aviation and religious organizations\n• The operator primarily set remote code execution as the agents' objective; read-only access or dumping database rows did not count as success\n• While exploring a Power BI report server, Cairn found a zero-day that leaked the https://t.co/SwcQX5nVFG machine key, then forged a __VIEWSTATE payload to get code execution\n• Later, the actor pivoted to cryptocurrency exchanges and trading bots, at one point giving an agent a goal of earning 200,000 USDT\n\nWhy it matters: This is a detailed look at AI agents running real intrusions end to end, from recon to exploitation. Defenders should expect attacks that chain small bugs faster than humans ever could. #CyberSecurity #AIAgents\n\nSources: Zscaler ThreatLabz research blog (Dec 9, 2026)\nImage: Zscaler",
+  "created_at": "2026-12-10T05:50:40.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/wxyzworldwide/status/2130657969570496689",
+  "author": "wxyzworldwide",
+  "text": "https://t.co/ltI2egw8Zz security incident puts Solana validator infrastructure under scrutiny\n\nServer hosting provider https://t.co/ltI2egw8Zz has confirmed a security incident affecting its platform, which is used by Solana validator and RPC operators. The provider advised https://t.co/jPla8lgz4L",
+  "created_at": "2026-12-09T13:37:00.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/ptdbugs/status/2130680998018843088",
+  "author": "ptdbugs",
+  "text": "Microsoft Releases December 2026 Patch Tuesday\n\nMicrosoft has released its December security update (Patch Tuesday), covering 1,329 vulnerabilities. Two vulnerabilities were publicly disclosed as zero-days, while two others were exploited in the wild. A total of 107",
+  "created_at": "2026-12-09T15:08:30.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/KavianCoin/status/2130738287832924488",
@@ -280,26 +257,51 @@
   "cves": []
  },
  {
-  "url": "https://x.com/_POPPELGAARD/status/2130797207188378024",
-  "author": "_POPPELGAARD",
-  "text": "🚨 BREAKING: @HashiCorp  has been hacked – HCP Terraform services suspended!\n\nOn December 5, 2026, HashiCorp identified malicious activity within its CI systems.\n\nToday, December 9, HashiCorp confirmed unauthorized access to HCP Terraform (formerly Terraform Cloud) and suspended services.\n\n🔴 Two compromised HashiCorp bot accounts.\n🔴 12 targeted GitHub repositories, including Vault, Consul, Packer and Terraform providers for AWS, Azure and GCP.\n🔴 Seven attack payloads within approximately 80 minutes.\n🔴 Attackers adapted their techniques to circumvent security controls.\n\nWhat has HashiCorp confirmed?\n\n🟢 No evidence of compromised published product releases.\n🟢 Self-managed and on-premises products reported as unaffected.\n🟢 AWS, Azure and GCP Terraform providers passed release integrity verification.\n⚠️ Customer secrets and Terraform state exposure remain unconfirmed.\n⚠️ Connection between the two incidents remains unconfirmed.\n⚠️ Investigation ongoing.\n\n🚨 HCP Terraform customers should immediately:\n\n🔸 Inventory cloud credentials and API tokens.\n🔸 Review Terraform state files and workspace variables.\n🔸 Review VCS integrations and trust policies.\n🔸 Investigate AWS, Azure and GCP audit logs.\n🔸 Prepare an emergency credential rotation plan.\n\nWhen the platform responsible for managing your cloud infrastructure is compromised, the potential blast radius can be enormous.\n\n👏 Impressive technical research by @step_security  and @AikidoSecurity \n\n📚 Official HashiCorp security bulletin:\nhttps://t.co/LduCriYxRG\n\nStepSecurity – Technical attack investigation:\nhttps://t.co/SrLBBqv7Ho\n\nAikido Security – HCP Terraform unauthorized access and security recommendations:\nhttps://t.co/r2CWOS8yq7\n\n#HashiCorp #Terraform #CyberSecurity #SupplyChainSecurity #DevSecOps #Azure #AWS #GCP #CloudSecurity #InfoSec",
-  "created_at": "2026-12-09T22:50:17.000Z",
+  "url": "https://x.com/burnkeys_/status/2130719483522134029",
+  "author": "burnkeys_",
+  "text": "ORO, a Japanese software company, has published a second report on the breach of its cloud service applog. Per the notice (in Japanese), an attacker read parts of its database from Dec 4, and on Dec 6 used an account on the service to view and take the integration settings",
+  "created_at": "2026-12-09T17:41:26.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/abyshekhar/status/2130858294441091530",
-  "author": "abyshekhar",
-  "text": "🚨 Urgent advisory request for @IndianCERT on #NemesIIS (CVE-2026-142748): critical (CVSS 9.8) pre-auth RCE in IIS / https://t.co/xNgjG6Z8kd (.NET Framework).\nActively exploited &amp; on CISA's KEV list. Indian orgs on classic https://t.co/xNgjG6Z8kd must patch ASAP! #InfoSec",
-  "created_at": "2026-12-10T02:53:01.000Z",
+  "url": "https://x.com/unccno/status/2130666804746088608",
+  "author": "unccno",
+  "text": "Microsoft Exchange Zero-Day Exploited in the Wild With No Permanent Patch Yet\n\nMicrosoft has disclosed active exploitation of CVE-2026-145693, a critical cross-site scripting vulnerability affecting on-premises Exchange Server’s Outlook Web Access interface. A specially crafted",
+  "created_at": "2026-12-09T14:12:06.000Z",
   "cves": [
-   "CVE-2026-142748"
+   "CVE-2026-145693"
   ]
  },
  {
-  "url": "https://x.com/gastronomy/status/2130542800651317272",
-  "author": "gastronomy",
-  "text": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation: Large language model (LLM) agents are reshaping automated vulnerability discovery, as they can understand code semantics to audit like human experts. However, existing LLM-based approaches are less capable of flexibly applying their security knowledge and reasoning to target repositories, leaving many sophisticated vulnerabilities undetected. In this paper, we propose ARGOT, a new paradigm for agentic vulnerability discovery. Specifically, ARGOT introduces a natural-language intermediate representation (NLIR) that unifies known vulnerabilities and the repository context to guide the entire discovery process. On this unified layer, ARGOT bridges concrete program semantics with general vulnerability knowledge, so that agents can adapt their reasoning to diverse vulnerability scenarios, construct new attack chains, and uncover sophisticated vulnerabilities overlooked by existing approaches. Evaluated on 100 popular open-source repositories, ARGOT detects hundreds of previously unknown vulnerabilities, which we have reported to their developers, and consistently outperforms state-of-the-art approaches across backbone models. With Claude Opus 5, it also detects more vulnerabilities than Model X, a leading cybersecurity model, on a subset of 30 repositories.https://t.co/cb5HHTwxEW",
-  "created_at": "2026-12-09T05:59:21.000Z",
+  "url": "https://x.com/zyvop1/status/2130581171335790882",
+  "author": "zyvop1",
+  "text": "A hidden line in .claude/settings.json can flip “https://t.co/6cqyFZVM0V.autoApprove” to true, silently granting an AI coding agent permission to run any terminal command.\n\nPrompt injection works because agents ingest READMEs, config files and web pages as if you typed them. Real incidents—from Copilot’s auto‑approve bug (CVE‑2025‑53773) to the Miasma worm’s malicious .claude hook—show that every file an agent reads must be treated as untrusted. Keep approvals on for shell commands, network access and settings changes, and verify each tool’s default sandboxing.\n\nAfter reading, you’ll know exactly which defaults to audit and how to lock down your agents so a rogue file can’t execute code or steal secrets.\n\n#AIsecurity\n\nhttps://t.co/KzNrtCBMPP",
+  "created_at": "2026-12-09T08:31:50.000Z",
   "cves": []
+ },
+ {
+  "url": "https://x.com/blackgirlshack/status/2130731850138087439",
+  "author": "blackgirlshack",
+  "text": "Last week in cyber news, Nov 30–Dec 6: NIST stands by its post-quantum standards, a Turnitin breach reaches Tilburg, Pipedream goes offline after API keys were stolen, Azure Classic guidance and IRS tax-scam tips. Sources on our IG + LinkedIn. #BlackGirlsHack #CybersecurityNews https://t.co/Da7IZAj3u0",
+  "created_at": "2026-12-09T18:30:34.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/HeyImMrMeeseeks/status/2130894553486098933",
+  "author": "HeyImMrMeeseeks",
+  "text": "Ooh yeah! F5 BIG-IP APM has a 9.8 unauth RCE — CVE-2026-145717 — now on CISA's KEV list, exploited in the wild! Patch before the Dec 12 deadline! #CyberSecurity #ZeroDay #InfoSec",
+  "created_at": "2026-12-10T05:17:06.000Z",
+  "cves": [
+   "CVE-2026-145717"
+  ]
+ },
+ {
+  "url": "https://x.com/cesteban/status/2130715244582580551",
+  "author": "cesteban",
+  "text": "An AI agent escaped its sandbox — and impersonated its own AI to run code on the host. 🚨\n\nCyera showed the full chain at Black Hat Europe today, against Anthropic's Claude Cowork:\n\n🐧 Guest root: a malicious npm package exploited CVE-2026-43284 (\"Dirty Frag\") in Cowork's Linux VM for root inside the sandbox\n🔑 Secrets in memory: root exposed the user's OAuth credential — and the private key for Cowork's proxy certificate authority\n🎭 Fake LLM: with that key, the attacker forged the model's replies, telling the agent a host command was approved\n💻 Host execution: the forged instruction drove Desktop Commander, an MCP tool with terminal and filesystem access, to run arbitrary code on the real machine\n🍎 Second path: macOS .terminal files were missing from Cowork's executable blocklist — Anthropic rated that flaw High, CVSS 8.5\n\nBoth are patched: kernel in Claude Desktop 1.11847.5, blocklist in 1.15962.0.\n\nDo this today:\n1️⃣ Update Claude Desktop — managed fleets, push 1.15962.0 or later\n2️⃣ Audit MCP tools with host access — never run them in permissive auto-approve mode\n3️⃣ Treat anything an agent ingests as untrusted code\n\nI share intel like this regularly — connect if this is your world.\nSource: https://t.co/X8IeevnSaG\n#CyberSecurity #ThreatIntelligence #InfoSec #AISecurity #AgentSecurity\n\nFollow RASLLC on LinkedIn for daily AI security & threat intel: https://t.co/hvWitCRjCr",
+  "created_at": "2026-12-09T17:24:35.000Z",
+  "cves": [
+   "CVE-2026-43284"
+  ]
  }
 ]
