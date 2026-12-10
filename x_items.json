@@ -21,9 +21,16 @@
  {
   "url": "https://x.com/CheckmarxZero/status/2131033859240206551",
   "author": "CheckmarxZero",
-  "text": "🚨 Microsoft's December 2026 Patch Tuesday: Over 1,300 vulnerabilities, more than 100 Critical, with some actively exploited in the wild.\n \nMicrosoft's December 8th security release is exceptional not only in volume, but also in the severity and exploitability, of several",
+  "text": "🚨 Microsoft's December 2026 Patch Tuesday: Over 1,300 vulnerabilities, more than 100 Critical, with some actively exploited in the wild.\n \nMicrosoft's December 8th security release is exceptional not only in volume, but also in the severity and exploitability, of several vulnerabilities affecting widely deployed enterprise-grade MS solutions.\n \nAccording to SANS and the Zero Day Initiative:\n• 1,300+ vulnerabilities covered\n• 100+ classified as Critical\n• 17 remote code execution (RCE) vulnerabilities, per ZDI\n• 2 actively exploited zero-days (at time of release - this number is likely to increase)\n• 2 previously publicly disclosed zero-days\n\nWhile the numbers alone are significant, several vulnerabilities deserve particular attention:\n \n🔴 NemesIIS - CVE-2026-142748 | CVSS 9.8\nUnauthenticated RCE in classic ASP .NET on .NET Framework. Even standard IIS installations without custom application code can be vulnerable. Exploitation was reported within a day of disclosure. Interestingly, this vulnerability was discovered through AI-assisted security research.\n🔴 IIS2Bleed - CVE-2026-145705 | CVSS 7.5\nAn unauthenticated memory disclosure vulnerability in Windows HTTP.sys that can expose sensitive information from memory (hence the \"Bleed\", like the old \"HeartBleed\" vulnerability). This information can include ASP .NET cryptographic keys and other credentials, potentially enabling subsequent RCE. A good example of why CVSS alone should not dictate remediation priorities.\n🔴 Microsoft Exchange Server - CVE-2026-145693 | CVSS 9.3\nAn actively exploited XSS vulnerability affecting Outlook on the web. Particularly concerning because Microsoft initially provided a mitigation so far - rather than a permanent security update.\n🔴 Windows Kerberos - CVE-2026-132566 | CVSS 9.8\nAn unauthenticated, potentially wormable RCE vulnerability affecting a fundamental component of enterprise authentication infrastructure.\n🔴 Windows OLE - CVE-2026-135353 | CVSS 9.8\nAnother potentially wormable RCE vulnerability affecting a widely deployed and very old Windows component.\n🔴 Azure API Management - CVE-2026-139934 | CVSS 9.8\nAn actively exploited privilege escalation vulnerability. Although Microsoft remediated the platform-side issue, previously exposed credentials are still a major concern until they are revoked.\n \nBeyond these, critical RCE vulnerabilities affecting SharePoint Server, OpenSSH for Windows and Microsoft QUIC further increase the scope of this security release.\n \nThe bigger picture?\nThis Patch Tuesday highlights three increasingly relevant challenges for security teams:\n• The soaring scale and speed of vulnerability discovery, increasingly supported by AI\n• The shrinking window between vulnerability disclosure and real-world exploitation\n• The importance of risk-based prioritization that considers exploitability, exposure and business impact, rather than CVSS scores alone\n \nWhat should organizations do?\n• Prioritize actively exploited vulnerabilities, particularly those listed in CISA's KEV catalog.\n• Identify internet-facing and business-critical systems running affected technologies, especially IIS/ASP.NET, Exchange, SharePoint and Windows network services.\n• Apply security updates or Microsoft's recommended mitigations as soon as possible, prioritizing unauthenticated and potentially wormable vulnerabilities.\n• Investigate potential compromise, particularly for vulnerabilities already exploited in the wild. Patching does not undo a previous compromise.\n• Assess potential credential exposure and rotate affected credentials and cryptographic keys where necessary.\n \nMicrosoft's official security release:\nhttps://t.co/Qg8xlkQ1pr\nZero Day Initiative's technical overview:\nhttps://t.co/jhmADcMXay\nCISA Known Exploited Vulnerabilities Catalog:\nhttps://t.co/3R3DJtqxyC \n\n#CyberSecurity #PatchTuesday #Microsoft #AppSec #VulnerabilityManagement #SecurityResearch #NemesIIS",
   "created_at": "2026-12-10T14:30:39.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-142748",
+   "CVE-2026-145705",
+   "CVE-2026-145693",
+   "CVE-2026-132566",
+   "CVE-2026-135353",
+   "CVE-2026-139934"
+  ]
  },
  {
   "url": "https://x.com/neononsecurity/status/2130815044132765696",
@@ -42,6 +49,27 @@
   "cves": []
  },
  {
+  "url": "https://x.com/AShmueil/status/2131124772583149840",
+  "author": "AShmueil",
+  "text": "$MSFT is urging immediate patches after a critical IIS zero-day is being actively exploited in the wild.\n\n- Affects Windows and Windows Server\n- Vulnerability allows remote code execution\n- Patches are already available — update now",
+  "created_at": "2026-12-10T20:31:54.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/SaifuddinAmri/status/2131031178748588456",
+  "author": "SaifuddinAmri",
+  "text": "MyCERT @mycert just put out two advisories on the same day, and both are worth forwarding to your management.\n\nMA-1517 is about open-source AI attack frameworks: ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike AI. It lists regional cases, including Korean banks, about 20",
+  "created_at": "2026-12-10T14:20:00.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/flatt_sec_en/status/2130875662307336228",
+  "author": "flatt_sec_en",
+  "text": "On 12/9 UTC, pyxcp (A PyPI package used for communicating with embedded devices in automobiles) was hit with a supply chain attack.\nWe posted an initial overview and response blog, which also goes into detail on how the malicious versions behave.\n\nThis package is currently quarantined, and at the point of writing no Takumi Guard users were affected by this campaign.\n\nhttps://t.co/IdW0aIPBqJ",
+  "created_at": "2026-12-10T04:02:02.000Z",
+  "cves": []
+ },
+ {
   "url": "https://x.com/G20Berserker/status/2130782949930869129",
   "author": "G20Berserker",
   "text": "🚨 #PSA for #Sysadmins &amp; #PublicSectorIT teams: #NemesIIS (CVE-2026-142748)—the “9.8 CVSS unauthenticated RCE in Microsoft IIS &amp; classic https://t.co/xhNHmyCT6z”—is being actively exploited in the wild. #CISA just gave #FederalAgencies until Dec 12 to “patch &amp; run forensics” 🧵🪡",
@@ -51,11 +79,13 @@
   ]
  },
  {
-  "url": "https://x.com/SaifuddinAmri/status/2131031178748588456",
-  "author": "SaifuddinAmri",
-  "text": "MyCERT @mycert just put out two advisories on the same day, and both are worth forwarding to your management.\n\nMA-1517 is about open-source AI attack frameworks: ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike AI. It lists regional cases, including Korean banks, about 20",
-  "created_at": "2026-12-10T14:20:00.000Z",
-  "cves": []
+  "url": "https://x.com/abel_aguzmans/status/2130977749716365788",
+  "author": "abel_aguzmans",
+  "text": "air-sdk, a small AI agent toolkit, has a path traversal bug, vulnerability id CVE-2026-147570, in its MCP extract_content tool: a local attacker can read files outside its folder. MCP is how agents call tools. Affected up to 0.4.1; patch commit 362064c. https://t.co/9YYo4DZlWC",
+  "created_at": "2026-12-10T10:47:41.000Z",
+  "cves": [
+   "CVE-2026-147570"
+  ]
  },
  {
   "url": "https://x.com/mergenewsapp/status/2130951448280043965",
@@ -74,29 +104,6 @@
   ]
  },
  {
-  "url": "https://x.com/abel_aguzmans/status/2130977749716365788",
-  "author": "abel_aguzmans",
-  "text": "air-sdk, a small AI agent toolkit, has a path traversal bug, vulnerability id CVE-2026-147570, in its MCP extract_content tool: a local attacker can read files outside its folder. MCP is how agents call tools. Affected up to 0.4.1; patch commit 362064c. https://t.co/9YYo4DZlWC",
-  "created_at": "2026-12-10T10:47:41.000Z",
-  "cves": [
-   "CVE-2026-147570"
-  ]
- },
- {
-  "url": "https://x.com/flatt_sec_en/status/2130875662307336228",
-  "author": "flatt_sec_en",
-  "text": "On 12/9 UTC, pyxcp (A PyPI package used for communicating with embedded devices in automobiles) was hit with a supply chain attack.\nWe posted an initial overview and response blog, which also goes into detail on how the malicious versions behave.\n\nThis package is currently quarantined, and at the point of writing no Takumi Guard users were affected by this campaign.\n\nhttps://t.co/IdW0aIPBqJ",
-  "created_at": "2026-12-10T04:02:02.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/moton/status/2131036386975510666",
-  "author": "moton",
-  "text": "Critical Fortinet FortiManager Authentication Bypass Vulnerability Actively Exploited in the Wild - https://t.co/qpMV3PFMW2",
-  "created_at": "2026-12-10T14:40:42.000Z",
-  "cves": []
- },
- {
   "url": "https://x.com/Akshayi3iw/status/2131001839684657167",
   "author": "Akshayi3iw",
   "text": "One operator. One AI agent. 50+ orgs breached. Zscaler: a Chinese-speaking attacker ran the Cairn framework + an unreleased DeepSeek model via Claude Code — govt systems, crypto wallets, even a zero-day. Is any org safe? Reply Y or N.\nhttps://t.co/DYLTd6zwff",
@@ -111,10 +118,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/ohhara_shiojiri/status/2130926007175786911",
-  "author": "ohhara_shiojiri",
-  "text": "Critical Microsoft IIS NemesIIS Vulnerability Actively Exploited in the Wild https://t.co/tYytFhOVkC",
-  "created_at": "2026-12-10T07:22:05.000Z",
+  "url": "https://x.com/moton/status/2131036386975510666",
+  "author": "moton",
+  "text": "Critical Fortinet FortiManager Authentication Bypass Vulnerability Actively Exploited in the Wild - https://t.co/qpMV3PFMW2",
+  "created_at": "2026-12-10T14:40:42.000Z",
   "cves": []
  },
  {
@@ -134,10 +141,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/ELPfan/status/2131040815229334014",
-  "author": "ELPfan",
-  "text": "Google released Chrome version 159, a major security update addressing 273 vulnerabilities across Windows, macOS, and Linux, including six Critical memory flaws. None of the patched flaws are confirmed to be actively exploited in the wild...",
-  "created_at": "2026-12-10T14:58:17.000Z",
+  "url": "https://x.com/ohhara_shiojiri/status/2130926007175786911",
+  "author": "ohhara_shiojiri",
+  "text": "Critical Microsoft IIS NemesIIS Vulnerability Actively Exploited in the Wild https://t.co/tYytFhOVkC",
+  "created_at": "2026-12-10T07:22:05.000Z",
   "cves": []
  },
  {
@@ -157,10 +164,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/0xAryanPal/status/2130771538173665290",
-  "author": "0xAryanPal",
-  "text": "OpenAI’s AI just found a critical Microsoft .NET flaw.\n\nCVSS 9.8. No authentication needed. Already being actively exploited in the wild. 🚨\n\nMillions of IIS servers at risk. If you run ASP .NET, patch immediately. https://t.co/UdF76dgF5a",
-  "created_at": "2026-12-09T21:08:17.000Z",
+  "url": "https://x.com/ELPfan/status/2131040815229334014",
+  "author": "ELPfan",
+  "text": "Google released Chrome version 159, a major security update addressing 273 vulnerabilities across Windows, macOS, and Linux, including six Critical memory flaws. None of the patched flaws are confirmed to be actively exploited in the wild...",
+  "created_at": "2026-12-10T14:58:17.000Z",
   "cves": []
  },
  {
@@ -201,20 +208,18 @@
  {
   "url": "https://x.com/gbhackers_news/status/2131014171265511836",
   "author": "gbhackers_news",
-  "text": "Critical Cisco Secure Email Gateway Vulnerability Actively Exploited in the Wild | Source: https://t.co/D4ibFWDJvg\n\n#Cisco has confirmed active exploitation of CVE-2026-131530, a code injection vulnerability in the Cisco Secure #Email Gateway’s Anti-Spam engine.\n\nThis flaw allows https://t.co/rVoRwgoAff",
+  "text": "Critical Cisco Secure Email Gateway Vulnerability Actively Exploited in the Wild | Source: https://t.co/8WCGNpFIgw\n\n#Cisco has confirmed active exploitation of CVE-2026-131530, a code injection vulnerability in the Cisco Secure #Email Gateway’s Anti-Spam engine.\n\nThis flaw allows an unauthenticated remote attacker to execute commands with root privileges on an affected appliance. Cisco disclosed the vulnerability on December 9, 2026, after its Product Security Incident Response Team became aware of the exploitation during that month. \n\nA fix is available, but Cisco says there is no workaround. The flaw stems from insufficient safeguards in the engine’s handling of SMTP headers. The gateway processes these headers as it scans incoming mail, so exploitation does not require an attacker to sign in or a recipient to open the message. #cybersecuritynews",
   "created_at": "2026-12-10T13:12:25.000Z",
   "cves": [
    "CVE-2026-131530"
   ]
  },
  {
-  "url": "https://x.com/EnclaveRadar/status/2130775069114687963",
-  "author": "EnclaveRadar",
-  "text": "💥 Sandboxing AI agent tool calls with Enclave?\n\nIf sandboxed code awaits callTool(), it can leak a host Promise and run code as the Node process.\n\nPublic exploit, screenshot included.\n\nCVE-2026-85282 · CVSS 10.0 · Enclave score 7/10",
-  "created_at": "2026-12-09T21:22:19.000Z",
-  "cves": [
-   "CVE-2026-85282"
-  ]
+  "url": "https://x.com/Carlos_S39/status/2130798916073664845",
+  "author": "Carlos_S39",
+  "text": "Somewhere right now, an AI agent is reading a new public vulnerability disclosure, writing exploit code and testing it against a live target. 🫪 Learn the best response to the new #AIThreat landscape. https://t.co/HYsCTWhJJh https://t.co/yoYEAlMP9u",
+  "created_at": "2026-12-09T22:57:04.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/wirelesslyhere/status/2131037163420844531",
@@ -226,16 +231,22 @@
  {
   "url": "https://x.com/Ghost_Jacker/status/2131040236553851244",
   "author": "Ghost_Jacker",
-  "text": "Over the past 24 hours (approximately December 9–10, 2026), Microsoft-related cybersecurity incidents have been the most prominent, centering on the December Patch Tuesday and multiple actively exploited zero-day and high-severity vulnerabilities. Below are the four most critical",
+  "text": "Over the past 24 hours (approximately December 9–10, 2026), Microsoft-related cybersecurity incidents have been the most prominent, centering on the December Patch Tuesday and multiple actively exploited zero-day and high-severity vulnerabilities. Below are the four most critical items (focusing on Microsoft, Exchange/Outlook, Windows/IIS, and Azure and enterprise systems).\nMicrosoft Exchange OWA Zero-Day Vulnerability (CVE-2026-145693) Under Active Exploitation with No Permanent Patch Yet Attackers are exploiting a cross-site scripting (XSS/spoofing) vulnerability in Outlook Web Access (OWA) by sending malicious emails to targets. When a victim opens the message in OWA, attackers can execute scripts within their browser session to read or spoof emails without a prior account. It carries a CVSS score of 9.3 and has been added to CISA's Known Exploited Vulnerabilities (KEV) catalog (with a remediation deadline for federal agencies around December 10). Scope: On-premises Exchange Server Subscription Edition (at any update level); Exchange 2016 and 2019 have reached end of support and are considered permanently vulnerable; Exchange Online is unaffected. Shadowserver scans indicate roughly 35,000 internet-facing Exchange instances may still be vulnerable. Microsoft has provided only temporary mitigations (restarting prior CSP/Emergency Mitigation measures) and has not yet released a permanent fix.\nNemesIIS (CVE-2026-142748) https://t.co/L38xmby6Sk Remote Code Execution Vulnerability Rapidly Exploited at Scale Within hours of the December 8 Patch Tuesday patch release, attackers began large-scale automated—and potentially AI-assisted—exploitation. A single unauthenticated HTTP request can execute code on IIS (CVSS 9.8). Follow-on activity includes dropping web shells, stealing the https://t.co/Fkuu6WbhhC machineKey (which can allow persistent access even after patching), credential theft, cryptomining, and privilege escalation. Scope: IIS servers running https://t.co/Fkuu6WbhhC (.NET Framework 3.5/4.x), spanning enterprise services such as Exchange (OWA), SharePoint, Remote Desktop Web Access, and WSUS. Huntress reported more than 2,000 affected hosts (roughly 1,400+ organizations), and Kaspersky and other researchers have also observed attacks targeting 1,000+ organizations. CISA has added it to KEV, and agencies including the UK NCSC have issued urgent warnings.\nAzure API Management Privilege Escalation Vulnerability (CVE-2026-139934) Exploited with Secret Exposure Unauthenticated attackers can perform administrative operations—including secret management—against Classic-tier Azure API Management instances. Microsoft remediated the flaw on the platform side in November, but any secrets that may have been exposed beforehand remain valid and require active rotation by customers. Added to CISA's KEV catalog. Scope: Azure API Management Classic tiers (Developer/Basic/Standard/Premium); v2 and Consumption tiers are unaffected. Cloud API keys, subscription keys, and related credentials may be affected, and activity has been linked to certain enterprise attacks (including Norwegian energy-related entities).\nMicrosoft December Patch Tuesday: Over 1,300 Vulnerabilities Patched in a Single Month Microsoft released its second-largest (or near-record) Patch Tuesday update, addressing roughly 1,300–1,330 vulnerabilities (including extensive fixes across Windows, Office, SQL, and SharePoint). At least two were confirmed exploited in the wild (tied to the Exchange and Azure items above). Some updates address high-severity areas such as Hyper-V and OLE, with exploitation already underway for certain flaws (including Azure and IIS). Scope: Organizations worldwide running Windows, Exchange, Azure, and related enterprise products; the patching window is razor-thin as attackers exploit the gap between patch release and enterprise maintenance schedules.",
   "created_at": "2026-12-10T14:55:59.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-145693",
+   "CVE-2026-142748",
+   "CVE-2026-139934"
+  ]
  },
  {
-  "url": "https://x.com/Carlos_S39/status/2130798916073664845",
-  "author": "Carlos_S39",
-  "text": "Somewhere right now, an AI agent is reading a new public vulnerability disclosure, writing exploit code and testing it against a live target. 🫪 Learn the best response to the new #AIThreat landscape. https://t.co/HYsCTWhJJh https://t.co/yoYEAlMP9u",
-  "created_at": "2026-12-09T22:57:04.000Z",
-  "cves": []
+  "url": "https://x.com/yaw_d0nk0r/status/2130983885462994982",
+  "author": "yaw_d0nk0r",
+  "text": "🚨 NemesIIS: A critical Microsoft .NET vulnerability is already being actively exploited.\nCVE-2026-142748 | CVSS 9.8\nDiscovered using OpenAI’s AI models, the flaw threatens Exchange, SharePoint and other affected systems.\nAI found it. Hackers are exploiting it.\nPatch now.\n#VAPT",
+  "created_at": "2026-12-10T11:12:04.000Z",
+  "cves": [
+   "CVE-2026-142748"
+  ]
  },
  {
   "url": "https://x.com/neo_logos_/status/2130841959015055792",
@@ -252,13 +263,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/yaw_d0nk0r/status/2130983885462994982",
-  "author": "yaw_d0nk0r",
-  "text": "🚨 NemesIIS: A critical Microsoft .NET vulnerability is already being actively exploited.\nCVE-2026-142748 | CVSS 9.8\nDiscovered using OpenAI’s AI models, the flaw threatens Exchange, SharePoint and other affected systems.\nAI found it. Hackers are exploiting it.\nPatch now.\n#VAPT",
-  "created_at": "2026-12-10T11:12:04.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
+  "url": "https://x.com/bigrkg/status/2130992017736171552",
+  "author": "bigrkg",
+  "text": "⚠️ Hackers changed settings on 300+ industrial controllers and turned off alarms, with no exploit and no password.\n\nDragos named it TURNTAG. It only worked on controllers that were reachable from the internet, and about 97% of the controllers it targeted showed altered values. https://t.co/8sgtvMGpV6 https://t.co/p15toCI6an",
+  "created_at": "2026-12-10T11:44:23.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/tribalvoice99/status/2130823652971340196",
@@ -278,11 +287,13 @@
   "cves": []
  },
  {
-  "url": "https://x.com/bigrkg/status/2130992017736171552",
-  "author": "bigrkg",
-  "text": "⚠️ Hackers changed settings on 300+ industrial controllers and turned off alarms, with no exploit and no password.\n\nDragos named it TURNTAG. It only worked on controllers that were reachable from the internet, and about 97% of the controllers it targeted showed altered values. https://t.co/8sgtvMGpV6 https://t.co/p15toCI6an",
-  "created_at": "2026-12-10T11:44:23.000Z",
-  "cves": []
+  "url": "https://x.com/00bl4ck/status/2130935707107467747",
+  "author": "00bl4ck",
+  "text": "If your IIS or https://t.co/yi6edo4A5G servers missed the December patches, put CVE-2026-142748 at the top of the list. AI discovered it, a public PoC appeared, and exploitation started within a day.",
+  "created_at": "2026-12-10T08:00:38.000Z",
+  "cves": [
+   "CVE-2026-142748"
+  ]
  },
  {
   "url": "https://x.com/XBToshi/status/2131071705171030511",
@@ -292,21 +303,19 @@
   "cves": []
  },
  {
-  "url": "https://x.com/neononsecurity/status/2130996196260904994",
-  "author": "neononsecurity",
-  "text": "Cisco Warns of Actively Exploited Secure Email Gateway Zero-Day (CVE-2026-131530) Enabling Root RCE via SMTP Headers\n\nhttps://t.co/MSW1bJL0jm\n\n#Cybersecurity #BankingSecurity",
-  "created_at": "2026-12-10T12:00:59.000Z",
+  "url": "https://x.com/UpwindMDR/status/2131124665280327704",
+  "author": "UpwindMDR",
+  "text": "🚨 CRITICAL (ZERO-DAY / ACTIVELY EXPLOITED) - Emergency Out-of-Band Patch for Microsoft IIS Path-Equivalence Auth Bypass (CVE-2026-105519)\n\nMicrosoft has released an emergency out-of-band security update for a critical path-equivalence vulnerability in Microsoft Internet Information Services (IIS) that is being actively exploited in zero-day attacks to bypass application access restrictions.\n\nMechanism: An improper path-equivalence resolution weakness in IIS allows unauthenticated remote attackers to send specially crafted HTTP requests that circumvent URL-based authorization rules - specifically targeting apps relying on https://t.co/jE4L6fG8x9 Forms authentication and configuration-based access controls.\nImpact: Depending on application configuration, attackers can bypass authentication to reach restricted administrative endpoints, expose sensitive data, trigger Denial of Service (DoS), or chain access into Remote Code Execution (RCE).\n\n👉 Affected / Remediation: Affects supported Windows 10, Windows 11, and Windows Server (2016–2025) systems running IIS (especially with https://t.co/jE4L6fG8x9 Forms auth). Apply Microsoft's December 10, 2026 out-of-band cumulative security updates (e.g., KB5143578 / KB5143579) immediately, prioritizing internet-facing IIS servers.",
+  "created_at": "2026-12-10T20:31:29.000Z",
   "cves": [
-   "CVE-2026-131530"
+   "CVE-2026-105519"
   ]
  },
  {
-  "url": "https://x.com/00bl4ck/status/2130935707107467747",
-  "author": "00bl4ck",
-  "text": "If your IIS or https://t.co/yi6edo4A5G servers missed the December patches, put CVE-2026-142748 at the top of the list. AI discovered it, a public PoC appeared, and exploitation started within a day.",
-  "created_at": "2026-12-10T08:00:38.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
+  "url": "https://x.com/shehackspurple/status/2131090075530207253",
+  "author": "shehackspurple",
+  "text": "What happens when the software that's supposed to control your AI agent has a security vulnerability?\n\nBecause here's something we need to remember:\n\n**An AI agent harness is software. And sometimes software has bugs.**\n\nSometimes spectacular bugs. 😬\n1/7 https://t.co/Gg6mxmUb6h",
+  "created_at": "2026-12-10T18:14:02.000Z",
+  "cves": []
  }
 ]
