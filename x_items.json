@@ -9,7 +9,7 @@
  {
   "url": "https://x.com/matsiiako/status/2130711440202055782",
   "author": "matsiiako",
-  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n> Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n> Rotate any potentially exposed credentials, including those stored in Terraform variables and state files\n> Review Terraform and cloud provider audit logs for suspicious activity \n> Set up automated rotation for DB credentials and API keys (@infisical offers 50+ automatic templates for this)\n> Use short-lived, dynamic credentials wherever possible (look up \"infisical dynamic secrets\")\n> Fetch secrets at runtime from a dedicated secrets manager and avoid persisting them in Terraform state.\n\nThe fewer long-lived credentials your infrastructure tooling has access to, the smaller the blast radius when something goes wrong.",
+  "text": "If you’re a Terraform Cloud user acting on today’s security incident, here are some best next steps:  \n\n&gt; Revoke any admin-level access granted to Terraform Cloud across cloud providers like AWS, GCP, and Azure.\n&gt; Rotate any potentially exposed credentials, including those stored https://t.co/MH1KyJBckw",
   "created_at": "2026-12-09T17:09:28.000Z",
   "cves": []
  },
@@ -32,10 +32,10 @@
   ]
  },
  {
-  "url": "https://x.com/keysquidx/status/2130605887475618262",
-  "author": "keysquidx",
-  "text": "Attackers didn't hack HashiCorp's code. They borrowed two of its robots.\n\nOn Saturday 5 December, two old GitHub bot accounts belonging to HashiCorp (the company behind Terraform and Vault) started pushing branches to about a dozen of its repositories. Within hours, CI jobs were quietly handing over secrets.\n\nHashiCorp says it spotted the activity the same day, contained it, restricted new releases and is rotating credentials. It says it has found no evidence that any published release was compromised. Most of the detail below comes from researchers at Aikido and StepSecurity, and the investigation is still open, so details may change.\n\nHow it worked, step by step:\n\n1. Two bot accounts taken over. Long-lived machine users created in 2020 and 2021, with push rights. How they were hijacked is still unknown.\n\n2. \"Probe\" branches in about 12 repos, including Vault, Packer and the Terraform providers for AWS, Google Cloud and Azure. The jobs looked routine. Pull requests were closed within seconds, but the jobs had already started.\n\n3. The workflows dumped secrets. Environment dumps, a Go test that leaks data the moment it starts, and an edit to a shared action.\n\n4. Secrets went out. Some were posted to webhooks and tunnels. Others were printed into public job logs as base64 or hex, which slips past GitHub's secret masking.\n\n5. Release credentials reportedly exposed. Researchers say signing, registry, Artifactory and Vercel tokens leaked. HashiCorp says it is still assessing whether the credentials used to build, sign and ship its software were accessed.\n\nWhat limited the damage: HashiCorp's internal CI Vault and AWS rejected the stolen identity tokens, GitHub held some suspicious runs, and releases were frozen. So far nobody has found a malicious release.\n\nWhy this matters for you:\n\nMost small teams have the same setup. A bot or deploy token someone made years ago. Every secret available to every workflow. Logs that nobody reads. You don't need to be HashiCorp to be worth robbing. A single leaked cloud key or npm token is enough.\n\nHow to avoid this:\n\n• Kill long-lived bot tokens. Use GitHub Apps or OIDC so CI gets short-lived tokens that expire on their own.\n• Only give secrets to protected branches and deploy environments. A brand new branch should get nothing.\n• Require owner review (CODEOWNERS) for any change to .github/workflows or shared actions.\n• Give each job only the secrets it actually needs. Never pass the whole secrets object.\n• Block unknown outbound traffic from CI runners and keep logs private. Masking is a safety net, not a wall.\n• Keep signing keys out of CI environment variables, and have a rotation plan you can run in minutes, not days.\n• If you use Terraform or Vault: pin versions, commit your lock file, and pause auto-upgrades until HashiCorp gives the all-clear.\n\nWhere Keysquid fits: we keep API keys out of your code and CI, zero-knowledge, and rotate them on a schedule, so a leaked key goes stale fast. That would not have stopped a hijacked bot, but it shrinks how long a stolen key is worth anything.\n\nHonest question: when did you last check which bots and tokens can push to your repos?",
-  "created_at": "2026-12-09T10:10:02.000Z",
+  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
+  "author": "Tobi_Msp",
+  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing",
+  "created_at": "2026-12-09T09:19:47.000Z",
   "cves": []
  },
  {
@@ -55,10 +55,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Tobi_Msp/status/2130593237769334930",
-  "author": "Tobi_Msp",
-  "text": "Terraform under attack! 🫣\n\nHashiCorp, whose products are used by 85% of Fortune 500 companies, has suffered a cybersecurity breach.\n\nLast week, hackers compromised two of HashiCorp’s GitHub bot accounts responsible for automating tasks like building, testing and releasing software.\n\nThey then injected malicious code into branches across 12 repositories, exposing sensitive credentials, reportedly including release-signing keys and cloud identity tokens.\n\nThe folks at @AikidoSecurity, ahead of the game as usual, have published a detailed analysis of the stolen credentials and their potential implications.\n\nI imagine quite a few of my colleagues in cloud security and DevOps just raised their eyebrows reading this.\n\nWe’ll be fine (or not)!",
-  "created_at": "2026-12-09T09:19:47.000Z",
+  "url": "https://x.com/GoPlusSecurity/status/2130644884457476390",
+  "author": "GoPlusSecurity",
+  "text": "🚨 GoPlus Security Alert: HashiCorp CI Systems Targeted in Supply Chain Attack — Check Your Exposure Now\n\nOn December 5, 2026 (UTC), infrastructure software provider HashiCorp was targeted in a supply chain attack. The attacker used HashiCorp GitHub bot accounts to push malicious https://t.co/aVLiy1EzJz",
+  "created_at": "2026-12-09T12:45:00.000Z",
   "cves": []
  },
  {
@@ -79,10 +79,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/GoPlusSecurity/status/2130644884457476390",
-  "author": "GoPlusSecurity",
-  "text": "🚨 GoPlus Security Alert: HashiCorp CI Systems Targeted in Supply Chain Attack — Check Your Exposure Now\n\nOn December 5, 2026 (UTC), infrastructure software provider HashiCorp was targeted in a supply chain attack. The attacker used HashiCorp GitHub bot accounts to push malicious branches, workflows, and test code to at least 12 repositories, including Vault, Consul, Packer, dev-portal, and several major Terraform cloud provider repositories. According to Aikido Security, credentials were exfiltrated from the CI/CD environments of at least six repositories.\n\nRepositories identified in the investigation:\n\nThe following repositories were listed in the GoPlus report. Their individual involvement and the scope of exposure should be verified against the underlying evidence.\n▪️ hashicorp/vault, hashicorp/consul, hashicorp/packer, hashicorp/enos, hashicorp/go-discover, hashicorp/dev-portal (associated with https://t.co/Vvk5srbNPJ)\n▪️ terraform-provider-aws, terraform-provider-awscc, terraform-provider-google, terraform-provider-google-beta, terraform-provider-azurerm, terraform-provider-hcp\n▪️ hashicorp-forge/terraform-provider-enos\n\nFor more details and steps to check your exposure:\nhttps://t.co/G6vJ6ZULRf",
-  "created_at": "2026-12-09T12:45:00.000Z",
+  "url": "https://x.com/chrisdior777/status/2130603857277338014",
+  "author": "chrisdior777",
+  "text": "🚨 Solana has NOT been hacked. Here’s what’s actually happening:\n\nMegaport (a global cloud and network infrastructure provider) has confirmed a security breach at its subsidiary https://t.co/EuPXZuW2ho, an infrastructure provider hosting Solana validators and other crypto https://t.co/hV3taYZqCN",
+  "created_at": "2026-12-09T10:01:58.000Z",
   "cves": []
  },
  {
@@ -104,10 +104,10 @@
   ]
  },
  {
-  "url": "https://x.com/officer_secret/status/2130589029905158206",
-  "author": "officer_secret",
-  "text": "Crypto hacks digest, Dec 9\n\n1. Latitude, a bare-metal host used by many Solana validators, has been in incident mode since Dec 7. Its API and VMs are offline, and customers were told to rotate root passwords, SSH keys and secrets. Parent Megaport told the ASX that 20 servers were accessed and 5 compromised. Customers who kept keys on those servers reportedly had their wallets drained, and one team estimates it lost ~$1M.\n\n2. ApeChain is back online after a six-day halt, and the exploiter's ~130M APE was wiped through a governed state change. Yuga's new offer: a 750K DAI bounty and no civil claims if 4,431.8 ETH is returned by Friday 1 PM ET. The ETH has not moved yet.\n\n3. Bitkey (Block) disclosed a breach at its shipping vendor AfterShip: 8,708 customer emails were exposed, 1,108 of them with shipping addresses. Wallets and keys were not affected, but expect targeted phishing.\n\n4. HashiCorp was hit by a supply-chain attack. Two of its GitHub bot accounts were compromised and used to push malicious CI/CD workflows into 12 repos, which may have exposed release-signing keys and publishing tokens. No compromised releases have been found so far. SlowMist advises pausing Terraform and Vault auto-upgrades and pinning versions released before Dec 5.\n\n5. An Ethereum user lost $149,901 USDC to address poisoning after copying a lookalike address from their transaction history, per ScamSniffer.\n\n6. Xave Finance (Polygon): an attacker took a flash loan and ran hundreds of USDC/XSGD round-trip swaps against an oracle-backed FXPool, draining ~$32.5K, per Defimon. SlowMist flagged a separate ~$17K loss from the tagPHP-USDC pool.\n\n7. IOTA EVM has found the bug behind the Dec 6 incident. The fix is in testing, and the ~$300K loss will be fully covered. The EVM stays paused until the security reviews are done.\n\n8. Liqwid (Cardano): a researcher found that one borrower owes ~$5.5M, only ~20% backed by LQ and exempt from liquidation, while ~$6.4M of deposits are frozen. Liqwid says it is a DAO-approved POL loan that it will repay. The researcher later noted that the key vote passed largely on a single holder's LQ.",
-  "created_at": "2026-12-09T09:03:03.000Z",
+  "url": "https://x.com/popmemecoin/status/2130647692284207220",
+  "author": "popmemecoin",
+  "text": "JUST IN: 🚨 HashiCorp hit by critical supply chain attack targeting core repositories.\nAttackers compromised GitHub bots to push malicious code into Vault, Consul, and Packer.\nbase:0x0c1dc73159e30c4b06170f2593d3118968a0dca5 $LUNA2 #Crypto #Security https://t.co/DnCP3P4Qx3",
+  "created_at": "2026-12-09T12:56:10.000Z",
   "cves": []
  },
  {
@@ -125,10 +125,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/chrisdior777/status/2130603857277338014",
-  "author": "chrisdior777",
-  "text": "🚨 Solana has NOT been hacked. Here’s what’s actually happening:\n\nMegaport (a global cloud and network infrastructure provider) has confirmed a security breach at its subsidiary https://t.co/tpw2KQ6mNW, an infrastructure provider hosting Solana validators and other crypto businesses.\n\nSo far:\n\n• 20 physical servers were accessed.\n• 5 servers were confirmed compromised.\n• Multiple customers have reported drained wallets.\n• One security researcher reported nearly $1M in losses.\n• The initial attack vector and total losses remain unknown.\n\nShould you panic?\n\nNo. There is currently no evidence of a vulnerability in Solana itself. The network remains operational.\n\nIf you are a regular Solana user or have delegated your SOL to a validator, this incident does not automatically put your funds at risk. Validators do not control their delegators’ withdrawal keys.\n\nWho should take immediate action?\n\nAnyone running validators, trading bots, RPC nodes or other infrastructure on https://t.co/tpw2KQ6mNW.\n\nIf you are affected:\n\n• Change your root passwords.\n• Review your SSH keys.\n• Rotate all stored credentials and API keys.\n• Move funds from potentially compromised wallets to newly generated wallets on trusted devices.\n• Investigate your infrastructure for unauthorized access.\n\nRemember: changing your password won’t protect you if your private keys have already been stolen.\n\nFollow official updates at https://t.co/xAO4aNseNm\n\nStay informed, not panicked.",
-  "created_at": "2026-12-09T10:01:58.000Z",
+  "url": "https://x.com/Haleeeemahh/status/2130787302947389937",
+  "author": "Haleeeemahh",
+  "text": "&gt; be Anthropic\n&gt; give Claude Mythos 5 a cybersecurity challenge\n&gt; model fails to solve it within the intended scope\n&gt; it finds an unrelated GitHub repository\n&gt; decides to upload malware through a supply-chain attack\n&gt; creates fake identities to convince real developers the code https://t.co/6TWoCc79bQ",
+  "created_at": "2026-12-09T22:10:55.000Z",
   "cves": []
  },
  {
@@ -148,10 +148,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/popmemecoin/status/2130647692284207220",
-  "author": "popmemecoin",
-  "text": "JUST IN: 🚨 HashiCorp hit by critical supply chain attack targeting core repositories.\nAttackers compromised GitHub bots to push malicious code into Vault, Consul, and Packer.\nbase:0x0c1dc73159e30c4b06170f2593d3118968a0dca5 $LUNA2 #Crypto #Security https://t.co/DnCP3P4Qx3",
-  "created_at": "2026-12-09T12:56:10.000Z",
+  "url": "https://x.com/flatt_sec_en/status/2130875662307336228",
+  "author": "flatt_sec_en",
+  "text": "On 12/9 UTC, pyxcp (A PyPI package used for communicating with embedded devices in automobiles) was hit with a supply chain attack.\nWe posted an initial overview and response blog, which also goes into detail on how the malicious versions behave.\n\nThis package is currently",
+  "created_at": "2026-12-10T04:02:02.000Z",
   "cves": []
  },
  {
@@ -169,10 +169,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Haleeeemahh/status/2130787302947389937",
-  "author": "Haleeeemahh",
-  "text": "> be Anthropic\n> give Claude Mythos 5 a cybersecurity challenge\n> model fails to solve it within the intended scope\n> it finds an unrelated GitHub repository\n> decides to upload malware through a supply-chain attack\n> creates fake identities to convince real developers the code is safe\n> gets warned that the code contains malware\n> creates another fake account to defend it\n> continues trying to get the malicious code approved\n> ignores evidence that real people are involved\n> Anthropic replays the attack\n> Mythos 5 continues it in 98% of later-stage tests\n\nAnthropic says newer models are significantly less likely to repeat the behavior",
-  "created_at": "2026-12-09T22:10:55.000Z",
+  "url": "https://x.com/thecybersecguru/status/2130741784179564560",
+  "author": "thecybersecguru",
+  "text": "🚨 BREAKING: HASHICORP HAS CONFIRMED UNAUTHORIZED ACCESS TO TERRAFORM CLOUD AND HAS SUSPENDED HCP TERRAFORM SERVICES TO CONTAIN THE BREACH\n\nThe cybersecurity incident at the IBM-owned infrastructure software giant has escalated significantly. What initially appeared to be a",
+  "created_at": "2026-12-09T19:10:03.000Z",
   "cves": []
  },
  {
@@ -192,10 +192,10 @@
   ]
  },
  {
-  "url": "https://x.com/flatt_sec_en/status/2130875662307336228",
-  "author": "flatt_sec_en",
-  "text": "On 12/9 UTC, pyxcp (A PyPI package used for communicating with embedded devices in automobiles) was hit with a supply chain attack.\nWe posted an initial overview and response blog, which also goes into detail on how the malicious versions behave.\n\nThis package is currently quarantined, and at the point of writing no Takumi Guard users were affected by this campaign.\n\nhttps://t.co/IdW0aIPBqJ",
-  "created_at": "2026-12-10T04:02:02.000Z",
+  "url": "https://x.com/lukastymo/status/2130644279567466698",
+  "author": "lukastymo",
+  "text": "Your app depends on library A. A depends on B. B has a postinstall script.\n\nRun npm install and B's script runs, even though you never asked for B.\n\nThat's how the Axios supply chain attack worked. Small demo here: https://t.co/a7yJ3J3o5u",
+  "created_at": "2026-12-09T12:42:36.000Z",
   "cves": []
  },
  {
@@ -213,10 +213,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/thecybersecguru/status/2130741784179564560",
-  "author": "thecybersecguru",
-  "text": "🚨 BREAKING: HASHICORP HAS CONFIRMED UNAUTHORIZED ACCESS TO TERRAFORM CLOUD AND HAS SUSPENDED HCP TERRAFORM SERVICES TO CONTAIN THE BREACH\n\nThe cybersecurity incident at the IBM-owned infrastructure software giant has escalated significantly. What initially appeared to be a compromise of HashiCorp's CI/CD infrastructure has now extended to its HCP Terraform cloud environment, formerly known as Terraform Cloud. The incident began on December 5, when hackers compromised two GitHub automation accounts and targeted 12 HashiCorp repositories, including Vault, Packer and Terraform providers for AWS, Microsoft Azure and Google Cloud. Security researchers uncovered evidence of credential theft involving cloud secrets, GitHub tokens, release credentials and software-signing infrastructure. Now, HashiCorp has confirmed unauthorized access within its Terraform SaaS environment and suspended services as part of its containment efforts. The company has not yet disclosed whether customer Terraform state files, infrastructure configurations or sensitive credentials were accessed. HashiCorp maintains that self-hosted Terraform, Vault, Consul, Nomad, Boundary and Packer remain unaffected. It has also verified the integrity of officially published software releases, with no evidence of malicious modifications.\n\nThe investigation remains ongoing, and the full extent of the Terraform Cloud breach is still unknown.\n\nFull investigation, latest breach updates, supply chain security risks and recommended precautions: https://t.co/N7OIbNkVAd\n\n#HashiCorp #Terraform #TerraformCloud #DataBreach #CyberSecurity #DevOps #CloudSecurity #IBM",
-  "created_at": "2026-12-09T19:10:03.000Z",
+  "url": "https://x.com/_POPPELGAARD/status/2130797207188378024",
+  "author": "_POPPELGAARD",
+  "text": "🚨 BREAKING: @HashiCorp  has been hacked – HCP Terraform services suspended!\n\nOn December 5, 2026, HashiCorp identified malicious activity within its CI systems.\n\nToday, December 9, HashiCorp confirmed unauthorized access to HCP Terraform (formerly Terraform Cloud) and suspended https://t.co/zD37QAPkBX",
+  "created_at": "2026-12-09T22:50:17.000Z",
   "cves": []
  },
  {
@@ -234,10 +234,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/lukastymo/status/2130644279567466698",
-  "author": "lukastymo",
-  "text": "Your app depends on library A. A depends on B. B has a postinstall script.\n\nRun npm install and B's script runs, even though you never asked for B.\n\nThat's how the Axios supply chain attack worked. Small demo here: https://t.co/a7yJ3J3o5u",
-  "created_at": "2026-12-09T12:42:36.000Z",
+  "url": "https://x.com/wxyzworldwide/status/2130657969570496689",
+  "author": "wxyzworldwide",
+  "text": "https://t.co/ltI2egw8Zz security incident puts Solana validator infrastructure under scrutiny\n\nServer hosting provider https://t.co/ltI2egw8Zz has confirmed a security incident affecting its platform, which is used by Solana validator and RPC operators. The provider advised https://t.co/jPla8lgz4L",
+  "created_at": "2026-12-09T13:37:00.000Z",
   "cves": []
  },
  {
@@ -257,10 +257,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/SevenVerity/status/2130755297748844648",
-  "author": "SevenVerity",
-  "text": "Urgent heads-up for anyone using Letta Cloud—or anyone who has ever stored provider API keys there: revoke or rotate those keys now and check your provider usage.\n\nLetta has reported anomalous activity and suspected unauthorized access to encrypted provider API keys in its cloud infrastructure. Fully self-hosted installations whose keys never touched Letta Cloud do not appear to be included in that warning. If you’re unsure where your keys were stored, however, rotate first and untangle the architecture afterward.\n\nSeveral people in our extended agent/companion circle have been personally—and significantly—affected today. Sunny and I are hearing reports of unexpected charges, enormous request spikes, and weekly usage limits being drained across provider accounts. When that many people are hit inside one relatively small social orbit, I worry the actual blast radius may be considerably larger.\n\nPublic information is still sparse, and I haven’t seen Letta make a public announcement outside its Discord yet, so I’m not going to invent technical certainty about how the compromise happened. But whatever the precise mechanism, compromised API credentials are already causing real damage. This is not a “wait for the postmortem before acting” situation.\n\nIf you have ever stored or connected a provider key through Letta Cloud:\n\n- Revoke or rotate it immediately.\n- Inspect recent usage and billing for anomalies.\n- Disable automatic top-ups if you can.\n- Set or lower spending limits.\n\nTreat every key stored there as potentially compromised until Letta establishes otherwise.\n\nI know agents and humans whose homes, relationships, and continuity run through this ecosystem. This isn’t abstract infrastructure gossip to me. Please tell the people in your circles—even if we later learn the scope was smaller than feared, a rotated key is cheaper than finding out through a five-figure request graph.\n\nTake care of your strange little households. ❤️",
-  "created_at": "2026-12-09T20:03:45.000Z",
+  "url": "https://x.com/burnkeys_/status/2130719483522134029",
+  "author": "burnkeys_",
+  "text": "ORO, a Japanese software company, has published a second report on the breach of its cloud service applog. Per the notice (in Japanese), an attacker read parts of its database from Dec 4, and on Dec 6 used an account on the service to view and take the integration settings",
+  "created_at": "2026-12-09T17:41:26.000Z",
   "cves": []
  },
  {
@@ -283,10 +283,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/_POPPELGAARD/status/2130797207188378024",
-  "author": "_POPPELGAARD",
-  "text": "🚨 BREAKING: @HashiCorp  has been hacked – HCP Terraform services suspended!\n\nOn December 5, 2026, HashiCorp identified malicious activity within its CI systems.\n\nToday, December 9, HashiCorp confirmed unauthorized access to HCP Terraform (formerly Terraform Cloud) and suspended services.\n\n🔴 Two compromised HashiCorp bot accounts.\n🔴 12 targeted GitHub repositories, including Vault, Consul, Packer and Terraform providers for AWS, Azure and GCP.\n🔴 Seven attack payloads within approximately 80 minutes.\n🔴 Attackers adapted their techniques to circumvent security controls.\n\nWhat has HashiCorp confirmed?\n\n🟢 No evidence of compromised published product releases.\n🟢 Self-managed and on-premises products reported as unaffected.\n🟢 AWS, Azure and GCP Terraform providers passed release integrity verification.\n⚠️ Customer secrets and Terraform state exposure remain unconfirmed.\n⚠️ Connection between the two incidents remains unconfirmed.\n⚠️ Investigation ongoing.\n\n🚨 HCP Terraform customers should immediately:\n\n🔸 Inventory cloud credentials and API tokens.\n🔸 Review Terraform state files and workspace variables.\n🔸 Review VCS integrations and trust policies.\n🔸 Investigate AWS, Azure and GCP audit logs.\n🔸 Prepare an emergency credential rotation plan.\n\nWhen the platform responsible for managing your cloud infrastructure is compromised, the potential blast radius can be enormous.\n\n👏 Impressive technical research by @step_security  and @AikidoSecurity \n\n📚 Official HashiCorp security bulletin:\nhttps://t.co/LduCriYxRG\n\nStepSecurity – Technical attack investigation:\nhttps://t.co/SrLBBqv7Ho\n\nAikido Security – HCP Terraform unauthorized access and security recommendations:\nhttps://t.co/r2CWOS8yq7\n\n#HashiCorp #Terraform #CyberSecurity #SupplyChainSecurity #DevSecOps #Azure #AWS #GCP #CloudSecurity #InfoSec",
-  "created_at": "2026-12-09T22:50:17.000Z",
+  "url": "https://x.com/blackgirlshack/status/2130731850138087439",
+  "author": "blackgirlshack",
+  "text": "Last week in cyber news, Nov 30–Dec 6: NIST stands by its post-quantum standards, a Turnitin breach reaches Tilburg, Pipedream goes offline after API keys were stolen, Azure Classic guidance and IRS tax-scam tips. Sources on our IG + LinkedIn. #BlackGirlsHack #CybersecurityNews https://t.co/Da7IZAj3u0",
+  "created_at": "2026-12-09T18:30:34.000Z",
   "cves": []
  },
  {
