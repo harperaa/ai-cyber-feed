@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-12T09:45:00Z",
-  "next_update_note": "Next summary rewrite in about 4 hours (around 13:45 UTC Dec 12); the feed data refreshes hourly.",
-  "headline": "New since 05:45 UTC: more airline breaches - Wizz Air says an intruder took account email addresses and password hashes (found Dec 10; change your wizzair.com password), and Jet2 says ~75,000 customers were hit (payment details for 23), on top of Ryanair's ~500,000 via payment provider Apexx. GitHub's final review of its May breach: ~4,300 internal repos copied (up from ~3,800) with some enterprise customers' operational data; customer-hosted repos untouched. Still the top risks: AI-found NemesIIS (CVE-2026-142748) mass-exploited by ARTEX AI agents and now ransomware - patch, reboot, hunt web shells, rotate machine keys; F5 BIG-IP APM CVE-2026-145717 CISA deadline is today (Dec 12), IIS CVE-2026-105519 due Dec 13. Power BI Report Server zero-day (Cairn AI agent) still has no confirmed fix.",
-  "ai_headline": "AI as cause: no new AI-caused incident surfaced in the 05:45-09:45 UTC window. Still current: AI-found NemesIIS exploited by ARTEX agents (81 US government servers backdoored) and ransomware crews (Weaxor/Mallox); Maryland's emergency over AI-driven attacks on BEACON; Cairn agent's Power BI Report Server zero-day (no fix confirmed); OpenAI co-found PAN-OS CVE-2026-0342 exploited; VAPOR PANDA's ARTEX (~290 orgs); AI Hulud worm; AI-key theft at PostHog and Dify Cloud.",
+  "updated_at": "2026-12-12T13:35:00Z",
+  "next_update_note": "Next summary rewrite in about 4 hours (around 17:35 UTC Dec 12); the feed data refreshes hourly.",
+  "headline": "New since 09:45 UTC: HashiCorp confirms its HCP Terraform breach hit a 'small subset' of customers (told directly); HCP Terraform and HCP Waypoint have been offline since Dec 9 - HCP Terraform users should list and rotate provider credentials and tokens stored in workspaces, variable sets and state. Microsoft's analysis shows ARTEX AI agents on NemesIIS-hacked servers hunting machine keys, password hashes, HashiCorp Vault tokens and Azure Arc identity within a second of compromise - patch and reboot alone is not enough; replace machine keys and secrets. More UK breaches: Premier Inn (booking data) and Gumtree (names, emails, password hashes), on top of Wizz Air, Jet2 and Ryanair/Apexx. F5 BIG-IP APM CVE-2026-145717 CISA deadline is today (Dec 12), IIS CVE-2026-105519 due Dec 13.",
+  "ai_headline": "AI as cause: no brand-new AI-caused incident in the 09:45-13:35 UTC window, but Microsoft published new detail on ARTEX agents inside NemesIIS victims (21 minutes of automated secret-hunting: machine keys, account/password-hash DB queries, Vault tokens, Azure Arc identity, domain shares, GodPotato). Still current: ARTEX operator's 81 backdoored US government servers; NemesIIS ransomware (Weaxor/Mallox); Maryland's emergency over AI-driven attacks on BEACON; Cairn agent's Power BI Report Server zero-day (no fix confirmed); OpenAI co-found PAN-OS CVE-2026-0342 exploited; VAPOR PANDA's ARTEX (~290 orgs); AI Hulud worm; AI-key theft at PostHog and Dify Cloud.",
   "ai_activity": {
-    "overview": "Dec 12, ~09:45 UTC. Nothing new AI-related since 05:45 UTC - no new AI-caused attack, exploited AI product or AI-key incident found in feeds or a web check. Earlier today: Sophos reported Weaxor ransomware deployed through AI-found NemesIIS on 22 servers at 21 organizations (Cynet also sees Mallox). Still active: ARTEX operator's 81 backdoored US government servers; Microsoft confirmation of ARTEX in NemesIIS attacks; Maryland emergency over AI-driven attacks on BEACON; Cairn agent's Power BI Report Server zero-day (no confirmed fix); OpenAI co-found PAN-OS CVE-2026-0342 exploited; VAPOR PANDA's ARTEX (~290 orgs); AI Hulud worm; AI-key theft at PostHog and Dify Cloud; unpatched AI-found orjson flaws. Items older than 7 days dropped. Last 7 days, newest first. Counts: 50 AI-caused, 26 AI-product, 5 AI-impact items.",
+    "overview": "Dec 12, ~13:35 UTC. New since 09:45 UTC: Microsoft's technical analysis of ARTEX AI agents on NemesIIS-hacked servers (automated hunting for machine keys, password hashes, Vault tokens and cloud identity within a second of compromise) - this is why patching alone is not enough. No new exploited AI product or AI-key incident found in feeds or a web check. Context in chatter: AWS's Dec 3 MadPot honeypot report says exploit attempts against internet-exposed AI systems rose about 800% from Q1 to Q3 2026 (vs ~80% for other tech) - reported via X posts, not re-checked against the AWS source. Still active: ARTEX operator's 81 backdoored US government servers; Weaxor/Mallox ransomware via NemesIIS; Maryland emergency over AI-driven attacks on BEACON; Cairn agent's Power BI Report Server zero-day (no confirmed fix); OpenAI co-found PAN-OS CVE-2026-0342 exploited; VAPOR PANDA's ARTEX (~290 orgs); AI Hulud worm; AI-key theft at PostHog and Dify Cloud; unpatched AI-found orjson flaws. Items older than 7 days dropped. Last 7 days, newest first. Counts: 51 AI-caused, 26 AI-product, 5 AI-impact items.",
     "counts": {
-      "ai_cause": 50,
+      "ai_cause": 51,
       "ai_product_exploited": 26,
       "ai_impact": 5
     },
@@ -14,6 +14,17 @@
       {
         "label": "AI as the cause",
         "items": [
+          {
+            "title": "Microsoft details ARTEX AI agents' post-exploitation on NemesIIS servers: first command ~1 second after compromise, then 21 minutes hunting machine keys, password hashes, Vault tokens and Azure Arc identity",
+            "date": "2026-12-12T10:10:00Z",
+            "summary": "Microsoft Threat Intelligence analysis (covered by The Hacker News Dec 12) of four NemesIIS-compromised servers: ARTEX tagged commands 'artex-7421'; agents searched config for machineKey, queried account/password-hash tables, probed the local Azure Arc identity endpoint, searched for HashiCorp Vault references and connection strings, tried IPC/NETLOGON/SYSVOL shares, dropped sh.aspx under an Office Web Apps root, and tried GodPotato/PrintSpoofer (some blocked). Microsoft does not say whether the searches succeeded.",
+            "status": "exploited",
+            "cves": [
+              "CVE-2026-142748"
+            ],
+            "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+            "source": "The Hacker News / Microsoft"
+          },
           {
             "title": "Infrawatch: ARTEX AI-agent operator backdoors 81 US government servers via NemesIIS in under 13 hours",
             "date": "2026-12-11T22:00:00Z",
@@ -837,7 +848,7 @@
         "CVE-2026-142748"
       ],
       "vendor": "Microsoft (IIS / .NET Framework)",
-      "why": "New since 01:45 UTC (Sophos, Dec 11 21:06 UTC): Weaxor ransomware (Mallox lineage) seen on 22 servers at 21 organizations via NemesIIS since Dec 9; Cynet also reports Mallox. Infrawatch (Dec 11): a Chinese-speaking actor using the ARTEX agentic framework planted working web shells on 81 US government servers - 7 federal agencies (3 with national-security roles), 3 federal courts, 10 state agencies, 45 municipal bodies - between Dec 9 and 10 in under 13 hours, with full system control on 31; the agent ran 928+ tasks (more than one a minute) and an LLM customized off-the-shelf exploit tooling; an open directory on the actor's staging server held the web-shell register. Microsoft (Security Blog, Dec 11) says it directly saw ARTEX in many NemesIIS attacks and expects agent frameworks to speed exploitation of IIS zero-day CVE-2026-105519 too. Earlier: Found by Searchlight Cyber's Adam Kues with Codex and OpenAI's Daybreak models; patched Dec 8 and exploited within hours (watchTowr, GreyNoise, Beaumont honeypots); CISA KEV Dec 9; UK and NZ NCSC alerts. Hits default installs back to Server 2012: Exchange OWA (as SYSTEM), RD Web Access, WSUS, Citrix StoreFront, Symantec Enterprise Vault, plain IIS sites. Public exploit and Nuclei template exist. Attackers steal ASP.NET machine keys (persistence after patching), drop web shells, miners and credential tools; ransomware attempts seen; Bitdefender saw suspected AI-agent activity in ~1 in 7 first-day victims. New since 13:30 UTC (The Hacker News, Dec 11): Huntress counts 3,247 servers at ~2,945 organizations as of 21:16 UTC Dec 10 and ~24,000 exploit attempts; attackers have also started scanning for IIS2Bleed CVE-2026-145705 (HTTP.sys out-of-bounds read that can leak an explicit machineKey from web.config; needs HTTP/2-3, an 8.3 short name and an explicit key - fixed in December Patch Tuesday; no confirmed success yet).",
+      "why": "New since 09:45 UTC (Microsoft analysis via The Hacker News, Dec 12): on four compromised servers ARTEX agents ran their first command ~1 second after the injected code compiled, then spent 21 minutes searching for machineKey settings, querying account/password-hash data, probing Azure Arc identity, hunting HashiCorp Vault tokens and connection strings, trying domain shares and privilege-escalation tools. Post-exploitation also uses the EtherSnake backdoor, which pulls its C2 address from an Ethereum contract (Huntress/eSentire) - Ethereum itself was not hacked. New since 01:45 UTC (Sophos, Dec 11 21:06 UTC): Weaxor ransomware (Mallox lineage) seen on 22 servers at 21 organizations via NemesIIS since Dec 9; Cynet also reports Mallox. Infrawatch (Dec 11): a Chinese-speaking actor using the ARTEX agentic framework planted working web shells on 81 US government servers - 7 federal agencies (3 with national-security roles), 3 federal courts, 10 state agencies, 45 municipal bodies - between Dec 9 and 10 in under 13 hours, with full system control on 31; the agent ran 928+ tasks (more than one a minute) and an LLM customized off-the-shelf exploit tooling; an open directory on the actor's staging server held the web-shell register. Microsoft (Security Blog, Dec 11) says it directly saw ARTEX in many NemesIIS attacks and expects agent frameworks to speed exploitation of IIS zero-day CVE-2026-105519 too. Earlier: Found by Searchlight Cyber's Adam Kues with Codex and OpenAI's Daybreak models; patched Dec 8 and exploited within hours (watchTowr, GreyNoise, Beaumont honeypots); CISA KEV Dec 9; UK and NZ NCSC alerts. Hits default installs back to Server 2012: Exchange OWA (as SYSTEM), RD Web Access, WSUS, Citrix StoreFront, Symantec Enterprise Vault, plain IIS sites. Public exploit and Nuclei template exist. Attackers steal ASP.NET machine keys (persistence after patching), drop web shells, miners and credential tools; ransomware attempts seen; Bitdefender saw suspected AI-agent activity in ~1 in 7 first-day victims. New since 13:30 UTC (The Hacker News, Dec 11): Huntress counts 3,247 servers at ~2,945 organizations as of 21:16 UTC Dec 10 and ~24,000 exploit attempts; attackers have also started scanning for IIS2Bleed CVE-2026-145705 (HTTP.sys out-of-bounds read that can leak an explicit machineKey from web.config; needs HTTP/2-3, an 8.3 short name and an explicit key - fixed in December Patch Tuesday; no confirmed success yet).",
       "action": "Install the Dec 8 .NET Framework update and the Dec 10 out-of-band Windows/IIS update (it supersedes the Dec 8 Windows update), then fully reboot - Microsoft says restarting IIS or recycling app pools is not enough. Hunt internet-facing IIS servers for web shells and odd w3wp.exe child processes, replace ASP.NET machine keys if compromise is possible (patching does not remove access gained with stolen keys). Government IIS operators especially: treat Dec 9-10 exposure as likely compromise. Previous guidance: Install the Dec 8 .NET Framework update or the Dec 10 out-of-band IIS update (cumulative, also fixes CVE-2026-105519) and restart, internet-facing IIS/Exchange/RD Web/WSUS first; also install December Patch Tuesday for IIS2Bleed. Until patched use Microsoft/Cloudflare/Akamai WAF rules. Hunt for new .aspx files or web shells; after patching rotate ASP.NET machine keys on any server exposed before the update (and move explicit machineKeys out of web.config). ASP.NET Core/.NET 5+ not affected.",
       "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
       "ai_angle": [
@@ -890,27 +901,6 @@
       "ai_note": "AI-found: OpenAI is among the credited discoverers; exploitation itself is not reported as AI-driven."
     },
     {
-      "title": "Citrix NetScaler ADC / Gateway / SVM / Console: six critical flaws (CVSS 9.3-9.4) found with AI-assisted code analysis - auth bypass and memory bugs that may allow remote code execution",
-      "severity": "critical",
-      "exploited": false,
-      "cves": [
-        "CVE-2026-141110",
-        "CVE-2026-141111",
-        "CVE-2026-141112",
-        "CVE-2026-141113",
-        "CVE-2026-141122",
-        "CVE-2026-141123"
-      ],
-      "vendor": "Citrix (Cloud Software Group)",
-      "why": "New Dec 11 (The Hacker News, Citrix bulletin): Citrix says it added AI-assisted code analysis to its development process and these fixes came from it. CVE-2026-141110 (9.4) lets an unauthenticated attacker with access to the SVM management IP bypass authentication; CVE-2026-141111/-141112/-141113 (9.3) are memory bugs in Gateway/AAA, load-balancing/content-switching and other datapaths that may allow RCE; Console CVE-2026-141122/-141123 (9.4) allow RCE or root escalation from the Console IP. Citrix knows of no exploitation, but NetScaler bugs have been exploited fast in the past.",
-      "action": "Upgrade NetScaler ADC/Gateway to 14.1-73.64 or 13.1-64.43 (FIPS 14.1-73.64 FIPS; 13.1-FIPS/NDcPP 13.1-37.296), SVM to 14.1-73.64 / 13.1-64.43, and NetScaler Console to 14.1-74.36 or later; keep management IPs off the internet.",
-      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
-      "ai_angle": [
-        "cause"
-      ],
-      "ai_note": "AI used by the vendor to find the flaws (defensive discovery); not reported exploited."
-    },
-    {
       "title": "AI Hulud worm targets AI coding agents: poisoned Claude Code / Gemini CLI / Cursor / VS Code config files in ~385 GitHub repos run a credential stealer when the repo is opened - still spreading",
       "severity": "critical",
       "exploited": true,
@@ -947,6 +937,18 @@
       "why": "New (NBC News, WSJ, Dec 11): marketplaces for New Jersey, Oregon, Illinois, Minnesota, Georgia, Virginia and others showed 'emergency maintenance'; Georgia's insurance office reports unusual activity on its systems from Thursday night, New Mexico says its application-platform vendor reported a potential security incident and took its exchange down as a precaution. CMS says the federal exchange (HealthCare.gov) stays up. No data theft or AI link confirmed yet; comes as AI-driven attacks have already hit unemployment portals in 17+ states.",
       "action": "If you or staff enroll through a state exchange: use the extended deadlines (Illinois Dec 31, Pennsylvania Dec 22) or call-center numbers; watch for phishing posing as marketplaces and don't re-enter SSNs or bank details from links. State IT teams: check connections and credentials shared with the exchange vendor.",
       "url": "https://www.nbcnews.com/tech/security/unusual-cyber-activity-causes-states-take-health-insurance-marketplace-rcna614175",
+      "ai_angle": [],
+      "ai_note": ""
+    },
+    {
+      "title": "HashiCorp HCP Terraform breach: unauthorized access confirmed to affect some customers; HCP Terraform and HCP Waypoint offline since Dec 9 with no restore date",
+      "severity": "high",
+      "exploited": true,
+      "cves": [],
+      "vendor": "HashiCorp (IBM) - HCP Terraform",
+      "why": "New (HashiCorp bulletin update Dec 11, The Hacker News Dec 12): HashiCorp says a 'small subset' of customers was affected and has been notified directly; it has not said whether state files, variables, provider credentials or tokens were accessed. Separately, in a CI attack late last week two HashiCorp automation accounts pushed secret-stealing code to 12 GitHub repos (Aikido; none reached a default branch or release); HashiCorp found no misuse of its signing key and says self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad and published providers are unaffected. No AI link stated.",
+      "action": "If you use HCP Terraform: check for a HashiCorp notice; inventory and rotate cloud/provider credentials in workspace variables and variable sets, secrets in Terraform state, and user/team/org tokens; review activity logs against the bulletin's IOCs; pin providers with lock files, pull only from the official registry, and pause automatic Terraform/provider upgrades for now.",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
       "ai_angle": [],
       "ai_note": ""
     },
@@ -995,6 +997,18 @@
   ],
   "news": [
     {
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "blurb": "Microsoft's look at ARTEX agents inside four NemesIIS victims: automated secret-hunting within a second of compromise; replace machine keys, not just patch."
+    },
+    {
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "blurb": "A 'small subset' of HCP Terraform customers affected; service down since Dec 9; rotate credentials stored in workspaces and state."
+    },
+    {
       "title": "'Unusual' cyber activity causes states to take health insurance marketplaces offline",
       "source": "NBC News",
       "url": "https://www.nbcnews.com/tech/security/unusual-cyber-activity-causes-states-take-health-insurance-marketplace-rcna614175",
@@ -1029,21 +1043,14 @@
       "source": "VentureBeat",
       "url": "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix",
       "blurb": "Cairn agent used a leaked ASP.NET machine key for code execution in a 50+ org campaign; no CVE, versions or fix confirmed."
-    },
-    {
-      "title": "PostHog got attacked. Here's what we're doing about it",
-      "source": "PostHog",
-      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
-      "blurb": "Attacker chained bugs (Dec 6-8) to hunt AI inference keys; 329 third-party AI provider keys taken from plain-text traces and queries; rotate exposed keys."
-    },
-    {
-      "title": "Security Advisory: Dify Cloud Model Plugin Incident",
-      "source": "Dify",
-      "url": "https://dify.ai/blog/dify-cloud-model-plugins-security-update",
-      "blurb": "Some Dify Cloud model plugins were tampered with Dec 8-10, risking model-provider API key exposure; affected owners told to rotate keys. Self-hosted not affected."
     }
   ],
   "watch": [
+    "New - Premier Inn and Gumtree UK (The Guardian, Dec 12; no AI link stated): Premier Inn investigating unauthorized access to booking information (no payment data); Gumtree says names, emails, protected passwords and some phone numbers were copied - change your Gumtree password if you got its Dec 11 email. Boots Online Doctor also warned patients their health information may have been accessed.",
+    "New - Asia breaches (HARD Live, Dec 12): Pulmuone (Korea) ~570,000 people, may include apartment building entry codes; HKICPA (Hong Kong) ~110,000 current/former members' ID numbers; SmartSPOT (Poland) ~75,000 shoppers' password hashes.",
+    "New - Turla's ShadowWraith backdoor (Microsoft via The Hacker News, Dec 12; no AI link): Storm-2453 implant compiles and runs operator-sent C# in memory; targets foreign ministries, embassies and defense in Asia, the Middle East and Ukraine.",
+    "New - AI-exposure trend (unverified via X posts citing AWS's Dec 3 MadPot report): exploit attempts on internet-exposed AI systems reportedly rose ~800% Q1 to Q3 2026 vs ~80% for other technologies. Keep AI inference servers, MCP servers and agent dashboards off the internet.",
+    "Moved from focus - Citrix NetScaler ADC/Gateway/SVM/Console: six critical flaws (CVSS 9.3-9.4, CVE-2026-141110 to -141113, -141122, -141123) found with Citrix's AI-assisted code analysis; not exploited yet. Upgrade NetScaler ADC/Gateway to 14.1-73.64 or 13.1-64.43 (FIPS 14.1-73.64 FIPS; 13.1-FIPS/NDcPP 13.1-37.296), SVM to 14.1-73.64 / 13.1-64.43, and NetScaler Console to 14.1-74.36 or later; keep management IPs off the internet.",
     "New - European airline breaches (CNBC, BBC, Independent; Dec 11-12; no AI link stated): Wizz Air found on Dec 10 that an intruder accessed account email addresses and password hashes for some wizzair.com accounts (no card data; change your password, and anywhere you reused it); Jet2 says ~75,000 customers affected, 23 with payment details; Ryanair's ~500,000 passengers exposed via payment provider Apexx (names, contacts, booking refs; no payment data). Premier Inn and Gumtree also disclosed incidents. Expect booking-themed phishing.",
     "New - GitHub's final update on its May 2026 breach (GitHub blog, BleepingComputer; Dec 10-11): ~4,300 internal repositories copied (revised from ~3,800) after a malicious Nx Console VS Code extension stole an employee's GitHub CLI OAuth token; some enterprise customers' operational/admin data and business contacts were in them and those customers were notified Dec 10. Customer-hosted repos were not accessed.",
     "Nestle (company statement, SecurityWeek; Dec 10; no AI link stated): confirmed unauthorized access to data on employees and some consumers and partners; operations unaffected; the reported $80M ransom demand is unconfirmed.",
@@ -1054,7 +1061,6 @@
     "pyxcp (PyPI) 0.31.1 and 0.31.2 (Endor Labs, Corgea, Flatt Security; Dec 11; no AI link stated): hijacked maintainer account published releases whose import launches an infostealer on Linux x86_64 that takes cloud, CI/CD, Git, SSH, Kubernetes, VPN and wallet credentials (exfil to ex.deployreport[.]io:8898, systemd-timer persistence). 0.31.0 is the last clean version; hosts that imported the bad releases are compromised - rotate everything.",
     "Principal Financial (CBS, Axios; Dec 11; no AI link stated): customer systems offline since Dec 3 after suspicious activity; 401(k) participants still cannot trade, borrow or withdraw, no restore date. Expect Principal-themed phishing.",
     "Gakken (iSec News, Dec 11): a vulnerability exposed up to ~2.6M records. Microsoft MsQuic CVE-2026-135352 (9.8, use-after-free RCE; no attacks reported) - apply Microsoft's update. Red Hat Lightspeed Operator CVE-2026-150496 (8.8; AI product): AgenticRun API could reach Secrets - update when fixed.",
-    "Moved from focus - Linux kernel CVE-2026-52910 (CVSS 7.8): BPF reuseport race gives a local user root - now in CISA KEV (deadline Dec 12); targeted in an LLM-assisted campaign. Install your distribution's kernel update that includes the 'bpf: Free reuseport cBPF prog after RCU grace period' fix and reboot; prioritize shared, multi-tenant and container hosts. If you run Apereo CAS, patch it (the Sept 2026 SpEL fix) and hunt for the CrowdStrike IOCs (SSH key 'root@blackfyre').",
     "Moved from focus - Cisco Secure Email Gateway CVE-2026-131530: a crafted email runs commands as root through the anti-spam engine - actively exploited, no workaround. Check the engine with 'antispamstatus ironport' (or 'antispamstatus multiscan'); anything below 3.13.3-118 is vulnerable - force the update ('antispamupdate ironport force' / multiscan) on every gateway and cluster member. Then look for exploitation with 'grep \"System Security\" system_logs' on each device and follow Cisco's recommended action for any hit; treat a hit as root compromise of the mail gateway.",
     "Incus (container/VM manager) before 7.7.0 (NVD Dec 11; no attacks reported): ~17 critical flaws (CVSS 9.0-9.9) let restricted project users reach the host, bypass auth or read credentials - upgrade to 7.7.0 (6.0 LTS to 6.0.8).",
     "Pipedream fallout (unverified, one user's X post): Perplexity reportedly told users that Pipedream, behind some Perplexity Computer connectors, was breached and stored API keys exposed - rotate keys used in those connectors.",
