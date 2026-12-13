@@ -9,7 +9,7 @@
  {
   "url": "https://x.com/techy_buro/status/2131991037711368610",
   "author": "techy_buro",
-  "text": "Your encryption key leaked. You rotated it.\nYour old data is still readable.\n\nI believed rotation fixed a leak. Then, while setting up encryption for personal data on AWS, I asked one question:\n\"If the old key leaks, can someone still read last year's data?\"\n\nYes. Here's why, and https://t.co/sB7PFBDw0Y",
+  "text": "Your encryption key leaked. You rotated it.\nYour old data is still readable.\n\nI believed rotation fixed a leak. Then, while setting up encryption for personal data on AWS, I asked one question:\n\"If the old key leaks, can someone still read last year's data?\"\n\nYes. Here's why, and what actually fixes it.\n\nHow rotation works in AWS KMS (Key Management Service):\n\n→ A KMS key is a container. Inside are versions of key material.\n→ Rotation adds a new version. Everything encrypted from now on uses it.\n→ The old version is never removed, because old data still needs it.\n→ Nothing old is re-encrypted. Last year's data is still locked with the old version.\n\nThe easy way to picture it:\n\nA building changes its locks. Every new door gets the new lock. The old doors keep the old lock, and the building keeps the old master key so people can still get in.\n\nA thief with a copy of the old master key? Every old door still opens.\n\nWhat rotation does NOT fix:\n\n✗ a leaked copy of the old key → old data still readable\n✗ a leaked data key (envelope encryption) → that file is readable forever\n✗ stolen credentials with decrypt rights → rotation revokes nobody\n✗ old backups → still locked with the old key\n\nWhat actually fixes a leak, in order:\n\n1. Stop the access first. Disable the leaked credentials. Check CloudTrail for Decrypt calls.\nEasy way: take the badge away before you change any lock.\n\n2. Rotate. New data is safe from now on.\nEasy way: every new door gets the new lock.\n\n3. Re-encrypt the old data. KMS ReEncrypt moves it to the current version without the plaintext leaving KMS. If a data key leaked, encrypt that file again with a NEW data key. Re-wrapping isn't enough.\nEasy way: change the lock on every old door too.\n\n4. Handle the backups. Let old snapshots expire, or delete them on purpose.\nEasy way: collect the spare copies too.\n\n5. If you imported the key yourself (BYOK), remove the old key material last. Too early, and that data is gone for good.\nEasy way: throw away the old master key only when no door needs it.\n\nRotation protects the future. Re-encryption protects the past.\n\nDoes your incident runbook say \"rotate the key\", or \"rotate and re-encrypt\"?",
   "created_at": "2026-12-13T05:54:08.000Z",
   "cves": []
  },
@@ -32,7 +32,7 @@
  {
   "url": "https://x.com/dkolosovs/status/2132173382955209073",
   "author": "dkolosovs",
-  "text": "Your AI API keys are now a bigger target than your user database.\n\nPostHog (a product analytics tool) disclosed a Dec 6 to 8 breach in a Dec 11 post. Attackers chained bugs to reach internal systems while hunting AI provider API keys (the secret billing keys apps use to pay for https://t.co/l1DWr7xMAD",
+  "text": "Your AI API keys are now a bigger target than your user database.\n\nPostHog (a product analytics tool) disclosed a Dec 6 to 8 breach in a Dec 11 post. Attackers chained bugs to reach internal systems while hunting AI provider API keys (the secret billing keys apps use to pay for AI calls). They grabbed 329 saved keys stored in plain text (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) and viewed 321 names and emails. Under 0.5% of orgs were hit, with no evidence analytics events or session recordings were downloaded.\n\n4 steps if you paste AI keys into third-party tools:\n1. Give each tool its own key so you can revoke one without breaking everything\n2. Set a hard monthly spend limit on every key\n3. Rotate saved keys right away after any vendor breach notice\n4. Check whether a vendor encrypts stored keys before pasting one\n\nDo you still reuse one master API key across apps?",
   "created_at": "2026-12-13T17:58:43.000Z",
   "cves": []
  },
@@ -55,33 +55,9 @@
   ]
  },
  {
-  "url": "https://x.com/rst_cloud/status/2132153203563151523",
-  "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nChallenges in Long-Term Responses Revealed by Tracking Attack Infrastructure That Abuses AI | 10-12-2026\nSource: https://t.co/Li3XZg4Fcv\nKey details below ↓\n\n💀Threats:\nMimikatz_tool, Artex_tool, Interactsh_tool, Llmjacking_technique, Bossai, https://t.co/HH9QzlPF7V",
-  "created_at": "2026-12-13T16:38:31.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/xcybereyesx/status/2131822743754801569",
-  "author": "xcybereyesx",
-  "text": "Follow-up to prior coverage of the BIG-IP APM RCE: F5 confirms a second zero-day, CVE-2026-144435, an SSRF in F5's AI Guardrails and AI Red Team products, was also exploited in the wild before patches were released. CISA added both CVE-2026-145717 (APM, VDI-profile RCE, CVSS 9.8)",
-  "created_at": "2026-12-12T18:45:24.000Z",
-  "cves": [
-   "CVE-2026-144435",
-   "CVE-2026-145717"
-  ]
- },
- {
-  "url": "https://x.com/ERICFLOW20/status/2132144042578251930",
-  "author": "ERICFLOW20",
-  "text": "🚨 BREAKING: Working iOS Sandbox Escape Zero-Day (\"hotd0g\") Released Publicly\nA security researcher has just dropped a fully functional working iOS zero-day exploit named \"hotd0g\" that escapes the app sandbox across every iPhone running iOS 15 through iOS 27.3.\n\nBecause the Proof https://t.co/ZttFFkxOji",
-  "created_at": "2026-12-13T16:02:07.000Z",
-  "cves": []
- },
- {
   "url": "https://x.com/gianmauric/status/2131882038437335201",
   "author": "gianmauric",
-  "text": "posthog got hacked through its mcp server\n\n329 ai api keys stolen, because customers had pasted them into llm traces\n\ncheck this tonight:\n\n- rotate every key you ever pasted into a prompt or log\n- spend limits on openai / anthropic / google keys\n- scrub secrets from your llm logs",
+  "text": "posthog got hacked through its mcp server\n\n329 ai api keys stolen, because customers had pasted them into llm traces\n\ncheck this tonight:\n\n- rotate every key you ever pasted into a prompt or log\n- spend limits on openai / anthropic / google keys\n- scrub secrets from your llm logs\n- lock down your mcp servers\n- delete old endpoints, don't just \"deprecate\" them",
   "created_at": "2026-12-12T22:41:01.000Z",
   "cves": []
  },
@@ -95,18 +71,20 @@
   ]
  },
  {
-  "url": "https://x.com/PromptCorrectly/status/2132128410109350068",
-  "author": "PromptCorrectly",
-  "text": "Your company shipped AI features this year. Did anyone threat-model them? 🛡️\n\nLLM apps opened a new attack surface: prompt injection, data leaks, tools with too many permissions.\n\nStart with an AI/LLM application threat assessment. Then CVE triage, then IAM review. #CyberSecurity https://t.co/QwqHlXpiGL",
-  "created_at": "2026-12-13T15:00:00.000Z",
+  "url": "https://x.com/ERICFLOW20/status/2132144042578251930",
+  "author": "ERICFLOW20",
+  "text": "🚨 BREAKING: Working iOS Sandbox Escape Zero-Day (\"hotd0g\") Released Publicly\nA security researcher has just dropped a fully functional working iOS zero-day exploit named \"hotd0g\" that escapes the app sandbox across every iPhone running iOS 15 through iOS 27.3.\n\nBecause the Proof of Concept (PoC) code is now fully public, threat actors and automated tooling will begin weaponizing it immediately.\n\n🔍 What is \"hotd0g\"?\nThe Vulnerability: A full iOS sandbox escape.\n\nScope: Affects every iOS version from iOS 15 to iOS 27.3.\n\nImpact: Escapes application sandbox isolation, granting unauthorized access to device storage, system logs, and private application data.\n\n⏱️ The Breakdown: Why Did It Drop Publicly?\nThis is a textbook case of broken coordinated vulnerability disclosure:\n\n1️⃣ Reported 5 Months Ago: Safely and privately disclosed to Apple security triage.\n2️⃣ The Stall: Apple's ticket stalled, communication went quiet, and the estimated fix timeline vanished from the tracker.\n3️⃣ The Bounty Policy Incentive Flaw: Apple’s Bug Bounty program famously pays only the first public drop if multiple parties discover the issue. Under this policy, if another researcher discovers and drops it first, the private reporter receives $0.\n4️⃣ Public Release: To avoid being scooped after months of silence, the researcher released the functional code.\n⚠️ Critical Warning for AI Agent Builders & Devs\nIf your autonomous agents, pipelines, or automation tools touch iOS device data, assume this exploit is already in the wild.\nNo isolated assumption: Do not rely purely on the iOS sandbox to containerize sensitive agent memory, API tokens, or user session data on compromised local devices.\n\nDefense in Depth: Treat client-side data on unpatched iOS devices as potentially exposed until Apple releases a patch.\nAgent Developers: If your tools handle user secrets or local files via iOS integrations, implement server-side validation and assume local device environment compromised.\n\n#Cybersecurity #iOS #ZeroDay #Infosec #BugBounty #AIAgents #MobileSecurity #TechNews",
+  "created_at": "2026-12-13T16:02:07.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/NSIguy/status/2132092418539303169",
-  "author": "NSIguy",
-  "text": "One compromised software extension. One stolen access token. Approximately 4,300 internal repositories breached.\n\nGitHub's latest investigation update reveals the scale of its May supply chain attack.\n\nWhile GitHub says customer-hosted repositories were not compromised, the",
-  "created_at": "2026-12-13T12:36:59.000Z",
-  "cves": []
+  "url": "https://x.com/rst_cloud/status/2132153203563151523",
+  "author": "rst_cloud",
+  "text": "#threatreport #MediumCompleteness\nChallenges in Long-Term Responses Revealed by Tracking Attack Infrastructure That Abuses AI | 10-12-2026\nSource: https://t.co/5wmgKAofFS\nKey details below ↓\n\n💀Threats:\nMimikatz_tool, Artex_tool, Interactsh_tool, Llmjacking_technique, Bossai, Hermes_tool, Hades, \n🎯Victims: Organizations worldwide, Emergency services, Government, Cloud services\n\n🏭Industry: Financial\n\n🌐Geo: Taiwan, Japan, Thailand\n\n🔓CVEs: CVE-2026-72898  \\[[Vulners](https://t.co/zQJt2vRyHR)]\n - CVSS V3.1: *10.0*, \n - Vulners: Exploitation: True\n    Soft:\n - metabase (<0.58.24, <0.59.21, <0.60.17, <0.61.11, <0.62.9)\n\n🤖LLM extracted TTPs:`\nT1003, T1078.004, T1090.002, T1110, T1190, T1496.004, T1505.003, T1552, T1586.003, T1588.002, ...\n\n🧨IOCs:\n - IP: 3\n\n💽Software: Metabase, etabase SQ\n\n📜Programming Languages: javascript\n\n#threatreport:\nSince May 2026, multiple actors have used AI penetration-testing tools, including the Agentic Offensive Framework (AOF) and Artex, in attacks against organizations in Japan and other regions. Rather than relying on one exploit, attackers assess each target’s exposed systems and switch methods to match weaknesses. Observed entry points include web applications, members-only sites, and email services. Attackers have exploited known vulnerabilities, misconfigured management consoles and APIs, and weak authentication through brute-force attacks. After gaining access, they have used webshells and Mimikatz for lateral movement and stolen credentials stored on compromised systems.\n\nAOF infrastructure has been used either directly or through proxies. In September and October, attacks were often launched directly from AOF servers; from November, attackers increasingly shifted to VPNs and proxies when server IP addresses were blocked. Infrastructure instances are numerous and change frequently, making individual IP-based indicators less reliable. Investigators have observed Interactsh running on AOF and proxy servers, as well as wildcard DNS services such as https://t.co/KIvhHDuJ8K. Attack infrastructure may become active shortly before attacks begin, then go offline or become inactive soon afterward; some servers have repeatedly alternated between active and inactive states.\n\nThe infrastructure appears to draw on illicitly obtained cloud resources, LLM service accounts, and leaked or otherwise exposed API keys. Tools such as opencode2api may enable switching between LLM providers and controlling token use; investigators also found a small number of systems running “API Key Monitor,” whose function was not confirmed. The report notes use of recently disclosed vulnerabilities, including the Metabase SQL injection vulnerability CVE-2026-72898, and anticipates a broader range of attacks exploiting known vulnerabilities. The low cost and rapid turnover of infrastructure limit the effectiveness of measures focused on identifying or taking down individual servers.",
+  "created_at": "2026-12-13T16:38:31.000Z",
+  "cves": [
+   "CVE-2026-72898"
+  ]
  },
  {
   "url": "https://x.com/0x1una/status/2132134895224807828",
@@ -118,17 +96,17 @@
   ]
  },
  {
-  "url": "https://x.com/bluehawksai/status/2132093300261941466",
-  "author": "bluehawksai",
-  "text": "An AI agent with enterprise access is also a potential attack surface. Prompt injection, tool abuse and privilege escalation demand more than better prompts. They demand a proper security architecture. #AgenticAI https://t.co/2qR5F76Ixs",
-  "created_at": "2026-12-13T12:40:29.000Z",
+  "url": "https://x.com/PromptCorrectly/status/2132128410109350068",
+  "author": "PromptCorrectly",
+  "text": "Your company shipped AI features this year. Did anyone threat-model them? 🛡️\n\nLLM apps opened a new attack surface: prompt injection, data leaks, tools with too many permissions.\n\nStart with an AI/LLM application threat assessment. Then CVE triage, then IAM review. #CyberSecurity https://t.co/QwqHlXpiGL",
+  "created_at": "2026-12-13T15:00:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/pratbrat/status/2132117888970756152",
-  "author": "pratbrat",
-  "text": "So why this cyberattack happened and what could have prevented it?\n\nCompromised API Credentials or Service-Account Secrets: Attackers obtain valid API keys, tokens, or privileged service credentials (often from exposed UAT/staging environments, misconfigured repositories, or https://t.co/Ejxim7Qtot",
-  "created_at": "2026-12-13T14:18:12.000Z",
+  "url": "https://x.com/kevbarona/status/2132189752795259362",
+  "author": "kevbarona",
+  "text": "Attackers exploiting a Vite flaw went straight for environment variables.\n\nThat's where many teams keep AI API keys, cloud credentials and GitHub tokens.\n\nVulnCheck says attacks began Dec 1. CISA listed the flaw as exploited on Dec 11.\n\nOnly dev servers exposed to the network are affected. A fix has been out since November.\n\nCheck two things.\n\nCan anything beyond your laptop reach your dev server?\n\nDoes your dev environment hold production keys?\n\nIf yes to either, patch and rotate.\n\nKeep keys in dev that you can afford to lose.",
+  "created_at": "2026-12-13T19:03:45.000Z",
   "cves": []
  },
  {
@@ -142,40 +120,17 @@
   ]
  },
  {
-  "url": "https://x.com/eugene_starikov/status/2132127978175771029",
-  "author": "eugene_starikov",
-  "text": "Group-IB: an AI agent spent 54+ hours inside a South American lender and reached 15.6M records. Initial access: template injection in a PDF-rendering service.\n\nNo magic zero-day. An old weakness, plus automation that never sleeps.\n\nWhich old service worries you? #cybersecurity",
-  "created_at": "2026-12-13T14:58:17.000Z",
+  "url": "https://x.com/andresvilarino/status/2132181256439779389",
+  "author": "andresvilarino",
+  "text": "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn't confirmed a fix \n\nhttps://t.co/Ticgn8SzU5 https://t.co/vKjmZOMigo",
+  "created_at": "2026-12-13T18:30:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/spar_raj/status/2131975155807363564",
-  "author": "spar_raj",
-  "text": "Sunday tech roundup 👇 An unpatched Python library, agents eating the token pie, and an AI-linked fintech hack at home\n\n• orjson, a Python JSON library with ~238M downloads a month, has five flaws reported by Trail of Bits and OpenAI, including heap overflows and a JWT https://t.co/vVmp82Hpps",
-  "created_at": "2026-12-13T04:51:01.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Nileshblog/status/2131970992293433448",
-  "author": "Nileshblog",
-  "text": "Vite CVE-2026-140097 (CVSS 9.1): unauth RCE on network-exposed dev servers via crafted request. In CISA KEV (due Dec 14), actively exploited. Patch to 6.4.6/7.3.8/8.x fixed &amp; bind only to localhost. #CVE #Cybersecurity",
-  "created_at": "2026-12-13T04:34:29.000Z",
-  "cves": [
-   "CVE-2026-140097"
-  ]
- },
- {
-  "url": "https://x.com/Exactitudedata/status/2131981969529639361",
-  "author": "Exactitudedata",
-  "text": "Zscaler says an AI agent exploited a Power BI Report Server zero-day in a campaign targeting 50+ organisations, using a leaked machine key to run code. Microsoft has not confirmed a fix. A good moment to review admin credentials. https://t.co/sESdYELqct https://t.co/YCvLDbeUXG",
-  "created_at": "2026-12-13T05:18:06.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/BlueRoguesBTC/status/2131988738632990726",
-  "author": "BlueRoguesBTC",
-  "text": "Google Cloud's Dec. 11 security guidance says identity compromise underpinned 83% of cloud and SaaS intrusions in Mandiant's investigations. It warns that stolen cloud keys can be used to resell AI compute or run up large bills quickly, and groups defenses around old third-party https://t.co/iDZYjIQYEb",
-  "created_at": "2026-12-13T05:45:00.000Z",
+  "url": "https://x.com/NSIguy/status/2132092418539303169",
+  "author": "NSIguy",
+  "text": "One compromised software extension. One stolen access token. Approximately 4,300 internal repositories breached.\n\nGitHub's latest investigation update reveals the scale of its May supply chain attack.\n\nWhile GitHub says customer-hosted repositories were not compromised, the incident illustrates how trusted software can become a dangerous entry point.\n\nHow closely is your organization monitoring the third-party applications and extensions employees install?\nhttps://t.co/N0giFdjNgS\n\n#CyberSecurity #SupplyChainSecurity #ZeroTrust",
+  "created_at": "2026-12-13T12:36:59.000Z",
   "cves": []
  },
  {
@@ -188,17 +143,40 @@
   ]
  },
  {
-  "url": "https://x.com/ogenesisc/status/2132106595077361867",
-  "author": "ogenesisc",
-  "text": "An AI agent spent 54 hours inside a finance firm and wrote ~400 scripts. No zero-day.\n\nGroup-IB found its logs: Azure, Kubernetes and AD compromised, 15.6M records in reach. 54 finance firms hit since August, vs 1 in H1.\n\nBuilders: tighten cloud perms, alert on new scripts. https://t.co/96EeaXi2Fz",
-  "created_at": "2026-12-13T13:33:19.000Z",
+  "url": "https://x.com/bluehawksai/status/2132093300261941466",
+  "author": "bluehawksai",
+  "text": "An AI agent with enterprise access is also a potential attack surface. Prompt injection, tool abuse and privilege escalation demand more than better prompts. They demand a proper security architecture. #AgenticAI https://t.co/2qR5F76Ixs",
+  "created_at": "2026-12-13T12:40:29.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/smtpedia/status/2132022045647028437",
-  "author": "smtpedia",
-  "text": "Pabbly says an automated attacker exploited a vulnerability on 10-11 December looking for API keys. Some Subscription Billing API keys and OpenAI keys saved in Chatflow may be exposed. Pabbly Email Marketing was not affected. Rotate keys, and watch for phishing. https://t.co/Y67C73cJZq",
-  "created_at": "2026-12-13T07:57:21.000Z",
+  "url": "https://x.com/pratbrat/status/2132117888970756152",
+  "author": "pratbrat",
+  "text": "So why this cyberattack happened and what could have prevented it?\n\nCompromised API Credentials or Service-Account Secrets: Attackers obtain valid API keys, tokens, or privileged service credentials (often from exposed UAT/staging environments, misconfigured repositories, or partner endpoints) and invoke the NBFC’s own legitimate disbursement APIs.\n\nHow the money could have been stolen\n1. Initial application compromise: Attackers exploit an exposed web application, application-server vulnerability, insecure file upload or deprecated API.\n\n2. Stealing API credentials: They obtain payment gateway, bank integration or disbursement API keys from source code, configuration files or databases.\n\n3. Compromising the payment workflow: The attacker gains access to a privileged endpoint or production infrastructure that is trusted by the bank/payment partner.\n\n4. Direct API invocation: Rather than using the NBFC's normal loan origination and approval workflow, the attacker invokes the fund-transfer API directly.\n\n5. Automated distribution: A script generates numerous transfers to mule accounts, potentially keeping individual transactions below detection thresholds.\n\nWhat could have prevented it?\nPrevention requires four layers:\n(1) API/machine identity & secrets protection,\n(2) continuous API vulnerability/exposure testing,\n(3) real-time 24/7 SOC/SOAR containment, and\n(4) runtime API behavioral anomaly detection.\n\nBasically, NBFC/Bank needed a full-lifecycle API Security platform.\n\nDoes any of the listed Indian cybersecurity players provide such a product? \n- NO\n\nSo, what are the options for Banks/ NBFCs?\n\n1. AppSentinels (Bengaluru-based, Private) is worth noting.\n2. Check out full-lifecycle API security platforms from US players such as Salt Security, Cequence Security, Akamai API Security etc to protect itself.",
+  "created_at": "2026-12-13T14:18:12.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Nileshblog/status/2132046497944408565",
+  "author": "Nileshblog",
+  "text": "Fortinet CVE-2026-147577 (CVSS 9.8): unauth RCE on FortiManager/FortiAnalyzer 8.0.1-8.0.2 &amp; 7.6.8 via crafted HTTP(S). Actively exploited, CISA KEV due today. Upgrade to 8.0.3/7.6.9 or restrict admin IPs now. #CVE #Fortinet",
+  "created_at": "2026-12-13T09:34:31.000Z",
+  "cves": [
+   "CVE-2026-147577"
+  ]
+ },
+ {
+  "url": "https://x.com/eugene_starikov/status/2132127978175771029",
+  "author": "eugene_starikov",
+  "text": "Group-IB: an AI agent spent 54+ hours inside a South American lender and reached 15.6M records. Initial access: template injection in a PDF-rendering service.\n\nNo magic zero-day. An old weakness, plus automation that never sleeps.\n\nWhich old service worries you? #cybersecurity",
+  "created_at": "2026-12-13T14:58:17.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/keysquidx/status/2132100795327783255",
+  "author": "keysquidx",
+  "text": "Your AI API key is probably sitting somewhere you forgot about. This week an attacker went looking for exactly those places, and found 329 of them.\n\nPostHog, the product analytics tool a lot of startups use, disclosed on 11 Dec that an attacker got into its internal systems between 6 and 8 December.\n\nThe target was AI provider keys. 329 of them were taken: 250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter and 3 xAI.\n\nThe part every developer should sit with: those keys were not stolen from a vault. They were sitting in plain text inside LLM traces, AI chats and SQL query logs. Places nobody thinks of as \"where secrets live\".\n\nHow the attack worked, step by step (matches the image):\n\n1. Way in. A bug in PostHog's MCP server let the attacker send requests to internal services.\n\n2. Look around. Through that MCP server they read internal metrics and logs to map what was reachable.\n\n3. A forgotten endpoint. An old, deprecated internal endpoint had a SQL injection bug. 32 queries against the US database gave them elevated access.\n\n4. More power. A validation logic bug let them raise their account's access and query PostHog's internal project.\n\n5. Secret hunt. On a data warehouse server they searched 14 days of query logs and AI traces for secrets. That is where the 329 keys came from.\n\nWhat went right: PostHog contained it fast. On 8 Dec they signed everyone out, revoked app tokens, blocked the attacker and closed each hole. All 329 keys were revoked with the providers. Keys saved encrypted in settings: no evidence they were reached, but PostHog is treating them as exposed and asking owners to replace them. They say fewer than 0.5% of organisations were affected, and they found no evidence of analytics data or session recordings being downloaded.\n\nStill unknown: who the attacker is and the technical details of the MCP bug. There is no full post-mortem yet, so some details may change.\n\nWhy this matters if you build small and fast:\n\nEvery tool you pipe AI calls through (observability, logging, analytics, tracing) keeps a copy of what you send it. If a key ever lands in a prompt, an event or a debug log, it now lives in someone else's database too. And AI keys are worth real money to attackers.\n\nAlso: MCP servers are a new door into your systems. If yours can reach internal services, treat it like a public API.\n\nHow to avoid this:\n\n• Never paste API keys into prompts, events, traces or logs. If one ever got there, rotate it at the provider today.\n• Turn on secret redaction in your logging and LLM observability tools before data is stored.\n• Set spend limits and usage alerts on every AI provider account. A sudden spike is often the first warning.\n• Use short-lived or regularly rotated keys, so a leaked copy stops working fast.\n• Lock down MCP and AI tool servers: no access to internal services unless they truly need it.\n• Delete old and deprecated endpoints instead of leaving them running.\n• Review your personal API keys and connected apps on every SaaS tool. Remove what you don't use.\n\nWhere Keysquid fits, honestly: it would not have fixed PostHog's bugs. What it does is keep keys out of your code and CI, encrypted so even we can't read them, and rotate them on a schedule. That means a key that leaks into a trace somewhere has a short shelf life.\n\nHave you ever found an API key somewhere it should not have been? Where was it? 👀",
+  "created_at": "2026-12-13T13:10:16.000Z",
   "cves": []
  },
  {
@@ -212,40 +190,17 @@
   ]
  },
  {
-  "url": "https://x.com/TheArthiAI/status/2132125276939358604",
-  "author": "TheArthiAI",
-  "text": "🚀 Trending on GitHub\nshannon by KeygraphHQ\n⭐ 53,171 (78 today)\n🧠 An AI agent that finds attack paths in your code, then runs the real exploit to prove each vulnerability before it ships\nhttps://t.co/AvuC9AfqvE\n#GenAI #OpenSource #AI",
-  "created_at": "2026-12-13T14:47:33.000Z",
+  "url": "https://x.com/Exactitudedata/status/2131981969529639361",
+  "author": "Exactitudedata",
+  "text": "Zscaler says an AI agent exploited a Power BI Report Server zero-day in a campaign targeting 50+ organisations, using a leaked machine key to run code. Microsoft has not confirmed a fix. A good moment to review admin credentials. https://t.co/sESdYELqct https://t.co/YCvLDbeUXG",
+  "created_at": "2026-12-13T05:18:06.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/theharold_news/status/2131868879592771730",
-  "author": "theharold_news",
-  "text": "GitHub says its May supply-chain attack copied about 4,300 internal repositories, up from 3,800. Entry point: a malicious VS Code extension. Limited customer contact details were exposed; no customer-hosted code. (GitHub) #GitHub #Cybersecurity https://t.co/XnqWYuxX4K",
-  "created_at": "2026-12-12T21:48:43.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/BreachQuill/status/2132031197480190313",
-  "author": "BreachQuill",
-  "text": "ALERT: CVE-2026-147577 (CVSS 9.8) auth bypass in Fortinet FortiManager and FortiAnalyzer lets unauthenticated attackers run admin commands over HTTP(S). Exploited in the wild, in CISA KEV.\n\nCredit: Theo Leleu, Fortinet PSIRT\nhttps://t.co/LVVySgHkYF\n#CVE #ZeroDay #ThreatIntel",
-  "created_at": "2026-12-13T08:33:43.000Z",
-  "cves": [
-   "CVE-2026-147577"
-  ]
- },
- {
-  "url": "https://x.com/NaVy3dfj/status/2132119712066658550",
-  "author": "NaVy3dfj",
-  "text": "GPT-6.3 Astra has just been released.\n\nThis is seriously concerning.\n\nFor the first time, OpenAI has acknowledged that one of its models poses a high level of cybersecurity risk.\n\nThat means it can independently discover zero-day vulnerabilities and develop complete exploits with https://t.co/kh72Wns18U",
-  "created_at": "2026-12-13T14:25:26.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/xTheMarketMaker/status/2131945966567854466",
-  "author": "xTheMarketMaker",
-  "text": "PostHog got breached last week and the attacker mostly wanted one thing: AI API keys.\n\nThey got 329. Not from a vault, either. They came out of plain text sitting in LLM traces, AI chats and SQL queries people had sent to PostHog.\n\nHow they got in, per PostHog's own write-up (11",
-  "created_at": "2026-12-13T02:55:02.000Z",
+  "url": "https://x.com/spar_raj/status/2131975155807363564",
+  "author": "spar_raj",
+  "text": "Sunday tech roundup 👇 An unpatched Python library, agents eating the token pie, and an AI-linked fintech hack at home\n\n• orjson, a Python JSON library with ~238M downloads a month, has five flaws reported by Trail of Bits and OpenAI, including heap overflows and a JWT key-substitution bug. There's no fixed release yet, so move untrusted JSON to the stdlib json or pydantic_core.\n\n• CloudNativePG 1.31 brings safer switchovers, OpenTelemetry log export, in-place pod resizing and PostgreSQL 19 as the default. The upgrade rolls every cluster once, so plan a window.\n\n• Grafana Labs released O11y-1 Flash, an Apache 2.0 open-weight model for dashboards, queries and incident digging that you can run on your own infra.\n\n• OpenRouter's State of AI 2026: agent API keys sent 79% of tokens in November, up from 19% last December, while the blended price per million tokens fell 84%.\n\n• Forbes reports Google has paused work with data-labelling startup Mercor. Google hasn't commented, and Mercor says it's winding down its China business.\n\n• CBI arrested three people over what it calls an AI-enabled cyberattack on a fintech platform that cost over ₹26 crore.",
+  "created_at": "2026-12-13T04:51:01.000Z",
   "cves": []
  },
  {
@@ -258,17 +213,43 @@
   ]
  },
  {
-  "url": "https://x.com/kurtnorman73/status/2131854621656391907",
-  "author": "kurtnorman73",
-  "text": "Somewhere right now, an AI agent is reading a new public vulnerability disclosure, writing exploit code and testing it against a live target. 🫪 Learn the best response to the new #AIThreat landscape. https://t.co/zbfhk2s6iL https://t.co/LjBwVIy1lz",
-  "created_at": "2026-12-12T20:52:04.000Z",
+  "url": "https://x.com/ogenesisc/status/2132106595077361867",
+  "author": "ogenesisc",
+  "text": "An AI agent spent 54 hours inside a finance firm and wrote ~400 scripts. No zero-day.\n\nGroup-IB found its logs: Azure, Kubernetes and AD compromised, 15.6M records in reach. 54 finance firms hit since August, vs 1 in H1.\n\nBuilders: tighten cloud perms, alert on new scripts. https://t.co/96EeaXi2Fz",
+  "created_at": "2026-12-13T13:33:19.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/Ldyheart/status/2131850623746183264",
-  "author": "Ldyheart",
-  "text": "The World is Under Cyber ​​Terror, with Many Global Giants Falling Victims\nIndonesia - Cyber ​​attacks are becoming increasingly violent, with a number of large companies in various countries reporting security incidents that have resulted in customer data leaks.\nAs reported by",
-  "created_at": "2026-12-12T20:36:11.000Z",
+  "url": "https://x.com/BlueRoguesBTC/status/2131988738632990726",
+  "author": "BlueRoguesBTC",
+  "text": "Google Cloud's Dec. 11 security guidance says identity compromise underpinned 83% of cloud and SaaS intrusions in Mandiant's investigations. It warns that stolen cloud keys can be used to resell AI compute or run up large bills quickly, and groups defenses around old third-party credentials, overprivileged keys, development leaks and secret-store compromise.\n\nThat 83% figure describes the investigation sample, not every cloud breach. Google recommends short-lived credentials, phishing-resistant MFA, tighter permissions and audits of existing keys. Our read: AI workloads make billing access and API keys security assets; a new policy that blocks future risky keys does not clean up old ones by itself.\n\nGoogle Cloud: https://t.co/hkrWymyIsm",
+  "created_at": "2026-12-13T05:45:00.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/BreachQuill/status/2132031197480190313",
+  "author": "BreachQuill",
+  "text": "ALERT: CVE-2026-147577 (CVSS 9.8) auth bypass in Fortinet FortiManager and FortiAnalyzer lets unauthenticated attackers run admin commands over HTTP(S). Exploited in the wild, in CISA KEV.\n\nCredit: Theo Leleu, Fortinet PSIRT\nhttps://t.co/LVVySgHkYF\n#CVE #ZeroDay #ThreatIntel",
+  "created_at": "2026-12-13T08:33:43.000Z",
+  "cves": [
+   "CVE-2026-147577"
+  ]
+ },
+ {
+  "url": "https://x.com/Lhmisme/status/2132049636781105483",
+  "author": "Lhmisme",
+  "text": "📅 December 13, 2026 | MCP AuthScan Daily Security Intelligence Briefing\n\nTHE UNVERIFIED CLAIM PROBLEM\n\nRecent MCP authentication failures keep returning to the same pattern: systems accept claims from the other side without independently verifying them. A token’s own issuer assertion, analytics logs written by unauthenticated callers, or metadata advertised by a remote server all become inputs that downstream components treat as trustworthy. Authorization boundaries that do not re-validate those claims cannot establish what they appear to enforce.\n\n🔴 INTELLIGENCE 01 | FRONTMCP JWT ISSUER AND AUDIENCE BYPASS (CVE-2026-67532)\n\nFrontMCP versions prior to 1.5.4, when configured for transparent authentication mode, contained two related validation gaps (GHSA-hvvp-67p3-j379, CVSS 8.1 High, CWE-287).\n\nIn @frontmcp/auth, verifyTransparentToken() decoded the unverified JWT iss claim and appended it to the allowed issuers passed to verification. The issuer check therefore accepted any value claimed by a token signed by a configured JWKS key. In @frontmcp/sdk, the session verification flow did not validate the aud claim after transparent-mode success.\n\nA low-privileged holder of a validly signed token issued for a different tenant or service on the same identity provider could authenticate to protected MCP or HTTP routes. Signature verification still occurred; the failure was in the determination of which signed tokens were acceptable. Fixed in 1.5.4 (both packages). Public PoC exists; no confirmed exploitation in the wild reported as of this briefing.\n\nThis is another instance of trusting an unverified claim originating from the presented credential itself.\n\n🟠 INTELLIGENCE 02 | KONG KONNECT MCP STORED PROMPT INJECTION (CVE-2026-13341)\n\nNoma Labs disclosed (December 9) a stored indirect prompt injection in Kong’s Konnect MCP server (fixed in 1.0.0, May 2026). Unauthenticated requests to an internet-facing gateway could embed instructions in the User-Agent header. Those requests were logged into Konnect analytics. When a developer later queried recent traffic through an AI coding assistant connected via the MCP server, the analytics were passed unfiltered. The model could treat the planted text as instructions, retrieve a real credential from gateway configuration, and embed it in a markdown image link that exfiltrated on render.\n\nPoisoned entries persisted. Model-level refusal was inconsistent. Kong has archived the open-source server. The chain required the MCP path and a user or automated query; it did not require authentication at the injection point.\n\nUntrusted content that enters through ordinary logging becomes trusted input once it reaches the agent.\n\n🟡 INTELLIGENCE 03 | THE AUTHORIZATION EVIDENCE GAP\n\nA successful handshake or a presented credential establishes that some check passed. It does not automatically establish:\n\nthat the issuer, audience, resource, or origin claims were independently verified against expected values,\nthat the content returned by tools or logs was treated as untrusted,\nor that the decision to invoke a tool originated from the authorized principal rather than injected instructions.\nAuthentication, authorization, execution, and attribution remain distinct properties. Evidence of one does not establish the others.\n\n🔵 DEFENSIVE PRIORITIES\n\nRequire explicit, operator-controlled allowlists for issuers, audiences, and resource identifiers. Do not accept values derived from the unverified token or remote metadata.\nTreat all external tool responses, analytics, logs, and user-controlled headers as untrusted content. Neutralize or sandbox before they reach model context.\nEnforce authorization checks at the protected operation, not only at the handshake or session establishment.\nPreserve the exact requests, responses, and probe outcomes that support any security finding so a second party can recompute the same result.\nDistinguish “no credential was required” from “the boundary was correctly enforced under the stated rules.”\n🛡️ THE MCP AUTHSCAN & MCP-SIU PERSPECTIVE\n\nMCP AuthScan measures what a live endpoint actually does: whether an initialize completes without a credential, what the OAuth discovery surface returns, and whether specific authorization-server probes (issuer identity, resource binding, token endpoint behavior, PKCE, redirect exact match, and others) pass or fail under the declared probe set. Severity for zero-auth findings is graded by the demonstrated surface, not by the mere absence of a challenge. Reports carry hashes over the findings and probe rows so a second party can verify the outcome by re-running the same checks.\n\nMCP-SIU extends the same evidence-first stance into integrity of the observation record itself and into questions of whether an observed operation is consistent with the authority that was granted.\n\nNeither tool claims to solve attribution of intent. Both refuse to treat an unexamined claim as sufficient evidence.\n\nThe measurable authorization boundary and the independently verifiable record are the parts that can be established today. Everything beyond that remains a hypothesis until additional evidence is obtained.\n\nReceipts over promises.\n\n🌐 https://t.co/Hpun6jrBZx\n\n#MCPSecurity #Cybersecurity #AISecurity #AgenticAI #MCPAuthScan #MCPSIU #ThreatIntelligence #ZeroTrust #CVE202667532 #CVE202613341",
+  "created_at": "2026-12-13T09:46:59.000Z",
+  "cves": [
+   "CVE-2026-67532",
+   "CVE-2026-13341"
+  ]
+ },
+ {
+  "url": "https://x.com/smtpedia/status/2132022045647028437",
+  "author": "smtpedia",
+  "text": "Pabbly says an automated attacker exploited a vulnerability on 10-11 December looking for API keys. Some Subscription Billing API keys and OpenAI keys saved in Chatflow may be exposed. Pabbly Email Marketing was not affected. Rotate keys, and watch for phishing. https://t.co/Y67C73cJZq",
+  "created_at": "2026-12-13T07:57:21.000Z",
   "cves": []
  },
  {
@@ -281,17 +262,17 @@
   ]
  },
  {
-  "url": "https://x.com/chukwuebuka7914/status/2132156663717150767",
-  "author": "chukwuebuka7914",
-  "text": "🔐 Before you ship code your AI wrote, a free skill hunts for the holes attackers use\n\nVulnerability Scanner works inside Claude Code, Codex and four other coding agents, and its page has the one-line install command.\n\nThen ask your agent to scan or security-review a project. The https://t.co/9hCXIBhJBF",
-  "created_at": "2026-12-13T16:52:16.000Z",
+  "url": "https://x.com/wegocrypto88/status/2132087085855015354",
+  "author": "wegocrypto88",
+  "text": "everyone keeps saying bitcoin is in danger. quantum, someday 🔴 🆘\n\nmeanwhile this is happening to real financial firms right now:\n\noct 19: a program drains a lender in india. 183 transfers in 87 minutes. one every 28 seconds\n\noct 31: an AI agent gets into a south american lender through a pdf tool. no zero-day. it stays 54 hours and writes ~400 scripts by itself. the hacker wrote none\n\nnov 4: india's cyber agency names the campaign. some firms got hit again after being warned\n\ndec 10: group-ib publishes the count. 54 financial firms reached by AI agents since august. in the first half of the year it was 1\n\nand we only know about the 54 hours because the hacker left the agent's notes on an open server\n\nfunniest part: the hacker's dashboard looks like any startup's app. it has a version number and a github button. pic below\n\nlooks like the game is just starting, huh?",
+  "created_at": "2026-12-13T12:15:48.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/bhsupplychain/status/2132160783115034802",
-  "author": "bhsupplychain",
-  "text": "No login handshake. No session. No expiry by default. API keys seem simpler than OAuth, but that simplicity demands discipline: rotate every 90 days, hash server-side, and revoke immediately when compromised.\n\n#BackendEngineering",
-  "created_at": "2026-12-13T17:08:38.000Z",
+  "url": "https://x.com/theharold_news/status/2131868879592771730",
+  "author": "theharold_news",
+  "text": "GitHub says its May supply-chain attack copied about 4,300 internal repositories, up from 3,800. Entry point: a malicious VS Code extension. Limited customer contact details were exposed; no customer-hosted code. (GitHub) #GitHub #Cybersecurity https://t.co/XnqWYuxX4K",
+  "created_at": "2026-12-12T21:48:43.000Z",
   "cves": []
  },
  {
@@ -306,10 +287,31 @@
   ]
  },
  {
-  "url": "https://x.com/sedZeplinn/status/2131954589477855740",
-  "author": "sedZeplinn",
-  "text": "Introducing mcpx v0.4.0: an open-source security gateway and scanner for MCP servers. The full write-up is in this article. https://t.co/LKzY33rI0b",
-  "created_at": "2026-12-13T03:29:18.000Z",
+  "url": "https://x.com/ERICFLOW20/status/2132187637217698245",
+  "author": "ERICFLOW20",
+  "text": "Give an AI agent a CVE advisory, and it exploits 87% of targets. Strip the description, and that number drops to 7%.\nThe takeaway is clear: AI isn't replacing offensive researchers yet—it’s acting as a massive force multiplier for known-vulnerability execution speed.\n\nIf your recon and patching pipeline isn't automated by now, you're already behind.",
+  "created_at": "2026-12-13T18:55:21.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Promogirl07/status/2131987713343762747",
+  "author": "Promogirl07",
+  "text": "🚨 THEY'RE TELLING US NOT TO WORRY, BUT CHECK THIS OUT. Not normal. 🚨\n\nMost of us probably heard about one or two of these stories over the last month, shrugged our shoulders and went on with our day.\n\nA computer system went down. Flights got grounded. A bank had problems. Another company announced a cyberattack. Government systems were breached. Something else stopped working the next day.\n\nIndividually, maybe none of it feels that unusual anymore.\n\nThen you put the dates next to each other.\n\nLook at what has happened across this country in basically ONE MONTH.\n\n11/12 — Microsoft services go down.\n\n11/13 — U.S. flights are grounded nationwide after an FAA telecommunications outage.\n\n11/13 — Payroll systems experience outages.\n\n11/15 — Amazon Web Services has a major cloud outage.\n\n11/16 — Major U.S. banking services experience outages.\n\n11/16 — United Airlines has a systemwide technology disruption.\n\n11/17 — Apple services go down.\n\n11/17 — The NSA's internal network goes offline.\n\n11/19 — Third-party vendors connected to JPMorgan, Visa and Mastercard are targeted in a cyberattack.\n\n11/20 — The FBI's national crime database is targeted in a hack.\n\n11/20 — USDA financial and payment systems are hit by a cybersecurity incident.\n\n11/24 — An apparent intrusion affects an unclassified intelligence system used by the CIA and Office of the Director of National Intelligence.\n\n11/24 — A Treasury Department financial-crimes system experiences a cyber incident.\n\n11/27 — The U.S. Air Force's Cloud One computing platform is breached.\n\n12/1 — College Board reports unauthorized access involving sophisticated AI tools.\n\n12/1 — The Texas Commission on Environmental Quality confirms a cybersecurity incident.\n\n12/2 — Principal Financial takes systems offline after detecting suspicious activity.\n\n12/3 — DoorDash reveals a data breach involving automated AI tools.\n\n12/4 — Perplexity reports a security incident involving a third-party connector provider.\n\n12/4 — Cook County's court system remains disrupted following a cyber incident that began days earlier.\n\n12/4 — NRG reports unauthorized access to company and customer information.\n\n12/6 — LG Energy Solution shuts down production following a cyberattack. They're one of the world's largest battery manufacturers and supply companies including Tesla and General Motors.\n\n12/6 — 1Password reports that backend systems were compromised, although the company says customer password vaults remained secure.\n\n12/7 — The State Department's global payment platform is breached and taken offline.\n\n12/9 — Unemployment systems across at least 17 STATES are targeted in AI-related attacks, forcing multiple states to take their portals offline.\n\nSome of these were confirmed cyberattacks, while others were major technology or infrastructure outages with different reported causes.",
+  "created_at": "2026-12-13T05:40:55.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Ghost_Jacker/status/2132124626600022151",
+  "author": "Ghost_Jacker",
+  "text": "Key Cybersecurity Highlights Over the Past 24 Hours (Through the Evening of December 13, 2026)\nMicrosoft-related incidents remain the primary focus, centered on actively exploited vulnerabilities in IIS / .NET Framework and Exchange, with signs of government intrusion and",
+  "created_at": "2026-12-13T14:44:58.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/TheArthiAI/status/2132125276939358604",
+  "author": "TheArthiAI",
+  "text": "🚀 Trending on GitHub\nshannon by KeygraphHQ\n⭐ 53,171 (78 today)\n🧠 An AI agent that finds attack paths in your code, then runs the real exploit to prove each vulnerability before it ships\nhttps://t.co/AvuC9AfqvE\n#GenAI #OpenSource #AI",
+  "created_at": "2026-12-13T14:47:33.000Z",
   "cves": []
  }
 ]
