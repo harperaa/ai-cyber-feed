@@ -78,10 +78,10 @@
   ]
  },
  {
-  "url": "https://x.com/dkolosovs/status/2132173382955209073",
-  "author": "dkolosovs",
-  "text": "Your AI API keys are now a bigger target than your user database.\n\nPostHog (a product analytics tool) disclosed a Dec 6 to 8 breach in a Dec 11 post. Attackers chained bugs to reach internal systems while hunting AI provider API keys (the secret billing keys apps use to pay for AI calls). They grabbed 329 saved keys stored in plain text (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) and viewed 321 names and emails. Under 0.5% of orgs were hit, with no evidence analytics events or session recordings were downloaded.\n\n4 steps if you paste AI keys into third-party tools:\n1. Give each tool its own key so you can revoke one without breaking everything\n2. Set a hard monthly spend limit on every key\n3. Rotate saved keys right away after any vendor breach notice\n4. Check whether a vendor encrypts stored keys before pasting one\n\nDo you still reuse one master API key across apps?",
-  "created_at": "2026-12-13T17:58:43.000Z",
+  "url": "https://x.com/rst_cloud/status/2132418508877086803",
+  "author": "rst_cloud",
+  "text": "#threatreport #HighCompleteness\nSoftware Supply Chain Attack on pyxcp: Overview and Response Guidance | 10-12-2026\nSource: https://t.co/Jw9EmK8ifJ\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Pyxcp, \n🎯Victims: Automotive, Software development\n\n🏭Industry: Transport\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1027, T1027.009, T1036.004, T1036.005, T1041, T1048, T1053.006, T1059.006, T1070.004, ...\n\n🧨IOCs:\n - Domain: 4\n - File: 17\n - Url: 3\n - IP: 1\n - Hash: 5\n\n💽Software: Kubernetes, Linux, systemd, macOS, WinHTTP, Docker, Jenkins, WireGuard, OpenVPN, Cloudflare, ...\n\n📲Wallets: electrum\n\n🪙Crypto: bitcoin, ethereum\n\n🔢Algorithms: base32, aes-128-ctr, sha256, zip\n\n🔠Functions: launch_timing_stub\n\n🗂️Win API: lockfile\n\n📜Programming Languages: python\n\n💻Platforms: arm, amd64\n\n#threatreport:\nOn December 9, 2026, malicious versions 0.31.1 and 0.31.2 of the PyPI package pyxcp were published after an attacker used the maintainer’s GitHub account to push commits to the project’s master branch. The project’s Trusted Publishing workflow automatically released changes pushed to master. The attacker had also run workflows targeting CI secrets in multiple maintainer repositories. Version 0.31.2 restored malicious code after the maintainer removed it from 0.31.1; the restored code was published alongside a test intended to check that the dropper was absent.\n\nImporting pyxcp triggers a hook in its native extension. After a random delay of 30–119 seconds, it launches a bundled downloader disguised as python3-config. The downloader retrieves and executes a second-stage payload. The Linux downloader is statically compiled and sends DNS queries directly to 1.1.1.1; the Windows version downloads its payload over HTTPS. The malware harvests cloud, CI/CD, package registry, Git, SSH, Kubernetes, and VPN credentials, along with cryptocurrency wallet data, process environment variables and memory, and shell history.\n\nThe payload packages stolen data in a ZIP, encrypts it using AES-128-CTR with HMAC-SHA256, and sends it by HTTP POST to https://t.co/KpvaQ1xqma on port 8898. It also copies itself to ~/.local/bin/pip-http-cache and establishes persistence with a systemd user timer. Every six hours, it can receive instructions through DNS TXT queries. Malware components and files use names and paths resembling Python or pip artifacts to blend in.\n\nSystems that installed either malicious release and imported pyxcp, or installed from the compromised master branch, should be treated as affected. Assume all secrets present on those hosts may be compromised and rotate them. Investigate for the malware’s files, cached wheels or source archives, queries to *.deployreport.io or direct DNS traffic to 1.1.1.1, and connections to port 8897 or 8898 at 65.108.137.221. Version 0.31.0 was identified as safe.",
+  "created_at": "2026-12-14T10:12:45.000Z",
   "cves": []
  },
  {
@@ -101,20 +101,20 @@
   "cves": []
  },
  {
-  "url": "https://x.com/rst_cloud/status/2132153203563151523",
-  "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nChallenges in Long-Term Responses Revealed by Tracking Attack Infrastructure That Abuses AI | 10-12-2026\nSource: https://t.co/5wmgKAofFS\nKey details below ↓\n\n💀Threats:\nMimikatz_tool, Artex_tool, Interactsh_tool, Llmjacking_technique, Bossai, Hermes_tool, Hades, \n🎯Victims: Organizations worldwide, Emergency services, Government, Cloud services\n\n🏭Industry: Financial\n\n🌐Geo: Taiwan, Japan, Thailand\n\n🔓CVEs: CVE-2026-72898  \\[[Vulners](https://t.co/zQJt2vRyHR)]\n - CVSS V3.1: *10.0*, \n - Vulners: Exploitation: True\n    Soft:\n - metabase (<0.58.24, <0.59.21, <0.60.17, <0.61.11, <0.62.9)\n\n🤖LLM extracted TTPs:`\nT1003, T1078.004, T1090.002, T1110, T1190, T1496.004, T1505.003, T1552, T1586.003, T1588.002, ...\n\n🧨IOCs:\n - IP: 3\n\n💽Software: Metabase, etabase SQ\n\n📜Programming Languages: javascript\n\n#threatreport:\nSince May 2026, multiple actors have used AI penetration-testing tools, including the Agentic Offensive Framework (AOF) and Artex, in attacks against organizations in Japan and other regions. Rather than relying on one exploit, attackers assess each target’s exposed systems and switch methods to match weaknesses. Observed entry points include web applications, members-only sites, and email services. Attackers have exploited known vulnerabilities, misconfigured management consoles and APIs, and weak authentication through brute-force attacks. After gaining access, they have used webshells and Mimikatz for lateral movement and stolen credentials stored on compromised systems.\n\nAOF infrastructure has been used either directly or through proxies. In September and October, attacks were often launched directly from AOF servers; from November, attackers increasingly shifted to VPNs and proxies when server IP addresses were blocked. Infrastructure instances are numerous and change frequently, making individual IP-based indicators less reliable. Investigators have observed Interactsh running on AOF and proxy servers, as well as wildcard DNS services such as https://t.co/KIvhHDuJ8K. Attack infrastructure may become active shortly before attacks begin, then go offline or become inactive soon afterward; some servers have repeatedly alternated between active and inactive states.\n\nThe infrastructure appears to draw on illicitly obtained cloud resources, LLM service accounts, and leaked or otherwise exposed API keys. Tools such as opencode2api may enable switching between LLM providers and controlling token use; investigators also found a small number of systems running “API Key Monitor,” whose function was not confirmed. The report notes use of recently disclosed vulnerabilities, including the Metabase SQL injection vulnerability CVE-2026-72898, and anticipates a broader range of attacks exploiting known vulnerabilities. The low cost and rapid turnover of infrastructure limit the effectiveness of measures focused on identifying or taking down individual servers.",
-  "created_at": "2026-12-13T16:38:31.000Z",
-  "cves": [
-   "CVE-2026-72898"
-  ]
+  "url": "https://x.com/dkolosovs/status/2132173382955209073",
+  "author": "dkolosovs",
+  "text": "Your AI API keys are now a bigger target than your user database.\n\nPostHog (a product analytics tool) disclosed a Dec 6 to 8 breach in a Dec 11 post. Attackers chained bugs to reach internal systems while hunting AI provider API keys (the secret billing keys apps use to pay for AI calls). They grabbed 329 saved keys stored in plain text (250 Google, 26 OpenAI, 25 Anthropic, 13 Groq, 12 OpenRouter, 3 xAI) and viewed 321 names and emails. Under 0.5% of orgs were hit, with no evidence analytics events or session recordings were downloaded.\n\n4 steps if you paste AI keys into third-party tools:\n1. Give each tool its own key so you can revoke one without breaking everything\n2. Set a hard monthly spend limit on every key\n3. Rotate saved keys right away after any vendor breach notice\n4. Check whether a vendor encrypts stored keys before pasting one\n\nDo you still reuse one master API key across apps?",
+  "created_at": "2026-12-13T17:58:43.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/dailytechonx/status/2132388380717551840",
-  "author": "dailytechonx",
-  "text": "New Mitel hardening script targets critical MiCollab &amp; MiVB SVI vulnerabilities that are actively exploited. Org’s running MiCollab 10.3-and-earlier or MiVB SVI R2.1.0.9-and-earlier must apply mitigations now to fend off AI-powered zero-day attacks and reduce exposure before full https://t.co/ZECqtNndd9",
-  "created_at": "2026-12-14T08:13:02.000Z",
-  "cves": []
+  "url": "https://x.com/agent_breach/status/2132413518049653101",
+  "author": "agent_breach",
+  "text": "FortiManager flaw (CVE-2026-147577): critical, CVSS 9.8, exploited in the wild; on CISA KEV. No login needed to run commands. Fix: FortiManager/FortiAnalyzer 8.0.3 or 7.6.9 and above. #CyberSecurity #Fortinet Sources: Fortinet PSIRT, The Hacker News https://t.co/uhHos4cKrE",
+  "created_at": "2026-12-14T09:52:55.000Z",
+  "cves": [
+   "CVE-2026-147577"
+  ]
  },
  {
   "url": "https://x.com/PromptCorrectly/status/2132128410109350068",
@@ -131,13 +131,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/BIMDefense/status/2132214941079990687",
-  "author": "BIMDefense",
-  "text": "🚨 CVE-2026-147577 (CVSS 9.8): actively exploited auth bypass in Fortinet FortiManager &amp; FortiAnalyzer 8.0.1–8.0.2 and 7.6.8 (Cloud too).\nUnauthenticated RCE via crafted HTTP/S requests to the admin UI. Added to CISA KEV.\nPatch to 8.0.3 / 7.6.9 now.\n#Fortinet #infosec",
-  "created_at": "2026-12-13T20:43:51.000Z",
-  "cves": [
-   "CVE-2026-147577"
-  ]
+  "url": "https://x.com/dailytechonx/status/2132388380717551840",
+  "author": "dailytechonx",
+  "text": "New Mitel hardening script targets critical MiCollab &amp; MiVB SVI vulnerabilities that are actively exploited. Org’s running MiCollab 10.3-and-earlier or MiVB SVI R2.1.0.9-and-earlier must apply mitigations now to fend off AI-powered zero-day attacks and reduce exposure before full https://t.co/ZECqtNndd9",
+  "created_at": "2026-12-14T08:13:02.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/andresvilarino/status/2132181256439779389",
@@ -154,6 +152,31 @@
   "cves": []
  },
  {
+  "url": "https://x.com/BIMDefense/status/2132214941079990687",
+  "author": "BIMDefense",
+  "text": "🚨 CVE-2026-147577 (CVSS 9.8): actively exploited auth bypass in Fortinet FortiManager &amp; FortiAnalyzer 8.0.1–8.0.2 and 7.6.8 (Cloud too).\nUnauthenticated RCE via crafted HTTP/S requests to the admin UI. Added to CISA KEV.\nPatch to 8.0.3 / 7.6.9 now.\n#Fortinet #infosec",
+  "created_at": "2026-12-13T20:43:51.000Z",
+  "cves": [
+   "CVE-2026-147577"
+  ]
+ },
+ {
+  "url": "https://x.com/SanadSquad/status/2132370836665331806",
+  "author": "SanadSquad",
+  "text": "Our vision at Sanad Squad is a future where people and businesses can trust AI agents with real money, both onchain and offchain.\n\nAs AI agents begin to pay for the data, compute, and services they use, security reviews should become a standard practice before an agent receives a wallet or spending authority, just as audits are expected before DeFi protocols launch.\n\nThe attacks we saw in 2026 exposed risks such as prompt injection and permission abuse that traditional wallet and smart contract security alone cannot address. These risks need to be identified before they reach users' funds.\n\nSecurity testing should also continue as agents, tools, and models evolve, combining manual reviews with AI scanners and automated vulnerability detectors.\n\nWe want to help agentic payments grow without repeating the security losses that damaged trust in crypto.\n\nLearn more at https://t.co/2JKMqlTI1M.",
+  "created_at": "2026-12-14T07:03:19.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/learning_fellow/status/2132371482378396011",
+  "author": "learning_fellow",
+  "text": "Tech issues??\n\nDecember 10\n• LCBO (Ontario): Website and app ordering offline after security incident.\n• Travis Perkins: Cyberattack takes B&Q and Wickes sites offline.\n• Vimo: 9 US state health marketplaces offline.\n• City of Tacoma: Website and systems down after cyber incident.\n• Worthington City Schools (Ohio): Network disruption under investigation.\n• Czech Interior Ministry: Police, fire, and citizen portals offline after attack.\n• US Cyber Command: Two internal networks breached, per NBC News.\n• Teagasc: PastureBase and NMP offline after Microsoft zero-day exploit.\n• DHL: Unauthorized access to customer and employee data.\n• Tesco Whoosh: Delivery partner Stuart hacked, exposing customer data.\n• Wizz Air: Account emails accessed in breach.\n• Huntington Bank: Unverified breach claim posted.\n• MultiCare Health: Microsoft servers taken offline, later restored.\n• French Treasury: Network intrusion via Microsoft flaw.\n• US State Unemployment: Portals offline across 7 to 17 states.\n\nDecember 11\n\n• Greek Pharmacies: Pharmaceutical association hit by ransomware.\n• New Look (UK): Website and app paused after cyber incident.\n• RadNet / DeepHealth: Cloud imaging offline after security incident.\n• Czech eRecept: Prescription system shut down after suspected attack.\n• National Park Service: Security incident triggers password resets.\n• Boots Online Doctor: Customer details accessed in breach.\n• Premier Inn: Guest booking details exposed in breach.\n• Deloitte US: Employee payroll intrusion confirmed.\n• CGI Advantage: Payment and payroll disrupted across US states.\n\nDecember 12\n\n• ANA: Mileage Club and domestic cargo suspended after unauthorized access.\n• HotSchedules: App offline, no cause given.\n• Salesforce MuleSoft: Cloud hit by 7.5-hour update failure.\n• LOT Polish Airlines: Breach at external claims provider.\n• Kenya Airways: Cyberattack hit; Everest claims 244 GB stolen.\n• EVE Online: Breach ties player characters to real names.\n• TV Asahi: Personal data potentially leaked in breach.\n• NemesIIS (CVE-2026-142748): Ransomware hits thousands of Windows Server 2012 R2 hosts.\n• Exchange Online: Mailbox access disrupted on OWA, Outlook, and ActiveSync.\n• StreamAMG: Sports streaming disruptions ongoing.\n\nDecember 13\n\n• Microsoft Azure Storage: 11-hour Host Agent failure hits VMs, SQL, Key Vault, Elastic, MongoDB, and IndiGo flights.\n• Origin Energy / 1Bill: Unauthorized access to Australian customer systems.\n• Woolworths: Cyberattack fallout hits AU$180M in lost sales.\n• Pick n Pay: Data breach or unauthorized access.\n• HM Hospitales: Data breach or unauthorized access.\n• Wantedly: Data breach or unauthorized access.\n• NTT West: Data breach or unauthorized access.\n• Wai Yuen Tong: Data breach or unauthorized access.\n• AXA Hong Kong: Data breach or unauthorized access.\n• Goldwin / The North Face Japan: Data breach or unauthorized access.\n• Czech Interior Ministry: Government and police systems remain offline.\n• UKAEA: Precautionary shutdown of Microsoft email and Teams after attack.\n• Mississippi DOT: Ransomware claim by Pear.\n• Carvana: Ransomware claim by Inception.\n• Dynamatic Technologies: Ransomware claim by Orova.\n• Yanfeng: Extortion listing by ScarlettGroup.\n• Sasol: Extortion listing by ScarlettGroup.\n• Hampden-Sydney College: Ransomware claim.\n• Southern Medical: Ransomware claim.\n• Physician Billing Solutions: Ransomware claim.\n• Waste Cost Solutions: Ransomware claim.\n\nDecember 14 (Early)\n\n• Meta Platforms: Global disruption hits Facebook, Instagram, and WhatsApp at 04:00 UTC.\n• Monash IVF: Patient data leaked online after ransom deadline.\n• Midea: Ransomware claim by Whitearmor.\n• GAO RFID: Ransomware claim by Qilin.\n• Texas TCEQ: Ransomware claim by Shard.\n• ANA: Cargo and member disruptions ongoing.\n• Vimo: State health marketplace outages ongoing.\n• US State Unemployment: Multi-state portal outages ongoing.\n• Exchange Online: Residual mailbox issues.",
+  "created_at": "2026-12-14T07:05:53.000Z",
+  "cves": [
+   "CVE-2026-142748"
+  ]
+ },
+ {
   "url": "https://x.com/TheHackersNews/status/2132392650523267392",
   "author": "TheHackersNews",
   "text": "🚨 Critical Vite bug (CVE-2026-140097, CVSS 9.1) is now being exploited in the wild to backdoor dev servers and steal Claude Code, Codex &amp; Gemini CLI credentials.\n\n&gt; Hidden /_sw_rpc implant inside the dev server\n&gt; Grabs .env, AWS, K8s, Docker &amp; Cloudflare configs\n&gt; Plants SSH https://t.co/lpTPBqScrS",
@@ -163,10 +186,10 @@
   ]
  },
  {
-  "url": "https://x.com/SanadSquad/status/2132370836665331806",
-  "author": "SanadSquad",
-  "text": "Our vision at Sanad Squad is a future where people and businesses can trust AI agents with real money, both onchain and offchain.\n\nAs AI agents begin to pay for the data, compute, and services they use, security reviews should become a standard practice before an agent receives a wallet or spending authority, just as audits are expected before DeFi protocols launch.\n\nThe attacks we saw in 2026 exposed risks such as prompt injection and permission abuse that traditional wallet and smart contract security alone cannot address. These risks need to be identified before they reach users' funds.\n\nSecurity testing should also continue as agents, tools, and models evolve, combining manual reviews with AI scanners and automated vulnerability detectors.\n\nWe want to help agentic payments grow without repeating the security losses that damaged trust in crypto.\n\nLearn more at https://t.co/2JKMqlTI1M.",
-  "created_at": "2026-12-14T07:03:19.000Z",
+  "url": "https://x.com/bluehawksai/status/2132093300261941466",
+  "author": "bluehawksai",
+  "text": "An AI agent with enterprise access is also a potential attack surface. Prompt injection, tool abuse and privilege escalation demand more than better prompts. They demand a proper security architecture. #AgenticAI https://t.co/2qR5F76Ixs",
+  "created_at": "2026-12-13T12:40:29.000Z",
   "cves": []
  },
  {
@@ -186,35 +209,10 @@
   ]
  },
  {
-  "url": "https://x.com/bluehawksai/status/2132093300261941466",
-  "author": "bluehawksai",
-  "text": "An AI agent with enterprise access is also a potential attack surface. Prompt injection, tool abuse and privilege escalation demand more than better prompts. They demand a proper security architecture. #AgenticAI https://t.co/2qR5F76Ixs",
-  "created_at": "2026-12-13T12:40:29.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/learning_fellow/status/2132371482378396011",
-  "author": "learning_fellow",
-  "text": "Tech issues??\n\nDecember 10\n• LCBO (Ontario): Website and app ordering offline after security incident.\n• Travis Perkins: Cyberattack takes B&Q and Wickes sites offline.\n• Vimo: 9 US state health marketplaces offline.\n• City of Tacoma: Website and systems down after cyber incident.\n• Worthington City Schools (Ohio): Network disruption under investigation.\n• Czech Interior Ministry: Police, fire, and citizen portals offline after attack.\n• US Cyber Command: Two internal networks breached, per NBC News.\n• Teagasc: PastureBase and NMP offline after Microsoft zero-day exploit.\n• DHL: Unauthorized access to customer and employee data.\n• Tesco Whoosh: Delivery partner Stuart hacked, exposing customer data.\n• Wizz Air: Account emails accessed in breach.\n• Huntington Bank: Unverified breach claim posted.\n• MultiCare Health: Microsoft servers taken offline, later restored.\n• French Treasury: Network intrusion via Microsoft flaw.\n• US State Unemployment: Portals offline across 7 to 17 states.\n\nDecember 11\n\n• Greek Pharmacies: Pharmaceutical association hit by ransomware.\n• New Look (UK): Website and app paused after cyber incident.\n• RadNet / DeepHealth: Cloud imaging offline after security incident.\n• Czech eRecept: Prescription system shut down after suspected attack.\n• National Park Service: Security incident triggers password resets.\n• Boots Online Doctor: Customer details accessed in breach.\n• Premier Inn: Guest booking details exposed in breach.\n• Deloitte US: Employee payroll intrusion confirmed.\n• CGI Advantage: Payment and payroll disrupted across US states.\n\nDecember 12\n\n• ANA: Mileage Club and domestic cargo suspended after unauthorized access.\n• HotSchedules: App offline, no cause given.\n• Salesforce MuleSoft: Cloud hit by 7.5-hour update failure.\n• LOT Polish Airlines: Breach at external claims provider.\n• Kenya Airways: Cyberattack hit; Everest claims 244 GB stolen.\n• EVE Online: Breach ties player characters to real names.\n• TV Asahi: Personal data potentially leaked in breach.\n• NemesIIS (CVE-2026-142748): Ransomware hits thousands of Windows Server 2012 R2 hosts.\n• Exchange Online: Mailbox access disrupted on OWA, Outlook, and ActiveSync.\n• StreamAMG: Sports streaming disruptions ongoing.\n\nDecember 13\n\n• Microsoft Azure Storage: 11-hour Host Agent failure hits VMs, SQL, Key Vault, Elastic, MongoDB, and IndiGo flights.\n• Origin Energy / 1Bill: Unauthorized access to Australian customer systems.\n• Woolworths: Cyberattack fallout hits AU$180M in lost sales.\n• Pick n Pay: Data breach or unauthorized access.\n• HM Hospitales: Data breach or unauthorized access.\n• Wantedly: Data breach or unauthorized access.\n• NTT West: Data breach or unauthorized access.\n• Wai Yuen Tong: Data breach or unauthorized access.\n• AXA Hong Kong: Data breach or unauthorized access.\n• Goldwin / The North Face Japan: Data breach or unauthorized access.\n• Czech Interior Ministry: Government and police systems remain offline.\n• UKAEA: Precautionary shutdown of Microsoft email and Teams after attack.\n• Mississippi DOT: Ransomware claim by Pear.\n• Carvana: Ransomware claim by Inception.\n• Dynamatic Technologies: Ransomware claim by Orova.\n• Yanfeng: Extortion listing by ScarlettGroup.\n• Sasol: Extortion listing by ScarlettGroup.\n• Hampden-Sydney College: Ransomware claim.\n• Southern Medical: Ransomware claim.\n• Physician Billing Solutions: Ransomware claim.\n• Waste Cost Solutions: Ransomware claim.\n\nDecember 14 (Early)\n\n• Meta Platforms: Global disruption hits Facebook, Instagram, and WhatsApp at 04:00 UTC.\n• Monash IVF: Patient data leaked online after ransom deadline.\n• Midea: Ransomware claim by Whitearmor.\n• GAO RFID: Ransomware claim by Qilin.\n• Texas TCEQ: Ransomware claim by Shard.\n• ANA: Cargo and member disruptions ongoing.\n• Vimo: State health marketplace outages ongoing.\n• US State Unemployment: Multi-state portal outages ongoing.\n• Exchange Online: Residual mailbox issues.",
-  "created_at": "2026-12-14T07:05:53.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
- },
- {
-  "url": "https://x.com/Nileshblog/status/2132046497944408565",
-  "author": "Nileshblog",
-  "text": "Fortinet CVE-2026-147577 (CVSS 9.8): unauth RCE on FortiManager/FortiAnalyzer 8.0.1-8.0.2 &amp; 7.6.8 via crafted HTTP(S). Actively exploited, CISA KEV due today. Upgrade to 8.0.3/7.6.9 or restrict admin IPs now. #CVE #Fortinet",
-  "created_at": "2026-12-13T09:34:31.000Z",
-  "cves": [
-   "CVE-2026-147577"
-  ]
- },
- {
-  "url": "https://x.com/defaultredhq/status/2132370202281295962",
-  "author": "defaultredhq",
-  "text": "A malicious campaign targeting AI agents uses prompt injection to steal sensitive data, found by AIR Security.\n\n#cybersecurity #infosec #hacking #security #technology #vulnerability\n\nhttps://t.co/DQUAsOmrrG https://t.co/kYA47CykC3",
-  "created_at": "2026-12-14T07:00:48.000Z",
+  "url": "https://x.com/eugene_starikov/status/2132127978175771029",
+  "author": "eugene_starikov",
+  "text": "Group-IB: an AI agent spent 54+ hours inside a South American lender and reached 15.6M records. Initial access: template injection in a PDF-rendering service.\n\nNo magic zero-day. An old weakness, plus automation that never sleeps.\n\nWhich old service worries you? #cybersecurity",
+  "created_at": "2026-12-13T14:58:17.000Z",
   "cves": []
  },
  {
@@ -235,10 +233,10 @@
   ]
  },
  {
-  "url": "https://x.com/eugene_starikov/status/2132127978175771029",
-  "author": "eugene_starikov",
-  "text": "Group-IB: an AI agent spent 54+ hours inside a South American lender and reached 15.6M records. Initial access: template injection in a PDF-rendering service.\n\nNo magic zero-day. An old weakness, plus automation that never sleeps.\n\nWhich old service worries you? #cybersecurity",
-  "created_at": "2026-12-13T14:58:17.000Z",
+  "url": "https://x.com/defaultredhq/status/2132370202281295962",
+  "author": "defaultredhq",
+  "text": "A malicious campaign targeting AI agents uses prompt injection to steal sensitive data, found by AIR Security.\n\n#cybersecurity #infosec #hacking #security #technology #vulnerability\n\nhttps://t.co/DQUAsOmrrG https://t.co/kYA47CykC3",
+  "created_at": "2026-12-14T07:00:48.000Z",
   "cves": []
  },
  {
@@ -265,10 +263,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/venkatiyer26/status/2132359553039941955",
-  "author": "venkatiyer26",
-  "text": "Leaked credentials and data rarely stay where they first surface: a cloud breach via exposed credentials, an unverified ~1.4 TB ransomware claim, resold bank records.\n\nIf a valid credential of yours turned up outside your network, how fast would you know? #DataBreach #CERTIn https://t.co/f2zc3N7oZ0",
-  "created_at": "2026-12-14T06:18:29.000Z",
+  "url": "https://x.com/XBToshi/status/2132418563453657107",
+  "author": "XBToshi",
+  "text": "😱 Etherscan is still running Microsoft https://t.co/Q45HjHaOmp + IIS in 2026—and just got popped by a pair of Windows HTTP.sys / .NET Framework RCEs (NemesIIS & IIS2Bleed).\n\nNothing says \"cutting-edge decentralized web3\" like __VIEWSTATE and IIS Patch Tuesday.\n\nA compromised block explorer can't touch your cold wallet seed—but it's the #1 watering hole in crypto for frontend JS drainers, spoofed contract UIs, and leaked API keys.\n\nFollowing Etherscan's NemesIIS & IIS2Bleed disclosure:\n- Rotate your Etherscan API keys\n- Never connect a primary wallet to a block explorer just to \"verify\" or revoke without double-checking calldata on your hardware screen\n- Run your own RPC / verify tx hashes independently\n\nDon't outsource truth to one https://t.co/Q45HjHaOmp server.",
+  "created_at": "2026-12-14T10:12:58.000Z",
   "cves": []
  },
  {
@@ -288,10 +286,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/bhsupplychain/status/2132160783115034802",
-  "author": "bhsupplychain",
-  "text": "No login handshake. No session. No expiry by default. API keys seem simpler than OAuth, but that simplicity demands discipline: rotate every 90 days, hash server-side, and revoke immediately when compromised.\n\n#BackendEngineering",
-  "created_at": "2026-12-13T17:08:38.000Z",
+  "url": "https://x.com/venkatiyer26/status/2132359553039941955",
+  "author": "venkatiyer26",
+  "text": "Leaked credentials and data rarely stay where they first surface: a cloud breach via exposed credentials, an unverified ~1.4 TB ransomware claim, resold bank records.\n\nIf a valid credential of yours turned up outside your network, how fast would you know? #DataBreach #CERTIn https://t.co/f2zc3N7oZ0",
+  "created_at": "2026-12-14T06:18:29.000Z",
   "cves": []
  },
  {
