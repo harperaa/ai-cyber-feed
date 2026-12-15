@@ -1,19 +1,35 @@
 {
-  "updated_at": "2026-12-14T21:30:00Z",
-  "next_update_note": "Next update around 01:30 UTC (Dec 15). Summaries refresh every 4 hours; older ones are kept below.",
-  "headline": "17:30 to 21:30 UTC Dec 14: no new CISA KEV entries in the feed. New: Microsoft says attackers used an agentic offensive framework (possibly an ARTEX derivative) to hijack the update channel of DEUTZ's SerDia engine-diagnostic software and steal credentials from 1,000+ devices at hundreds of organizations (Dec 2-3); Wiz's ZeroDay.Cloud contest produced 12 zero-days in cloud and AI infrastructure, including a pre-auth RCE in the LiteLLM AI gateway, a pre-auth RCE in PostgreSQL and two gVisor container escapes (details withheld until fixed); the fastcore Python library (fast.ai ecosystem, 19M+ monthly downloads, used by Colab and Kaggle) still has an unpatched path-traversal flaw CVE-2026-65320 with public exploit code; Mind Australia confirmed unauthorized access. Still open: Exchange zero-day CVE-2026-145693 has no patch; Mitel MiCollab / MiVB SVI exploited with no patch; HCP Terraform suspended; zotero-mcp-server 0.18.1 malware; NemesIIS hunting.",
-  "ai_headline": "AI as cause: new Microsoft report (Dec 14) - an agentic offensive framework, potentially an ARTEX derivative, breached the update server behind DEUTZ's SerDia updater and pushed credential-stealing scripts, revised seven times in under two hours, to 1,000+ devices across hundreds of enterprises; Microsoft notes AI involvement still needs case-by-case confirmation. The ARTEX / NemesIIS (CVE-2026-142748) government hacking wave remains the biggest AI-driven campaign (TechCrunch, The Register Dec 14). AI products: LiteLLM pre-auth RCE zero-day shown at ZeroDay.Cloud (no CVE or fix yet); fastcore CVE-2026-65320 unpatched with public PoC; zotero-mcp-server 0.18.1 hijacked; gsd-core MCP CVE-2026-150804. AI impact: the Vite CVE-2026-140097 implant hunting Claude Code / Codex / Gemini CLI logins is still the top AI-credential threat.",
+  "updated_at": "2026-12-15T01:30:00Z",
+  "next_update_note": "Next update around 05:30 UTC (Dec 15). Summaries refresh every 4 hours; older ones are kept below.",
+  "headline": "21:30 to 01:30 UTC Dec 14-15: quiet window, no new CISA KEV entries and no new exploited CVEs in the feed. New: BaaRai published 18 CVEs fixed in ARTEX 0.7.1 / 0.7.2 - the open-source agentic offensive framework behind the NemesIIS hacking wave - including prompt injection from scanned websites that runs shell commands on the ARTEX server, sandbox escapes and secret exfiltration; the Popup Maker WordPress plugin (600,000+ installs) had its vendor notice feed hijacked to push a backdoor to admins on versions 1.17.1-1.24.0 (fixed by updating to 1.25.0 outside wp-admin); HashiCorp says HCP Terraform returns by 8pm ET Dec 14 with per-tenant opt-in re-enable. Still open: Exchange zero-day CVE-2026-145693 has no patch; Mitel MiCollab / MiVB SVI exploited with no patch; LiteLLM and fastcore unpatched; NemesIIS victim disclosures continue.",
+  "ai_headline": "AI as cause: no new AI-driven attack reports this window. The ARTEX / NemesIIS (CVE-2026-142748) government hacking wave and Microsoft's DEUTZ SerDia updater case (agentic framework, 1,000+ devices) remain the top items. New: 18 CVEs in the ARTEX attack framework itself (fixed in 0.7.1/0.7.2) - relevant to defenders and red teams running it, and a sign attacker-exposed ARTEX consoles can themselves be hijacked by prompt injection. AI products: LiteLLM pre-auth RCE zero-day (no fix yet), fastcore CVE-2026-65320 (unpatched, public PoC), Flowise CVE-2026-73483 sandbox escape (fixed 3.1.3), CountBot MCP auth bypass CVE-2026-151902. AI impact: the Vite CVE-2026-140097 implant hunting Claude Code / Codex / Gemini CLI logins is still the top AI-credential threat.",
   "ai_activity": {
-    "overview": "Dec 14, ~21:30 UTC. New since 17:30 UTC: Microsoft ties the DEUTZ SerDia updater supply-chain attack (1,000+ devices, hundreds of organizations) to an agentic offensive framework; LiteLLM pre-auth RCE zero-day shown at Wiz ZeroDay.Cloud; fastcore CVE-2026-65320 unpatched with public PoC; OpenClaw skill-install flaw. Items older than Dec 7 21:30 UTC aged out. Last 7 days: 45 AI-as-cause items, 29 AI products exploited or flawed, 6 AI-impact / AI-key incidents.",
+    "overview": "Dec 15, ~01:30 UTC. New since 21:30 UTC: 18 CVEs in the ARTEX attack framework itself (fixed 0.7.1/0.7.2); Flowise CVE-2026-73483 sandbox escape; CountBot MCP auth bypass. No new AI-driven attack reports this window. Items older than Dec 8 01:30 UTC aged out. Last 7 days: 46 AI-as-cause items, 31 AI products exploited or flawed, 6 AI-impact / AI-key incidents.",
     "counts": {
-      "ai_cause": 45,
-      "ai_product_exploited": 29,
+      "ai_cause": 46,
+      "ai_product_exploited": 31,
       "ai_impact": 6
     },
     "groups": [
       {
         "label": "AI as the cause",
         "items": [
+          {
+            "title": "ARTEX agentic offensive framework (the tool behind the NemesIIS wave) gets 18 CVEs: prompt injection from scanned sites runs shell commands, sandbox escapes, secret exfiltration",
+            "date": "2026-12-15T00:23:00Z",
+            "summary": "BaaRai published advisories and NVD added 18 CVEs for ARTEX before 0.7.1 / 0.7.2 (e.g. CVE-2026-151911 indirect prompt injection via fetched web pages -> shell commands; CVE-2026-151898 sandbox escape by steering worker models; CVE-2026-151906 stored HTTP tool secrets exfiltrated; CVE-2026-151927 agent executor runs as root). Relevant to anyone running ARTEX for red teaming; it also means exposed attacker ARTEX consoles can be attacked through what they scan. Fixed in 0.7.2; no exploitation reported.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-151883",
+              "CVE-2026-151884",
+              "CVE-2026-151885",
+              "CVE-2026-151890",
+              "CVE-2026-151894",
+              "CVE-2026-151898"
+            ],
+            "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-vfc2-m2rg-f8r3",
+            "source": "GitHub Security Advisory / NVD"
+          },
           {
             "title": "Microsoft: agentic offensive framework (possibly an ARTEX derivative) hijacked DEUTZ SerDia software updater to steal credentials from 1,000+ devices at hundreds of organizations",
             "date": "2026-12-14T21:00:00Z",
@@ -471,6 +487,28 @@
         "label": "AI products being exploited",
         "items": [
           {
+            "title": "Flowise CVE-2026-73483: authenticated NodeVM sandbox escape via puppeteer allowlist -> OS commands as root in official Docker image",
+            "date": "2026-12-14T23:00:00Z",
+            "summary": "Affects Flowise 2.0.0-3.0.7 by default and 3.0.8-3.1.2 when ALLOW_BUILTIN_DEP=true; also allows host file read. Update to 3.1.3. Not reported exploited.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-73483"
+            ],
+            "url": "https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-9gvv-qjj3-2p6g",
+            "source": "GitHub Security Advisory"
+          },
+          {
+            "title": "CountBot CVE-2026-151902 (CVSS 7.7): auth bypass lets remote attackers act as local admin and register a stdio MCP server (command execution)",
+            "date": "2026-12-14T22:00:00Z",
+            "summary": "RemoteAuthMiddleware.dispatch() bypass in CountBot through 1.1.0. Do not expose CountBot to networks you do not trust until fixed. Not reported exploited.",
+            "status": "reported",
+            "cves": [
+              "CVE-2026-151902"
+            ],
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151902",
+            "source": "NVD"
+          },
+          {
             "title": "fastcore (fast.ai ecosystem, 19M+ monthly downloads) path traversal CVE-2026-65320 still unpatched 5 months after disclosure; public exploit code",
             "date": "2026-12-14T19:32:00Z",
             "summary": "A crafted TAR archive extracted with fastcore.xtras can write files outside the target folder, which can lead to code execution. The researcher says every release through 2.3.20 (Dec 13) is still vulnerable, though NVD lists only up to 2.2.44. Dependents include Google Colab, Kaggle, fast.ai, FastDownload and ghapi. No exploitation confirmed. Action: don't extract untrusted archives with fastcore; use Python's tarfile with filter='data' instead.",
@@ -830,7 +868,7 @@
         ]
       }
     ],
-    "trend_note": "Agentic attacks are spreading from exploiting internet-facing servers (NemesIIS, Power BI, PAN-OS) to software supply chains: Microsoft's DEUTZ case shows an AI framework rewriting its payload seven times in two hours through a hijacked updater. AI tooling itself (MCP servers, LiteLLM, AI coding-agent configs, CLI logins) keeps showing up as a target. New exploitation of NemesIIS has slowed sharply since Dec 9, but victim disclosures keep arriving."
+    "trend_note": "Quiet four hours for new AI-driven attacks; the week's pattern holds: agentic frameworks (ARTEX, Cairn) moved from mass exploitation of internet-facing servers (NemesIIS, Power BI, PAN-OS) into software supply chains (DEUTZ updater). The offensive tools are now getting their own CVEs, and AI tooling (MCP servers, LiteLLM, Flowise, AI coding-agent configs and CLI logins) keeps showing up as a target. New NemesIIS exploitation has slowed since Dec 9, but victim disclosures keep arriving."
   },
   "focus": [
     {
@@ -960,20 +998,6 @@
       "ai_note": "AI impact: the implant and the PostHog attacker targeted AI coding-tool credentials and AI inference keys first; Dify is an AI app platform."
     },
     {
-      "title": "Official zotero-mcp-server 0.18.1 (MCP server for AI assistants) hijacked to deliver Windows/macOS malware",
-      "severity": "high",
-      "exploited": true,
-      "cves": [],
-      "vendor": "zotero-mcp-server (PyPI)",
-      "why": "New this window: attackers used the maintainer's stolen credentials to push 0.18.1 through the project's real release pipeline on Dec 10. The malware downloader fires only when an MCP client starts the server, so sandboxes and tests miss it. 10,000+ weekly downloads; PyPI has quarantined the version.",
-      "action": "Pin zotero-mcp-server to 0.18.0. If 0.18.1 was installed and run, treat the machine as compromised: reimage or clean it and rotate credentials, tokens and AI-provider keys stored on it.",
-      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
-      "ai_angle": [
-        "product"
-      ],
-      "ai_note": "Supply-chain attack on an MCP server used by AI assistants."
-    },
-    {
       "title": "Exchange Server SE zero-day CVE-2026-145693 (CVSS 9.3): a crafted email runs JavaScript in Outlook Web Access - exploited, no patch yet",
       "severity": "critical",
       "exploited": true,
@@ -988,14 +1012,26 @@
       "ai_note": ""
     },
     {
-      "title": "HashiCorp HCP Terraform breach: unauthorized access confirmed to affect some customers; HCP Terraform and HCP Waypoint offline since Dec 9 with no restore date",
+      "title": "Popup Maker WordPress plugin (600,000+ installs) supply-chain attack: vendor notice feed hijacked to backdoor sites through admins' browsers",
+      "severity": "high",
+      "exploited": true,
+      "cves": [],
+      "vendor": "Popup Maker (WordPress plugin)",
+      "why": "New (Wordfence Dec 13, BleepingComputer Dec 14): the vendor-controlled admin-notice feed used by Popup Maker Core 1.17.1 through 1.24.0 served malicious JavaScript to logged-in administrators; it used the admin's session to install an attacker-chosen plugin and send out credentials and a passwordless login URL. Plugin files themselves were not modified. No AI link stated.",
+      "action": "Do not open wp-admin to update. Update from the hosting panel or with wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0 (or deactivate it outside wp-admin), then check for unknown admin users, plugins and files, and reset admin passwords.",
+      "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/",
+      "ai_angle": [],
+      "ai_note": ""
+    },
+    {
+      "title": "HashiCorp HCP Terraform breach: some customers affected; service due back by 8pm ET Dec 14 with opt-in re-enable per tenant",
       "severity": "high",
       "exploited": true,
       "cves": [],
       "vendor": "HashiCorp (IBM) - HCP Terraform",
-      "why": "Update Dec 13 (HashiCorp status page): HCP Terraform and HCP Waypoint remain suspended for 'security hardening' before restoration; HCP Vault Dedicated is also degraded (existing clusters and DR failover work, but no restores from backup, fail-back, new clusters, scaling or upgrades) and HCP Infragraph snapshot scheduling fails - HashiCorp has not said these are linked to the breach. New (HashiCorp bulletin update Dec 11, The Hacker News Dec 12): HashiCorp says a 'small subset' of customers was affected and has been notified directly; it has not said whether state files, variables, provider credentials or tokens were accessed. Separately, in a CI attack late last week two HashiCorp automation accounts pushed secret-stealing code to 12 GitHub repos (Aikido; none reached a default branch or release); HashiCorp found no misuse of its signing key and says self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad and published providers are unaffected. No AI link stated.",
-      "action": "If you use HCP Terraform: check for a HashiCorp notice; inventory and rotate cloud/provider credentials in workspace variables and variable sets, secrets in Terraform state, and user/team/org tokens; review activity logs against the bulletin's IOCs; pin providers with lock files, pull only from the official registry, and pause automatic Terraform/provider upgrades for now.",
-      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "why": "New (HashiCorp bulletin update, Dec 14 19:31 UTC): HCP Terraform, offline since Dec 9, is expected back by 8pm Eastern Dec 14; customers will have to re-enable operations for their own tenant. Restoration was not yet confirmed at this update. Unchanged: HashiCorp says a 'small subset' of customers was affected and notified directly and has not said whether state files, variables, provider credentials or tokens were accessed; it found no compromised published releases, and self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad are unaffected. No AI link stated.",
+      "action": "Before re-enabling your tenant: check for a HashiCorp notice; rotate cloud/provider credentials in workspace variables and variable sets, secrets in state, and user/team/org tokens; review OIDC trust and workspace settings and activity logs; keep .terraform.lock.hcl committed (terraform init -lockfile=readonly) and hold automatic provider upgrades until HashiCorp confirms signing-credential rotation.",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
       "ai_angle": [],
       "ai_note": ""
     }
@@ -1014,6 +1050,12 @@
       "blurb": "SOCRadar and Infrawatch tie the NemesIIS hacks on 80+ US government systems to the Artex AI hacking tool."
     },
     {
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "blurb": "The official notification feed of the 600,000-install Popup Maker plugin pushed malicious JavaScript to WordPress admins on versions 1.17.1-1.24.0; update to 1.25.0 without opening wp-admin."
+    },
+    {
       "title": "ZeroDay.Cloud 2026 Results: $810,000 Awarded Across 12 Confirmed Zero-Days",
       "source": "Wiz Blog",
       "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
@@ -1026,36 +1068,38 @@
       "blurb": "CVE-2026-65320 TAR path traversal in a fast.ai library with 19M+ monthly downloads; public PoC, no fix."
     },
     {
-      "title": "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
-      "blurb": "zotero-mcp-server 0.18.1 shipped malware via a stolen maintainer login; stay on 0.18.0."
-    },
-    {
-      "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
-      "blurb": "'SoftSeal' let ~10M spoofed emails pass SPF/DMARC; fixed Dec 6."
-    },
-    {
       "title": "Official Windows Mailbird installer compromised to push malware",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
       "blurb": "Some Mailbird 4.38.2 x64 installers and updates carried malware; update to 4.39.1+ and scan."
     },
     {
-      "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-      "blurb": "Europol's Operation Dystopia seized or disrupted 300+ Akira servers and domains across 13 countries."
+      "title": "HCSEC-2026-64: HCP Terraform restoration expected by 8pm ET Dec 14",
+      "source": "HashiCorp",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+      "blurb": "HashiCorp is restoring HCP Terraform after the Dec 9 breach; tenants must opt in to resume operations. Rotate secrets and pin providers before re-enabling."
+    },
+    {
+      "title": "ARTEX 0.7.1 SSRF via custom HTTP tool sandbox egress bypass (and related ARTEX advisories)",
+      "source": "GitHub Security Advisory (BaaRai/ARTEX)",
+      "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-vfc2-m2rg-f8r3",
+      "blurb": "BaaRai fixed 18 CVEs in the ARTEX agentic offensive framework (0.7.1/0.7.2), including prompt-injection-to-shell, sandbox escapes and secret exfiltration."
     }
   ],
   "watch": [
-    "New - LiteLLM / ZeroDay.Cloud (Wiz, Dec 14): pre-auth RCE zero-day in the LiteLLM AI gateway, pre-auth RCE in PostgreSQL, two gVisor container escapes and 8 more zero-days in cloud/AI infrastructure; no CVEs or fixes published yet. Keep LiteLLM proxies and PostgreSQL off the internet and watch for patches.",
-    "New - fastcore CVE-2026-65320 (BleepingComputer, Dec 14): TAR path traversal in fastcore.xtras, unpatched through 2.3.20 with public PoC; used by Colab, Kaggle, fast.ai. Avoid extracting untrusted archives with it. No exploitation confirmed.",
-    "New - OpenClaw CVE-2026-150227 (NVD, Dec 14): code execution through skill install flows before 2026.10.1. Update and install skills only from trusted sources.",
-    "New - Mind Australia (company notice, Dec 14; no AI link stated): confirmed unauthorized access to its systems after ransomware claims; affected data not yet known; ACSC and OAIC notified.",
-    "New - RevSpring (HIPAA Journal / state filings; no AI link stated): 2,231,237 people; names, contact details, birth dates and SSNs taken via a misused support tool May 15 - June 1, 2026; Kroll monitoring offered.",
+    "New - ARTEX agentic offensive framework (GitHub advisories / NVD, Dec 14-15): 18 CVEs fixed in 0.7.1 and 0.7.2 (e.g. CVE-2026-151911 prompt injection from scanned websites runs shell commands, CVE-2026-151898 sandbox escape, CVE-2026-151906 secret exfiltration, CVE-2026-151915/151883 CVSS 9.8). ARTEX is the tool used in the NemesIIS hacking wave. If you run ARTEX for red teaming, update to 0.7.2 and do not point it at untrusted targets on older versions. No exploitation reported.",
+    "New - Moved from focus - zotero-mcp-server (Dec 10-14): hijacked 0.18.1 (PyPI) and 0.18.2 (GitHub/GHCR) drop Windows/macOS malware. If installed, remove, check for the malware and rotate credentials on that machine.",
+    "New - Flowise CVE-2026-73483 (GitHub advisory, NVD Dec 14): authenticated sandbox escape via the puppeteer allowlist gives OS command execution (root in the official Docker image) and file read; versions 2.0.0-3.0.7 by default, 3.0.8-3.1.2 when ALLOW_BUILTIN_DEP=true. Update to 3.1.3. Not reported exploited.",
+    "New - CountBot CVE-2026-151902 (NVD, Dec 14; CVSS 7.7): authentication bypass in RemoteAuthMiddleware lets remote attackers act as local admin, including posting a stdio MCP server config (command execution). Affects through 1.1.0. Not reported exploited.",
+    "New - Net-SNMP CVE-2026-151973 (NVD, Dec 14; CVSS 9.8): on Linux builds lacking netlink/route/addr.h, snmpd 5.10.pre2 before 5.10.rc2 drops VACM access control, so unauthenticated SNMP SETs can run commands. Mostly affects pre-release builds; update. Not reported exploited.",
+    "New - Trinity College Dublin (RTE / college notice, Dec 13-14; no AI link stated): cyber incident 'largely contained'; systems taken offline and computer-based exams moved to paper.",
+    "New - Queensland Department of Justice (ABC, Dec 12-14; no AI link stated): phishing-led breach; about 11,300 documents under review, including closed-court judgments and files on children and victims.",
+    "New - Media reports, unconfirmed (Breachticker, Dec 14): Nigeria Immigration Service data exposure (~830,000 passport records, ~400,000 visa applications); ITDZ Berlin administrative IT hit. No AI link stated.",
+    "LiteLLM / ZeroDay.Cloud (Wiz, Dec 14): pre-auth RCE zero-day in the LiteLLM AI gateway, pre-auth RCE in PostgreSQL, two gVisor container escapes and 8 more zero-days in cloud/AI infrastructure; no CVEs or fixes published yet. Keep LiteLLM proxies and PostgreSQL off the internet and watch for patches.",
+    "fastcore CVE-2026-65320 (BleepingComputer, Dec 14): TAR path traversal in fastcore.xtras, unpatched through 2.3.20 with public PoC; used by Colab, Kaggle, fast.ai. Avoid extracting untrusted archives with it. No exploitation confirmed.",
+    "OpenClaw CVE-2026-150227 (NVD, Dec 14): code execution through skill install flows before 2026.10.1. Update and install skills only from trusted sources.",
+    "Mind Australia (company notice, Dec 14; no AI link stated): confirmed unauthorized access to its systems after ransomware claims; affected data not yet known; ACSC and OAIC notified.",
+    "RevSpring (HIPAA Journal / state filings; no AI link stated): 2,231,237 people; names, contact details, birth dates and SSNs taken via a misused support tool May 15 - June 1, 2026; Kroll monitoring offered.",
     "Moved from focus - Kaspa (Dec 12): an AI agent moved ~US$37.6M from 15 wallets after Ledger disclosed a Kaspa-app flaw that can expose private keys. Previous action: Update Ledger OS and reinstall the latest Kaspa app now; move KAS from any address that has signed transactions before to a new account. If your address got an unlost.money notice, reclaim only via its official contact (hello@unlost.money per its site) and never share a seed phrase.",
     "Microsoft 365 'SoftSeal' (Guardio via BleepingComputer, Dec 14; no AI link stated): attackers relayed spoofed mail through their own M365 tenants and forged Enhanced Filtering headers so ~10M phishing emails impersonating 101 brands (GitHub, Cisco, UBS, Hilton...) passed SPF/DMARC/ARC since October. Microsoft fixed it Dec 6 (advisory Dec 10); no customer action required, but review inbound connector and Enhanced Filtering settings.",
     "DropCatch (customer notice, Dec 13-14; no AI link stated): customers who visited Dec 12-13 may have had contact details, purchase history, masked card data and session info sent to a third party, and an unauthorized API credential created. Check DropCatch and NameBright accounts for unfamiliar API keys and delete them; one user reports a NameBright key was created too.",
@@ -1063,7 +1107,6 @@
     "South Korea K-ETA (Ministry of Justice, Dec 14; no AI link stated): a website flaw leaked ~12,000 foreigners' travel-authorization applications; the visa portal and HiKorea were hit by the same attack and are under investigation.",
     "LOT Polish Airlines (The Record, Dec 14; no AI link stated): passenger data stolen from an external complaints/claims provider; LOT says it is unrelated to the Ryanair / Jet2 / Wizz Air APEXX breach. Parking.sg (Singapore) also exposed 47,800 parking-session records.",
     "Kryptos Logic (The Hacker News, Dec 14): researchers say the US firm supplied zero-day exploits used by Intellexa's Predator spyware from 2021 to 2024.",
-    "Not an attack - Meta outage (Reuters, Dec 14): Instagram, Facebook, WhatsApp and the Muse AI agent went down late Dec 13 into Dec 14; Meta says an internal technical issue, not a cyberattack, and service is restored.",
     "Moved from focus - Preferred Networks (Japanese AI developer; company report Dec 14): developer account takeover Dec 8 JST led to leaks of some source code and files with customer data; PFCP and PreferredAI Localization still suspended. Customers of those services: rotate API keys and tokens.",
     "Mailbird Next for Windows (company notice, The Hacker News, Dec 14; no AI link stated): some official 4.38.2 x64 installers and in-app updates contained malware. Update to 4.39.1 or later (it detects and removes the malware), run a full antivirus scan, and if malware is found change passwords from another device and consider a clean reinstall.",
     "Atlas Copco (company release, Dec 14; no AI link stated): ongoing cyber incident; internet-facing applications temporarily disconnected; authorities informed.",
@@ -1077,11 +1120,6 @@
     "Monash IVF (company statement via SmartCompany, Dec 14; no AI link stated): attackers published stolen patient data after Monash IVF refused a ransom; they claim 18,000+ people (not confirmed), possibly including Medicare numbers, bank details and fertility treatment information. A NSW Supreme Court injunction bars sharing it. Patients: watch for scams and extortion messages and don't open leaked files.",
     "Bunnings (Dec 14; no AI link stated): further unauthorized access found on its e-commerce platforms (websites, apps, Bunnings Marketplace) in Australia and New Zealand: names, addresses, emails, phone numbers and order details; no birth dates, passwords or card data. Customer count not yet known. Expect order-themed phishing.",
     "Update - Woolworths (ASX, Dec 14): ~A$180M lost sales Dec 8-13 (~A$140M Australian food); e-commerce still closed, no restore date; Everyday Rewards dollars can be redeemed in stores again.",
-    "Australian Finance Group (ASX, Dec 14; no AI link stated): BrokerEngine (and FinanceVault per Broker Daily) offline since suspicious activity on Dec 12; no evidence yet of broker or customer data taken; expected down through this week. Brokers: use AFG's alternative lodgement process and verify any payment or document request by phone.",
-    "Flair Airlines (CBC, Dec 13-14; no AI link stated): unauthorized access to a third-party reservation system; customers received fake emails with accurate booking details asking for payment or card information. Flair says payment data was not accessed. Don't pay through emailed links; check bookings on flyflair.com directly.",
-    "New CVEs, not exploited (NVD, Dec 14): FusionPBX through 5.6.5 CVE-2026-151154 (CVSS 9.8) - unauthenticated command execution via a crafted caller ID on an inbound fax destination; no fixed version listed, disable inbound fax routes or filter caller ID names until patched. Vim 9.2.0839 to before 9.2.1346 CVE-2026-151185 - pressing K on a crafted PowerShell script runs commands; update Vim. YurunHttp before 5.2.0 skips TLS certificate checks (CVE-2026-151181/151184) - upgrade.",
-    "Origin Energy / 1Bill (ASX filing, 7NEWS; Dec 14; no AI link stated): unauthorized access to customer systems at 1Bill, Origin's bill-management and utility-connection subsidiary, found in Origin's security testing; 1Bill systems offline, scope of data not yet known; ACSC notified. 1Bill users: watch for scam emails, texts and calls.",
-    "Woolworths (ASX filing via The Register; Dec 14; no AI link stated): two cyberattacks - Dec 4 (loyalty program taken down) and Dec 8 (e-commerce shut, distribution centre and store operations disrupted, product availability hit in Australia and New Zealand); running on partly manual processes, no restore date. Expect Woolworths/Everyday Rewards-themed phishing.",
-    "NHN Cloud spread (Dong-A Ilbo, Dec 14): breach at NHN Cloud's Gwangju AI data center also leaked ~900,000 Kia Shop members' names, user IDs and vehicle registration numbers, and SK Telecom T Deal customer codes and points history; ~7M affected with PAYCO's 6.06M. Kia Shop / T Deal / PAYCO users: watch for phishing; NHN Cloud customers: check the IPs NHN flagged and rotate credentials."
+    "Australian Finance Group (ASX, Dec 14; no AI link stated): BrokerEngine (and FinanceVault per Broker Daily) offline since suspicious activity on Dec 12; no evidence yet of broker or customer data taken; expected down through this week. Brokers: use AFG's alternative lodgement process and verify any payment or document request by phone."
   ]
 }
