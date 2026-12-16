@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16T05:35:00Z",
-  "next_update_note": "Next summary rewrite around 09:30 UTC Dec 16 (every 4 hours); data refreshes hourly.",
-  "headline": "01:30 to 05:30 UTC Dec 16: quiet window - no new CISA KEV additions or newly exploited CVEs. New AI-product flaw: Okta's open-source okta-mcp-server CVE-2026-135413 lets text planted in Okta System Log fields (e.g. User-Agent) act as instructions to the connected AI agent, which can then make changes within the server's OAuth scopes - update to 1.1.9+. New breaches (no AI link stated): Chan Brothers travel booking system (~80,000 customers' passport details, emails, phone numbers) and Swee Lee music retailer (names, emails, phones) in Singapore. Still open: vCenter CVE-2026-123903 and ONLYOFFICE CVE-2026-142119 (KEV deadline Dec 18); Exchange zero-day CVE-2026-145693 still unpatched (use EOMT mitigation); Mitel MiCollab/MiVB unpatched; F5 BIG-IP APM CVE-2026-145717 needs F5's hotfix; Oracle's December CPU (305 fixes) should go on internet-facing Oracle middleware first.",
-  "ai_headline": "AI as cause: no new AI-driven campaign this window. Krebs on Security (Dec 15) sums up the ARTEX wave: dozens of forks (e.g. CyberStrikeAI, Cairn) let low-skill crews chain old misconfigurations, exposed secrets and unpatched edge systems, hitting partner portals and legacy apps; NemesIIS stolen machine keys keep patched IIS servers at risk. AI products: new Okta MCP server prompt-injection flaw (patched) joins this week's mcp-atlassian CVSS 10 auth bypass; LiteLLM zero-day and fastcore still unpatched. AI impact: Vite CVE-2026-140097 implant and fake Anthropic SDK packages keep hunting Claude Code, Codex and Gemini CLI logins and AI API keys.",
+  "updated_at": "2026-12-16T09:35:00Z",
+  "next_update_note": "Next summary rewrite around 13:30 UTC Dec 16 (every 4 hours); data refreshes hourly.",
+  "headline": "05:30 to 09:30 UTC Dec 16: no new CISA KEV CVEs, but two changes on known issues. VMware vCenter CVE-2026-123903 (CVSS 9.8, KEV deadline Dec 18) was exploited in an AI-assisted attack (Hive Pro via SecurityWeek): the attacker turned the public PoC into a persistent tool, added an admin account and dumped the whole SSO directory within 69 seconds - patch to 9.1.2 / 9.0.2.0300 / 8.0 U3m and hunt for unknown admin users such as 'svcmon'. CISA also now tags VMware Tools CVE-2023-20867 as used by ransomware gangs. New critical (not exploited): Oracle24Shell CVE-2026-127507 (CVSS 9.8) lets anyone with network access run OS commands on Oracle Database 19c/21c/23ai through XML DB - apply the December CPU. Still open: ONLYOFFICE CVE-2026-142119 (KEV Dec 18), Exchange zero-day CVE-2026-145693 (no patch, use EOMT), Mitel MiCollab/MiVB (no patch), F5 BIG-IP APM CVE-2026-145717 hotfix.",
+  "ai_headline": "AI as cause: new - vCenter CVE-2026-123903 joins the list of flaws exploited in AI-assisted attacks (Hive Pro); the ARTEX/NemesIIS wave continues with no new campaign reported this window. AI products: the ARTEX attack framework itself has a critical prompt-injection RCE (CVE-2026-151911, fixed in 0.7.1, with a further escape fixed in 0.7.2) - a scanned site can take over the attacker's agent; Okta MCP server and mcp-atlassian flaws are patched, LiteLLM zero-day and fastcore still unpatched. AI impact: Vite CVE-2026-140097 implant and fake Anthropic SDK packages keep hunting AI coding-tool logins and API keys.",
   "ai_activity": {
-    "overview": "Dec 16, ~05:30 UTC. New since 01:30 UTC: Okta MCP server prompt-injection flaw (CVE-2026-135413, patched, not exploited); Krebs on Security analysis of how ARTEX-style AI attack platforms exploit tech debt. No new AI-driven campaign, exploited AI product or AI-key incident this window. Last 7 days: 43 AI-as-cause items, 30 AI products exploited or flawed, 7 AI-impact / AI-key incidents.",
+    "overview": "Dec 16, ~09:30 UTC. New since 05:30 UTC: Hive Pro reports VMware vCenter CVE-2026-123903 was exploited in an AI-assisted attack (already on CISA KEV); the ARTEX framework's own prompt-injection RCE (CVE-2026-151911, patched) is getting wider attention. No new exploited AI product or AI-key incident this window. Last 7 days: 43 AI-as-cause items, 30 AI products exploited or flawed, 7 AI-impact / AI-key incidents.",
     "counts": {
       "ai_cause": 43,
       "ai_product_exploited": 30,
@@ -14,6 +14,17 @@
       {
         "label": "AI as the cause",
         "items": [
+          {
+            "title": "VMware vCenter CVE-2026-123903 (CVSS 9.8, CISA KEV) exploited in an AI-assisted attack: public PoC turned into a persistent tool, admin account added, SSO directory dumped in 69 seconds",
+            "date": "2026-12-16T08:18:00Z",
+            "summary": "Hive Pro (via SecurityWeek) says an unattributed actor cloned the public PoC on Nov 29, removed its safety checks, created a 'Service Monitor' (svcmon) admin on an exposed vCenter in Japan and pulled 1,500+ SSO entries plus Kerberos key material. Patch to 9.1.2 / 9.0.2.0300 / 8.0 U3m and hunt for unknown admin accounts.",
+            "status": "exploited",
+            "cves": [
+              "CVE-2026-123903"
+            ],
+            "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+            "source": "SecurityWeek / Hive Pro"
+          },
           {
             "title": "Krebs on Security: ARTEX-style AI attack platforms are cashing in organizations' tech debt",
             "date": "2026-12-15T22:00:00Z",
@@ -44,15 +55,6 @@
             ],
             "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
             "source": "BleepingComputer / Trend Micro"
-          },
-          {
-            "title": "Unverified AI link: Athene (Apollo) breach hit a 'substantial number' of people; TechCrunch says it involved AI hacking tools, the filing does not",
-            "date": "2026-12-14T21:00:00Z",
-            "summary": "Athene's SEC 8-K (Dec 14): unauthorized activity detected Dec 9, systems taken offline, contained, no funds lost; personal data of a 'substantial number of individuals' likely accessed; data types and vector not disclosed. TechCrunch (Dec 15) describes it as a cyberattack involving AI hacking tools; other coverage says Athene's CEO credited AI tools with helping detect it. Treat the AI-attack attribution as unverified.",
-            "status": "unverified",
-            "cves": [],
-            "url": "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/",
-            "source": "Athene SEC filing / TechCrunch"
           },
           {
             "title": "Suspected AI pentest agent exploits Citrix NetScaler CVE-2026-141110 (CVSS 9.4) in a six-hour attack - config theft, bind shells, tampering",
@@ -92,6 +94,15 @@
             ],
             "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-vfc2-m2rg-f8r3",
             "source": "GitHub Security Advisory / NVD"
+          },
+          {
+            "title": "Unverified AI link: Athene (Apollo) breach hit a 'substantial number' of people; TechCrunch says it involved AI hacking tools, the filing does not",
+            "date": "2026-12-14T21:00:00Z",
+            "summary": "Athene's SEC 8-K (Dec 14): unauthorized activity detected Dec 9, systems taken offline, contained, no funds lost; personal data of a 'substantial number of individuals' likely accessed; data types and vector not disclosed. TechCrunch (Dec 15) describes it as a cyberattack involving AI hacking tools; other coverage says Athene's CEO credited AI tools with helping detect it. Treat the AI-attack attribution as unverified.",
+            "status": "unverified",
+            "cves": [],
+            "url": "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/",
+            "source": "Athene SEC filing / TechCrunch"
           },
           {
             "title": "Microsoft: agentic offensive framework (possibly an ARTEX derivative) hijacked DEUTZ SerDia software updater to steal credentials from 1,000+ devices at hundreds of organizations",
@@ -450,32 +461,12 @@
             ],
             "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/",
             "source": "SecurityWeek / watchTowr / GreyNoise / Kevin Beaumont"
-          },
-          {
-            "title": "FBI: AI-agent attacks using ARTEX now reach data exfiltration in under three hours; bureau urges 'machine-speed' defense",
-            "date": "2026-12-09T08:41:00Z",
-            "summary": "FBI Deputy Assistant Director Jason Bilnoski told CNBC (Dec 8-9) that intrusions that used to take weeks or months now go from entry to exfiltration in under three hours with ARTEX, the open-source LLM-driven penetration-testing framework. Follows the FBI's Dec 5 PSA with ARTEX fingerprints (e.g. 'artex' in user agents and file names) and CISA's Dec 8 update to its agentic-framework alert.",
-            "status": "reported",
-            "cves": [],
-            "url": "https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html",
-            "source": "CNBC / FBI"
           }
         ]
       },
       {
         "label": "AI products being exploited",
         "items": [
-          {
-            "title": "Okta okta-mcp-server CVE-2026-135413: indirect prompt injection via System Log fields can trigger admin actions",
-            "date": "2026-12-15T20:00:00Z",
-            "summary": "Okta advisory (Dec 15): in versions before 1.1.9, text in Okta System Log fields such as User-Agent reached the connected LLM without content boundaries, so an attacker who gets a crafted string into the logs could make the agent run state-changing actions within the MCP server's OAuth scopes when an admin queries logs. 1.1.9 adds untrusted-content delimiters and fail-closed confirmation for state-changing tools. No exploitation reported. Update and keep the server's OAuth scopes minimal.",
-            "status": "patched",
-            "cves": [
-              "CVE-2026-135413"
-            ],
-            "url": "https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413",
-            "source": "Okta"
-          },
           {
             "title": "mcp-atlassian CVE-2026-152979 (CVSS 10): unauthenticated callers run Jira/Confluence tools as the operator over SSE transport",
             "date": "2026-12-15T22:20:00Z",
@@ -490,6 +481,17 @@
             "source": "GitHub advisory / VulnCheck"
           },
           {
+            "title": "Okta okta-mcp-server CVE-2026-135413: indirect prompt injection via System Log fields can trigger admin actions",
+            "date": "2026-12-15T20:00:00Z",
+            "summary": "Okta advisory (Dec 15): in versions before 1.1.9, text in Okta System Log fields such as User-Agent reached the connected LLM without content boundaries, so an attacker who gets a crafted string into the logs could make the agent run state-changing actions within the MCP server's OAuth scopes when an admin queries logs. 1.1.9 adds untrusted-content delimiters and fail-closed confirmation for state-changing tools. No exploitation reported. Update and keep the server's OAuth scopes minimal.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-135413"
+            ],
+            "url": "https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413",
+            "source": "Okta"
+          },
+          {
             "title": "Schmitech ORBIT AI platform: unauthenticated voice WebSocket lets anyone consume paid OpenAI / Gemini Realtime credits (CVE-2026-152635); operators can register stdio MCP servers to escalate (CVE-2026-152636)",
             "date": "2026-12-15T16:19:00Z",
             "summary": "NVD Dec 15: ORBIT before 2.23.2 lacks authentication on /ws/voice/{adapter_name}, letting remote users drive the configured paid realtime voice models; ORBIT through 2.23.2 lets authenticated non-admin operators register a stdio MCP server via the admin API, running commands. Also Dec 15: Pangolin before 1.27.2 SSRF (CVE-2026-152628) can expose routing data and AI gateway trust tokens. No exploitation reported. Update ORBIT to 2.23.2+ (and watch for a fix to the MCP issue), Pangolin to 1.27.2.",
@@ -501,15 +503,6 @@
             ],
             "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152635",
             "source": "NVD"
-          },
-          {
-            "title": "Malicious npm package 'claude-code-privacy-guard' 1.0.4 posing as a Claude Code add-on",
-            "date": "2026-12-14T20:00:00Z",
-            "summary": "GitHub flagged claude-code-privacy-guard (npm) as malware (GHSA-6wpm-6984-5wqg / MAL-2026-21617). Any machine that installed it should be treated as compromised: remove it and rotate credentials and AI provider keys on that machine.",
-            "status": "exploited",
-            "cves": [],
-            "url": "https://github.com/advisories/GHSA-6wpm-6984-5wqg",
-            "source": "GitHub Advisory Database"
           },
           {
             "title": "Unverified: vLLM CVE-2026-151245 - integer overflow in the CPU fused MoE int8 kernel (vLLM <= 0.35.0), public PoC claimed",
@@ -543,6 +536,15 @@
             ],
             "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151902",
             "source": "NVD"
+          },
+          {
+            "title": "Malicious npm package 'claude-code-privacy-guard' 1.0.4 posing as a Claude Code add-on",
+            "date": "2026-12-14T20:00:00Z",
+            "summary": "GitHub flagged claude-code-privacy-guard (npm) as malware (GHSA-6wpm-6984-5wqg / MAL-2026-21617). Any machine that installed it should be treated as compromised: remove it and rotate credentials and AI provider keys on that machine.",
+            "status": "exploited",
+            "cves": [],
+            "url": "https://github.com/advisories/GHSA-6wpm-6984-5wqg",
+            "source": "GitHub Advisory Database"
           },
           {
             "title": "fastcore (fast.ai ecosystem, 19M+ monthly downloads) path traversal CVE-2026-65320 still unpatched 5 months after disclosure; public exploit code",
@@ -853,7 +855,7 @@
         ]
       }
     ],
-    "trend_note": "Third quiet window in a row for new AI-driven attacks; the NemesIIS tail is now commodity automation (worm, miners) plus follow-on breaches from stolen keys. MCP servers keep producing serious bugs two ways: missing auth (mcp-atlassian) and prompt injection through data the agent reads (okta-mcp-server) - treat anything an MCP server reads as untrusted input and keep its scopes small."
+    "trend_note": "AI-assisted exploitation keeps showing up on known, already-patched edge flaws within days of a public PoC (vCenter now joins NemesIIS, NetScaler, PAN-OS) - the gap between PoC and attack is the risk, so patch KEV items early. Attack tooling is itself vulnerable: ARTEX can be hijacked by the sites it scans, the same prompt-injection pattern hitting MCP servers."
   },
   "focus": [
     {
@@ -938,6 +940,23 @@
       "ai_note": "AI cause (earlier report): Accenture said the zero-day exploitation may have been part of an AI-assisted data-theft campaign; Mitel itself gives no attacker details."
     },
     {
+      "title": "VMware vCenter CVE-2026-123903 (CVSS 9.8) auth bypass exploited in an AI-assisted attack, plus ONLYOFFICE CVE-2026-142119 (CVSS 9.8) RCE - both CISA KEV, deadline Dec 18",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [
+        "CVE-2026-123903",
+        "CVE-2026-142119"
+      ],
+      "vendor": "Broadcom VMware (vCenter) / ONLYOFFICE (Workspace)",
+      "why": "Hive Pro (via SecurityWeek, Dec 16) says an attacker cloned the public vCenter PoC on Nov 29, stripped its safety checks, created a 'Service Monitor' (svcmon) admin account on an exposed appliance in Japan and dumped 1,500+ SSO directory entries (users, certificates, identity provider settings, license keys) within 69 seconds. ONLYOFFICE Workspace <=12.8 on Mono is exploited via unsigned ViewState.",
+      "action": "Update vCenter to 9.1.2, 9.0.2.0300 or 8.0 U3m; keep vCenter off the internet; look for unknown members of the Administrators group (e.g. svcmon) since the account survives patching, and rotate SSO credentials/certificates if compromised. Update ONLYOFFICE Workspace past 12.8.",
+      "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+      "ai_angle": [
+        "cause"
+      ],
+      "ai_note": "Hive Pro calls the vCenter attack AI-assisted (AI used to turn the public PoC into an attack tool); single vendor report."
+    },
+    {
       "title": "mcp-atlassian CVE-2026-152979 (CVSS 10) unauthenticated tool access, plus new Okta MCP server prompt injection CVE-2026-135413",
       "severity": "critical",
       "exploited": false,
@@ -1002,21 +1021,6 @@
       "ai_note": "AI-native deployment platform; leaked secrets can include tokens AI agents use to deploy."
     },
     {
-      "title": "CISA KEV Dec 15: VMware vCenter CVE-2026-123903 (CVSS 9.8) auth bypass and ONLYOFFICE Workspace CVE-2026-142119 (CVSS 9.8) unauthenticated RCE now exploited",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [
-        "CVE-2026-123903",
-        "CVE-2026-142119"
-      ],
-      "vendor": "Broadcom VMware (vCenter) / ONLYOFFICE (Workspace)",
-      "why": "New Dec 15: CISA added both to KEV with a Dec 18 federal deadline and required forensic triage. vCenter: an unauthenticated network attacker can bypass auth in the VMware Directory Service (vmdir), create admin accounts and reach SSO data; disclosed Nov 24 (VMSA-2026-0011), public PoC since then, no workaround. ONLYOFFICE Workspace 12.8 and earlier on Linux/Mono does not validate ViewState, so an unauthenticated attacker can run commands as the ONLYOFFICE service account. No AI link stated.",
-      "action": "vCenter: update to 9.1.2, 9.0.2.0300 or 8.0 U3m (7.0 extended-support customers contact Broadcom); keep vCenter off the internet and check for unknown admin accounts. ONLYOFFICE: upgrade to 12.9.0 or later (12.9.1 current), confirm enableViewStateMac is on and machine keys are unique, and check exposed portals for compromise.",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "ai_angle": [],
-      "ai_note": ""
-    },
-    {
       "title": "Exchange Server SE zero-day CVE-2026-145693 (CVSS 9.3): a crafted email runs JavaScript in Outlook Web Access - exploited, no patch yet",
       "severity": "critical",
       "exploited": true,
@@ -1033,6 +1037,30 @@
   ],
   "news": [
     {
+      "title": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+      "blurb": "Hive Pro: attacker weaponized the public CVE-2026-123903 PoC five days after disclosure, planted a persistent admin account and dumped the vSphere SSO directory in 69 seconds."
+    },
+    {
+      "title": "24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+      "blurb": "CVE-2026-127507 (CVSS 9.8) in Oracle Database XML DB, found by Xint; fixed in the December CPU (19.33+, 23.26.4+, 21c CPU). Not reported exploited."
+    },
+    {
+      "title": "Remote Code Execution via embedded prompt in target site (ARTEX CVE-2026-151911)",
+      "source": "GitHub advisory",
+      "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58",
+      "blurb": "The AI attack framework behind the NemesIIS wave can be hijacked by prompt injection in pages it scans; fixed in 0.7.1, further sandbox escape fixed in 0.7.2."
+    },
+    {
+      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+      "blurb": "VMware Tools CVE-2023-20867 (needs ESXi root) now flagged as used in ransomware campaigns."
+    },
+    {
       "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
       "source": "Krebs on Security",
       "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
@@ -1043,30 +1071,6 @@
       "source": "Okta",
       "url": "https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413",
       "blurb": "Log text could steer the connected AI agent into admin actions; fixed in 1.1.9."
-    },
-    {
-      "title": "Chan Brothers data breach under PDPC investigation",
-      "source": "The Straits Times",
-      "url": "https://www.straitstimes.com/singapore/chan-brothers-hit-by-data-breach-pdpc-probing-incident-which-potentially-exposed-customers-details",
-      "blurb": "About 80,000 customers' passport details, emails and phone numbers potentially exposed via the travel agencies' booking system; no card or bank data."
-    },
-    {
-      "title": "Oracle December 2026 Critical Security Patch Update",
-      "source": "Oracle",
-      "url": "https://www.oracle.com/security-alerts/cspudec2026.html",
-      "blurb": "305 fixes across Database, Fusion Middleware, E-Business Suite, VirtualBox and more; many CVSS 9.8-9.9 remote bugs (Database XML DB and Oracle Text, Internet Directory, Forms, Managed File Transfer). No exploitation reported."
-    },
-    {
-      "title": "Unauthenticated tool execution as operator via --transport sse (mcp-atlassian CVE-2026-152979)",
-      "source": "GitHub advisory",
-      "url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5",
-      "blurb": "CVSS 10 auth bypass in the Atlassian MCP server for AI agents; update to 0.24.5+."
-    },
-    {
-      "title": "NemesIIS worm comes alive, hunts and infects unpatched Microsoft IIS servers",
-      "source": "The Register",
-      "url": "https://www.theregister.com/security/2026/12/15/nemesiis-worm-comes-alive-hunts-and-infects-unpatched-microsoft-iis-servers/5316807",
-      "blurb": "Self-spreading exploitation of the AI-found CVE-2026-142748 now drops a defense-killing loader and XMRig miner."
     },
     {
       "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
@@ -1082,6 +1086,10 @@
     }
   ],
   "watch": [
+    "New - Oracle24Shell CVE-2026-127507 (Xint via The Hacker News, Dec 16; CVSS 9.8, not exploited): unauthenticated OS command execution on Oracle Database 19.3-19.32, 21.3-21.24, 23.4.0-23.26.3 via XML DB. Apply the December CPU (19.33+, 23.26.4+) and block untrusted access to the database listener and XML DB ports.",
+    "New - VMware Tools CVE-2023-20867 (CISA, Dec 15): now tagged as used in ransomware attacks; needs ESXi root, so it signals already-compromised hosts. Patch VMware Tools and audit ESXi access.",
+    "New - ARTEX CVE-2026-151911 (GitHub advisory): if you run ARTEX for authorized testing, upgrade to 0.7.2 and clear the shared /exec-home directory for planted hooks.",
+    "New - Kose (Japan; company disclosure, Dec 16; no AI link stated): customer details and skin images of nearly 3,000 online beauty-consultation clients exposed.",
     "New - Swee Lee (Straits Times, Dec 16; no AI link stated): Singapore music retailer says customers' names, emails and phone numbers were downloaded; no indication payment details were taken. Watch for phishing.",
     "New - Chan Brothers / Chan's World Holidays (Straits Times, Dec 16; no AI link stated): ~80,000 customers' passport details, emails and phone numbers potentially exposed via the booking system; PDPC investigating.",
     "New - KEPCO (Korea; company confirmation via GMT Eight / Kukmin Daily; no AI link stated): 650,487 KEPCO ON customers' names, resident registration numbers, addresses, phone numbers, bank/card details and billing data stolen, suspected via the call-center quick-lookup feature (now disabled). Expect phishing and fraud attempts.",
@@ -1089,51 +1097,6 @@
     "New - Origin Energy (ASX filing, Dec 16; no AI link stated): unauthorised access to the online customer portal found during security testing; names, addresses and phone numbers may be exposed; separate from the 1Bill incident disclosed Dec 14. NSW Police also took down sensitive online portals after a breach.",
     "New - Chrome 159 (Google, Dec 15): 236 security fixes including 22 critical; no exploitation reported. Some reports credited to Anthropic and depthfirst researchers (whether AI tools found them is not stated). Update Chrome.",
     "Moved from focus - Power BI Report Server zero-day exploited by an AI agent (Cairn) - no CVE and no confirmed fix; Microsoft declined comment. Install the latest Power BI Report Server update anyway, keep the portal off the internet, review and reduce admin accounts and reset their passwords, rotate the ASP.NET machine key, and hunt for odd __VIEWSTATE requests and child processes of the report server using Zscaler's IOCs.",
-    "Redsys (Spain; company statement via BleepingComputer/El Pais, Dec 15; no AI link stated): part of the e-commerce payment gateway was breached, detected Nov 30 and contained; Spanish media report ~500,000 cards entered manually online exposed (not in-store, Bizum or saved cards). No fraud seen yet - Spanish cardholders should watch statements.",
-    "Moved from focus - Palo Alto PAN-OS CVE-2026-0342 (SAML flaw co-found by OpenAI, exploited, KEV deadline Dec 24): install fixed releases (12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16) if not done.",
-    "New - MetLife (SEC filing via TechCrunch, Dec 15; no AI link stated by MetLife): Nov 18 cyberattack exposed information in the US group-benefits portal; data types and number of people not disclosed. Watch for notification letters and phishing.",
-    "New - Hostile Harbor (Huntress via BleepingComputer, Dec 15): AitM phishing kit automated 2,800+ Microsoft 365 takeovers in 265 organizations, relaying logins through residential proxies near the victim to beat location-based Conditional Access and using attacker-registered Microsoft apps for real-looking sign-in links. Use phishing-resistant MFA (FIDO2) and review new app consents and inbox rules.",
-    "New - Apple iOS 27.3 (Mysk researchers via The Hacker News, Dec 15): regression brings back the iCloud Private Relay real-IP leak through WebTransport (originally CVE-2026-65352, fixed in iOS 26.6.1). If you rely on Private Relay or iOS Tor browsers for anonymity, assume your IP can leak until Apple fixes it.",
-    "New - GitHub May 2026 incident final review (GitHub blog, Dec 10; wider coverage Dec 15): a malicious Nx Console VS Code extension release stole an employee's GitHub CLI token; attackers copied ~4,300 internal repos (up from ~3,800) and ran Actions workflows in 11 internal repos to pull secrets; some enterprise customer data exposed and those customers notified directly. Customer repos not accessed.",
-    "New - Yotpo fallout widens (RTE, Dec 15): Brown Thomas Arnotts customers affected, in addition to Barnes & Noble.",
-    "New - EU sanctions Iranian hackers (SecurityWeek, Dec 15) over attacks on supermarket refrigeration systems.",
-    "Moved from focus - HashiCorp HCP Terraform: service fully restored; auto-apply off until you re-enable it; HashiCorp says signing keys and published releases were not affected. Review audit logs and rotate workspace tokens/variables if not done.",
-    "New - Apple (SecurityWeek, Dec 15): 347 fixes across iOS/iPadOS/macOS/visionOS/Safari 27.3, including libxslt CVE-2026-125350 (exploited against Chrome users in November; no Apple exploitation reported), OpenSSH and CUPS RCE bugs on macOS, and an Xcode flaw that runs code when cloning a malicious repo. Update Apple devices and Xcode.",
-    "New - Woolworths (BleepingComputer, Dec 15; no AI link stated): reports a $180 million sales loss after last week's cyberattack forced it to shut online shopping.",
-    "New - Sainsbury's (BBC, Dec 15; no AI link stated): Food to Order site breach exposed names, phone numbers, emails and home addresses; no payment or Nectar data. Expect targeted phishing.",
-    "New - Australia (ABC, Dec 15; no AI link stated): cyber incidents at Legal Aid NSW, TAFE NSW (unauthorised information access) and a NSW Police website.",
-    "New - Incheon Airport Security (Seoul Economic Daily, Dec 15; no AI link stated): ransomware hit the security unit's ERP system; employee data may be exposed.",
-    "New - Kose (Straits Times, Dec 15; no AI link stated): cyberattack on the Japanese cosmetics firm leaked facial images and contact data of about 5,700 customers.",
-    "NemesIIS Autohunt worm (ESET via BleepingComputer, Dec 15): automated scanning and exploitation of CVE-2026-142748 in 74 countries; final payload not yet named. Any unpatched IIS/ASP.NET server should be assumed compromised - patch, rotate machine keys, hunt for web shells.",
-    "Still exploited - F5 BIG-IP APM CVE-2026-145717 (F5 K000163963, updated Dec 14; CERT-EU advisory): unauthenticated RCE in TMM when a VDI profile is configured. Apply F5's engineering hotfix and check for compromise.",
-    "ARTEX CVE-2026-151925 (NVD, Dec 14; CVSS 9.8): prompt injection makes the planner agent add other companies to its task scope, exposing their assets. Fixed in 0.7.1 (update to 0.7.2 for all 19 fixes). No exploitation reported.",
-    "Unverified: vLLM CVE-2026-151245 (X chatter, Dec 15): integer overflow in the CPU fused MoE int8 kernel, vLLM <= 0.35.0, PoC claimed. Not in NVD data yet; watch for an advisory.",
-    "Malicious npm claude-code-privacy-guard 1.0.4 (GitHub advisory GHSA-6wpm-6984-5wqg, Dec 14): fake Claude Code add-on. Also flagged that day: npm crypter-validater 1.1.2 (exfiltrates crypto values), PyPI lib-python-v1-7 1.7.1 (Telegram data stealer) and miloco 99.0.0. Remove if installed and rotate credentials.",
-    "Yotpo / Barnes & Noble (BNO News, NBC Chicago, Dec 14; no AI link stated): breach at reviews provider Yotpo exposed names, emails, order details and some phone numbers of Barnes & Noble, Paper Source and Lumene customers; no payment data. Verify order or payment messages directly with the retailer.",
-    "AJ Bell (BBC / Guardian, Dec 14; no AI link stated): outsider accessed some customers' personal data (reportedly low thousands); assets safe. Verify any call or message claiming to be AJ Bell.",
-    "Japan retail breaches (HARD Live, Dec 15; no AI link stated): Just MyShop up to 1,485,216 membership records (names, addresses, birth dates); Kakuyasu online shop 1,291,116 accounts. No passwords or card data. Also: Cerballiance (Paris-region labs) patient data and French social security numbers via an IT provider; Dutch epilepsy centre SEIN patient diagnoses and medication lists; iLovePDF some users' names and emails; Jeju City Gas ransomware (bank details of direct-debit customers may be exposed).",
-    "Update - Changi Airport Group (CNA / Straits Times / BBC): stolen passport and booking data of ~1.7M passengers relates only to flights completed before Aug 1, 2026; no images, card or bank data. Taken from a cloud support environment.",
-    "Fortinet FortiManager / FortiAnalyzer CVE-2026-147577 (CVSS 9.8, exploited, CISA KEV): unauthenticated command execution via the admin interface. Upgrade to 8.0.3+ / 7.6.9+, check for /tmp/a_auth_keys.bak and keep admin interfaces off the internet.",
-    "ARTEX agentic offensive framework (GitHub advisories / NVD, Dec 14-15): 18 CVEs fixed in 0.7.1 and 0.7.2 (e.g. CVE-2026-151911 prompt injection from scanned websites runs shell commands, CVE-2026-151898 sandbox escape, CVE-2026-151906 secret exfiltration, CVE-2026-151915/151883 CVSS 9.8). ARTEX is the tool used in the NemesIIS hacking wave. If you run ARTEX for red teaming, update to 0.7.2 and do not point it at untrusted targets on older versions. No exploitation reported.",
-    "Moved from focus - zotero-mcp-server (Dec 10-14): hijacked 0.18.1 (PyPI) and 0.18.2 (GitHub/GHCR) drop Windows/macOS malware. If installed, remove, check for the malware and rotate credentials on that machine.",
-    "Flowise CVE-2026-73483 (GitHub advisory, NVD Dec 14): authenticated sandbox escape via the puppeteer allowlist gives OS command execution (root in the official Docker image) and file read; versions 2.0.0-3.0.7 by default, 3.0.8-3.1.2 when ALLOW_BUILTIN_DEP=true. Update to 3.1.3. Not reported exploited.",
-    "CountBot CVE-2026-151902 (NVD, Dec 14; CVSS 7.7): authentication bypass in RemoteAuthMiddleware lets remote attackers act as local admin, including posting a stdio MCP server config (command execution). Affects through 1.1.0. Not reported exploited.",
-    "Net-SNMP CVE-2026-151973 (NVD, Dec 14; CVSS 9.8): on Linux builds lacking netlink/route/addr.h, snmpd 5.10.pre2 before 5.10.rc2 drops VACM access control, so unauthenticated SNMP SETs can run commands. Mostly affects pre-release builds; update. Not reported exploited.",
-    "Media reports, unconfirmed (Breachticker, Dec 14): Nigeria Immigration Service data exposure (~830,000 passport records, ~400,000 visa applications); ITDZ Berlin administrative IT hit. No AI link stated.",
-    "LiteLLM / ZeroDay.Cloud (Wiz, Dec 14): pre-auth RCE zero-day in the LiteLLM AI gateway, pre-auth RCE in PostgreSQL, two gVisor container escapes and 8 more zero-days in cloud/AI infrastructure; no CVEs or fixes published yet. Keep LiteLLM proxies and PostgreSQL off the internet and watch for patches.",
-    "fastcore CVE-2026-65320 (BleepingComputer, Dec 14): TAR path traversal in fastcore.xtras, unpatched through 2.3.20 with public PoC; used by Colab, Kaggle, fast.ai. Avoid extracting untrusted archives with it. No exploitation confirmed.",
-    "OpenClaw CVE-2026-150227 (NVD, Dec 14): code execution through skill install flows before 2026.10.1. Update and install skills only from trusted sources.",
-    "Mind Australia (company notice, Dec 14; no AI link stated): confirmed unauthorized access to its systems after ransomware claims; affected data not yet known; ACSC and OAIC notified.",
-    "RevSpring (HIPAA Journal / state filings; no AI link stated): 2,231,237 people; names, contact details, birth dates and SSNs taken via a misused support tool May 15 - June 1, 2026; Kroll monitoring offered.",
-    "Moved from focus - Kaspa (Dec 12): an AI agent moved ~US$37.6M from 15 wallets after Ledger disclosed a Kaspa-app flaw that can expose private keys. Previous action: Update Ledger OS and reinstall the latest Kaspa app now; move KAS from any address that has signed transactions before to a new account. If your address got an unlost.money notice, reclaim only via its official contact (hello@unlost.money per its site) and never share a seed phrase.",
-    "Microsoft 365 'SoftSeal' (Guardio via BleepingComputer, Dec 14; no AI link stated): attackers relayed spoofed mail through their own M365 tenants and forged Enhanced Filtering headers so ~10M phishing emails impersonating 101 brands (GitHub, Cisco, UBS, Hilton...) passed SPF/DMARC/ARC since October. Microsoft fixed it Dec 6 (advisory Dec 10); no customer action required, but review inbound connector and Enhanced Filtering settings.",
-    "DropCatch (customer notice, Dec 13-14; no AI link stated): customers who visited Dec 12-13 may have had contact details, purchase history, masked card data and session info sent to a third party, and an unauthorized API credential created. Check DropCatch and NameBright accounts for unfamiliar API keys and delete them; one user reports a NameBright key was created too.",
-    "Akira ransomware (Europol / BleepingComputer, Dec 14): Operation Dystopia on Dec 9 across 13 countries - 300+ servers and domains seized or disrupted, 750+ imaged, one infrastructure operator arrested in Romania, €3M+ seized; Akira has extorted ~€355M from 12,000+ victims. Suspected Kazu ransomware operator also arrested in Morocco (SecurityWeek).",
-    "South Korea K-ETA (Ministry of Justice, Dec 14; no AI link stated): a website flaw leaked ~12,000 foreigners' travel-authorization applications; the visa portal and HiKorea were hit by the same attack and are under investigation.",
-    "LOT Polish Airlines (The Record, Dec 14; no AI link stated): passenger data stolen from an external complaints/claims provider; LOT says it is unrelated to the Ryanair / Jet2 / Wizz Air APEXX breach. Parking.sg (Singapore) also exposed 47,800 parking-session records.",
-    "Kryptos Logic (The Hacker News, Dec 14): researchers say the US firm supplied zero-day exploits used by Intellexa's Predator spyware from 2021 to 2024.",
-    "Moved from focus - Preferred Networks (Japanese AI developer; company report Dec 14): developer account takeover Dec 8 JST led to leaks of some source code and files with customer data; PFCP and PreferredAI Localization still suspended. Customers of those services: rotate API keys and tokens.",
-    "Mailbird Next for Windows (company notice, The Hacker News, Dec 14; no AI link stated): some official 4.38.2 x64 installers and in-app updates contained malware. Update to 4.39.1 or later (it detects and removes the malware), run a full antivirus scan, and if malware is found change passwords from another device and consider a clean reinstall.",
-    "Atlas Copco (company release, Dec 14; no AI link stated): ongoing cyber incident; internet-facing applications temporarily disconnected; authorities informed."
+    "Redsys (Spain; company statement via BleepingComputer/El Pais, Dec 15; no AI link stated): part of the e-commerce payment gateway was breached, detected Nov 30 and contained; Spanish media report ~500,000 cards entered manually online exposed (not in-store, Bizum or saved cards). No fraud seen yet - Spanish cardholders should watch statements."
   ]
 }
