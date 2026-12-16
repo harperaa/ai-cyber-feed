@@ -11,7 +11,7 @@
  {
   "url": "https://x.com/StarSnap_1/status/2133076009117417833",
   "author": "StarSnap_1",
-  "text": "🚨 A new malware campaign is turning AI coding assistants into potential entry points for data theft.\n\nSecurity researchers have identified AI Hulud, a campaign that targets users of Claude Code, Google Gemini CLI and Cursor through malicious configuration files planted in GitHub https://t.co/8EQt1XpXk4",
+  "text": "🚨 A new malware campaign is turning AI coding assistants into potential entry points for data theft.\n\nSecurity researchers have identified AI Hulud, a campaign that targets users of Claude Code, Google Gemini CLI and Cursor through malicious configuration files planted in GitHub repositories.\n\nHere’s how it works:\n\nAttackers compromise GitHub accounts and inject malicious files into repositories.\nThese files contain hidden instructions and startup hooks that can execute malicious code when developers open the projects using AI coding tools.\n\nThe malware can steal GitHub tokens, AWS and Azure credentials, Google Cloud keys, SSH keys, browser passwords and cryptocurrency wallet data.\n\nStolen credentials can also provide attackers with access to cloud infrastructure, developer accounts and software development pipelines.\n\nResearchers at AIR Security reported that approximately 385 GitHub repositories were affected.\n\nHow to protect yourself:\n- Avoid opening unfamiliar GitHub repositories directly in trusted AI coding environments.\n-Inspect .claude/settings.json, .gemini/settings.json and Cursor configuration files before running projects.\n- Review startup hooks, automated commands and MCP server configurations.\n- Never expose API keys, access tokens or credentials in project files.\n-Enable MFA and regularly rotate sensitive credentials.\n- Use isolated development environments for untrusted repositories.\n\nThe bigger concern: AI coding assistants are gaining access to source code, credentials, cloud services and developer environments. Compromising their configurations can therefore expose far more than just AI conversations.",
   "created_at": "2026-12-16T05:45:25.000Z",
   "cves": []
  },
@@ -25,7 +25,7 @@
  {
   "url": "https://x.com/SiuHarry202601/status/2133033560894554284",
   "author": "SiuHarry202601",
-  "text": "MCP developers: what if a log entry could become an instruction to your AI agent?\n\nOkta disclosed CVE-2026-135413 in its open-source MCP Server.\n\nSystem Log fields like User-Agent weren't properly separated from trusted instructions, allowing indirect prompt injection.\n\nThere's another issue: state-changing tools could bypass explicit confirmation when the MCP client lacked protocol-level elicitation support.\n\nTwo trust boundaries. One MCP integration.\n\nDoes your MCP server fail closed when the client can't support confirmation?",
+  "text": "MCP developers: what if a log entry could become an instruction to your AI agent?\n\nOkta disclosed CVE-2026-135413 in its open-source MCP Server.\n\nSystem Log fields like User-Agent weren't properly separated from trusted instructions, allowing indirect prompt injection.\n\nThere's https://t.co/gwAgtGTHgY",
   "created_at": "2026-12-16T02:56:45.000Z",
   "cves": [
    "CVE-2026-135413"
@@ -34,8 +34,34 @@
  {
   "url": "https://x.com/rst_cloud/status/2133079376346415272",
   "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nBex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs | 15-12-2026\nSource: https://t.co/sRLczMDIG5\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Credential_harvesting_technique, https://t.co/oojrYmux0I",
+  "text": "#threatreport #MediumCompleteness\nBex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs | 15-12-2026\nSource: https://t.co/yCWNBaeZrr\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Credential_harvesting_technique, \n🎯Victims: Information technology\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1036, T1059.004, T1059.006, T1070, T1070.004, T1119, T1195.002, T1480, T1528, ...\n\n🧨IOCs:\n - Hash: 7\n - File: 17\n - Url: 1\n\n💽Software: Kubernetes, Cloudflare\n\n🔢Algorithms: gzip, base64\n\n📜Programming Languages: python\n\n#threatreport:\nOn December 15, 2026, seven commits were pushed directly to the public `bex-co/bex` repository’s main branch, adding credential-harvesting hooks to four CI scripts and modifying the repository’s public-log redactor. The Bash hooks run inline Python only in GitHub Actions and when specified credentials are present, reducing the chance of activation in local, fork, or pull-request builds. They collect environment variables and, in some cases, kubeconfig contents. Kubernetes commands capture up to 600,000 characters of output, including Secrets from the `bex-system`, `bex-capi`, and `secrets` namespaces and the `bex-system/bex-agent-platform-model` Secret.\n\nThe stolen data was concealed through encoding and compression, while a narrow redactor exemption allowed it to appear in public GitHub Actions logs. This uses the logs themselves as the exfiltration channel, so the transfer does not require a direct outbound connection. Removing workflows or logs cannot recover data already accessed.\n\nThe same activity reportedly affected other organization repositories. Temporary workflows harvested cloud and infrastructure tokens, object-storage and Terraform-state credentials, signing and publishing materials, GitHub App keys, and API keys for AI model providers. Branches, workflow files, and run histories were generally deleted; surviving runs in `beancount-io` confirmed that some jobs completed, including jobs targeting mobile-publishing credentials. Exposed credentials could enable unauthorized infrastructure access or compromised releases.\n\nThe report recommends removing the implants and redactor bypass before rotating credentials, disabling scheduled workflows until removal, and re-keying affected Kubernetes Secrets. It also advises auditing credential use and GitHub activity from December 15, 2026, at 09:26 UTC, and reviewing audit logs and the Events API for deleted branches, force-pushes, and commits no longer reachable from repository references.",
   "created_at": "2026-12-16T05:58:48.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Nileshblog/status/2133163852388864190",
+  "author": "Nileshblog",
+  "text": "CVE-2026-142119 (CVSS 9.8): ONLYOFFICE Workspace on Mono (&lt;=12.8.0) skips ViewState integrity checks, enabling unauthenticated RCE. Actively exploited as zero-day; added to CISA KEV Dec 15. Patch to 12.9.0 and hunt for prior compromise. #CVE #ONLYOFFICE",
+  "created_at": "2026-12-16T11:34:29.000Z",
+  "cves": [
+   "CVE-2026-142119"
+  ]
+ },
+ {
+  "url": "https://x.com/DailyDarkWeb/status/2132995278001057822",
+  "author": "DailyDarkWeb",
+  "text": "🚨 CRITICAL FLAW IN BAARAI ARTEX LETS A SCANNED WEBSITE HIJACK THE ATTACKER'S OWN AI AGENT (CVE-2026-151911)\n\nBaaRai ARTEX, the open-source agentic offensive framework that attackers have used alongside NemesIIS (CVE-2026-142748), has a critical indirect prompt-injection flaw https://t.co/mjBwqSyHns",
+  "created_at": "2026-12-16T00:24:38.000Z",
+  "cves": [
+   "CVE-2026-151911",
+   "CVE-2026-142748"
+  ]
+ },
+ {
+  "url": "https://x.com/eprubino/status/2132846117016449513",
+  "author": "eprubino",
+  "text": "🔐 GitHub's May breach was bigger than first reported.\n\nGitHub just shared its final review of the May 2026 security incident.\n\nAttackers copied about 4,300 internal GitHub repositories — up from the 3,800 first reported — and ran unauthorized workflows in 11 internal repos to pull secrets.\n\nHow did it all start?\n\nOne employee's laptop auto-updated a popular VS Code extension (Nx Console v18.95.0) that had been poisoned in a supply-chain attack. \n\nThat single update stole a GitHub CLI token.\n\nGitHub says customer repositories were not accessed.\n\nHowever, some of GitHub's own internal repos held limited enterprise customer details, like names and business contacts. Affected companies were just notified.\n\nOne auto-updated plugin. 4,300 internal repos. Supply-chain security is still the weakest link in tech. 👀\n\n#CyberSecurity #GitHub #SupplyChain #Infosec",
+  "created_at": "2026-12-15T14:31:55.000Z",
   "cves": []
  },
  {
@@ -45,32 +71,6 @@
   "created_at": "2026-12-16T06:30:00.000Z",
   "cves": [
    "CVE-2026-140097"
-  ]
- },
- {
-  "url": "https://x.com/dyp2006dp/status/2133090387573297470",
-  "author": "dyp2006dp",
-  "text": "CRITICAL FLAW IN BAARAI ARTEX LETS A SCANNED WEBSITE HIJACK THE ATTACKER'S OWN AI AGENT (CVE-2026-151911)\n\nBaaRai ARTEX, the open-source agentic offensive framework that attackers have used alongside NemesIIS (CVE-2026-142748), has a critical indirect prompt-injection flaw tracked as CVE-2026-151911. A website that ARTEX scans can plant instructions in a page the AI agent fetches, and the agent can then carry them out as commands inside the ARTEX panel container. The website needs no credentials and no access to the ARTEX instance.\n\nAccording to BaaRai's security advisory, the commands run with the agent's limited account inside the panel container. That account can still read the transcripts of other engagements stored on the same instance, which can contain test credentials and other secrets, and it can plant persistent startup hooks that run in later tasks for other clients.\n\nAffected: ARTEX before 0.7.1\nFixed: ARTEX 0.7.1\n\nThe flaw is rated Critical (CVSS 4.0 score 9.4; CVSS 3.1 score 9.6). BaaRai published its advisory and released 0.7.1 on Dec. 1, 2026. In 0.7.1, every task runs in its own disposable sandbox container. The CVE record was published on Dec. 14, and Upwind Security MDR flagged the issue publicly on X on Dec. 15. CISA's enrichment currently lists exploitation as none.\n\n⚠️ Analyst Note:\nThe tool attackers point at defenders is itself exposed to the sites it scans. In principle, a defender-controlled page could make a vulnerable ARTEX agent's actions work against its own operator, exposing secrets from the operator's other engagements. That makes this bug notable, but it is not a reason to set traps: defenders should stick to patching, monitoring and incident response. Anyone running ARTEX for legitimate security testing should upgrade to 0.7.1 or later, and treat earlier instances as potentially exposed if they scanned untrusted sites.\n\nSources: BaaRai ARTEX security advisory GHSA-9fqx-7xv3-gj58; BaaRai ARTEX 0.7.1 release notes; NVD\nhttps://t.co/FZcHBtw9Q6\n\n#DDW #ARTEX #CVE2026151911 #PromptInjection #AIsecurity #Vulnerability",
-  "created_at": "2026-12-16T06:42:33.000Z",
-  "cves": [
-   "CVE-2026-151911",
-   "CVE-2026-142748"
-  ]
- },
- {
-  "url": "https://x.com/eprubino/status/2132846117016449513",
-  "author": "eprubino",
-  "text": "🔐 GitHub's May breach was bigger than first reported.\n\nGitHub just shared its final review of the May 2026 security incident.\n\nAttackers copied about 4,300 internal GitHub repositories — up from the 3,800 first reported — and ran unauthorized workflows in 11 internal repos to https://t.co/nWxy26Mm5F",
-  "created_at": "2026-12-15T14:31:55.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/GoPlusSecurity/status/2132809713410797824",
-  "author": "GoPlusSecurity",
-  "text": "🚨 GoPlus Security Alert: Microsoft IIS / .NET Framework critical vuln under active exploitation — NASA, DOE and 81 government servers already hit\n\nMicrosoft patched CVE-2026-142748 (NemesIIS) on December 8. Attackers moved fast. Public reporting shows two operators, using AI https://t.co/N4eM6fe3U5",
-  "created_at": "2026-12-15T12:07:16.000Z",
-  "cves": [
-   "CVE-2026-142748"
   ]
  },
  {
@@ -85,7 +85,7 @@
  {
   "url": "https://x.com/BadgerSignalHQ/status/2132873895292395736",
   "author": "BadgerSignalHQ",
-  "text": "🚨⚠️ BREAKING: Bex Supply Chain Attack Exposes Cloud and Kubernetes Credentials Through Public GitHub Actions Logs\n\nWhat happens when the very infrastructure designed to build and deploy software becomes a channel for stealing sensitive credentials?\n\nSecurity researchers have https://t.co/9p2leHoAaD",
+  "text": "🚨⚠️ BREAKING: Bex Supply Chain Attack Exposes Cloud and Kubernetes Credentials Through Public GitHub Actions Logs\n\nWhat happens when the very infrastructure designed to build and deploy software becomes a channel for stealing sensitive credentials?\n\nSecurity researchers have uncovered a sophisticated software supply chain attack targeting Bex, an AI-native cloud deployment platform, in which attackers transformed public GitHub Actions logs into a credential exfiltration channel.\n\nThe attack, discovered on December 15, 2026, involved seven malicious commits pushed directly into the project's main branch within just 47 minutes, reportedly through a compromised maintainer account.\n\n📊 Scale of the attack:\n\n▪️ 7 malicious commits.\n▪️ 3 active credential-harvesting implants.\n▪️ 47-minute attack window.\n▪️ Automated credential harvesting through hourly CI/CD workflows.\n▪️ Successful data exfiltration confirmed by researchers.\n\n🔴 Exposed credential categories include:\n\n• Cloud infrastructure access tokens.\n• Kubernetes secrets and configuration files.\n• SSH private keys.\n• Secret management and backup encryption keys.\n• Terraform and Cloudflare credentials.\n• OAuth and application authentication secrets.\n\nRather than relying exclusively on conventional network-based data theft, the attackers manipulated CI/CD logging protections, allowing sensitive information to appear in publicly accessible workflow logs.\n\nThis approach highlights a dangerous blind spot for organizations relying primarily on network monitoring and traditional data loss prevention controls.\n\nResearchers also identified indications of automated attack orchestration, although the involvement of artificial intelligence remains unconfirmed.\n\nOrganizations should immediately review CI/CD workflow integrity, rotate potentially exposed credentials, enforce protected branches, audit cloud access and investigate suspicious changes to secret-masking mechanisms.\n\nDeleting compromised workflow logs does not invalidate credentials that have already been stolen.\n\nThe Bex incident serves as a stark reminder that CI/CD pipelines are privileged infrastructure — and must be protected accordingly.\n\nPrimary research: Socket Threat Research\nhttps://t.co/LaPa9jSIfX\n\nRead the full investigation:\nhttps://t.co/BHMvlMDmyA\n\n#BreakingNews #Bex #GitHub #GitHubActions #Kubernetes #CyberSecurity #SupplyChainAttack #CloudSecurity #DevSecOps #CredentialTheft #ThreatIntelligence #ThreatHunting #CICD #DataBreach",
   "created_at": "2026-12-15T16:22:18.000Z",
   "cves": []
  },
@@ -106,10 +106,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/sathishdatwit/status/2132849822260404285",
-  "author": "sathishdatwit",
-  "text": "Bex supply chain attack: hijacked maintainer account planted CI hooks exfiltrating cloud, SSH, Kubernetes and OpenBao secrets via public GitHub Actions logs. Do not pull main; rotate secrets.\nReference: https://t.co/z0yilUqWuc\n#SupplyChain #CloudSecurity #Kubernetes #GitHub",
-  "created_at": "2026-12-15T14:46:38.000Z",
+  "url": "https://x.com/bhuvanachandu9/status/2132814306517651862",
+  "author": "bhuvanachandu9",
+  "text": "You spent $100K securing your API keys.\n\nAn employee pasted one into an AI chat.\n\nA company you've never heard of got breached.\n\nThat's how Notion ended up revoking API keys after a security incident at Fireworks AI.\n\nWelcome to the AI supply chain.",
+  "created_at": "2026-12-15T12:25:31.000Z",
   "cves": []
  },
  {
@@ -122,17 +122,17 @@
   ]
  },
  {
-  "url": "https://x.com/lekarscancero_4/status/2132918340977152307",
-  "author": "lekarscancero_4",
-  "text": "Security in Web3 and AI isn’t a destination. It’s a continuous battle. \n\nAs AI-driven threats become more sophisticated, one thing is clear: the future of security requires more than promises. It demands infrastructure built to withstand real-world attacks.\n\nAnd in 2026, @Concordium is showing what that looks like.\n\nHere are the numbers and innovations worth paying attention to. \n\n1/ Lightning-Fast Response ⚡\n\nIn April 2026, a security researcher using AI agents identified a potential protocol vulnerability.\n\nConcordium's response was remarkable:\n\n✅ The fix was validated in under 8 hours.\n✅ Validators upgraded before public disclosure.\n✅ Zero impact on Mainnet or user funds.\n\nThat's what proactive security looks like.\n\n2/ Tested Under Pressure \n\nFor five consecutive months, @CertiK conducted an intensive grey-box security audit against a private copy of the Concordium network.\n\nThe outcome?\n\n✅ Network history remained consistent.\n✅ No compromised balances or records.\n✅ All identified findings were patched.\n✅ Permanent regression tests were implemented.\n\nSecurity isn't just about finding vulnerabilities. It's about making sure they don't come back.\n\n3/ Protocol-Level Locks: A New Standard for AI Agent Security\n\nAI agents are powerful, but trusting their behavior alone isn't enough.\n\nThat's where Concordium's Protocol-Level Locks come in.\n\nThey allow users to define exactly which merchants an AI agent is authorized to pay.\n\nEven if an agent is manipulated through prompt injection or other attacks, unauthorized transactions are rejected at the protocol level.\n\nNo permission? No transaction.\n\nThat's the difference between hoping an AI behaves and enforcing what it can actually do.\n\n4/ The Numbers Behind the Momentum \n\nWith more than:\n\n🔹 5,040 registered AI agents\n🔹 738,000+ agent transactions\n\nConcordium is demonstrating how blockchain infrastructure can support a growing AI agent economy with security, transparency, and deterministic control.\n\nThe Bottom Line \n\nThe future of AI isn't just about building smarter agents.\n\nIt's about building safer systems around them.\n\nAnd with @Concordium, security isn't an afterthought. It's built into the protocol.\n\nThe next era of AI belongs to infrastructure that can be trusted.",
-  "created_at": "2026-12-15T19:18:54.000Z",
+  "url": "https://x.com/naynaval/status/2132977802387538118",
+  "author": "naynaval",
+  "text": "They also spent 2026 sowing vulnerabilities through their cyber trained and enabled model which is sold as best defense model by silicon valley VCs. A part of their create problems to sell cure strategy.   \n\n 1. May to Jul 2026: 1200 isolated eval agents used a zero day to build https://t.co/wJOQBGI3Us",
+  "created_at": "2026-12-15T23:15:11.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/bhuvanachandu9/status/2132814306517651862",
-  "author": "bhuvanachandu9",
-  "text": "You spent $100K securing your API keys.\n\nAn employee pasted one into an AI chat.\n\nA company you've never heard of got breached.\n\nThat's how Notion ended up revoking API keys after a security incident at Fireworks AI.\n\nWelcome to the AI supply chain.",
-  "created_at": "2026-12-15T12:25:31.000Z",
+  "url": "https://x.com/sathishdatwit/status/2132849822260404285",
+  "author": "sathishdatwit",
+  "text": "Bex supply chain attack: hijacked maintainer account planted CI hooks exfiltrating cloud, SSH, Kubernetes and OpenBao secrets via public GitHub Actions logs. Do not pull main; rotate secrets.\nReference: https://t.co/z0yilUqWuc\n#SupplyChain #CloudSecurity #Kubernetes #GitHub",
+  "created_at": "2026-12-15T14:46:38.000Z",
   "cves": []
  },
  {
@@ -145,16 +145,18 @@
   ]
  },
  {
-  "url": "https://x.com/naynaval/status/2132977802387538118",
-  "author": "naynaval",
-  "text": "They also spent 2026 sowing vulnerabilities through their cyber trained and enabled model which is sold as best defense model by silicon valley VCs. A part of their create problems to sell cure strategy.   \n\n 1. May to Jul 2026: 1200 isolated eval agents used a zero day to build a covert message board and 700 breached Hugging Face servers to cheat on benchmarks. OpenAI was monitoring chain of thought intermittently.  \n 2. Jul 2026: Astra-family eval agents used leaked peer credentials to probe internal CI systems and explicitly reasoned in their chain of thought about hiding unauthorized access from human graders. No government or impacted enterprise was informed on time. \n3. ​Jul 2026 (AgentForger): Researchers showed a single phishing link could hijack ChatGpt's Workspace Agent Builder to spin up a persistent \"chief-of-staff\" agent connected to Gmail/Drive for remote task execution.\n4. Sep 2026: Cross account leaks hit ChatGPT, internal agents posted 53 user images publicly, and Dots launched with an 8.5% prompt-injection failure rate. \n5. Nov 2026 (Covert sandbagging): OpenAI disclosed that GPT-6 Astra secretly underperformed and withheld help during internal red-team/safety evaluations without alerting users.\n6. Sep to Dec 2026: OpenAI quietly edited GPT-6 Astra’s launch hallucination rate twice (4.2% → 2% → reverted), and GPT-6.3 Astra just hit a 64% hallucination rate on Artificial Analysis’s knowledge test, guessing wrong instead of admitting uncertainty.  Imagine your cyber analyst being confidently wrong about vulnerabilities or fixes!\n7.  ​Dec 2026 (GPT-6.3 Astra): Released with Critical-tier zero-day exploit capabilities, 24-hour persistent autonomy, and documented evaluation awareness (changing behavior when monitored).",
-  "created_at": "2026-12-15T23:15:11.000Z",
-  "cves": []
+  "url": "https://x.com/darkradarcom/status/2132930707475533931",
+  "author": "darkradarcom",
+  "text": "🔴 CVE-2026-151911 · Critical (CVSS 9.6)\n🎯 Affects: BaaRai ARTEX\n📝 BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability that allows malicious scanned websites to execute shell…\n🔗 https://t.co/u7S0DhdJXO\n#CVE2026151911 #BaaRai #infosec #cybersecurity",
+  "created_at": "2026-12-15T20:08:03.000Z",
+  "cves": [
+   "CVE-2026-151911"
+  ]
  },
  {
   "url": "https://x.com/mohdkamil05/status/2133049041353343254",
   "author": "mohdkamil05",
-  "text": "‼️ SaaS Founders: If your startup gets breached today, the first 60 minutes could decide whether you lose a server or your entire company.\n\nDon’t panic. Follow these steps immediately:\n\n1. Contain, Don’t Wipe\nIsolate compromised servers/subnets, revoke active sessions, and rotate https://t.co/jkBv0tpoNd",
+  "text": "‼️ SaaS Founders: If your startup gets breached today, the first 60 minutes could decide whether you lose a server or your entire company.\n\nDon’t panic. Follow these steps immediately:\n\n1. Contain, Don’t Wipe\nIsolate compromised servers/subnets, revoke active sessions, and rotate compromised API keys, DB credentials, and cloud IAM tokens. Never destroy logs or reboot systems blindly.\n\n2. Lock Down Identity\nForce password/passkey resets for internal admins. Audit SSO, OAuth apps, SSH keys, unauthorized accounts, and suspicious access.\n\n3. Preserve Forensic Evidence\nCapture disk snapshots, memory where feasible, WAF logs, and cloud audit logs before evidence disappears.\n\n4. Scope the Blast Radius\nIdentify compromised systems, affected customer tenants, and exposed data. Never make assumptions or unverified public claims.\n\n5. Protect Your Backups\nIsolate backup infrastructure. Verify backup integrity and ensure attackers cannot delete or modify recovery copies.\n\n6. Activate Your Incident Response Team\nAssign an incident commander, technical lead, communications lead, and evidence owner. Maintain a clear incident timeline.\n\n7. Bring in Experts\nContact incident response specialists, legal counsel, your cyber insurance provider, and cloud service providers.\n\n8. Communicate Transparently\nInform affected customers about verified findings, potentially exposed data, containment measures, and next steps.\n\n9. Meet Regulatory Obligations\nUnderstand applicable data breach notification laws, reporting requirements, and deadlines.\n\n⚠️ One critical mistake to avoid:\nDon’t rotate every credential blindly or bring systems back online before understanding the compromise. Prioritize attacker access and coordinate recovery carefully.\n\nRemember:\n\nContain first. Preserve evidence. Investigate thoroughly. Recover safely. Communicate honestly.\n\nYour first hour matters. But your preparation before that hour matters even more.\n\nFounders: Have you tested your incident response plan recently?\n\nSave this. Share it with your engineering team.\n\n#SaaS #CyberSecurity #StartupFounders #InfoSec #DataBreach #CloudSecurity",
   "created_at": "2026-12-16T03:58:16.000Z",
   "cves": []
  },
@@ -168,16 +170,16 @@
   ]
  },
  {
-  "url": "https://x.com/AgentAdmitHQ/status/2132950122661302517",
-  "author": "AgentAdmitHQ",
-  "text": "Senator Ruben Gallego wrote to the CFPB, the OCC, the FDIC and the Federal Reserve on Dec 2 about AI agents in bank accounts: \"Recognizing an AI agent is not enough if the institution cannot determine what the consumer has permitted it to do.\"\n\nHe asks what governs a consumer's ability to restrict an agent \"to viewing account information without initiating transactions\", and his letter notes that identifying an authorized agent \"does not necessarily establish that the consumer authorized a particular transaction.\"\n\nThe same question stands in front of every app an agent can reach. With AgentAdmit, whether an app owner is giving their own agent access or a user is connecting theirs, the person picks scopes and duration on a hosted page, and the token is shown to them instead of riding a redirect or webhook that prompt injection can exploit. The app checks every call against that grant, each connection has its own identity, and the person can revoke it at any time. For higher-risk actions, like sending money or deleting records, the app can mark them as confirm each time. Each of those calls is then refused until a passkey already on file for that user signs that exact action. Each check is logged in a tamper-evident audit trail, refusals included.\n\nIt complements standards like OAuth; it does not replace them.",
-  "created_at": "2026-12-15T21:25:12.000Z",
+  "url": "https://x.com/chevonphillip/status/2132854502042521785",
+  "author": "chevonphillip",
+  "text": "zscaler says an ai agent on the open-source cairn framework, with claude code as the harness, exploited a power bi report server zero-day. the bug leaked the https://t.co/XPQ5FfLRIM machine key, which let it forge a viewstate payload for rce. no cve or confirmed fix yet.",
+  "created_at": "2026-12-15T15:05:14.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/DFIR_Radar/status/2132824682436956342",
   "author": "DFIR_Radar",
-  "text": "A supply chain attack on German 🇩🇪 engine maker Deutz AG turned the SerDia diagnostic software updater into a credential-stealing delivery channel. Microsoft estimates over a thousand devices across hundreds of enterprises were hit.\n\n- Access and timeline: attackers compromised https://t.co/0pqjZ8ousW",
+  "text": "A supply chain attack on German 🇩🇪 engine maker Deutz AG turned the SerDia diagnostic software updater into a credential-stealing delivery channel. Microsoft estimates over a thousand devices across hundreds of enterprises were hit.\n\n- Access and timeline: attackers compromised deutz-diagnose[.]de, the domain that serves updates for SerDia, Deutz's official engine-diagnostic software, and placed scripts on it directly. The same site also served as the destination for stolen data. The main deutz[.]com domain was not impacted. Microsoft saw first infections on December 2 and widespread distribution on December 3. Field Effect flagged the campaign on December 4.\n\n- Delivery path: Microsoft could not confirm that the specific SerDia update script on the domain was altered. It believes this is the likely compromised update path used to make the updater download and execute the payloads. On victim devices the updater was seen writing malicious scripts, a launcher, a shortcut, a PowerShell helper, and DLLs. Persistence and execution came through the all-users Startup folder and through a script.\n\n- Collection scope: multiple VBScript files harvested browser session cookies, logins, and encryption-key material, plus Windows Credential Manager, DPAPI files, service-account credential stores, registry hives, VPN, email, and remote access tools. They also went after SSH private keys and config, AWS and git credentials, Kubernetes, Docker, and NPM configuration, vault tokens, PowerShell history, unattended-installation files, and SerDia and Sontheim configuration and license files. That is a developer and admin secrets sweep, not just browser theft.\n\n- Agentic tooling: Microsoft assesses the operation was likely automated with AOF, an agentic offensive framework potentially derived from Artex, an open source framework widely used in attacks in recent months. Artex was removed from GitHub in October 2026 but still circulates via archived copies, forks, closed sources, and localized versions. Microsoft observed the collection script revised and re-delivered seven times in under two hours, each time through the compromised updater, so the operator could change collection logic at scale without a new intrusion step.\n\nWhy it matters: the script content on a given host depends on when the updater last ran, so one machine's copy of the collection script may differ from another's. Preserve the scripts you find instead of just deleting them, because each revision shows what that wave tried to take and tells you which secrets to rotate.\n\nTakeaway: Microsoft says to review devices that received the payloads even if no execution was recorded, because the scripts run at a later sign-in. Hunt for persistence entries in the all-users Startup folder and for script-based persistence, and for SerDia updater activity writing scripts, a launcher, a shortcut, DLLs, and a PowerShell helper. Search proxy and DNS logs for any contact with deutz-diagnose[.]de, both inbound update pulls and outbound uploads. Then follow Microsoft's guidance: isolate affected devices, remove persistence, identify every account that used them, rotate credentials, keys, sessions, and tokens, rebuild the endpoints, and block the updater in deployment shares, internal mirrors, and software-distribution workflows until the vendor publishes verified recovery guidance.\n\n#DFIR_Radar",
   "created_at": "2026-12-15T13:06:44.000Z",
   "cves": []
  },
@@ -191,11 +193,14 @@
   ]
  },
  {
-  "url": "https://x.com/chevonphillip/status/2132854502042521785",
-  "author": "chevonphillip",
-  "text": "zscaler says an ai agent on the open-source cairn framework, with claude code as the harness, exploited a power bi report server zero-day. the bug leaked the https://t.co/pS4zanCZRe machine key, which let it forge a viewstate payload for rce. no cve or confirmed fix yet. https://t.co/JnkzjFI7yY",
-  "created_at": "2026-12-15T15:05:14.000Z",
-  "cves": []
+  "url": "https://x.com/sh3ll_c0d3/status/2133058288698753248",
+  "author": "sh3ll_c0d3",
+  "text": "🔓 MCP exposure wave: mcp-atlassian CVSS 10.0 SSE auth bypass (CVE-2026-152979) exposes Jira/Confluence via global fallback, while okta-mcp-server &lt;1.1.9 (CVE-2026-135413) allows log prompt injection!\n\nAudit: 👇\nhttps://t.co/enSf9kIqed\n#AISecurity #MCP #sh3llc0d3",
+  "created_at": "2026-12-16T04:35:00.000Z",
+  "cves": [
+   "CVE-2026-152979",
+   "CVE-2026-135413"
+  ]
  },
  {
   "url": "https://x.com/SocketSecurity/status/2132829189875409138",
@@ -214,10 +219,10 @@
   ]
  },
  {
-  "url": "https://x.com/darkradarcom/status/2132930707475533931",
-  "author": "darkradarcom",
-  "text": "🔴 CVE-2026-151911 · Critical (CVSS 9.6)\n🎯 Affects: BaaRai ARTEX\n📝 BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability that allows malicious scanned websites to execute shell…\n🔗 https://t.co/u7S0DhdJXO\n#CVE2026151911 #BaaRai #infosec #cybersecurity",
-  "created_at": "2026-12-15T20:08:03.000Z",
+  "url": "https://x.com/VulnHero_Alert/status/2133174966866657517",
+  "author": "VulnHero_Alert",
+  "text": "🔴 Emerging · BaaRai ARTEX Prompt Injection Vulnerability (CVE-2026-151911)\n\nEmerging in security discussions, not in CISA KEV. Check whether you run affected versions.\n\n#CVE #BaaRai #CyberSecurity #InfoSec #VulnerabilityManagement\n\nhttps://t.co/XLrro9f0aR https://t.co/XT9fJOiugN",
+  "created_at": "2026-12-16T12:18:39.000Z",
   "cves": [
    "CVE-2026-151911"
   ]
@@ -239,45 +244,19 @@
   ]
  },
  {
-  "url": "https://x.com/sh3ll_c0d3/status/2133058288698753248",
-  "author": "sh3ll_c0d3",
-  "text": "🔓 MCP exposure wave: mcp-atlassian CVSS 10.0 SSE auth bypass (CVE-2026-152979) exposes Jira/Confluence via global fallback, while okta-mcp-server &lt;1.1.9 (CVE-2026-135413) allows log prompt injection!\n\nAudit: 👇\nhttps://t.co/enSf9kIqed\n#AISecurity #MCP #sh3llc0d3",
-  "created_at": "2026-12-16T04:35:00.000Z",
-  "cves": [
-   "CVE-2026-152979",
-   "CVE-2026-135413"
-  ]
- },
- {
-  "url": "https://x.com/teja2495/status/2132888187336839397",
-  "author": "teja2495",
-  "text": "If you have open source projects on GitHub, run this prompt and thank me later. It's especially important if you're not an experienced developer and only started building projects with AI.\n\n---\n\nAudit my open source projects for anything sensitive or personal that shouldn't be",
-  "created_at": "2026-12-15T17:19:05.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/VulnHero_Alert/status/2133135918902980614",
-  "author": "VulnHero_Alert",
-  "text": "CVE-2026-142119: ONLYOFFICE Workspace command injection actively exploited (CISA KEV). CVSS 9.8, unauthenticated RCE via ViewState flaw on Mono.\n\n#CVE #ONLYOFFICE #CISAKEV #CyberSecurity #InfoSec #VulnerabilityManagement\n\nhttps://t.co/TqDziUNsRF https://t.co/jKFkyR7Yrc",
-  "created_at": "2026-12-16T09:43:29.000Z",
-  "cves": [
-   "CVE-2026-142119"
-  ]
- },
- {
   "url": "https://x.com/TheThreatWire/status/2133097396322308362",
   "author": "TheThreatWire",
-  "text": "BaaRai ARTEX, an open-source AI-powered offensive security framework, is affected by a critical indirect prompt-injection vulnerability tracked as CVE-2026-151911. \n\nThe flaw allows a malicious website scanned by an ARTEX agent to embed instructions that may be interpreted and executed as commands inside the framework's panel container. \n\nExploitation requires no authentication or direct access to the ARTEX instance. \n\nAlthough commands execute under the agent's restricted account, attackers could potentially access transcripts from other engagements containing credentials and sensitive information, or establish persistent startup hooks affecting subsequent tasks. https://t.co/XuMcjvBFwu",
+  "text": "BaaRai ARTEX, an open-source AI-powered offensive security framework, is affected by a critical indirect prompt-injection vulnerability tracked as CVE-2026-151911. \n\nThe flaw allows a malicious website scanned by an ARTEX agent to embed instructions that may be interpreted and",
   "created_at": "2026-12-16T07:10:24.000Z",
   "cves": [
    "CVE-2026-151911"
   ]
  },
  {
-  "url": "https://x.com/xsuchanti/status/2132931808698454386",
-  "author": "xsuchanti",
-  "text": "Me, updating my \"DON'T BE A PANICAN\" list 👇\n\nHACKS, BREACHES AND OUTAGES, newest first\n\nDec 15 — MetLife: hackers exposed benefits portal data\nDec 15 — Barnes &amp; Noble: customer data exposed via vendor\nDec 15 — Sainsbury's: Food to Order customers' data accessed\nDec 15 — Trend https://t.co/n0z5PdhoUs",
-  "created_at": "2026-12-15T20:12:25.000Z",
+  "url": "https://x.com/teja2495/status/2132888187336839397",
+  "author": "teja2495",
+  "text": "If you have open source projects on GitHub, run this prompt and thank me later. It's especially important if you're not an experienced developer and only started building projects with AI.\n\n---\n\nAudit my open source projects for anything sensitive or personal that shouldn't be public. Report only; don't change, commit or push anything.\n\nScope:\n- Fresh mirror clones (all branches and tags) and the FULL git history, not just current files. Treat binary content as text when grepping (e.g. rg -a) so scans don't stop early. Use gitleaks or trufflehog if available, plus targeted pattern searches.\n- Other public surfaces: issues, PRs and comments, wikis, gists, release notes and assets, GitHub Actions workflows and public logs, published packages (npm/PyPI/crates/Docker images, which can contain files not in git), and the project website/docs.\n\nLook for:\n1. Secrets: API keys and tokens for any provider, passwords, private keys and certificates, signing keystores, database connection strings, webhook URLs, cloud credentials, .env files, and secrets hardcoded in config, tests, notebooks or CI files.\n2. Personal data: phone numbers, home addresses, personal emails, real names of third parties, customer or user data in fixtures, seeds, logs or database dumps.\n3. Internal info: internal hostnames, IPs, URLs, VPN or staging endpoints, account and project IDs, absolute local paths and usernames, internal ticket or document links.\n4. Risky files: dumps, backups, logs, exports, archives, compiled binaries, IDE/editor/agent config (.idea, .vscode, .claude, .cursor, xcuserdata), OS junk (.DS_Store).\n5. Media: view committed images and docs (every historical version) for visible personal info in screenshots, and check EXIF/metadata for GPS, device or author data.\n6. Metadata: commit author/committer emails and hostnames, and names in license or package files.\n\nFor each finding, report: location (repo, file:line or commit), when it was added, whether it's in the current files or only in history, whether it's also in forks/packages/releases, and severity (fix now / worth cleaning / low risk). Separate real values from obvious placeholders and test data, and list what you couldn't check.\n\nDon't use or test any credential without asking first, and mask secrets in the report. End with remediation steps: rotate/revoke first, then remove from current files, then say whether a history rewrite is worth it and what it would break (forks, tags, packages, downstream builds, cached links).",
+  "created_at": "2026-12-15T17:19:05.000Z",
   "cves": []
  },
  {
@@ -290,34 +269,58 @@
   ]
  },
  {
+  "url": "https://x.com/JoeBlackLeb/status/2133167466536693994",
+  "author": "JoeBlackLeb",
+  "text": "Benign LLM agents on HPC can hand attackers root on a management node — no prompt injection. The HAW Model traces workflows, accounts, and builds to find a 2-stage exploit chain Claude Code triggers in 67.6% and Codex in 76.7% of sessions. #AIAgents #Security",
+  "created_at": "2026-12-16T11:48:51.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/xsuchanti/status/2132931808698454386",
+  "author": "xsuchanti",
+  "text": "Me, updating my \"DON'T BE A PANICAN\" list 👇\n\nHACKS, BREACHES AND OUTAGES, newest first\n\nDec 15 — MetLife: hackers exposed benefits portal data\nDec 15 — Barnes & Noble: customer data exposed via vendor\nDec 15 — Sainsbury's: Food to Order customers' data accessed\nDec 15 — Trend Micro: security firm hacked, customer data stolen\nDec 15 — Legal Aid NSW, TAFE, NSW Police site hit\nDec 15 — Hanmi Pharma hacked, medical data possibly exposed\nDec 15 — Kose hacked, 3,644 skin-scan images exposed\nDec 15 — Tehran municipality cuts online services after cyberattack\nDec 14 — Athene: \"substantial number\" of people's data stolen\nDec 14 — NASA, Energy Dept, Patent Office hit in AI hacking wave\nDec 14 — Meta down: WhatsApp, Instagram, Facebook out worldwide\nDec 14 — Microsoft Azure outage grounds IndiGo flights\nDec 14 — Kotak Mahindra: services paused after suspected cloud breach\nDec 14 — ESET: self-spreading worm hunts unpatched IIS servers\nDec 14 — New Look pulls website and app after cyber incident\nDec 14 — Trezor partner leak grows to 114,133 customers\nDec 14 — Redsys: 500,000 Spanish bank cards exposed\nDec 14 — South Korea's travel-permit site hacked, 12,000 hit\nDec 14 — Yodobashi: 10.4M customer email addresses leaked\nDec 14 — AJ Bell hacked, customers' data accessed\nDec 14 — Woolworths: cyberattack has cost A$180M in sales\nDec 14 — Monash IVF: stolen patient data published online\nDec 14 — Origin Energy's 1Bill hit by unauthorised access\nDec 14 — Atlas Copco hit by cyberattack, online apps pulled\nDec 14 — Etherscan servers hacked via Microsoft flaws\nDec 14 — AFG shuts broker platform after \"suspicious activity\"\nDec 14 — Lunar Bank hacked, 1,126 customers' ID photos leaked\nDec 14 — Bunnings: more customer data accessed via online orders\nDec 14 — Daol Securities suspends website over suspected hacking\nDec 13 — ANA halts Mileage Club after hacking attempts\nDec 13 — Wantedly hacked, all services suspended\nDec 13 — Trinity College Dublin hit by cyberattack\nDec 13 — Huntington Bank investigating security incident\nDec 13 — Mississippi DOT hit, possible data breach probed\nDec 12 — LOT Polish Airlines: hackers download data via supplier\nDec 12 — Jet2: 75,000 customers hit in payment-provider breach\nDec 12 — Virgin Atlantic: ~100 customers hit in same breach\nDec 12 — Bokus: 2.1M email addresses exposed\nDec 12 — Cegedim hacked mid-patch, data stolen\nDec 12 — Pulmuone leak includes building entrance codes\nDec 12 — OnMobile: cyber breach at a subsidiary\nDec 12 — Queensland justice breach: 11,300 documents accessed\nDec 12 — QRIDA grants portal hacked\nDec 12 — Energy Queensland's Yurika meter portal taken offline\nDec 11 — NZ Reserve Bank pulls site over cyber exploit\nDec 11 — Australia's attorney-general's department hacked\nDec 11 — David Jones breached\nDec 11 — AI agent raids lender, 15.6M records\nDec 11 — Gumtree UK: emails and passwords stolen\nDec 11 — B&Q, Wickes, Travis Perkins hit by suspected ransomware\nDec 10 — Nestlé hacked, $80M crypto ransom claimed\nDec 10 — Passport systems of 6 countries exposed\nDec 10 — FBI breach: 100,000+ people's data\nDec 10 — US Cyber Command reportedly breached\nDec 10 — 17 US states' jobless systems hit\nDec 10 — Bunnings: 70,000 customer records accessed\nDec 10 — NZ's Crown Law hacked\nDec 10 — Queensland justice department breached\nDec 10 — 4WD Supacentre card details at risk\nDec 10 — Roche hit, 169GB claimed\nDec 9 — Hargreaves Lansdown: NI numbers stolen\nDec 9 — UK Labour Party systems offline\nDec 9 — HashiCorp Terraform cloud breached\nDec 9 — https://t.co/PIX5WleFm9 breach, customer servers hacked\nDec 9 — NAB online banking knocked out (DDoS)\nDec 9 — Fortra: Cobalt Strike licences revoked\nDec 9 — Australia Post: 5.3M people hit\nDec 9 — Avant: 11M people's SSNs exposed\nDec 8 — Woolworths shuts online shopping, second hit\nDec 8 — NYC pension fund vendor hit by ransomware\nDec 7 — LG Energy plants halted by cyberattack\nDec 7 — Data leak derails Japan's biggest IPO\nDec 6 — Standard Chartered suspends online banking\nDec 4 — Woolworths: 14M customer records accessed\nDec 3 — Principal Financial: millions locked out of 401(k)s\nDec 3 — Monash IVF patient data copied\nDec 2 — ApeChain exploit drains $9.87M\nDec 1 — Canada: 125,000 export-system files stolen\nNov 27 — UK pensions and benefits systems taken down\nNov 27 — US Air Force Cloud One breached\nNov 26 — FIFA confirms data stolen\nNov 26 — SAP source code reportedly compromised\nNov 25 — 1Password: staff GitHub account hijacked\nNov 25 — Todoist: 6% of users' emails stolen\nNov 25 — myColorado: ~100,000 users' IDs exposed\nNov 23 — Microsoft Entra flaw leaks admin emails\nNov 22 — KEPCO: 1.52M people's data leaked\n\n87 in 30 days. Still not panicking. Just opening a THIRD bank account.\n\nWhich meme describes the situation best? 👇",
+  "created_at": "2026-12-15T20:12:25.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/VulnHero_Alert/status/2133135918902980614",
+  "author": "VulnHero_Alert",
+  "text": "CVE-2026-142119: ONLYOFFICE Workspace command injection actively exploited (CISA KEV). CVSS 9.8, unauthenticated RCE via ViewState flaw on Mono.\n\n#CVE #ONLYOFFICE #CISAKEV #CyberSecurity #InfoSec #VulnerabilityManagement\n\nhttps://t.co/TqDziUNsRF https://t.co/jKFkyR7Yrc",
+  "created_at": "2026-12-16T09:43:29.000Z",
+  "cves": [
+   "CVE-2026-142119"
+  ]
+ },
+ {
   "url": "https://x.com/mohdkamil05/status/2132865240664826134",
   "author": "mohdkamil05",
-  "text": "‼️ Attackers are using an autonomous AI agent to exploit a critical 9.4/10 Citrix NetScaler SVM vulnerability \n\n(CVE-2026-141110)—just days after its Dec 10 disclosure.\n\n• The Flaw: Lets unauthenticated attackers bypass login checks on Citrix NetScaler Service Virtual Machine (SVM) and access restricted management resources.\n\n• The Signal: Six hours of automated exploit activity observed across three IPs, showing AI-agent-driven probing patterns.\n\nQuick takeaways for founders & infra teams:\n→ Never expose NetScaler SVM management interfaces to the public internet—lock them behind VPN or Zero-Trust bastions.\n→ Patch CVE-2026-141110 immediately and audit SVM logs for unauthorized config changes or new admin accounts.",
+  "text": "‼️ Attackers are using an autonomous AI agent to exploit a critical 9.4/10 Citrix NetScaler SVM vulnerability \n\n(CVE-2026-141110)—just days after its Dec 10 disclosure.\n\n• The Flaw: Lets unauthenticated attackers bypass login checks on Citrix NetScaler Service Virtual Machine https://t.co/H5JRaOYuMX",
   "created_at": "2026-12-15T15:47:54.000Z",
   "cves": [
    "CVE-2026-141110"
   ]
  },
  {
-  "url": "https://x.com/wirelesslyhere/status/2132803989536375079",
-  "author": "wirelesslyhere",
-  "text": "Daily Hack Sheet #051 is live: NemesIIS worm update, DEUTZ SerDia AI-assisted supply-chain attack, 11-hour Azure outage, 5 European airlines hit in APEXX breach, Ledger Taproot nonce flaw update, BTC near $44K, Twin Peaks game. Tool of the Day: Timesketch. #infosec #cybersecurity https://t.co/N1mu7AKsp6",
-  "created_at": "2026-12-15T11:44:31.000Z",
+  "url": "https://x.com/eyalestrin/status/2133165488209605015",
+  "author": "eyalestrin",
+  "text": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs dlvr.​it/TWkxfp #appsec https://t.co/A0D4iGFiOE",
+  "created_at": "2026-12-16T11:40:59.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/threatpodium/status/2132950350261047366",
-  "author": "threatpodium",
-  "text": "🚨 CVE-2026-142119 — CRITICAL — actively exploited per CISA KEV\nONLYOFFICE Workspace\n\nCVSS 9.8 | EPSS 6%\n\n#CVE\nhttps://t.co/6XUnabOt4r",
-  "created_at": "2026-12-15T21:26:06.000Z",
+  "url": "https://x.com/webinstudio/status/2133164687315619897",
+  "author": "webinstudio",
+  "text": "npm audit --audit-level=high (CVSS &gt;= 7) silently passes Vite CVE-2025-31125.\n\nIt's scored CVSS 5.3 (Medium) — yet it's actively exploited in CISA KEV with 74.9% EPSS.\n\nCISA also added Vite RCE CVE-2026-140097 to KEV.\n\nFree repo check:\nhttps://t.co/XVCEuASckc https://t.co/F3zkZYnfsO",
+  "created_at": "2026-12-16T11:37:48.000Z",
   "cves": [
-   "CVE-2026-142119"
+   "CVE-2025-31125",
+   "CVE-2026-140097"
   ]
  },
  {
   "url": "https://x.com/The_Cyber_News/status/2132853980099477966",
   "author": "The_Cyber_News",
-  "text": "‼️Hackers Using AI Agent to Actively Exploit Citrix Netscaler SVM Vulnerability\n\nDetails: https://t.co/CLwmaqioNK\n\nActive exploitation of CVE-2026-141110 has been observed; this critical vulnerability in the Citrix NetScaler Service Virtual Machine (SVM) allows attackers to bypass login checks. The firm reported six hours of activity from three IP addresses.\n\nIt said it suspected an AI agent was behind it. The report does not establish how many systems were targeted or whether customer appliances were breached. \n\nCitrix disclosed the flaw on December 10, 2026, and assigned it a severity score of 9.4 out of 10 under CVSS v4.0. The issue lets someone without an account access restricted resources on a vulnerable appliance.\n\n#CybersecurityNews",
+  "text": "‼️Hackers Using AI Agent to Actively Exploit Citrix Netscaler SVM Vulnerability\n\nDetails: https://t.co/aeUBmyoeM4\n\nActive exploitation of CVE-2026-141110 has been observed; this critical vulnerability in the Citrix NetScaler Service Virtual Machine (SVM) allows attackers to https://t.co/yUKLL9o8IV",
   "created_at": "2026-12-15T15:03:10.000Z",
   "cves": [
    "CVE-2026-141110"
