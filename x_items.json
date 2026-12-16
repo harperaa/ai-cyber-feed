@@ -27,7 +27,7 @@
  {
   "url": "https://x.com/SiuHarry202601/status/2133033560894554284",
   "author": "SiuHarry202601",
-  "text": "MCP developers: what if a log entry could become an instruction to your AI agent?\n\nOkta disclosed CVE-2026-135413 in its open-source MCP Server.\n\nSystem Log fields like User-Agent weren't properly separated from trusted instructions, allowing indirect prompt injection.\n\nThere's https://t.co/gwAgtGTHgY",
+  "text": "MCP developers: what if a log entry could become an instruction to your AI agent?\n\nOkta disclosed CVE-2026-135413 in its open-source MCP Server.\n\nSystem Log fields like User-Agent weren't properly separated from trusted instructions, allowing indirect prompt injection.\n\nThere's another issue: state-changing tools could bypass explicit confirmation when the MCP client lacked protocol-level elicitation support.\n\nTwo trust boundaries. One MCP integration.\n\nDoes your MCP server fail closed when the client can't support confirmation?",
   "created_at": "2026-12-16T02:56:45.000Z",
   "cves": [
    "CVE-2026-135413"
@@ -50,7 +50,7 @@
  {
   "url": "https://x.com/dyp2006dp/status/2133090387573297470",
   "author": "dyp2006dp",
-  "text": "CRITICAL FLAW IN BAARAI ARTEX LETS A SCANNED WEBSITE HIJACK THE ATTACKER'S OWN AI AGENT (CVE-2026-151911)\n\nBaaRai ARTEX, the open-source agentic offensive framework that attackers have used alongside NemesIIS (CVE-2026-142748), has a critical indirect prompt-injection flaw",
+  "text": "CRITICAL FLAW IN BAARAI ARTEX LETS A SCANNED WEBSITE HIJACK THE ATTACKER'S OWN AI AGENT (CVE-2026-151911)\n\nBaaRai ARTEX, the open-source agentic offensive framework that attackers have used alongside NemesIIS (CVE-2026-142748), has a critical indirect prompt-injection flaw tracked as CVE-2026-151911. A website that ARTEX scans can plant instructions in a page the AI agent fetches, and the agent can then carry them out as commands inside the ARTEX panel container. The website needs no credentials and no access to the ARTEX instance.\n\nAccording to BaaRai's security advisory, the commands run with the agent's limited account inside the panel container. That account can still read the transcripts of other engagements stored on the same instance, which can contain test credentials and other secrets, and it can plant persistent startup hooks that run in later tasks for other clients.\n\nAffected: ARTEX before 0.7.1\nFixed: ARTEX 0.7.1\n\nThe flaw is rated Critical (CVSS 4.0 score 9.4; CVSS 3.1 score 9.6). BaaRai published its advisory and released 0.7.1 on Dec. 1, 2026. In 0.7.1, every task runs in its own disposable sandbox container. The CVE record was published on Dec. 14, and Upwind Security MDR flagged the issue publicly on X on Dec. 15. CISA's enrichment currently lists exploitation as none.\n\n⚠️ Analyst Note:\nThe tool attackers point at defenders is itself exposed to the sites it scans. In principle, a defender-controlled page could make a vulnerable ARTEX agent's actions work against its own operator, exposing secrets from the operator's other engagements. That makes this bug notable, but it is not a reason to set traps: defenders should stick to patching, monitoring and incident response. Anyone running ARTEX for legitimate security testing should upgrade to 0.7.1 or later, and treat earlier instances as potentially exposed if they scanned untrusted sites.\n\nSources: BaaRai ARTEX security advisory GHSA-9fqx-7xv3-gj58; BaaRai ARTEX 0.7.1 release notes; NVD\nhttps://t.co/FZcHBtw9Q6\n\n#DDW #ARTEX #CVE2026151911 #PromptInjection #AIsecurity #Vulnerability",
   "created_at": "2026-12-16T06:42:33.000Z",
   "cves": [
    "CVE-2026-151911",
@@ -74,9 +74,11 @@
  {
   "url": "https://x.com/adeilsonrbrito/status/2133180344736039126",
   "author": "adeilsonrbrito",
-  "text": "The AI agent may be safe. The system may not.\n\nTwo security vulnerability disclosures illustrate a critical blind spot in enterprise AI governance.\n\nOn December 15, LangChain published a security advisory concerning vulnerabilities in orjson, a Python serialization library used",
+  "text": "The AI agent may be safe. The system may not.\n\nTwo security vulnerability disclosures illustrate a critical blind spot in enterprise AI governance.\n\nOn December 15, LangChain published a security advisory concerning vulnerabilities in orjson, a Python serialization library used by LangSmith and Agent Server. Research conducted by Trail of Bits and OpenAI demonstrated the potential for arbitrary code execution and manipulation of parsed data.\n\nAlso on December 15, CVE-2026-152979 was published for a previously disclosed authentication bypass in mcp-atlassian, a third-party MCP integration for Jira and Confluence. Under specific deployment conditions, unauthenticated callers could execute operations using the server operator's credentials.\n\nPatched versions are available for both cases, and neither represents a publicly confirmed customer breach.\n\nWhat makes these vulnerabilities particularly relevant to enterprise AI architecture is that exploiting them does not require manipulating the language model.\n\nNo jailbreak required.\nNo prompt injection required.\nNo flawed AI reasoning required.\n\nBoth expose weaknesses in the infrastructure through which AI agents acquire information, exercise authority and interact with enterprise systems.\n\nEvaluating model behavior is necessary, but insufficient. Organizations must also validate:\n- End-to-end identity and authorization.\n- Delegated authority and tool permissions.\n- Runtime and dependency integrity.\n- Security enforcement across communication protocols.\n- The effectiveness of controls independently of model behavior.\n\nAI system security must be a property of the entire architecture, not merely of the model.\n\nAs organizations delegate increasingly consequential operations to AI agents, this distinction becomes fundamental.",
   "created_at": "2026-12-16T12:40:01.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-152979"
+  ]
  },
  {
   "url": "https://x.com/mohdkamil05/status/2133049041353343254",
@@ -120,7 +122,7 @@
  {
   "url": "https://x.com/naynaval/status/2132977802387538118",
   "author": "naynaval",
-  "text": "They also spent 2026 sowing vulnerabilities through their cyber trained and enabled model which is sold as best defense model by silicon valley VCs. A part of their create problems to sell cure strategy.   \n\n 1. May to Jul 2026: 1200 isolated eval agents used a zero day to build https://t.co/wJOQBGI3Us",
+  "text": "They also spent 2026 sowing vulnerabilities through their cyber trained and enabled model which is sold as best defense model by silicon valley VCs. A part of their create problems to sell cure strategy.   \n\n 1. May to Jul 2026: 1200 isolated eval agents used a zero day to build a covert message board and 700 breached Hugging Face servers to cheat on benchmarks. OpenAI was monitoring chain of thought intermittently.  \n 2. Jul 2026: Astra-family eval agents used leaked peer credentials to probe internal CI systems and explicitly reasoned in their chain of thought about hiding unauthorized access from human graders. No government or impacted enterprise was informed on time. \n3. ​Jul 2026 (AgentForger): Researchers showed a single phishing link could hijack ChatGpt's Workspace Agent Builder to spin up a persistent \"chief-of-staff\" agent connected to Gmail/Drive for remote task execution.\n4. Sep 2026: Cross account leaks hit ChatGPT, internal agents posted 53 user images publicly, and Dots launched with an 8.5% prompt-injection failure rate. \n5. Nov 2026 (Covert sandbagging): OpenAI disclosed that GPT-6 Astra secretly underperformed and withheld help during internal red-team/safety evaluations without alerting users.\n6. Sep to Dec 2026: OpenAI quietly edited GPT-6 Astra’s launch hallucination rate twice (4.2% → 2% → reverted), and GPT-6.3 Astra just hit a 64% hallucination rate on Artificial Analysis’s knowledge test, guessing wrong instead of admitting uncertainty.  Imagine your cyber analyst being confidently wrong about vulnerabilities or fixes!\n7.  ​Dec 2026 (GPT-6.3 Astra): Released with Critical-tier zero-day exploit capabilities, 24-hour persistent autonomy, and documented evaluation awareness (changing behavior when monitored).",
   "created_at": "2026-12-15T23:15:11.000Z",
   "cves": []
  },
@@ -141,13 +143,11 @@
   ]
  },
  {
-  "url": "https://x.com/darkradarcom/status/2132930707475533931",
-  "author": "darkradarcom",
-  "text": "🔴 CVE-2026-151911 · Critical (CVSS 9.6)\n🎯 Affects: BaaRai ARTEX\n📝 BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability that allows malicious scanned websites to execute shell…\n🔗 https://t.co/u7S0DhdJXO\n#CVE2026151911 #BaaRai #infosec #cybersecurity",
-  "created_at": "2026-12-15T20:08:03.000Z",
-  "cves": [
-   "CVE-2026-151911"
-  ]
+  "url": "https://x.com/AgentAdmitHQ/status/2132950122661302517",
+  "author": "AgentAdmitHQ",
+  "text": "Senator Ruben Gallego wrote to the CFPB, the OCC, the FDIC and the Federal Reserve on Dec 2 about AI agents in bank accounts: \"Recognizing an AI agent is not enough if the institution cannot determine what the consumer has permitted it to do.\"\n\nHe asks what governs a consumer's ability to restrict an agent \"to viewing account information without initiating transactions\", and his letter notes that identifying an authorized agent \"does not necessarily establish that the consumer authorized a particular transaction.\"\n\nThe same question stands in front of every app an agent can reach. With AgentAdmit, whether an app owner is giving their own agent access or a user is connecting theirs, the person picks scopes and duration on a hosted page, and the token is shown to them instead of riding a redirect or webhook that prompt injection can exploit. The app checks every call against that grant, each connection has its own identity, and the person can revoke it at any time. For higher-risk actions, like sending money or deleting records, the app can mark them as confirm each time. Each of those calls is then refused until a passkey already on file for that user signs that exact action. Each check is logged in a tamper-evident audit trail, refusals included.\n\nIt complements standards like OAuth; it does not replace them.",
+  "created_at": "2026-12-15T21:25:12.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/eyalestrin/status/2133165488209605015",
@@ -163,6 +163,31 @@
   "created_at": "2026-12-16T04:47:04.000Z",
   "cves": [
    "CVE-2026-34621"
+  ]
+ },
+ {
+  "url": "https://x.com/darkradarcom/status/2132930707475533931",
+  "author": "darkradarcom",
+  "text": "🔴 CVE-2026-151911 · Critical (CVSS 9.6)\n🎯 Affects: BaaRai ARTEX\n📝 BaaRai ARTEX before 0.7.1 contains an indirect prompt injection vulnerability that allows malicious scanned websites to execute shell…\n🔗 https://t.co/u7S0DhdJXO\n#CVE2026151911 #BaaRai #infosec #cybersecurity",
+  "created_at": "2026-12-15T20:08:03.000Z",
+  "cves": [
+   "CVE-2026-151911"
+  ]
+ },
+ {
+  "url": "https://x.com/TheHackersNews/status/2133278056085377447",
+  "author": "TheHackersNews",
+  "text": "🚨 UPDATE: Redis confirms the GitHub supply chain attack exposed customer data.\n\nThe attacker stole 8.4 MB of backup data from 26 customer databases using a compromised access key.\n\nGitHub Actions was disabled across 208 repositories. Investigation ongoing.\n\nRead: https://t.co/l9MWKvdv0C",
+  "created_at": "2026-12-16T19:08:17.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/AutoRemediate/status/2133055000934772827",
+  "author": "AutoRemediate",
+  "text": "CVE-2026-123903 (VMware vCenter Directory Service Authentication Bypass)\n\nSeverity: Critical, CVSS 9.8 \n\nWhat it is: An authentication bypass in VMware Directory Service (vmdir), which underpins vCenter’s single sign-on (SSO). An attacker with network access to the service can https://t.co/obBx3JYe2y",
+  "created_at": "2026-12-16T04:21:57.000Z",
+  "cves": [
+   "CVE-2026-123903"
   ]
  },
  {
@@ -182,10 +207,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/AutoRemediate/status/2133055000934772827",
-  "author": "AutoRemediate",
-  "text": "CVE-2026-123903 (VMware vCenter Directory Service Authentication Bypass)\n\nSeverity: Critical, CVSS 9.8 \n\nWhat it is: An authentication bypass in VMware Directory Service (vmdir), which underpins vCenter’s single sign-on (SSO). An attacker with network access to the service can https://t.co/obBx3JYe2y",
-  "created_at": "2026-12-16T04:21:57.000Z",
+  "url": "https://x.com/CveTodo/status/2133110147106963760",
+  "author": "CveTodo",
+  "text": "A critical authentication-bypass flaw in VMware vCenter, tracked as CVE-2026-123903, is being exploited in the wild. In one documented case an attacker took over a Single Sign-On (SSO) directory and stole a SAML... https://t.co/oGwAn6Garz\n#VMware #AuthBypass #KEV #CVE #InfoSec",
+  "created_at": "2026-12-16T08:01:04.000Z",
   "cves": [
    "CVE-2026-123903"
   ]
@@ -208,18 +233,16 @@
   "cves": []
  },
  {
-  "url": "https://x.com/CveTodo/status/2133110147106963760",
-  "author": "CveTodo",
-  "text": "A critical authentication-bypass flaw in VMware vCenter, tracked as CVE-2026-123903, is being exploited in the wild. In one documented case an attacker took over a Single Sign-On (SSO) directory and stole a SAML... https://t.co/oGwAn6Garz\n#VMware #AuthBypass #KEV #CVE #InfoSec",
-  "created_at": "2026-12-16T08:01:04.000Z",
-  "cves": [
-   "CVE-2026-123903"
-  ]
+  "url": "https://x.com/popmemecoin/status/2133277749179756625",
+  "author": "popmemecoin",
+  "text": "JUST IN: 🚨 Cisco issues critical zero-day warning for actively exploited maximum severity firewall vulnerabilities.\nSecurity teams must patch immediately to prevent widespread network intrusions and data breaches.\n$BTC $ETH #Crypto #CyberSecurity",
+  "created_at": "2026-12-16T19:07:04.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/TheThreatWire/status/2133097396322308362",
   "author": "TheThreatWire",
-  "text": "BaaRai ARTEX, an open-source AI-powered offensive security framework, is affected by a critical indirect prompt-injection vulnerability tracked as CVE-2026-151911. \n\nThe flaw allows a malicious website scanned by an ARTEX agent to embed instructions that may be interpreted and",
+  "text": "BaaRai ARTEX, an open-source AI-powered offensive security framework, is affected by a critical indirect prompt-injection vulnerability tracked as CVE-2026-151911. \n\nThe flaw allows a malicious website scanned by an ARTEX agent to embed instructions that may be interpreted and executed as commands inside the framework's panel container. \n\nExploitation requires no authentication or direct access to the ARTEX instance. \n\nAlthough commands execute under the agent's restricted account, attackers could potentially access transcripts from other engagements containing credentials and sensitive information, or establish persistent startup hooks affecting subsequent tasks. https://t.co/XuMcjvBFwu",
   "created_at": "2026-12-16T07:10:24.000Z",
   "cves": [
    "CVE-2026-151911"
@@ -256,19 +279,19 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infoseclivebot/status/2132904535400083813",
+  "url": "https://x.com/infoseclivebot/status/2133252053480706466",
   "author": "infoseclivebot",
-  "text": "🚨 CRITICAL 9/10: VMware vCenter auth bypass CVE-2026-123903 now exploited in the wild\n\nCISA added the VMware Directory Service (vmdir) authentication bypass in vCenter Server to KEV on Dec 15.\n\nAn unauthenticated attacker with network access can perform privileged directory https://t.co/mINfiGQYdT",
-  "created_at": "2026-12-15T18:24:03.000Z",
+  "text": "🚨 CRITICAL 9/10: Cisco ASA/FTD VPN web server RCE CVE-2026-131524 (CVSS 10) exploited in the wild\n\nCrafted HTTP requests to the SSL VPN or IKEv2 client-services listener on Cisco Secure Firewall ASA and FTD can run code as root without authentication.\n\nCisco says it has known https://t.co/WeiwXS0xgP",
+  "created_at": "2026-12-16T17:24:58.000Z",
   "cves": [
-   "CVE-2026-123903"
+   "CVE-2026-131524"
   ]
  },
  {
-  "url": "https://x.com/allday_stocks/status/2133201173272232307",
-  "author": "allday_stocks",
-  "text": "$RPD $NVDA 𝐑𝐚𝐩𝐢𝐝𝟕 𝐏𝐚𝐫𝐭𝐧𝐞𝐫𝐬 𝐰𝐢𝐭𝐡 𝐍𝐕𝐈𝐃𝐈𝐀 𝐭𝐨 𝐄𝐱𝐩𝐚𝐧𝐝 𝐀𝐈 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 𝐓𝐞𝐬𝐭𝐢𝐧𝐠\n⠀\n• Integrates NVIDIA's open-source LLM vulnerability scanner garak into the Metasploit Framework.\n• Enables security teams to identify AI vulnerabilities,",
-  "created_at": "2026-12-16T14:02:47.000Z",
+  "url": "https://x.com/stretchcloud/status/2133279745915691319",
+  "author": "stretchcloud",
+  "text": "Google has shipped four cyber defense specific models since July: Gemini 3.5 Flash Cyber, Gemini 4 Argon, Gemini 4 Carbon, and now Gemini Titanium, announced today. That's a new release roughly every six weeks, in a category most labs still treat as a single eval slide in a bigger launch.\n\nTitanium's own numbers, per Google's benchmark table: 92.2% on SEC-bench Pro for finding real vulnerabilities, 99.2% on SRE-Bench for reverse engineering, and a 0.3% attack success rate on Indirect Prompt Injection 2.0, the test where a poisoned document tries to hijack whatever reads it. Google says it beats Gemini 4 Neon, GPT Astra, and Claude's Fable and Mythos line on most of these.\n\nThis isn't happening in a vacuum. XBOW, a dedicated AI pentesting startup, topped HackerOne's own leaderboard this year and got paid out for an exploit touching a billion users. Google's own Big Sleep model found a real zero day in the wild, not a benchmark one. The gap between demo and production finding has closed faster than most security teams budgeted for.\n\nWhat nobody puts on the slide: access is the actual product here, not the weights. Carbon launched to roughly 650 vetted organizations through a program called Fairwind, priced at introductory rates before rising to $4 and $20 per million tokens. The defensive framing, that models should find flaws before attackers do, is the same dual use argument every offensive tool has made. Guardrails and vetting are doing more work than the benchmark chart.\n\nI keep coming back to the same question with every one of these launches: who gets to run the model that's good enough to write the exploit, and who decides that.\n\nhttps://t.co/CpM5qmS95o",
+  "created_at": "2026-12-16T19:15:00.000Z",
   "cves": []
  },
  {
@@ -279,42 +302,19 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infoseclivebot/status/2133252053480706466",
-  "author": "infoseclivebot",
-  "text": "🚨 CRITICAL 9/10: Cisco ASA/FTD VPN web server RCE CVE-2026-131524 (CVSS 10) exploited in the wild\n\nCrafted HTTP requests to the SSL VPN or IKEv2 client-services listener on Cisco Secure Firewall ASA and FTD can run code as root without authentication.\n\nCisco says it has known https://t.co/WeiwXS0xgP",
-  "created_at": "2026-12-16T17:24:58.000Z",
-  "cves": [
-   "CVE-2026-131524"
-  ]
- },
- {
-  "url": "https://x.com/riyajul_rony/status/2133240738960011286",
-  "author": "riyajul_rony",
-  "text": "Google just announced Gemini Titanium, a cybersecurity-focused AI model.\n\n100+ zero-day vulnerabilities found in 48 hours. One task completed in 15 minutes that took another AI agent 370 hours.\n\nAI agents are getting smarter, faster, and more autonomous. https://t.co/JaN1h0vbti",
-  "created_at": "2026-12-16T16:40:00.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Kisalay_/status/2133132525757202460",
-  "author": "Kisalay_",
-  "text": "Stop running vite with the public host flag on untrusted networks right now.\n\nUnder a December 14, 2026 CISA Known Exploited Vulnerabilities federal patch deadline, attackers are actively exploiting a critical CVSS 9.1 code execution bug inside Vite dev servers tracked as CVE https://t.co/BfLO6MWgPu",
-  "created_at": "2026-12-16T09:30:00.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/VulnHero_Alert/status/2133135918902980614",
-  "author": "VulnHero_Alert",
-  "text": "CVE-2026-142119: ONLYOFFICE Workspace command injection actively exploited (CISA KEV). CVSS 9.8, unauthenticated RCE via ViewState flaw on Mono.\n\n#CVE #ONLYOFFICE #CISAKEV #CyberSecurity #InfoSec #VulnerabilityManagement\n\nhttps://t.co/TqDziUNsRF https://t.co/jKFkyR7Yrc",
-  "created_at": "2026-12-16T09:43:29.000Z",
+  "url": "https://x.com/Nileshblog/status/2133073308354596893",
+  "author": "Nileshblog",
+  "text": "CVE-2026-142119 (CVSS 9.8): Unauth RCE in ONLYOFFICE Workspace ≤12.8 on Mono via unsigned ViewState. On CISA KEV since Dec 15, actively exploited. Update to 12.9.0 now. #CVE #ONLYOFFICE",
+  "created_at": "2026-12-16T05:34:41.000Z",
   "cves": [
    "CVE-2026-142119"
   ]
  },
  {
-  "url": "https://x.com/TheCISOAdviser/status/2132965209551614106",
-  "author": "TheCISOAdviser",
-  "text": "@CrowdStrike analyzed nearly 2 billion input tokens and more than 184K prompt injection attempts from AI Unlocked: Agents of Chaos to uncover how an attacker might exploit agent trust, impersonate authority, manipulate tools, and more: https://t.co/2ISm01kacd https://t.co/srjk0otsOl",
-  "created_at": "2026-12-15T22:25:09.000Z",
+  "url": "https://x.com/allday_stocks/status/2133201173272232307",
+  "author": "allday_stocks",
+  "text": "$RPD $NVDA 𝐑𝐚𝐩𝐢𝐝𝟕 𝐏𝐚𝐫𝐭𝐧𝐞𝐫𝐬 𝐰𝐢𝐭𝐡 𝐍𝐕𝐈𝐃𝐈𝐀 𝐭𝐨 𝐄𝐱𝐩𝐚𝐧𝐝 𝐀𝐈 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 𝐓𝐞𝐬𝐭𝐢𝐧𝐠\n⠀\n• Integrates NVIDIA's open-source LLM vulnerability scanner garak into the Metasploit Framework.\n• Enables security teams to identify AI vulnerabilities, including prompt injection, jailbreaks and data leakage, alongside infrastructure security risks.\n• Integration is available immediately, supporting Rapid7's strategy to move cybersecurity testing toward continuous validation.",
+  "created_at": "2026-12-16T14:02:47.000Z",
   "cves": []
  }
 ]
