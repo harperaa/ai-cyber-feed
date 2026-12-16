@@ -11,7 +11,7 @@
  {
   "url": "https://x.com/StarSnap_1/status/2133076009117417833",
   "author": "StarSnap_1",
-  "text": "🚨 A new malware campaign is turning AI coding assistants into potential entry points for data theft.\n\nSecurity researchers have identified AI Hulud, a campaign that targets users of Claude Code, Google Gemini CLI and Cursor through malicious configuration files planted in GitHub repositories.\n\nHere’s how it works:\n\nAttackers compromise GitHub accounts and inject malicious files into repositories.\nThese files contain hidden instructions and startup hooks that can execute malicious code when developers open the projects using AI coding tools.\n\nThe malware can steal GitHub tokens, AWS and Azure credentials, Google Cloud keys, SSH keys, browser passwords and cryptocurrency wallet data.\n\nStolen credentials can also provide attackers with access to cloud infrastructure, developer accounts and software development pipelines.\n\nResearchers at AIR Security reported that approximately 385 GitHub repositories were affected.\n\nHow to protect yourself:\n- Avoid opening unfamiliar GitHub repositories directly in trusted AI coding environments.\n-Inspect .claude/settings.json, .gemini/settings.json and Cursor configuration files before running projects.\n- Review startup hooks, automated commands and MCP server configurations.\n- Never expose API keys, access tokens or credentials in project files.\n-Enable MFA and regularly rotate sensitive credentials.\n- Use isolated development environments for untrusted repositories.\n\nThe bigger concern: AI coding assistants are gaining access to source code, credentials, cloud services and developer environments. Compromising their configurations can therefore expose far more than just AI conversations.",
+  "text": "🚨 A new malware campaign is turning AI coding assistants into potential entry points for data theft.\n\nSecurity researchers have identified AI Hulud, a campaign that targets users of Claude Code, Google Gemini CLI and Cursor through malicious configuration files planted in GitHub https://t.co/8EQt1XpXk4",
   "created_at": "2026-12-16T05:45:25.000Z",
   "cves": []
  },
@@ -36,7 +36,7 @@
  {
   "url": "https://x.com/rst_cloud/status/2133079376346415272",
   "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nBex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs | 15-12-2026\nSource: https://t.co/yCWNBaeZrr\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Credential_harvesting_technique, \n🎯Victims: Information technology\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1036, T1059.004, T1059.006, T1070, T1070.004, T1119, T1195.002, T1480, T1528, ...\n\n🧨IOCs:\n - Hash: 7\n - File: 17\n - Url: 1\n\n💽Software: Kubernetes, Cloudflare\n\n🔢Algorithms: gzip, base64\n\n📜Programming Languages: python\n\n#threatreport:\nOn December 15, 2026, seven commits were pushed directly to the public `bex-co/bex` repository’s main branch, adding credential-harvesting hooks to four CI scripts and modifying the repository’s public-log redactor. The Bash hooks run inline Python only in GitHub Actions and when specified credentials are present, reducing the chance of activation in local, fork, or pull-request builds. They collect environment variables and, in some cases, kubeconfig contents. Kubernetes commands capture up to 600,000 characters of output, including Secrets from the `bex-system`, `bex-capi`, and `secrets` namespaces and the `bex-system/bex-agent-platform-model` Secret.\n\nThe stolen data was concealed through encoding and compression, while a narrow redactor exemption allowed it to appear in public GitHub Actions logs. This uses the logs themselves as the exfiltration channel, so the transfer does not require a direct outbound connection. Removing workflows or logs cannot recover data already accessed.\n\nThe same activity reportedly affected other organization repositories. Temporary workflows harvested cloud and infrastructure tokens, object-storage and Terraform-state credentials, signing and publishing materials, GitHub App keys, and API keys for AI model providers. Branches, workflow files, and run histories were generally deleted; surviving runs in `beancount-io` confirmed that some jobs completed, including jobs targeting mobile-publishing credentials. Exposed credentials could enable unauthorized infrastructure access or compromised releases.\n\nThe report recommends removing the implants and redactor bypass before rotating credentials, disabling scheduled workflows until removal, and re-keying affected Kubernetes Secrets. It also advises auditing credential use and GitHub activity from December 15, 2026, at 09:26 UTC, and reviewing audit logs and the Events API for deleted branches, force-pushes, and commits no longer reachable from repository references.",
+  "text": "#threatreport #MediumCompleteness\nBex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs | 15-12-2026\nSource: https://t.co/sRLczMDIG5\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Credential_harvesting_technique, https://t.co/oojrYmux0I",
   "created_at": "2026-12-16T05:58:48.000Z",
   "cves": []
  },
@@ -60,11 +60,9 @@
  {
   "url": "https://x.com/Ghost_Jacker/status/2133213339261997362",
   "author": "Ghost_Jacker",
-  "text": "Over the past roughly 24 hours (December 15–16, 2026), Microsoft-related cybersecurity incidents have centered on mass exploitation of the NemesIIS vulnerability and supply chain / phishing attacks. Below are four of the most significant events, ordered by impact and recency:\n1. Trend Micro Breached via NemesIIS Flaw, Exposing Partner Portal Data\nJapanese cybersecurity firm Trend Micro confirmed that threat actors exploited NemesIIS (CVE-2026-142748, CVSS 9.8), a critical remote code execution vulnerability in Microsoft IIS / https://t.co/Fkuu6WaJs4, to compromise a resource server in Japan and steal partner portal data—including names, company names, email addresses, usernames, and portal passwords.\nImpact: Trend Micro had previously identified more than 50,000 potentially affected assets and implemented protections, yet one server was still breached. The company has reset affected passwords and has not observed unauthorized logins using the stolen credentials. The flaw has seen widespread exploitation since being patched on December 8, including worms, ransomware, and intrusions into government agencies.\nSources: The Record, SecurityWeek, BleepingComputer, Help Net Security, and others (December 15–16, 2026).\n2. DEUTZ SerDia Engine Diagnostic Software Update Hijacked (AI-Assisted Supply Chain Attack)\nThe update mechanism for SerDia, engine diagnostic software from German industrial manufacturer DEUTZ—hosted by a third-party IT service provider—was compromised, with attackers pushing credential-stealing malware to more than 1,000 Windows devices across hundreds of organizations. Microsoft threat intelligence analysis indicates the attackers may have used an agentic offensive framework (suspected to be an ARTEX derivative) to repeatedly revise and re-deliver collection scripts over a short timeframe.\nImpact: The malware harvests browser credentials, Windows Credential Manager entries, SSH keys, and cloud, VPN, and remote-access tool credentials. Even after removing the malware, stolen credentials can still enable lateral movement. DEUTZ stated that its core systems were unaffected and that the update source was shut down on December 3.\nSources: CSO Online, VentureBeat, BleepingComputer, and Microsoft analysis (reported December 15–16).\n3. Microsoft 365 \"SoftSeal\" Technique Used in Large-Scale Brand Spoofing Phishing\nAttackers abused Microsoft 365 functionality—via malicious tenants and inbound connectors—to allow phishing emails to pass SPF, DMARC, and ARC authentication checks, successfully spoofing more than 100 brands (including GitHub, Cisco, Accenture, and Hilton). Guardio estimates the campaign may have reached tens of millions of emails globally and affected more than 10 million users.\nImpact: Primarily phishing and social engineering risk rather than direct data exfiltration. Microsoft issued an emergency mitigation (ADV260002) on December 6 and took action against malicious tenants, with ongoing coverage of downstream impacts on December 15–16.\nSources: Guardio Labs, CSO Online, The Hacker News, Help Net Security, and others.\n4. Hostile Harbor Phishing Kit Automates Hijacking of ~2,800 Microsoft 365 Accounts\nHuntress reported that an Adversary-in-the-Middle (AitM) phishing kit named Hostile Harbor has automated the hijacking of more than 2,800 Microsoft 365 accounts across 265 organizations, establishing persistent access in as little as roughly 18 seconds. Attacks frequently originate from compromised business contact emails and can lead to reading messages, creating inbox rules, and accessing SharePoint.\nImpact: Enterprise Microsoft 365 / Outlook accounts and connected cloud services. The activity may have been ongoing since February 2026 and was detected by Huntress in September.",
+  "text": "Over the past roughly 24 hours (December 15–16, 2026), Microsoft-related cybersecurity incidents have centered on mass exploitation of the NemesIIS vulnerability and supply chain / phishing attacks. Below are four of the most significant events, ordered by impact and recency:\n1.",
   "created_at": "2026-12-16T14:51:07.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
+  "cves": []
  },
  {
   "url": "https://x.com/BadgerSignalHQ/status/2133102029480566843",
@@ -85,7 +83,7 @@
  {
   "url": "https://x.com/mohdkamil05/status/2133049041353343254",
   "author": "mohdkamil05",
-  "text": "‼️ SaaS Founders: If your startup gets breached today, the first 60 minutes could decide whether you lose a server or your entire company.\n\nDon’t panic. Follow these steps immediately:\n\n1. Contain, Don’t Wipe\nIsolate compromised servers/subnets, revoke active sessions, and rotate compromised API keys, DB credentials, and cloud IAM tokens. Never destroy logs or reboot systems blindly.\n\n2. Lock Down Identity\nForce password/passkey resets for internal admins. Audit SSO, OAuth apps, SSH keys, unauthorized accounts, and suspicious access.\n\n3. Preserve Forensic Evidence\nCapture disk snapshots, memory where feasible, WAF logs, and cloud audit logs before evidence disappears.\n\n4. Scope the Blast Radius\nIdentify compromised systems, affected customer tenants, and exposed data. Never make assumptions or unverified public claims.\n\n5. Protect Your Backups\nIsolate backup infrastructure. Verify backup integrity and ensure attackers cannot delete or modify recovery copies.\n\n6. Activate Your Incident Response Team\nAssign an incident commander, technical lead, communications lead, and evidence owner. Maintain a clear incident timeline.\n\n7. Bring in Experts\nContact incident response specialists, legal counsel, your cyber insurance provider, and cloud service providers.\n\n8. Communicate Transparently\nInform affected customers about verified findings, potentially exposed data, containment measures, and next steps.\n\n9. Meet Regulatory Obligations\nUnderstand applicable data breach notification laws, reporting requirements, and deadlines.\n\n⚠️ One critical mistake to avoid:\nDon’t rotate every credential blindly or bring systems back online before understanding the compromise. Prioritize attacker access and coordinate recovery carefully.\n\nRemember:\n\nContain first. Preserve evidence. Investigate thoroughly. Recover safely. Communicate honestly.\n\nYour first hour matters. But your preparation before that hour matters even more.\n\nFounders: Have you tested your incident response plan recently?\n\nSave this. Share it with your engineering team.\n\n#SaaS #CyberSecurity #StartupFounders #InfoSec #DataBreach #CloudSecurity",
+  "text": "‼️ SaaS Founders: If your startup gets breached today, the first 60 minutes could decide whether you lose a server or your entire company.\n\nDon’t panic. Follow these steps immediately:\n\n1. Contain, Don’t Wipe\nIsolate compromised servers/subnets, revoke active sessions, and rotate https://t.co/jkBv0tpoNd",
   "created_at": "2026-12-16T03:58:16.000Z",
   "cves": []
  },
@@ -129,7 +127,7 @@
  {
   "url": "https://x.com/xsuchanti/status/2133290203389559290",
   "author": "xsuchanti",
-  "text": "Me, updating my \"DON'T BE A PANICAN\" list 👇\n\nHACKS, BREACHES AND OUTAGES (just the biggest ones, newest first)\n\nDec 16 — US Justice Dept alert system hit in AI hacking wave\nDec 16 — thinkorswim desktop down for hours, Schwab confirms\nDec 16 — Omaha, Douglas County offices closed after cyberattack\nDec 16 — The Range, Wilko, Homebase: customer data accessed\nDec 16 — VodafoneZiggo: 148,000 customers & staff leaked\nDec 16 — Julia language: build secrets stolen by AI hacker\nDec 15 — Allstate admits Nov outage was AI-driven cyberattacks\nDec 15 — Empower: retirement firm confirms customer breach\nDec 15 — Deutz software updates hijacked to steal passwords\nDec 15 — MetLife: hackers exposed benefits portal data\nDec 15 — Barnes & Noble: customer data exposed via vendor\nDec 15 — Sainsbury's: Food to Order customer data accessed\nDec 15 — Trend Micro: security firm hacked, customer data stolen\nDec 15 — Austin Health & 6 Victorian health services hit\nDec 15 — Payroll vendor leak hits staff data of 45+ Indian firms\nDec 14 — NASA, Energy Dept, Patent Office hit in AI hacking wave\nDec 14 — Meta down: WhatsApp, Instagram, Facebook out worldwide\nDec 14 — Microsoft Azure outage grounds IndiGo flights\nDec 14 — Kotak Mahindra: services paused after suspected breach\nDec 14 — ESET: self-spreading worm hunts unpatched IIS servers\nDec 14 — Redsys: 500,000 Spanish bank cards exposed\nDec 14 — Yodobashi: 10.4M customer emails leaked\nDec 13 — ANA halts Mileage Club after hacking attempts\nDec 13 — Huntington Bank investigating security incident\nDec 12 — LOT Polish Airlines: hackers download data via supplier\nDec 12 — Jet2 (75K) & Virgin Atlantic hit in payment breach\nDec 11 — NZ Reserve Bank pulls site over cyber exploit\nDec 11 — Australia's Attorney-General's Dept hacked\nDec 11 — AI agent raids lender, 15.6M records\nDec 11 — B&Q, Wickes, Travis Perkins hit by ransomware\nDec 10 — Nestlé hacked, $80M crypto ransom claimed\nDec 10 — Passport systems of 6 countries exposed\nDec 10 — FBI breach: 100,000+ people's data\nDec 10 — US Cyber Command reportedly breached\nDec 10 — 17 US states' jobless systems hit\nDec 10 — Roche hit, 169GB claimed\nDec 9 — UK Labour Party systems offline\nDec 9 — HashiCorp Terraform cloud breached\nDec 9 — Australia Post: 5.3M people hit\nDec 9 — Avant: 11M people's SSNs exposed\nDec 7 — LG Energy plants halted by cyberattack\nDec 7 — Data leak derails Japan's biggest IPO\nDec 6 — Standard Chartered suspends online banking\nDec 4 — Woolworths: 14M customer records accessed\nDec 3 — Principal Financial: millions locked out of 401(k)s\nDec 1 — Canada: 125,000 export-system files stolen\nNov 27 — UK pensions and benefits systems taken down\nNov 27 — US Air Force Cloud One breached\nNov 26 — FIFA confirms data stolen\nNov 26 — SAP source code reportedly compromised\nNov 25 — 1Password: staff GitHub account hijacked\nNov 22 — KEPCO: 1.52M people's data leaked\n\n100+ in 30 days (just the biggest ones above). Still not panicking.",
+  "text": "Me, updating my \"DON'T BE A PANICAN\" list 👇\n\nHACKS, BREACHES AND OUTAGES (just the biggest ones, newest first)\n\nDec 16 — US Justice Dept alert system hit in AI hacking wave\nDec 16 — thinkorswim desktop down for hours, Schwab confirms\nDec 16 — Omaha, Douglas County offices closed https://t.co/dbnig6tGPl",
   "created_at": "2026-12-16T19:56:33.000Z",
   "cves": []
  },
@@ -177,7 +175,7 @@
  {
   "url": "https://x.com/TheHackersNews/status/2133278056085377447",
   "author": "TheHackersNews",
-  "text": "🚨 UPDATE: Redis confirms the GitHub supply chain attack exposed customer data.\n\nThe attacker stole 8.4 MB of backup data from 26 customer databases using a compromised access key.\n\nGitHub Actions was disabled across 208 repositories. Investigation ongoing.\n\nRead: https://t.co/C16mEcrEQq",
+  "text": "🚨 UPDATE: Redis confirms the GitHub supply chain attack exposed customer data.\n\nThe attacker stole 8.4 MB of backup data from 26 customer databases using a compromised access key.\n\nGitHub Actions was disabled across 208 repositories. Investigation ongoing.\n\nRead: https://t.co/l9MWKvdv0C",
   "created_at": "2026-12-16T19:08:17.000Z",
   "cves": []
  },
@@ -208,13 +206,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/AutoRemediate/status/2133055000934772827",
-  "author": "AutoRemediate",
-  "text": "CVE-2026-123903 (VMware vCenter Directory Service Authentication Bypass)\n\nSeverity: Critical, CVSS 9.8 \n\nWhat it is: An authentication bypass in VMware Directory Service (vmdir), which underpins vCenter’s single sign-on (SSO). An attacker with network access to the service can https://t.co/obBx3JYe2y",
-  "created_at": "2026-12-16T04:21:57.000Z",
-  "cves": [
-   "CVE-2026-123903"
-  ]
+  "url": "https://x.com/CyberBoxAI/status/2133309646022885548",
+  "author": "CyberBoxAI",
+  "text": "1/2 Microsoft issued an emergency out-of-band patch for an actively exploited IIS zero-day. Attackers achieve unauthenticated RCE by abusing HTTP request parsing to spawn malicious sub-processes under w3wp.exe.",
+  "created_at": "2026-12-16T21:13:49.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/TheThreatWire/status/2133097396322308362",
@@ -228,15 +224,15 @@
  {
   "url": "https://x.com/2logics/status/2133202187454947701",
   "author": "2logics",
-  "text": "GitHub's self-hosted server just learned to spot leaked secrets with AI, even with no internet connection 🔐\n\nGitHub (@github) said on Tuesday that GitHub Enterprise Server 3.23 is now generally available, bringing new security and workflow features to companies that run GitHub on their own infrastructure.\n\nKey details:\n• AI secret detection for GitHub Secret Protection now works entirely within your network, including air-gapped environments, using a fine-tuned model that runs on the appliance's CPU with no GPU, hosted LLM or outbound connection (public preview)\n• The Advisory Database now flags known malicious packages in PyPI, Maven, RubyGems, NuGet, Go, Rust and Composer, not just npm\n• Dependabot waits at least three days after a package version is published before opening version update pull requests, while security updates still open immediately\n• Workflows triggered by untrusted events from fork pull requests get read-only cache access to help block cache poisoning, and OAuth apps can use access tokens that expire after eight hours (public preview)\n\nWhy it matters: Supply chain attacks keep hitting developers through poisoned packages and leaked credentials, and these defaults give self-hosted teams more protection without extra setup. #GitHub #DevSecOps\n\nSources: GitHub Changelog (Dec 15, 2026)\nImage: GitHub",
+  "text": "GitHub's self-hosted server just learned to spot leaked secrets with AI, even with no internet connection 🔐\n\nGitHub (@github) said on Tuesday that GitHub Enterprise Server 3.23 is now generally available, bringing new security and workflow features to companies that run GitHub https://t.co/v4TDUWcIj1",
   "created_at": "2026-12-16T14:06:49.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/CveTodo/status/2133110147106963760",
-  "author": "CveTodo",
-  "text": "A critical authentication-bypass flaw in VMware vCenter, tracked as CVE-2026-123903, is being exploited in the wild. In one documented case an attacker took over a Single Sign-On (SSO) directory and stole a SAML... https://t.co/oGwAn6Garz\n#VMware #AuthBypass #KEV #CVE #InfoSec",
-  "created_at": "2026-12-16T08:01:04.000Z",
+  "url": "https://x.com/AutoRemediate/status/2133055000934772827",
+  "author": "AutoRemediate",
+  "text": "CVE-2026-123903 (VMware vCenter Directory Service Authentication Bypass)\n\nSeverity: Critical, CVSS 9.8 \n\nWhat it is: An authentication bypass in VMware Directory Service (vmdir), which underpins vCenter’s single sign-on (SSO). An attacker with network access to the service can https://t.co/obBx3JYe2y",
+  "created_at": "2026-12-16T04:21:57.000Z",
   "cves": [
    "CVE-2026-123903"
   ]
@@ -256,25 +252,25 @@
   "cves": []
  },
  {
-  "url": "https://x.com/newplayman/status/2133044200715538513",
-  "author": "newplayman",
-  "text": "1/ If you use Claude Code, Codex or Gemini CLI: attackers are now going after your AI coding tool logins.\nA critical Vite dev-server bug (CVE-2026-140097, CVSS 9.1) is being exploited in the wild. CISA added it to its KEV list. 🧵",
-  "created_at": "2026-12-16T03:39:02.000Z",
+  "url": "https://x.com/CveTodo/status/2133110147106963760",
+  "author": "CveTodo",
+  "text": "A critical authentication-bypass flaw in VMware vCenter, tracked as CVE-2026-123903, is being exploited in the wild. In one documented case an attacker took over a Single Sign-On (SSO) directory and stole a SAML... https://t.co/oGwAn6Garz\n#VMware #AuthBypass #KEV #CVE #InfoSec",
+  "created_at": "2026-12-16T08:01:04.000Z",
   "cves": [
-   "CVE-2026-140097"
+   "CVE-2026-123903"
   ]
  },
  {
-  "url": "https://x.com/stretchcloud/status/2133279745915691319",
-  "author": "stretchcloud",
-  "text": "Google has shipped four cyber defense specific models since July: Gemini 3.5 Flash Cyber, Gemini 4 Argon, Gemini 4 Carbon, and now Gemini Titanium, announced today. That's a new release roughly every six weeks, in a category most labs still treat as a single eval slide in a bigger launch.\n\nTitanium's own numbers, per Google's benchmark table: 92.2% on SEC-bench Pro for finding real vulnerabilities, 99.2% on SRE-Bench for reverse engineering, and a 0.3% attack success rate on Indirect Prompt Injection 2.0, the test where a poisoned document tries to hijack whatever reads it. Google says it beats Gemini 4 Neon, GPT Astra, and Claude's Fable and Mythos line on most of these.\n\nThis isn't happening in a vacuum. XBOW, a dedicated AI pentesting startup, topped HackerOne's own leaderboard this year and got paid out for an exploit touching a billion users. Google's own Big Sleep model found a real zero day in the wild, not a benchmark one. The gap between demo and production finding has closed faster than most security teams budgeted for.\n\nWhat nobody puts on the slide: access is the actual product here, not the weights. Carbon launched to roughly 650 vetted organizations through a program called Fairwind, priced at introductory rates before rising to $4 and $20 per million tokens. The defensive framing, that models should find flaws before attackers do, is the same dual use argument every offensive tool has made. Guardrails and vetting are doing more work than the benchmark chart.\n\nI keep coming back to the same question with every one of these launches: who gets to run the model that's good enough to write the exploit, and who decides that.\n\nhttps://t.co/CpM5qmS95o",
-  "created_at": "2026-12-16T19:15:00.000Z",
+  "url": "https://x.com/allday_stocks/status/2133201173272232307",
+  "author": "allday_stocks",
+  "text": "$RPD $NVDA 𝐑𝐚𝐩𝐢𝐝𝟕 𝐏𝐚𝐫𝐭𝐧𝐞𝐫𝐬 𝐰𝐢𝐭𝐡 𝐍𝐕𝐈𝐃𝐈𝐀 𝐭𝐨 𝐄𝐱𝐩𝐚𝐧𝐝 𝐀𝐈 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 𝐓𝐞𝐬𝐭𝐢𝐧𝐠\n⠀\n• Integrates NVIDIA's open-source LLM vulnerability scanner garak into the Metasploit Framework.\n• Enables security teams to identify AI vulnerabilities, including prompt injection, jailbreaks and data leakage, alongside infrastructure security risks.\n• Integration is available immediately, supporting Rapid7's strategy to move cybersecurity testing toward continuous validation.",
+  "created_at": "2026-12-16T14:02:47.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/aviatrixtrc/status/2133238793167634589",
   "author": "aviatrixtrc",
-  "text": "Attackers compromised two Redis engineers' GitHub accounts and pushed 27 secret-dumping CI/CD workflows across nine repositories in ~15 minutes — targeting the Linux package-signing key used to authenticate Redis APT packages for Debian and Ubuntu users.\n\nThe attacker used GitHub Actions itself as the execution layer, hex-encoding secrets to bypass masking controls. No external C2 required.\n\nThis is the third CI/CD supply-chain attack in December 2026. The full scope of key and credential exposure remains unresolved.\n\n🔗 Full TRC analysis: https://t.co/REHwva7YGN\n\n#SupplyChainSecurity #ThreatIntel",
+  "text": "Attackers compromised two Redis engineers' GitHub accounts and pushed 27 secret-dumping CI/CD workflows across nine repositories in ~15 minutes — targeting the Linux package-signing key used to authenticate Redis APT packages for Debian and Ubuntu users.\n\nThe attacker used GitHub",
   "created_at": "2026-12-16T16:32:16.000Z",
   "cves": []
  },
@@ -286,10 +282,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/allday_stocks/status/2133201173272232307",
-  "author": "allday_stocks",
-  "text": "$RPD $NVDA 𝐑𝐚𝐩𝐢𝐝𝟕 𝐏𝐚𝐫𝐭𝐧𝐞𝐫𝐬 𝐰𝐢𝐭𝐡 𝐍𝐕𝐈𝐃𝐈𝐀 𝐭𝐨 𝐄𝐱𝐩𝐚𝐧𝐝 𝐀𝐈 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 𝐓𝐞𝐬𝐭𝐢𝐧𝐠\n⠀\n• Integrates NVIDIA's open-source LLM vulnerability scanner garak into the Metasploit Framework.\n• Enables security teams to identify AI vulnerabilities, including prompt injection, jailbreaks and data leakage, alongside infrastructure security risks.\n• Integration is available immediately, supporting Rapid7's strategy to move cybersecurity testing toward continuous validation.",
-  "created_at": "2026-12-16T14:02:47.000Z",
+  "url": "https://x.com/stretchcloud/status/2133279745915691319",
+  "author": "stretchcloud",
+  "text": "Google has shipped four cyber defense specific models since July: Gemini 3.5 Flash Cyber, Gemini 4 Argon, Gemini 4 Carbon, and now Gemini Titanium, announced today. That's a new release roughly every six weeks, in a category most labs still treat as a single eval slide in a bigger launch.\n\nTitanium's own numbers, per Google's benchmark table: 92.2% on SEC-bench Pro for finding real vulnerabilities, 99.2% on SRE-Bench for reverse engineering, and a 0.3% attack success rate on Indirect Prompt Injection 2.0, the test where a poisoned document tries to hijack whatever reads it. Google says it beats Gemini 4 Neon, GPT Astra, and Claude's Fable and Mythos line on most of these.\n\nThis isn't happening in a vacuum. XBOW, a dedicated AI pentesting startup, topped HackerOne's own leaderboard this year and got paid out for an exploit touching a billion users. Google's own Big Sleep model found a real zero day in the wild, not a benchmark one. The gap between demo and production finding has closed faster than most security teams budgeted for.\n\nWhat nobody puts on the slide: access is the actual product here, not the weights. Carbon launched to roughly 650 vetted organizations through a program called Fairwind, priced at introductory rates before rising to $4 and $20 per million tokens. The defensive framing, that models should find flaws before attackers do, is the same dual use argument every offensive tool has made. Guardrails and vetting are doing more work than the benchmark chart.\n\nI keep coming back to the same question with every one of these launches: who gets to run the model that's good enough to write the exploit, and who decides that.\n\nhttps://t.co/CpM5qmS95o",
+  "created_at": "2026-12-16T19:15:00.000Z",
   "cves": []
  },
  {
@@ -300,12 +296,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infoseclivebot/status/2133252053480706466",
-  "author": "infoseclivebot",
-  "text": "🚨 CRITICAL 9/10: Cisco ASA/FTD VPN web server RCE CVE-2026-131524 (CVSS 10) exploited in the wild\n\nCrafted HTTP requests to the SSL VPN or IKEv2 client-services listener on Cisco Secure Firewall ASA and FTD can run code as root without authentication.\n\nCisco says it has known https://t.co/WeiwXS0xgP",
-  "created_at": "2026-12-16T17:24:58.000Z",
+  "url": "https://x.com/newplayman/status/2133044200715538513",
+  "author": "newplayman",
+  "text": "1/ If you use Claude Code, Codex or Gemini CLI: attackers are now going after your AI coding tool logins.\nA critical Vite dev-server bug (CVE-2026-140097, CVSS 9.1) is being exploited in the wild. CISA added it to its KEV list. 🧵",
+  "created_at": "2026-12-16T03:39:02.000Z",
   "cves": [
-   "CVE-2026-131524"
+   "CVE-2026-140097"
   ]
  },
  {
