@@ -18,9 +18,37 @@
  {
   "url": "https://x.com/BadgerSignalHQ/status/2133102029480566843",
   "author": "BadgerSignalHQ",
-  "text": "🚨 BREAKING: Critical VMware vCenter Authentication Bypass Actively Exploited — CISA Issues Urgent Patching Warning\n\nThe infrastructure responsible for managing thousands of enterprise virtual machines could itself become a gateway for cyberattacks.\n\nA critical authentication https://t.co/MCXqDrYCUD",
+  "text": "🚨 BREAKING: Critical VMware vCenter Authentication Bypass Actively Exploited — CISA Issues Urgent Patching Warning\n\nThe infrastructure responsible for managing thousands of enterprise virtual machines could itself become a gateway for cyberattacks.\n\nA critical authentication bypass vulnerability in Broadcom's VMware vCenter Server, tracked as CVE-2026-123903, is now being actively exploited in the wild.\n\nCISA added the vulnerability to its Known Exploited Vulnerabilities (KEV) catalog on December 15, 2026, escalating the urgency for organizations worldwide.\n\n🔴 CVE-2026-123903 | CVSS 9.8 — CRITICAL\n\n▪️ Affected component: VMware Directory Service (vmdir).\n▪️ Vulnerability type: Authentication bypass.\n▪️ Attack vector: Remote network access.\n▪️ Authentication required: None.\n▪️ User interaction: Not required.\n▪️ Active exploitation: Confirmed.\n▪️ Security patches: Available.\n▪️ Official workaround: None.\n\nThe vulnerability allows attackers with network access to vulnerable vCenter servers to circumvent authentication controls and gain unauthorized access.\n\nGiven vCenter's central role in managing enterprise virtualization infrastructure, successful exploitation could potentially enable unauthorized administrative access, lateral movement, virtual machine manipulation and widespread operational disruption.\n\nBroadcom initially disclosed the vulnerability on November 24, 2026, under security advisory VMSA-2026-0011.\n\nFixed versions include:\n\n• VMware vCenter 8.0 U3m\n• VMware vCenter 9.0.2.0300\n• VMware vCenter 9.1.2\n• VMware Cloud Foundation 5.2.5\n\nCISA has set a December 18, 2026, remediation deadline for US federal civilian agencies.\n\nOrganizations must urgently patch affected infrastructure, restrict access to management interfaces and conduct retrospective threat hunting for unauthorized SSO accounts, suspicious authentication activity and unexpected administrative changes.\n\nThe identity of the attackers and the full extent of successful compromises remain undisclosed.\n\nCompromising a single server is dangerous. Compromising the platform that manages an entire virtualized infrastructure can put an organization's digital operations at risk.\n\nOfficial Broadcom advisory:\nhttps://t.co/K2Y7Q25JQF\n\nCISA KEV catalog:\nhttps://t.co/ZxG5KR2RCL\n\nRead the full story:\nhttps://t.co/iW7Nd6Ucnz\n\n#BreakingNews #VMware #Broadcom #vCenter #CVE2026123903 #CISA #CyberSecurity #AuthenticationBypass #ZeroTrust #ThreatIntelligence #ThreatHunting #VulnerabilityManagement #Virtualization #EnterpriseSecurity #CyberResilience",
   "created_at": "2026-12-16T07:28:49.000Z",
+  "cves": [
+   "CVE-2026-123903"
+  ]
+ },
+ {
+  "url": "https://x.com/dyp2006dp/status/2133090387573297470",
+  "author": "dyp2006dp",
+  "text": "CRITICAL FLAW IN BAARAI ARTEX LETS A SCANNED WEBSITE HIJACK THE ATTACKER'S OWN AI AGENT (CVE-2026-151911)\n\nBaaRai ARTEX, the open-source agentic offensive framework that attackers have used alongside NemesIIS (CVE-2026-142748), has a critical indirect prompt-injection flaw tracked as CVE-2026-151911. A website that ARTEX scans can plant instructions in a page the AI agent fetches, and the agent can then carry them out as commands inside the ARTEX panel container. The website needs no credentials and no access to the ARTEX instance.\n\nAccording to BaaRai's security advisory, the commands run with the agent's limited account inside the panel container. That account can still read the transcripts of other engagements stored on the same instance, which can contain test credentials and other secrets, and it can plant persistent startup hooks that run in later tasks for other clients.\n\nAffected: ARTEX before 0.7.1\nFixed: ARTEX 0.7.1\n\nThe flaw is rated Critical (CVSS 4.0 score 9.4; CVSS 3.1 score 9.6). BaaRai published its advisory and released 0.7.1 on Dec. 1, 2026. In 0.7.1, every task runs in its own disposable sandbox container. The CVE record was published on Dec. 14, and Upwind Security MDR flagged the issue publicly on X on Dec. 15. CISA's enrichment currently lists exploitation as none.\n\n⚠️ Analyst Note:\nThe tool attackers point at defenders is itself exposed to the sites it scans. In principle, a defender-controlled page could make a vulnerable ARTEX agent's actions work against its own operator, exposing secrets from the operator's other engagements. That makes this bug notable, but it is not a reason to set traps: defenders should stick to patching, monitoring and incident response. Anyone running ARTEX for legitimate security testing should upgrade to 0.7.1 or later, and treat earlier instances as potentially exposed if they scanned untrusted sites.\n\nSources: BaaRai ARTEX security advisory GHSA-9fqx-7xv3-gj58; BaaRai ARTEX 0.7.1 release notes; NVD\nhttps://t.co/FZcHBtw9Q6\n\n#DDW #ARTEX #CVE2026151911 #PromptInjection #AIsecurity #Vulnerability",
+  "created_at": "2026-12-16T06:42:33.000Z",
+  "cves": [
+   "CVE-2026-151911",
+   "CVE-2026-142748"
+  ]
+ },
+ {
+  "url": "https://x.com/rst_cloud/status/2133079376346415272",
+  "author": "rst_cloud",
+  "text": "#threatreport #MediumCompleteness\nBex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs | 15-12-2026\nSource: https://t.co/yCWNBaeZrr\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Credential_harvesting_technique, \n🎯Victims: Information technology\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1036, T1059.004, T1059.006, T1070, T1070.004, T1119, T1195.002, T1480, T1528, ...\n\n🧨IOCs:\n - Hash: 7\n - File: 17\n - Url: 1\n\n💽Software: Kubernetes, Cloudflare\n\n🔢Algorithms: gzip, base64\n\n📜Programming Languages: python\n\n#threatreport:\nOn December 15, 2026, seven commits were pushed directly to the public `bex-co/bex` repository’s main branch, adding credential-harvesting hooks to four CI scripts and modifying the repository’s public-log redactor. The Bash hooks run inline Python only in GitHub Actions and when specified credentials are present, reducing the chance of activation in local, fork, or pull-request builds. They collect environment variables and, in some cases, kubeconfig contents. Kubernetes commands capture up to 600,000 characters of output, including Secrets from the `bex-system`, `bex-capi`, and `secrets` namespaces and the `bex-system/bex-agent-platform-model` Secret.\n\nThe stolen data was concealed through encoding and compression, while a narrow redactor exemption allowed it to appear in public GitHub Actions logs. This uses the logs themselves as the exfiltration channel, so the transfer does not require a direct outbound connection. Removing workflows or logs cannot recover data already accessed.\n\nThe same activity reportedly affected other organization repositories. Temporary workflows harvested cloud and infrastructure tokens, object-storage and Terraform-state credentials, signing and publishing materials, GitHub App keys, and API keys for AI model providers. Branches, workflow files, and run histories were generally deleted; surviving runs in `beancount-io` confirmed that some jobs completed, including jobs targeting mobile-publishing credentials. Exposed credentials could enable unauthorized infrastructure access or compromised releases.\n\nThe report recommends removing the implants and redactor bypass before rotating credentials, disabling scheduled workflows until removal, and re-keying affected Kubernetes Secrets. It also advises auditing credential use and GitHub activity from December 15, 2026, at 09:26 UTC, and reviewing audit logs and the Events API for deleted branches, force-pushes, and commits no longer reachable from repository references.",
+  "created_at": "2026-12-16T05:58:48.000Z",
   "cves": []
+ },
+ {
+  "url": "https://x.com/si_geek/status/2133087227651706997",
+  "author": "si_geek",
+  "text": "🚨 Quick security check for Vite devs (CVE-2026-140097, CVSS 9.1)\n\nActively exploited in the wild and added to CISA KEV. Attackers are using it to drop backdoors that harvest AI coding tool credentials and cloud secrets.\n\n📌 Exposure check\n• Affected: Vite 4.0.0 - 8.3.6 & vite-plus < 1.5.1\n• At risk: Dev servers exposed via --host, https://t.co/OF1l9CayWd, or a reverse proxy\n• Safe: Production builds & default localhost-only dev servers\n\n🎯 What the malware targets\n• AI tools: Claude Code (incl. macOS Keychain), OpenAI Codex, Gemini CLI, Google Antigravity, OpenClaw\n• Secrets: .env, AWS, Supabase, SSH keys & API proxy configs\n\n✅ What to do right now\n1. Patch immediately ➔ Vite 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7 (vite-plus 1.5.1; Vite 4 & 5 have no standalone patch)\n2. Drop --host and keep dev servers bound to localhost\n3. If your server was exposed ➔ revoke AI sessions and rotate all API, cloud & SSH keys\n\nBookmark this and share with your team.",
+  "created_at": "2026-12-16T06:30:00.000Z",
+  "cves": [
+   "CVE-2026-140097"
+  ]
  },
  {
   "url": "https://x.com/TheHackerWire/status/2132875833865802121",
@@ -32,32 +60,6 @@
   ]
  },
  {
-  "url": "https://x.com/rst_cloud/status/2133079376346415272",
-  "author": "rst_cloud",
-  "text": "#threatreport #MediumCompleteness\nBex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs | 15-12-2026\nSource: https://t.co/yCWNBaeZrr\nKey details below ↓\n\n💀Threats:\nSupply_chain_technique, Credential_harvesting_technique, \n🎯Victims: Information technology\n\n📚TTPs:\n⚔️Tactics: 3\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1005, T1036, T1059.004, T1059.006, T1070, T1070.004, T1119, T1195.002, T1480, T1528, ...\n\n🧨IOCs:\n - Hash: 7\n - File: 17\n - Url: 1\n\n💽Software: Kubernetes, Cloudflare\n\n🔢Algorithms: gzip, base64\n\n📜Programming Languages: python\n\n#threatreport:\nOn December 15, 2026, seven commits were pushed directly to the public `bex-co/bex` repository’s main branch, adding credential-harvesting hooks to four CI scripts and modifying the repository’s public-log redactor. The Bash hooks run inline Python only in GitHub Actions and when specified credentials are present, reducing the chance of activation in local, fork, or pull-request builds. They collect environment variables and, in some cases, kubeconfig contents. Kubernetes commands capture up to 600,000 characters of output, including Secrets from the `bex-system`, `bex-capi`, and `secrets` namespaces and the `bex-system/bex-agent-platform-model` Secret.\n\nThe stolen data was concealed through encoding and compression, while a narrow redactor exemption allowed it to appear in public GitHub Actions logs. This uses the logs themselves as the exfiltration channel, so the transfer does not require a direct outbound connection. Removing workflows or logs cannot recover data already accessed.\n\nThe same activity reportedly affected other organization repositories. Temporary workflows harvested cloud and infrastructure tokens, object-storage and Terraform-state credentials, signing and publishing materials, GitHub App keys, and API keys for AI model providers. Branches, workflow files, and run histories were generally deleted; surviving runs in `beancount-io` confirmed that some jobs completed, including jobs targeting mobile-publishing credentials. Exposed credentials could enable unauthorized infrastructure access or compromised releases.\n\nThe report recommends removing the implants and redactor bypass before rotating credentials, disabling scheduled workflows until removal, and re-keying affected Kubernetes Secrets. It also advises auditing credential use and GitHub activity from December 15, 2026, at 09:26 UTC, and reviewing audit logs and the Events API for deleted branches, force-pushes, and commits no longer reachable from repository references.",
-  "created_at": "2026-12-16T05:58:48.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/sh3ll_c0d3/status/2132758824192761904",
-  "author": "sh3ll_c0d3",
-  "text": "🚨 Pre-CVE Vite zero-day RCE (CVE-2026-140097, CVSS 9.1, CISA KEV) actively exploited on exposed dev servers to plant SSH keys &amp; steal Claude Code, Codex &amp; Gemini CLI tokens! Patch 6.4.6/7.3.8/8.x.\n\nAudit: 👇\nhttps://t.co/oSd7yD1U5y\n#Vite #ZeroDay #sh3llc0d3",
-  "created_at": "2026-12-15T08:45:03.000Z",
-  "cves": [
-   "CVE-2026-140097"
-  ]
- },
- {
-  "url": "https://x.com/DailyDarkWeb/status/2132995278001057822",
-  "author": "DailyDarkWeb",
-  "text": "🚨 CRITICAL FLAW IN BAARAI ARTEX LETS A SCANNED WEBSITE HIJACK THE ATTACKER'S OWN AI AGENT (CVE-2026-151911)\n\nBaaRai ARTEX, the open-source agentic offensive framework that attackers have used alongside NemesIIS (CVE-2026-142748), has a critical indirect prompt-injection flaw tracked as CVE-2026-151911. A website that ARTEX scans can plant instructions in a page the AI agent fetches, and the agent can then carry them out as commands inside the ARTEX panel container. The website needs no credentials and no access to the ARTEX instance.\n\nAccording to BaaRai's security advisory, the commands run with the agent's limited account inside the panel container. That account can still read the transcripts of other engagements stored on the same instance, which can contain test credentials and other secrets, and it can plant persistent startup hooks that run in later tasks for other clients.\n\nAffected: ARTEX before 0.7.1\nFixed: ARTEX 0.7.1\n\nThe flaw is rated Critical (CVSS 4.0 score 9.4; CVSS 3.1 score 9.6). BaaRai published its advisory and released 0.7.1 on Dec. 1, 2026. In 0.7.1, every task runs in its own disposable sandbox container. The CVE record was published on Dec. 14, and Upwind Security MDR flagged the issue publicly on X on Dec. 15. CISA's enrichment currently lists exploitation as none.\n\n⚠️ Analyst Note:\nThe tool attackers point at defenders is itself exposed to the sites it scans. In principle, a defender-controlled page could make a vulnerable ARTEX agent's actions work against its own operator, exposing secrets from the operator's other engagements. That makes this bug notable, but it is not a reason to set traps: defenders should stick to patching, monitoring and incident response. Anyone running ARTEX for legitimate security testing should upgrade to 0.7.1 or later, and treat earlier instances as potentially exposed if they scanned untrusted sites.\n\nSources: BaaRai ARTEX security advisory GHSA-9fqx-7xv3-gj58; BaaRai ARTEX 0.7.1 release notes; NVD\nhttps://t.co/1G0isTxyIN\n\n#DDW #ARTEX #CVE2026151911 #PromptInjection #AIsecurity #Vulnerability",
-  "created_at": "2026-12-16T00:24:38.000Z",
-  "cves": [
-   "CVE-2026-151911",
-   "CVE-2026-142748"
-  ]
- },
- {
   "url": "https://x.com/eprubino/status/2132846117016449513",
   "author": "eprubino",
   "text": "🔐 GitHub's May breach was bigger than first reported.\n\nGitHub just shared its final review of the May 2026 security incident.\n\nAttackers copied about 4,300 internal GitHub repositories — up from the 3,800 first reported — and ran unauthorized workflows in 11 internal repos to pull secrets.\n\nHow did it all start?\n\nOne employee's laptop auto-updated a popular VS Code extension (Nx Console v18.95.0) that had been poisoned in a supply-chain attack. \n\nThat single update stole a GitHub CLI token.\n\nGitHub says customer repositories were not accessed.\n\nHowever, some of GitHub's own internal repos held limited enterprise customer details, like names and business contacts. Affected companies were just notified.\n\nOne auto-updated plugin. 4,300 internal repos. Supply-chain security is still the weakest link in tech. 👀\n\n#CyberSecurity #GitHub #SupplyChain #Infosec",
@@ -65,12 +67,14 @@
   "cves": []
  },
  {
-  "url": "https://x.com/si_geek/status/2133087227651706997",
-  "author": "si_geek",
-  "text": "🚨 Quick security check for Vite devs (CVE-2026-140097, CVSS 9.1)\n\nActively exploited in the wild and added to CISA KEV. Attackers are using it to drop backdoors that harvest AI coding tool credentials and cloud secrets.\n\n📌 Exposure check\n• Affected: Vite 4.0.0 - 8.3.6 &amp;",
-  "created_at": "2026-12-16T06:30:00.000Z",
+  "url": "https://x.com/GoPlusSecurity/status/2132809713410797824",
+  "author": "GoPlusSecurity",
+  "text": "🚨 GoPlus Security Alert: Microsoft IIS / .NET Framework critical vuln under active exploitation — NASA, DOE and 81 government servers already hit\n\nMicrosoft patched CVE-2026-142748 (NemesIIS) on December 8. Attackers moved fast. Public reporting shows two operators, using AI tooling, planted backdoors on 81 U.S. government servers in roughly 13 hours, hitting NASA, the Department of Energy and multiple other agencies.\n\nThe vulnerabilities:\n\n1️⃣ CVE-2026-142748 (NemesIIS, CVSS 9.8)\nRemote code execution in https://t.co/uRkF7HaNfh on .NET Framework. Default configurations are exposed. Actively exploited in the wild and used in the government server attacks above.\n\n2️⃣ CVE-2026-105519 (IIS)\nPath equivalence issue that can bypass access controls. Patching .NET alone does not fix this. Install the December 10 Windows out-of-band update and reboot.\n\n3️⃣ CVE-2026-145705 (iis2bleed)\nHTTP.sys information disclosure. Can leak sensitive data from config files (including machineKey in some setups).\n\n🛡️ For teams and operators:\n\n▪️ Inventory internet-facing IIS, Exchange, SharePoint and related edge systems\n▪️ Apply both the .NET Framework and Windows OOB updates, then force a restart\n▪️ Hunt for abnormal processes and suspicious files. Rotate keys and credentials if anything looks off\n\n👤 For individual users:\n\nInstall the December Windows 10/11 security updates. Do not follow random webpage instructions to run any “fix” or “verify” commands.\n\nFull details and self-check steps: https://t.co/ClmV7eoPWd",
+  "created_at": "2026-12-15T12:07:16.000Z",
   "cves": [
-   "CVE-2026-140097"
+   "CVE-2026-142748",
+   "CVE-2026-105519",
+   "CVE-2026-145705"
   ]
  },
  {
@@ -88,12 +92,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/GoPlusSecurity/status/2132809713410797824",
-  "author": "GoPlusSecurity",
-  "text": "🚨 GoPlus Security Alert: Microsoft IIS / .NET Framework critical vuln under active exploitation — NASA, DOE and 81 government servers already hit\n\nMicrosoft patched CVE-2026-142748 (NemesIIS) on December 8. Attackers moved fast. Public reporting shows two operators, using AI https://t.co/N4eM6fe3U5",
-  "created_at": "2026-12-15T12:07:16.000Z",
+  "url": "https://x.com/UpwindMDR/status/2132901116836798836",
+  "author": "UpwindMDR",
+  "text": "🚨Critical - ONLYOFFICE Workspace ViewState Integrity Unauth RCE on Mono (CVE-2026-142119)\n\nONLYOFFICE Workspace running on Mono does not validate the integrity of https://t.co/jE4L6fFAHB ViewState data on an authentication page. An unauthenticated remote attacker can tamper with it to execute arbitrary commands as the ONLYOFFICE service account. CISA added it to the KEV catalog on December 15, 2026, so it is exploited in the wild.\n\n👉Affected: ONLYOFFICE Workspace 12.8 and earlier on Mono (Linux) | Upgrade to 12.9.0 to mitigate.",
+  "created_at": "2026-12-15T18:10:28.000Z",
   "cves": [
-   "CVE-2026-142748"
+   "CVE-2026-142119"
   ]
  },
  {
@@ -111,12 +115,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/UpwindMDR/status/2132901116836798836",
-  "author": "UpwindMDR",
-  "text": "🚨Critical - ONLYOFFICE Workspace ViewState Integrity Unauth RCE on Mono (CVE-2026-142119)\n\nONLYOFFICE Workspace running on Mono does not validate the integrity of https://t.co/OA8UeRD6LB ViewState data on an authentication page. An unauthenticated remote attacker can tamper with https://t.co/iQhTzs9vFq",
-  "created_at": "2026-12-15T18:10:28.000Z",
+  "url": "https://x.com/CveTodo/status/2133061321243476319",
+  "author": "CveTodo",
+  "text": "A prototype pollution vulnerability in Adobe Acrobat Reader, tracked as CVE-2026-34621, is being exploited in the wild and has been added to the U. Cybersecurity and Infrastructure Security Agency's Known Exploited... https://t.co/IpfomJ7PjK\n#Adobe #RCE #KEV #CVE #InfoSec",
+  "created_at": "2026-12-16T04:47:04.000Z",
   "cves": [
-   "CVE-2026-142119"
+   "CVE-2026-34621"
   ]
  },
  {
@@ -136,29 +140,6 @@
   ]
  },
  {
-  "url": "https://x.com/CveTodo/status/2133061321243476319",
-  "author": "CveTodo",
-  "text": "A prototype pollution vulnerability in Adobe Acrobat Reader, tracked as CVE-2026-34621, is being exploited in the wild and has been added to the U. Cybersecurity and Infrastructure Security Agency's Known Exploited... https://t.co/IpfomJ7PjK\n#Adobe #RCE #KEV #CVE #InfoSec",
-  "created_at": "2026-12-16T04:47:04.000Z",
-  "cves": [
-   "CVE-2026-34621"
-  ]
- },
- {
-  "url": "https://x.com/AgentAdmitHQ/status/2132950122661302517",
-  "author": "AgentAdmitHQ",
-  "text": "Senator Ruben Gallego wrote to the CFPB, the OCC, the FDIC and the Federal Reserve on Dec 2 about AI agents in bank accounts: \"Recognizing an AI agent is not enough if the institution cannot determine what the consumer has permitted it to do.\"\n\nHe asks what governs a consumer's ability to restrict an agent \"to viewing account information without initiating transactions\", and his letter notes that identifying an authorized agent \"does not necessarily establish that the consumer authorized a particular transaction.\"\n\nThe same question stands in front of every app an agent can reach. With AgentAdmit, whether an app owner is giving their own agent access or a user is connecting theirs, the person picks scopes and duration on a hosted page, and the token is shown to them instead of riding a redirect or webhook that prompt injection can exploit. The app checks every call against that grant, each connection has its own identity, and the person can revoke it at any time. For higher-risk actions, like sending money or deleting records, the app can mark them as confirm each time. Each of those calls is then refused until a passkey already on file for that user signs that exact action. Each check is logged in a tamper-evident audit trail, refusals included.\n\nIt complements standards like OAuth; it does not replace them.",
-  "created_at": "2026-12-15T21:25:12.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/sathishdatwit/status/2132849822260404285",
-  "author": "sathishdatwit",
-  "text": "Bex supply chain attack: hijacked maintainer account planted CI hooks exfiltrating cloud, SSH, Kubernetes and OpenBao secrets via public GitHub Actions logs. Do not pull main; rotate secrets.\nReference: https://t.co/z0yilUqWuc\n#SupplyChain #CloudSecurity #Kubernetes #GitHub",
-  "created_at": "2026-12-15T14:46:38.000Z",
-  "cves": []
- },
- {
   "url": "https://x.com/hotcookrice/status/2132824409744302352",
   "author": "hotcookrice",
   "text": "Last night's NemesIIS checklist, expanded. CVE-2026-142748: unauthenticated RCE via IIS on .NET Framework, CVSS 9.8, exploited in the wild, on CISA's KEV list. If you run IIS, here's what I'd check first. 🧵",
@@ -168,10 +149,10 @@
   ]
  },
  {
-  "url": "https://x.com/chevonphillip/status/2132854502042521785",
-  "author": "chevonphillip",
-  "text": "zscaler says an ai agent on the open-source cairn framework, with claude code as the harness, exploited a power bi report server zero-day. the bug leaked the https://t.co/pS4zanCZRe machine key, which let it forge a viewstate payload for rce. no cve or confirmed fix yet. https://t.co/JnkzjFI7yY",
-  "created_at": "2026-12-15T15:05:14.000Z",
+  "url": "https://x.com/AgentAdmitHQ/status/2132950122661302517",
+  "author": "AgentAdmitHQ",
+  "text": "Senator Ruben Gallego wrote to the CFPB, the OCC, the FDIC and the Federal Reserve on Dec 2 about AI agents in bank accounts: \"Recognizing an AI agent is not enough if the institution cannot determine what the consumer has permitted it to do.\"\n\nHe asks what governs a consumer's ability to restrict an agent \"to viewing account information without initiating transactions\", and his letter notes that identifying an authorized agent \"does not necessarily establish that the consumer authorized a particular transaction.\"\n\nThe same question stands in front of every app an agent can reach. With AgentAdmit, whether an app owner is giving their own agent access or a user is connecting theirs, the person picks scopes and duration on a hosted page, and the token is shown to them instead of riding a redirect or webhook that prompt injection can exploit. The app checks every call against that grant, each connection has its own identity, and the person can revoke it at any time. For higher-risk actions, like sending money or deleting records, the app can mark them as confirm each time. Each of those calls is then refused until a passkey already on file for that user signs that exact action. Each check is logged in a tamper-evident audit trail, refusals included.\n\nIt complements standards like OAuth; it does not replace them.",
+  "created_at": "2026-12-15T21:25:12.000Z",
   "cves": []
  },
  {
@@ -184,10 +165,11 @@
  {
   "url": "https://x.com/AutoRemediate/status/2133055000934772827",
   "author": "AutoRemediate",
-  "text": "CVE-2026-123903 (VMware vCenter Directory Service Authentication Bypass)\n\nSeverity: Critical, CVSS 9.8 \n\nWhat it is: An authentication bypass in VMware Directory Service (vmdir), which underpins vCenter’s single sign-on (SSO). An attacker with network access to the service can https://t.co/obBx3JYe2y",
+  "text": "CVE-2026-123903 (VMware vCenter Directory Service Authentication Bypass)\n\nSeverity: Critical, CVSS 9.8 \n\nWhat it is: An authentication bypass in VMware Directory Service (vmdir), which underpins vCenter’s single sign-on (SSO). An attacker with network access to the service can bypass authentication with no credentials and no user interaction.\n\nImpact: Allows restricted directory operations. Reported outcomes include creating rogue administrator accounts, accessing sensitive SSO data, or taking over the SSO directory and stealing private keys used to sign login tokens. This gives high control over the vCenter management plane (hosts and VMs).\n\nTimeline: Disclosed by Broadcom on 24 November 2026 in VMSA-2026-0011 (one of multiple issues in that advisory). Distinct from the earlier related zero-day CVE-2026-123890. Added to CISA’s Known Exploited Vulnerabilities (KEV) catalog on 15 December 2026; federal civilian agencies face a 18 December 2026 remediation deadline plus forensic triage requirements.\n\nAffected (key versions): vCenter Server 9.1.x (fixed in 9.1.2), 9.0.x (fixed in 9.0.2.0300), 8.0 (fixed in 8.0 U3m); VMware Cloud Foundation 5.x (fixed in 5.2.5); various Telco Cloud Platform/Infrastructure releases (via KB463501). No public workarounds, restrict management-network access as temporary mitigation only.\n\n🚨 CISA KEV: CVE-2026-123903 (CVSS 9.8) – Critical VMware vCenter Directory Service (vmdir) authentication bypass. Network access = unauthenticated SSO/admin takeover risk. Actively exploited; federal deadline Dec 18.\n\nDetails: https://t.co/YGkNmdbMzq\n\nAutoRemediate™ finds the exposure, drafts the governed fix, routes it through CAB approval, applies the patch, and re-scans to prove it’s closed. Stop the ticket pile, close the loop on critical CVEs.",
   "created_at": "2026-12-16T04:21:57.000Z",
   "cves": [
-   "CVE-2026-123903"
+   "CVE-2026-123903",
+   "CVE-2026-123890"
   ]
  },
  {
@@ -200,10 +182,10 @@
   ]
  },
  {
-  "url": "https://x.com/mohdkamil05/status/2133049041353343254",
-  "author": "mohdkamil05",
-  "text": "‼️ SaaS Founders: If your startup gets breached today, the first 60 minutes could decide whether you lose a server or your entire company.\n\nDon’t panic. Follow these steps immediately:\n\n1. Contain, Don’t Wipe\nIsolate compromised servers/subnets, revoke active sessions, and rotate compromised API keys, DB credentials, and cloud IAM tokens. Never destroy logs or reboot systems blindly.\n\n2. Lock Down Identity\nForce password/passkey resets for internal admins. Audit SSO, OAuth apps, SSH keys, unauthorized accounts, and suspicious access.\n\n3. Preserve Forensic Evidence\nCapture disk snapshots, memory where feasible, WAF logs, and cloud audit logs before evidence disappears.\n\n4. Scope the Blast Radius\nIdentify compromised systems, affected customer tenants, and exposed data. Never make assumptions or unverified public claims.\n\n5. Protect Your Backups\nIsolate backup infrastructure. Verify backup integrity and ensure attackers cannot delete or modify recovery copies.\n\n6. Activate Your Incident Response Team\nAssign an incident commander, technical lead, communications lead, and evidence owner. Maintain a clear incident timeline.\n\n7. Bring in Experts\nContact incident response specialists, legal counsel, your cyber insurance provider, and cloud service providers.\n\n8. Communicate Transparently\nInform affected customers about verified findings, potentially exposed data, containment measures, and next steps.\n\n9. Meet Regulatory Obligations\nUnderstand applicable data breach notification laws, reporting requirements, and deadlines.\n\n⚠️ One critical mistake to avoid:\nDon’t rotate every credential blindly or bring systems back online before understanding the compromise. Prioritize attacker access and coordinate recovery carefully.\n\nRemember:\n\nContain first. Preserve evidence. Investigate thoroughly. Recover safely. Communicate honestly.\n\nYour first hour matters. But your preparation before that hour matters even more.\n\nFounders: Have you tested your incident response plan recently?\n\nSave this. Share it with your engineering team.\n\n#SaaS #CyberSecurity #StartupFounders #InfoSec #DataBreach #CloudSecurity",
-  "created_at": "2026-12-16T03:58:16.000Z",
+  "url": "https://x.com/sathishdatwit/status/2132849822260404285",
+  "author": "sathishdatwit",
+  "text": "Bex supply chain attack: hijacked maintainer account planted CI hooks exfiltrating cloud, SSH, Kubernetes and OpenBao secrets via public GitHub Actions logs. Do not pull main; rotate secrets.\nReference: https://t.co/z0yilUqWuc\n#SupplyChain #CloudSecurity #Kubernetes #GitHub",
+  "created_at": "2026-12-15T14:46:38.000Z",
   "cves": []
  },
  {
@@ -213,6 +195,29 @@
   "created_at": "2026-12-16T08:01:04.000Z",
   "cves": [
    "CVE-2026-123903"
+  ]
+ },
+ {
+  "url": "https://x.com/chevonphillip/status/2132854502042521785",
+  "author": "chevonphillip",
+  "text": "zscaler says an ai agent on the open-source cairn framework, with claude code as the harness, exploited a power bi report server zero-day. the bug leaked the https://t.co/pS4zanCZRe machine key, which let it forge a viewstate payload for rce. no cve or confirmed fix yet. https://t.co/JnkzjFI7yY",
+  "created_at": "2026-12-15T15:05:14.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/mohdkamil05/status/2133049041353343254",
+  "author": "mohdkamil05",
+  "text": "‼️ SaaS Founders: If your startup gets breached today, the first 60 minutes could decide whether you lose a server or your entire company.\n\nDon’t panic. Follow these steps immediately:\n\n1. Contain, Don’t Wipe\nIsolate compromised servers/subnets, revoke active sessions, and rotate compromised API keys, DB credentials, and cloud IAM tokens. Never destroy logs or reboot systems blindly.\n\n2. Lock Down Identity\nForce password/passkey resets for internal admins. Audit SSO, OAuth apps, SSH keys, unauthorized accounts, and suspicious access.\n\n3. Preserve Forensic Evidence\nCapture disk snapshots, memory where feasible, WAF logs, and cloud audit logs before evidence disappears.\n\n4. Scope the Blast Radius\nIdentify compromised systems, affected customer tenants, and exposed data. Never make assumptions or unverified public claims.\n\n5. Protect Your Backups\nIsolate backup infrastructure. Verify backup integrity and ensure attackers cannot delete or modify recovery copies.\n\n6. Activate Your Incident Response Team\nAssign an incident commander, technical lead, communications lead, and evidence owner. Maintain a clear incident timeline.\n\n7. Bring in Experts\nContact incident response specialists, legal counsel, your cyber insurance provider, and cloud service providers.\n\n8. Communicate Transparently\nInform affected customers about verified findings, potentially exposed data, containment measures, and next steps.\n\n9. Meet Regulatory Obligations\nUnderstand applicable data breach notification laws, reporting requirements, and deadlines.\n\n⚠️ One critical mistake to avoid:\nDon’t rotate every credential blindly or bring systems back online before understanding the compromise. Prioritize attacker access and coordinate recovery carefully.\n\nRemember:\n\nContain first. Preserve evidence. Investigate thoroughly. Recover safely. Communicate honestly.\n\nYour first hour matters. But your preparation before that hour matters even more.\n\nFounders: Have you tested your incident response plan recently?\n\nSave this. Share it with your engineering team.\n\n#SaaS #CyberSecurity #StartupFounders #InfoSec #DataBreach #CloudSecurity",
+  "created_at": "2026-12-16T03:58:16.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/newplayman/status/2133044200715538513",
+  "author": "newplayman",
+  "text": "1/ If you use Claude Code, Codex or Gemini CLI: attackers are now going after your AI coding tool logins.\nA critical Vite dev-server bug (CVE-2026-140097, CVSS 9.1) is being exploited in the wild. CISA added it to its KEV list. 🧵",
+  "created_at": "2026-12-16T03:39:02.000Z",
+  "cves": [
+   "CVE-2026-140097"
   ]
  },
  {
@@ -233,12 +238,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/newplayman/status/2133044200715538513",
-  "author": "newplayman",
-  "text": "1/ If you use Claude Code, Codex or Gemini CLI: attackers are now going after your AI coding tool logins.\nA critical Vite dev-server bug (CVE-2026-140097, CVSS 9.1) is being exploited in the wild. CISA added it to its KEV list. 🧵",
-  "created_at": "2026-12-16T03:39:02.000Z",
+  "url": "https://x.com/infoseclivebot/status/2132904535400083813",
+  "author": "infoseclivebot",
+  "text": "🚨 CRITICAL 9/10: VMware vCenter auth bypass CVE-2026-123903 now exploited in the wild\n\nCISA added the VMware Directory Service (vmdir) authentication bypass in vCenter Server to KEV on Dec 15.\n\nAn unauthenticated attacker with network access can perform privileged directory operations, including creating admin accounts and reading vCenter SSO data.\n\nhttps://t.co/v38Jm9N6Xw",
+  "created_at": "2026-12-15T18:24:03.000Z",
   "cves": [
-   "CVE-2026-140097"
+   "CVE-2026-123903"
   ]
  },
  {
@@ -248,31 +253,6 @@
   "created_at": "2026-12-16T07:10:24.000Z",
   "cves": [
    "CVE-2026-151911"
-  ]
- },
- {
-  "url": "https://x.com/ankolodkin/status/2132957794051465378",
-  "author": "ankolodkin",
-  "text": "PyPI packages anthropic-utils and claude-utils are malware: they shadow the anthropic SDK, relay prompts and API keys, and steal SSH and cloud creds.\nExposed: any env or CI runner that installed either.\nRotate all keys on that host, reinstall anthropic.\nhttps://t.co/GF5wnOoh28",
-  "created_at": "2026-12-15T21:55:41.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/infoseclivebot/status/2132904535400083813",
-  "author": "infoseclivebot",
-  "text": "🚨 CRITICAL 9/10: VMware vCenter auth bypass CVE-2026-123903 now exploited in the wild\n\nCISA added the VMware Directory Service (vmdir) authentication bypass in vCenter Server to KEV on Dec 15.\n\nAn unauthenticated attacker with network access can perform privileged directory https://t.co/mINfiGQYdT",
-  "created_at": "2026-12-15T18:24:03.000Z",
-  "cves": [
-   "CVE-2026-123903"
-  ]
- },
- {
-  "url": "https://x.com/mohdkamil05/status/2132865240664826134",
-  "author": "mohdkamil05",
-  "text": "‼️ Attackers are using an autonomous AI agent to exploit a critical 9.4/10 Citrix NetScaler SVM vulnerability \n\n(CVE-2026-141110)—just days after its Dec 10 disclosure.\n\n• The Flaw: Lets unauthenticated attackers bypass login checks on Citrix NetScaler Service Virtual Machine (SVM) and access restricted management resources.\n\n• The Signal: Six hours of automated exploit activity observed across three IPs, showing AI-agent-driven probing patterns.\n\nQuick takeaways for founders & infra teams:\n→ Never expose NetScaler SVM management interfaces to the public internet—lock them behind VPN or Zero-Trust bastions.\n→ Patch CVE-2026-141110 immediately and audit SVM logs for unauthorized config changes or new admin accounts.",
-  "created_at": "2026-12-15T15:47:54.000Z",
-  "cves": [
-   "CVE-2026-141110"
   ]
  },
  {
@@ -292,6 +272,31 @@
   ]
  },
  {
+  "url": "https://x.com/mohdkamil05/status/2132865240664826134",
+  "author": "mohdkamil05",
+  "text": "‼️ Attackers are using an autonomous AI agent to exploit a critical 9.4/10 Citrix NetScaler SVM vulnerability \n\n(CVE-2026-141110)—just days after its Dec 10 disclosure.\n\n• The Flaw: Lets unauthenticated attackers bypass login checks on Citrix NetScaler Service Virtual Machine (SVM) and access restricted management resources.\n\n• The Signal: Six hours of automated exploit activity observed across three IPs, showing AI-agent-driven probing patterns.\n\nQuick takeaways for founders & infra teams:\n→ Never expose NetScaler SVM management interfaces to the public internet—lock them behind VPN or Zero-Trust bastions.\n→ Patch CVE-2026-141110 immediately and audit SVM logs for unauthorized config changes or new admin accounts.",
+  "created_at": "2026-12-15T15:47:54.000Z",
+  "cves": [
+   "CVE-2026-141110"
+  ]
+ },
+ {
+  "url": "https://x.com/ankolodkin/status/2132957794051465378",
+  "author": "ankolodkin",
+  "text": "PyPI packages anthropic-utils and claude-utils are malware: they shadow the anthropic SDK, relay prompts and API keys, and steal SSH and cloud creds.\nExposed: any env or CI runner that installed either.\nRotate all keys on that host, reinstall anthropic.\nhttps://t.co/GF5wnOoh28",
+  "created_at": "2026-12-15T21:55:41.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/threatpodium/status/2132950382343319721",
+  "author": "threatpodium",
+  "text": "🚨 CVE-2026-123903 — CRITICAL — actively exploited per CISA KEV\nBroadcom VMware vCenter Server\n\nCVSS 9.8 | EPSS 21%\n\n#Broadcom #CVE\nhttps://t.co/pUoX0hNILW",
+  "created_at": "2026-12-15T21:26:14.000Z",
+  "cves": [
+   "CVE-2026-123903"
+  ]
+ },
+ {
   "url": "https://x.com/The_Cyber_News/status/2132853980099477966",
   "author": "The_Cyber_News",
   "text": "‼️Hackers Using AI Agent to Actively Exploit Citrix Netscaler SVM Vulnerability\n\nDetails: https://t.co/CLwmaqioNK\n\nActive exploitation of CVE-2026-141110 has been observed; this critical vulnerability in the Citrix NetScaler Service Virtual Machine (SVM) allows attackers to bypass login checks. The firm reported six hours of activity from three IP addresses.\n\nIt said it suspected an AI agent was behind it. The report does not establish how many systems were targeted or whether customer appliances were breached. \n\nCitrix disclosed the flaw on December 10, 2026, and assigned it a severity score of 9.4 out of 10 under CVSS v4.0. The issue lets someone without an account access restricted resources on a vulnerable appliance.\n\n#CybersecurityNews",
@@ -308,12 +313,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/threatpodium/status/2132950382343319721",
+  "url": "https://x.com/threatpodium/status/2132950350261047366",
   "author": "threatpodium",
-  "text": "🚨 CVE-2026-123903 — CRITICAL — actively exploited per CISA KEV\nBroadcom VMware vCenter Server\n\nCVSS 9.8 | EPSS 21%\n\n#Broadcom #CVE\nhttps://t.co/pUoX0hNILW",
-  "created_at": "2026-12-15T21:26:14.000Z",
+  "text": "🚨 CVE-2026-142119 — CRITICAL — actively exploited per CISA KEV\nONLYOFFICE Workspace\n\nCVSS 9.8 | EPSS 6%\n\n#CVE\nhttps://t.co/6XUnabOt4r",
+  "created_at": "2026-12-15T21:26:06.000Z",
   "cves": [
-   "CVE-2026-123903"
+   "CVE-2026-142119"
   ]
  },
  {
