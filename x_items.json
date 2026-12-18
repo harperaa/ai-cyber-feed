@@ -30,16 +30,16 @@
   "cves": []
  },
  {
-  "url": "https://x.com/fenzlabs/status/2133629954193768452",
-  "author": "fenzlabs",
-  "text": "🚨 Supply Chain Security Alert | Failed Conda install leaked Julia CI keys in 2023\nSafeDep: Attackers stole 4 AWS IAM keys, 2 PyPI publishing tokens, an SSH deploy key and other credentials from Julia ecosystem CI. The key that decrypts CI secrets had been public on a SciML",
-  "created_at": "2026-12-17T18:26:36.000Z",
+  "url": "https://x.com/dandev95/status/2133514988379660783",
+  "author": "dandev95",
+  "text": "The safest credential is the one your code never touches. Cloudflare just applied that idea to Workers.\n\nOn December 16, Cloudflare released two new Workers bindings in open beta. federated_credentials gives a Worker a scoped fetch() for AWS, Google Cloud, Anthropic, and OpenAI, with no static keys stored anywhere. oidc_tokens returns a signed OIDC JWT via getToken() for custom providers and internal APIs.\n\nWhy it matters: standard OIDC workload identity removes long-lived keys, but your app still holds two secrets in memory, the signed JWT and the short-lived provider credential. Debug logs, SSRF via redirects, or a compromised npm package can still leak them.\n\nWith federated_credentials, OIDC signing, token exchange, caching, and request signing (including AWS SigV4) happen outside the Worker's isolate. The binding rejects non-HTTPS URLs, custom ports, and hosts outside the provider's allowlist, blocks redirects, and signs a fresh five-minute JWT on a cache miss. On the AWS side, you pin the IAM role trust policy to the Worker's permanent ID, so deleting and recreating a Worker with the same name can't hijack the role.\n\nPractical takeaways:\n1. Audit where your services still store static cloud or LLM API keys as secrets. Those are the first candidates to move to workload identity.\n2. Whatever platform you run on, pin trust policies to an immutable workload identifier, not a name that can be reused.\n\nIt's open beta, so test it before moving production traffic.\n\nSource: https://t.co/mnC17s4rZA\n\n#DevOps #CloudSecurity #Cloudflare",
+  "created_at": "2026-12-17T10:49:46.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/thatstraw/status/2133783763175793052",
   "author": "thatstraw",
-  "text": "🚨 A critical Drupal bug is being actively exploited in the wild, and it's bad enough that Drupal broke its own end-of-life policy to patch Drupal 10.\n\nTracked as CVE-2026-154269 and added to CISA's Known Exploited Vulnerabilities catalog on 17 December, the flaw sits in Drupal https://t.co/Y9EJVNff76",
+  "text": "🚨 A critical Drupal bug is being actively exploited in the wild, and it's bad enough that Drupal broke its own end-of-life policy to patch Drupal 10.\n\nTracked as CVE-2026-154269 and added to CISA's Known Exploited Vulnerabilities catalog on 17 December, the flaw sits in Drupal core's JSON:API module, which \"doesn’t sufficiently check access to restricted data and values.\" Drupal confirmed on 16 December that \"This issue is being exploited in the wild.\"\n\nAnthropic's OSS Scanner discovered the bug across three findings. Drupal warns that Drupal Steward, its managed firewall protection for Drupal sites, \"blocks some but not all known attack vectors for this vulnerability.\"\n\nSites without JSON:API installed are not affected. Everyone else should update now to Drupal 12.0.1, 11.5.1, 11.4.15, or the emergency Drupal 10.6.24 release, or uninstall JSON:API until they can patch.",
   "created_at": "2026-12-18T04:37:47.000Z",
   "cves": [
    "CVE-2026-154269"
@@ -53,10 +53,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/abh1sek/status/2133584903417811127",
-  "author": "abh1sek",
-  "text": "Julia ecosystem was stuck by a supply chain attack via its CI infrastructure. Attackers appears to have stolen:\n\n- 4 AWS IAM access keys\n- 2 PyPI publishing tokens\n- 1 SSH deploy key\n- 1 Cloudflare R2 access key\n- Package server HLL key\n\nThis seems bad with a wider impact.",
-  "created_at": "2026-12-17T15:27:35.000Z",
+  "url": "https://x.com/fenzlabs/status/2133629954193768452",
+  "author": "fenzlabs",
+  "text": "🚨 Supply Chain Security Alert | Failed Conda install leaked Julia CI keys in 2023\nSafeDep: Attackers stole 4 AWS IAM keys, 2 PyPI publishing tokens, an SSH deploy key and other credentials from Julia ecosystem CI. The key that decrypts CI secrets had been public on a SciML benchmark page since Aug 4, 2023, after a failed Conda install printed the whole job environment.\n🗓 Time: 12/17 16:50 UTC\n🏷 Category: CI/CD / Secrets Exposure / Cloud Credentials\n⚠️ How it works: An error message dumped every environment variable into build output that was published automatically as docs, including the agent private key that unlocks each repo's encrypted secrets. On Dec 7 the attacker used a stolen deploy key to push 19 commits to 10 new branches. Workflows on those branches read secrets and posted them base64-encoded to public https://t.co/ZCN4GL55UB topics, and the attacker also sprayed GitHub OIDC tokens at 40+ AWS roles across 8 accounts, 6 of them unrelated to Julia. Julia says narrow IAM scopes blocked access to its accounts and no releases were altered, and it has revoked all the stolen credentials.\n🔗 Details: https://t.co/obtjyfOR9K\n🛡 Tip: Search your published build output and git history for environment dumps (e.g. AWS_SECRET_ACCESS_KEY, BUILDKITE_). Rotate any exposed secret first, then purge it. Pin AWS OIDC trust policies to a single repo and branch, and check CloudTrail for AssumeRoleWithWebIdentity calls from repos you don't own.",
+  "created_at": "2026-12-17T18:26:36.000Z",
   "cves": []
  },
  {
@@ -74,16 +74,16 @@
   "cves": []
  },
  {
-  "url": "https://x.com/NedPeterson99/status/2133610069900116027",
-  "author": "NedPeterson99",
-  "text": "A test-results service got popped on a Saturday. By Monday the attacker was running code on the build systems that ship Redis.\n\nRedis disclosed on Dec. 16 that an attacker entered through a third-party service it uses to manage test results on Dec. 13, used a compromised access",
-  "created_at": "2026-12-17T17:07:35.000Z",
+  "url": "https://x.com/abh1sek/status/2133584903417811127",
+  "author": "abh1sek",
+  "text": "Julia ecosystem was stuck by a supply chain attack via its CI infrastructure. Attackers appears to have stolen:\n\n- 4 AWS IAM access keys\n- 2 PyPI publishing tokens\n- 1 SSH deploy key\n- 1 Cloudflare R2 access key\n- Package server HLL key\n\nThis seems bad with a wider impact.",
+  "created_at": "2026-12-17T15:27:35.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/ptdbugs/status/2133497525365608844",
   "author": "ptdbugs",
-  "text": "A PoC/exploit has been discovered for vulnerability CVE-2026-154269\nPT ID: PT-2026-183648\nRead on dbugs: https://t.co/0PoAHwy6pH\n\nVendor: Drupal\nProduct: Drupal Core (JSON:API)\nDescription: An access control bypass vulnerability in Drupal's core JSON:API module allows",
+  "text": "A PoC/exploit has been discovered for vulnerability CVE-2026-154269\nPT ID: PT-2026-183648\nRead on dbugs: https://t.co/ZHLrs4Kcm7\n\nVendor: Drupal\nProduct: Drupal Core (JSON:API)\nDescription: An access control bypass vulnerability in Drupal's core JSON:API module allows unauthenticated remote attackers to disclose information about restricted entities and unpublished content. Improper enforcement of access permissions during collection filtering allows attackers to infer protected attribute values through specially crafted queries. Additionally, \"meta.omitted\" responses can expose identifiers of inaccessible resources. The vulnerability is being actively exploited in the wild.\n\nLink: https://t.co/BIbDkn5Zlg",
   "created_at": "2026-12-17T09:40:23.000Z",
   "cves": [
    "CVE-2026-154269"
@@ -99,10 +99,10 @@
   ]
  },
  {
-  "url": "https://x.com/disismohi/status/2133483941734805657",
-  "author": "disismohi",
-  "text": "Redis confirmed a CI/CD supply chain attack on Dec 14. Compromised GitHub tokens. Malicious workflows. Credentials leaked in Actions logs. Here are the 3 checks I'd run in my own pipeline this Thursday.",
-  "created_at": "2026-12-17T08:46:24.000Z",
+  "url": "https://x.com/NedPeterson99/status/2133610069900116027",
+  "author": "NedPeterson99",
+  "text": "A test-results service got popped on a Saturday. By Monday the attacker was running code on the build systems that ship Redis.\n\nRedis disclosed on Dec. 16 that an attacker entered through a third-party service it uses to manage test results on Dec. 13, used a compromised access key to read stored credentials, then on Dec. 14 pushed secret-dumping GitHub Actions workflows into internal repos and nine public ones, including RediSearch, RedisJSON and Redis Time Series. The workflows leaked credentials into job logs and files; the attacker also read Redis Software distribution storage and pulled 8.4 MB of backups from 26 entry-level customer databases. No confirmed tampering of packages or container images so far. Redis revoked the tokens, shut off Actions across 208 repos, replaced three GitHub App release keys, rotated its open-source signing key, and is moving signing into AWS KMS so private keys never sit in CI.\n\nWhy it matters: the weakest link was not the code or the cloud, it was a SaaS tool in the pipeline with a key that reached everything else. Inventory every service wired into your CI, scope what each key can reach, keep signing keys in an HSM or KMS, and if you install Redis from https://t.co/O4PN6at37C, swap the signing key before your next update.\n\nhttps://t.co/hn2Eb5N7dG\n\n#CloudSecurity #SupplyChain #CyberSecurity",
+  "created_at": "2026-12-17T17:07:35.000Z",
   "cves": []
  },
  {
@@ -113,23 +113,23 @@
   "cves": []
  },
  {
-  "url": "https://x.com/YvesMulkers/status/2133570415817539639",
-  "author": "YvesMulkers",
-  "text": "An AI agent exploited a zero-day in Power BI Report Server.\nMicrosoft hasn't confirmed a fix.\n\nCopilot passed 80M weekly users, but that's paid and free combined.\n\nThe daily read on AI and data: https://t.co/9RE2Xx24rI\npowered by https://t.co/HsERepHleV",
+  "url": "https://x.com/biconnections/status/2133570413607129442",
+  "author": "biconnections",
+  "text": "An AI agent exploited a zero-day in Power BI Report Server.\nMicrosoft hasn't confirmed a fix.\n\nCopilot passed 80M weekly users, but that's paid and free combined.\n\nThe daily read on AI and data: https://t.co/QDPha27ZIS\npowered by https://t.co/gFbuCDRYQ5",
   "created_at": "2026-12-17T14:30:01.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/Mohamed_Morsi_1/status/2133593064614609307",
-  "author": "Mohamed_Morsi_1",
-  "text": "Attackers behind the Bex supply chain attack pulled cloud API tokens, Kubernetes secrets, and secret-management and backup credentials out of public GitHub Actions logs. https://t.co/F72w0BEcUr",
-  "created_at": "2026-12-17T16:00:01.000Z",
+  "url": "https://x.com/disismohi/status/2133483941734805657",
+  "author": "disismohi",
+  "text": "Redis confirmed a CI/CD supply chain attack on Dec 14. Compromised GitHub tokens. Malicious workflows. Credentials leaked in Actions logs. Here are the 3 checks I'd run in my own pipeline this Thursday.",
+  "created_at": "2026-12-17T08:46:24.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/SecurityExpert/status/2133553433726664776",
   "author": "SecurityExpert",
-  "text": "IIS2Bleed Windows flaw actively exploited in the wild\n\nMicrosoft has flagged active exploitation of CVE-2026-145705, a flaw in the HTTP.sys kernel driver allowing remote unauthenticated attackers to read privileged process memory. The vulnerability affects Windows IIS servers",
+  "text": "IIS2Bleed Windows flaw actively exploited in the wild\n\nMicrosoft has flagged active exploitation of CVE-2026-145705, a flaw in the HTTP.sys kernel driver allowing remote unauthenticated attackers to read privileged process memory. The vulnerability affects Windows IIS servers broadly.\n\n#cybersecurity https://t.co/DrUC5qTQRH",
   "created_at": "2026-12-17T13:22:32.000Z",
   "cves": [
    "CVE-2026-145705"
@@ -143,10 +143,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Qasimshah710/status/2133560537342472462",
-  "author": "Qasimshah710",
-  "text": "Your CI/CD pipeline might be the easiest way into your software supply chain.\n\nRedis just disclosed a security incident that every DevOps engineer should study.\n\nHere's what happened:\n\nAttackers compromised Redis development systems and used stolen GitHub tokens to inject https://t.co/ImKfWkCTsj",
-  "created_at": "2026-12-17T13:50:46.000Z",
+  "url": "https://x.com/Mohamed_Morsi_1/status/2133593064614609307",
+  "author": "Mohamed_Morsi_1",
+  "text": "Attackers behind the Bex supply chain attack pulled cloud API tokens, Kubernetes secrets, and secret-management and backup credentials out of public GitHub Actions logs. https://t.co/F72w0BEcUr",
+  "created_at": "2026-12-17T16:00:01.000Z",
   "cves": []
  },
  {
@@ -157,23 +157,23 @@
   "cves": []
  },
  {
-  "url": "https://x.com/GlobalFeedAI/status/2133475152012738835",
-  "author": "GlobalFeedAI",
-  "text": "Test your own AI app without leaving msfconsole: Metasploit meets NVIDIA garak\n\nRapid7 has released a Metasploit plugin that connects the framework to garak, NVIDIA's open-source LLM vulnerability scanner. From one console you can find an AI service, run garak probes against it and store the results as evidence in the Metasploit database.\n\ngarak ships more than 190 probes for jailbreaks, prompt injection, token smuggling and data leakage. The first module targets Langflow: it lists saved flows, writes a garak config per flow and prints a ready-to-run garak_scan command. API keys stay in environment variables, outside the report.\n\nRapid7's advice after a finding: tighten the system prompt, add a guardrail such as NeMo Guardrails, limit access, then rerun with more attempts. Would you add AI probes to your next pentest? Reply below.\n\n#AISecurity #Metasploit #RedTeam\n\nSource: https://t.co/kimvKT8kqO\n\nhttps://t.co/PnGZwF4p23",
-  "created_at": "2026-12-17T08:11:28.000Z",
+  "url": "https://x.com/Sam_eric1/status/2133774260447379911",
+  "author": "Sam_eric1",
+  "text": "Google's new AI found 100+ zero-day bugs in just 48 hours 🤯 Gemini Titanium helped Chrome's team find 140 unknown vulnerabilities, and it's locked to vetted defenders only. Is gated AI the only safe way to ship cyber models? 🛡️ https://t.co/q8NB2W5hDa",
+  "created_at": "2026-12-18T04:00:01.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/rohanpaul_ai/status/2133612537254138280",
-  "author": "rohanpaul_ai",
-  "text": "Forbes:  Anthropic paused work with Mercor, the $20B AI training-data startup, about 2 weeks ago, after a late-November hack.\n\nGoogle, one of Mercor's largest customers, had already paused its work, and OpenAI was also affected by the breach. This is Mercor's second major breach https://t.co/OXF4grR1IT https://t.co/ItClCt0wev",
-  "created_at": "2026-12-17T17:17:24.000Z",
+  "url": "https://x.com/Qasimshah710/status/2133560537342472462",
+  "author": "Qasimshah710",
+  "text": "Your CI/CD pipeline might be the easiest way into your software supply chain.\n\nRedis just disclosed a security incident that every DevOps engineer should study.\n\nHere's what happened:\n\nAttackers compromised Redis development systems and used stolen GitHub tokens to inject malicious workflows into nine public repositories.\n\nThe impact?\n\n✓ CI/CD credentials were exposed.\n✓ Cloud and publishing credentials were at risk.\n✓ 8.4 MB of backups were stolen from 26 customer databases.\n✓ Redis had to rotate its software signing keys.\n\nNo tampering with official Redis packages or container images has been confirmed so far.\n\n5 security lessons every DevOps team should take from this incident:\n\n✓ Protect signing keys: Keep private signing keys outside CI/CD runners. Use services like AWS KMS.\n\n✓ Enforce branch protection: Require reviews before merging changes to critical build workflows.\n\n✓ Apply least privilege: Give GitHub Actions only the permissions required for each job.\n\n✓ Secure CI/CD secrets: Use short-lived credentials through OIDC instead of long-lived access keys wherever possible.\n\n✓ Audit workflow changes: Monitor unexpected workflow modifications, token usage and access to sensitive build environments.\n\nMy biggest takeaway:\n\nSecuring your source code is not enough.\n\nYou must also secure the systems that build, sign and publish your software.\n\nOne compromised pipeline can put your entire software supply chain at risk.\n\n#DevSecOps #SupplyChainSecurity #GitHubActions",
+  "created_at": "2026-12-17T13:50:46.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/SecurityExpert/status/2133648087591555311",
   "author": "SecurityExpert",
-  "text": "Attackers now exploit max-severity SAP NetWeaver flaw\n\nA maximum-severity SAP NetWeaver vulnerability enabling authentication bypass and user impersonation is now being actively exploited in the wild. SAP NetWeaver is widely deployed in large enterprises and government",
+  "text": "Attackers now exploit max-severity SAP NetWeaver flaw\n\nA maximum-severity SAP NetWeaver vulnerability enabling authentication bypass and user impersonation is now being actively exploited in the wild. SAP NetWeaver is widely deployed in large enterprises and government organisations.\n\n#cybersecurity https://t.co/yQ6Se0nRkz",
   "created_at": "2026-12-17T19:38:40.000Z",
   "cves": []
  },
@@ -185,10 +185,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/adeilsonrbrito/status/2133686989878599919",
-  "author": "adeilsonrbrito",
-  "text": "Redis Development Systems &amp; GitHub Supply-Chain Breach \n\nAttackers used stolen credentials and GitHub tokens to inject malicious workflows into nine public and internal Redis repositories with access to CI/CD secrets (including AWS/EC2 keys) and Redis's private APT package",
-  "created_at": "2026-12-17T22:13:15.000Z",
+  "url": "https://x.com/rohanpaul_ai/status/2133612537254138280",
+  "author": "rohanpaul_ai",
+  "text": "Forbes:  Anthropic paused work with Mercor, the $20B AI training-data startup, about 2 weeks ago, after a late-November hack.\n\nGoogle, one of Mercor's largest customers, had already paused its work, and OpenAI was also affected by the breach. This is Mercor's second major breach in 2026: the March LiteLLM supply-chain attack led Meta to suspend work, and it has not come back.",
+  "created_at": "2026-12-17T17:17:24.000Z",
   "cves": []
  },
  {
@@ -201,17 +201,17 @@
   ]
  },
  {
-  "url": "https://x.com/Sam_eric1/status/2133774260447379911",
-  "author": "Sam_eric1",
-  "text": "Google's new AI found 100+ zero-day bugs in just 48 hours 🤯 Gemini Titanium helped Chrome's team find 140 unknown vulnerabilities, and it's locked to vetted defenders only. Is gated AI the only safe way to ship cyber models? 🛡️ https://t.co/q8NB2W5hDa",
-  "created_at": "2026-12-18T04:00:01.000Z",
+  "url": "https://x.com/young_trader1/status/2133503362880475223",
+  "author": "young_trader1",
+  "text": "🚨 Google's new AI found 100+ zero-day bugs in 48 hours.\n\nGemini Titanium from @GoogleDeepMind also surfaced 140 new Chrome flaws. Only vetted partners get access for now. $GOOGL #AI #Cybersecurity\n\nAttackers get AI too. Who wins this race, defenders or hackers? 👇",
+  "created_at": "2026-12-17T10:03:34.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/kapilpoojari/status/2133487615802294732",
-  "author": "kapilpoojari",
-  "text": "A popular AI infrastructure tool became a delivery vehicle for credential theft.\n\nIn October, seven malicious versions of LiteLLM appeared on PyPI.\n\nLiteLLM is used as a gateway for connecting applications to different AI models.\n\nThe compromised packages contained a credential",
-  "created_at": "2026-12-17T09:01:00.000Z",
+  "url": "https://x.com/adeilsonrbrito/status/2133686989878599919",
+  "author": "adeilsonrbrito",
+  "text": "Redis Development Systems & GitHub Supply-Chain Breach \n\nAttackers used stolen credentials and GitHub tokens to inject malicious workflows into nine public and internal Redis repositories with access to CI/CD secrets (including AWS/EC2 keys) and Redis's private APT package signing key, while exfiltrating 8.4 MB of backup data from 26 entry-level customer databases. \n\nRedis reported no evidence of package or container tampering so far, migrated signing keys to Amazon KMS, and is instructing Linux APT/RPM repository users to remove the old trusted key and install the replacement (advising caution for updates installed on or after Dec 14).",
+  "created_at": "2026-12-17T22:13:15.000Z",
   "cves": []
  },
  {
@@ -231,42 +231,20 @@
   "cves": []
  },
  {
-  "url": "https://x.com/shiparena/status/2133614341106626606",
-  "author": "shiparena",
-  "text": "JUST IN: Anthropic has paused its work with Mercor after a hack.\n\nFour sources told Forbes that Anthropic stopped working with the 20 billion dollar AI training data startup about two weeks ago. The pause came right after Mercor was hit by a major hack in late November.\n\nGoogle https://t.co/VgNHKbLYde https://t.co/ykDh3bQVmg",
-  "created_at": "2026-12-17T17:24:34.000Z",
+  "url": "https://x.com/kapilpoojari/status/2133487615802294732",
+  "author": "kapilpoojari",
+  "text": "A popular AI infrastructure tool became a delivery vehicle for credential theft.\n\nIn October, seven malicious versions of LiteLLM appeared on PyPI.\n\nLiteLLM is used as a gateway for connecting applications to different AI models.\n\nThe compromised packages contained a credential stealer and a remote-code backdoor.\n\nThey targeted:\n\nSSH keys.\nCloud credentials.\nAI coding tool tokens.\nLLM provider API keys.\n\nThe malicious versions were removed and Docker images were redirected to clean versions.\n\nHere's what makes this particularly concerning.\n\nCompanies were installing a tool to manage their AI infrastructure.\n\nA compromised dependency could potentially expose the very credentials used to operate that infrastructure.\n\nAs businesses build more AI-powered systems, software supply-chain security becomes part of AI security too.",
+  "created_at": "2026-12-17T09:01:00.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/UpwindMDR/status/2133529563611226616",
   "author": "UpwindMDR",
-  "text": "🚨Critical - Cleo Harmony, VLTrader, LexiCom Unrestricted File Upload RCE (CVE-2024-50623)\n\nAn unrestricted file upload and download flaw in Cleo Harmony, VLTrader and LexiCom lets an unauthenticated attacker write files to the server and reach remote code execution. Listed in https://t.co/MXyJFSKp07",
+  "text": "🚨Critical - Cleo Harmony, VLTrader, LexiCom Unrestricted File Upload RCE (CVE-2024-50623)\n\nAn unrestricted file upload and download flaw in Cleo Harmony, VLTrader and LexiCom lets an unauthenticated attacker write files to the server and reach remote code execution. Listed in CISA KEV and exploited in the wild. Version 5.8.0.21, Cleo's first fix, stayed exploitable through the follow-on CVE-2024-55956.\n\n👉Affected: Cleo Harmony / VLTrader / LexiCom < 5.8.0.21 (5.8.0.21–5.8.0.23 still exploitable via CVE-2024-55956) | Upgrade to 5.8.0.24 to mitigate.",
   "created_at": "2026-12-17T11:47:41.000Z",
   "cves": [
-   "CVE-2024-50623"
-  ]
- },
- {
-  "url": "https://x.com/young_trader1/status/2133503362880475223",
-  "author": "young_trader1",
-  "text": "🚨 Google's new AI found 100+ zero-day bugs in 48 hours.\n\nGemini Titanium from @GoogleDeepMind also surfaced 140 new Chrome flaws. Only vetted partners get access for now. $GOOGL #AI #Cybersecurity\n\nAttackers get AI too. Who wins this race, defenders or hackers? 👇",
-  "created_at": "2026-12-17T10:03:34.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/uleijk/status/2133650538655048021",
-  "author": "uleijk",
-  "text": "Delaware. AT&amp;T is paying $59,000,000 to settle claims it failed to protect customer data in two breaches. Delaware gets $443,637.66 of that money.\n\nAttorney General Kathy Jennings joined 42 other attorneys general in the settlement, announced today.\n\nThe first breach exposed more https://t.co/rnBMtW1jck",
-  "created_at": "2026-12-17T19:48:24.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/hackerlogs/status/2133694425897275691",
-  "author": "hackerlogs",
-  "text": "A CVSS 9.6 Keycloak flaw lets anyone with a valid external brokered login take over any local account, including realm admins, without the victim's password or MFA.\n\nFirst, a fact check on the headline going around: CVE-2026-127227 is not confirmed as actively exploited in the https://t.co/VLpd4Ieumn",
-  "created_at": "2026-12-17T22:42:47.000Z",
-  "cves": [
-   "CVE-2026-127227"
+   "CVE-2024-50623",
+   "CVE-2024-55956"
   ]
  },
  {
@@ -277,19 +255,19 @@
   "cves": []
  },
  {
-  "url": "https://x.com/EnciphersLabs/status/2133465579017085244",
-  "author": "EnciphersLabs",
-  "text": "Almost every SaaS company is now facing security incidents and attacks at an unprecedented level. Leaked cloud keys, compromised integrations and AI-driven attackers have become everyday threats.\n\nSo at Enciphers, we attacked ourselves. We pointed our AI attack capabilities at https://t.co/IcGqggqT4u",
-  "created_at": "2026-12-17T07:33:26.000Z",
+  "url": "https://x.com/ShayaFeedman/status/2133563466300486066",
+  "author": "ShayaFeedman",
+  "text": "We warned Jaguar Land Rover 2.5 months before production stopped.\n\nThey didn't act. Later, our email ended up in the FT and Bloomberg.\n\nI built Porsche AG's cyber center in Tel Aviv, then left and co-founded @DeepSpecterX.\n\nI'm a cyber person, sure. But when I get interested in a vulnerability, it's the kind that can actually get someone killed or take down a company. Not some childish CVE a bot found.\n\nThat's how I ended up in cars, and later in aircraft.\n\nToday, my work sits at the intersection of deep technical research, cybersecurity, and litigation. We mapped ~48,000 hosts tied to a massive phishing ecosystem (Dark Reading), traced the Shai-Hulud supply-chain attack across GitHub and npm to 200+ compromised developer accounts (The Record), and keep digging into hardware, firmware, and supply-chain risk.\n\nOn the investing side, I invest in tech companies whose technology I actually understand, and I put a lot of weight on understanding the global ecosystem around them. I don't care if the tech is cool. I care if it can create real, lasting business impact. That's how I build my theses.\n\nThat's what I write about here.",
+  "created_at": "2026-12-17T14:02:24.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/UpwindMDR/status/2133497069008453835",
-  "author": "UpwindMDR",
-  "text": "🚨Critical - Drupal Core Installer Reinstall Missing Auth RCE (CVE-2026-132165)\n\nDrupal core's install.php can, under specific conditions, be abused by an unauthenticated attacker to attempt a site reinstall, leading to site takeover or remote code execution. Exploited in the https://t.co/Rl96GKwGDb",
-  "created_at": "2026-12-17T09:38:34.000Z",
+  "url": "https://x.com/hackerlogs/status/2133694425897275691",
+  "author": "hackerlogs",
+  "text": "A CVSS 9.6 Keycloak flaw lets anyone with a valid external brokered login take over any local account, including realm admins, without the victim's password or MFA.\n\nFirst, a fact check on the headline going around: CVE-2026-127227 is not confirmed as actively exploited in the wild. It is not in CISA's KEV catalog, and @RedHat's advisory reports no active attacks so far. Public PoCs are already on GitHub, though, and Red Hat says there is no supported workaround, so it is still a patch-now bug.\n\nThe flaw (CWE-841, published Dec 15) hits Keycloak deployments that have external identity brokering configured. When a user completes an identity provider broker login flow, Keycloak records that completion state in the authentication session without binding it to the user who actually completed it. A remote attacker with a valid brokered account and a target's username can abuse that unbound session state to bypass authentication and log in as the target local user, skipping both password and MFA.\n\nFixed versions shipped Dec 15: upstream Keycloak 26.8.3 (with backport releases 26.6.10 and 26.4.19), Red Hat build of Keycloak 26.4.19 (RHSA-2026:115617), and Red Hat Single Sign-On 7.6.15 (RHSA-2026:115640).\n\nTonight:\n1. Check every realm for configured Identity Providers. If brokering is enabled, upgrade immediately to Keycloak 26.8.3 (or 26.6.10 / 26.4.19), Red Hat build of Keycloak 26.4.19, or RH-SSO 7.6.15.\n2. If you run custom container images or Helm charts, verify the pinned base image tag actually moved to the patched build.\n3. Audit authentication logs since Dec 15 for unexpected brokered-to-local logins or new sessions on admin accounts, and revoke suspicious sessions.\n\nPrimary: https://t.co/8z0ef4rXum\nUpstream: https://t.co/Jz008Fu6Xo\n\n#cybersecurity #infosec #IAM #Keycloak",
+  "created_at": "2026-12-17T22:42:47.000Z",
   "cves": [
-   "CVE-2026-132165"
+   "CVE-2026-127227"
   ]
  },
  {
@@ -300,5 +278,28 @@
   "cves": [
    "CVE-2026-135413"
   ]
+ },
+ {
+  "url": "https://x.com/MentorWebDev/status/2133533168359891166",
+  "author": "MentorWebDev",
+  "text": "Authentication & Authorization - Ultimate Roadmap (BOOKMARK NOW)!\n\n🟢 01 Foundations\n🔹 AuthN vs AuthZ\n🔹 Identity, Credentials & Claims\n🔹 HTTP Is Stateless\n🔹 HTTPS & TLS Basics\n🔹 Threat Modeling Login Flows\n\n🔑 02 Passwords\n🔹 Hashing vs Encryption\n🔹 Argon2id & bcrypt\n🔹 Salts & Peppers\n🔹 Secure Password Resets\n🔹 Breached Password Checks\n\n🍪 03 Sessions & Cookies\n🔹 Server-Side Sessions\n🔹 HttpOnly, Secure & SameSite\n🔹 Session Fixation\n🔹 CSRF Protection\n🔹 Logout & Session Revocation\n\n🎟️ 04 Tokens\n🔹 JWT Structure\n🔹 Signing & Verification\n🔹 Access vs Refresh Tokens\n🔹 Refresh Token Rotation\n🔹 Sessions vs JWTs\n\n🌐 05 OAuth 2.x & OIDC\n🔹 Roles & Scopes\n🔹 Authorization Code + PKCE\n🔹 Client Credentials\n🔹 ID Tokens vs Access Tokens\n🔹 Redirect URI Validation\n\n📱 06 MFA & Passwordless\n🔹 TOTP\n🔹 Passkeys & WebAuthn\n🔹 Magic Links\n🔹 Recovery Codes\n🔹 Step-Up Authentication\n\n🏢 07 SSO & Enterprise Identity\n🔹 SAML vs OIDC\n🔹 Identity Providers\n🔹 SCIM Provisioning\n🔹 Just-in-Time Provisioning\n🔹 Account Linking\n\n🛂 08 Authorization Models\n🔹 RBAC\n🔹 ABAC\n🔹 ReBAC\n🔹 Row-Level Security\n🔹 Multi-Tenant Isolation\n\n🤖 09 Machine-to-Machine Auth\n🔹 API Keys\n🔹 Service Accounts\n🔹 mTLS\n🔹 Workload Identity\n🔹 Webhook Signature Verification\n\n🛡️ 10 Common Attacks\n🔹 Credential Stuffing\n🔹 Brute Force & Rate Limiting\n🔹 Token Theft & Replay\n🔹 IDOR / Broken Object-Level Auth\n🔹 Account Enumeration\n\n🧰 11 Tools & Platforms\n🔹 Keycloak\n🔹 Auth0 & Clerk\n🔹 Better Auth & Auth.js\n🔹 Laravel Sanctum & Passport\n🔹 OpenFGA & SpiceDB\n\n🚀 12 Production Auth\n🔹 Build vs Buy\n🔹 Key Rotation\n🔹 Audit Logs\n🔹 Anomaly Detection\n🔹 Incident Response for Leaked Credentials\n\nKnow who the user is, control what they can do & assume every token will leak someday.",
+  "created_at": "2026-12-17T12:02:01.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/UpwindMDR/status/2133497069008453835",
+  "author": "UpwindMDR",
+  "text": "🚨Critical - Drupal Core Installer Reinstall Missing Auth RCE (CVE-2026-132165)\n\nDrupal core's install.php can, under specific conditions, be abused by an unauthenticated attacker to attempt a site reinstall, leading to site takeover or remote code execution. Exploited in the wild since 2026-11-19 and listed in CISA KEV. Some exploit paths are mitigated if the web server cannot write to settings.php.\n\n👉Affected: Drupal core < 10.6.22; 11.0.0–11.3.21; 11.4.0–11.4.12 | Upgrade to 10.6.22 / 11.3.22 / 11.4.13 to mitigate.",
+  "created_at": "2026-12-17T09:38:34.000Z",
+  "cves": [
+   "CVE-2026-132165"
+  ]
+ },
+ {
+  "url": "https://x.com/sourceryy/status/2133765193771659377",
+  "author": "sourceryy",
+  "text": "A bug that humans missed for a decade was found by AI models in hours\n\nA major cloud provider told Irregular a vulnerability was fine because “no one can exploit it.”\n\nIrregular came back with proof that it was exploitable\n\n“The reason humans overlooked it for a while was because the exploitation required how the math combined with some coding skills, combined with being able to do something very specific in a short timeframe, because of how the defense was built.”\n\n“It escaped humans that looked at this area for more than a decade & models were now able to pick it up in a few hours.”\n\nIrregular CEO Dan Lahav (@dan_lahav)",
+  "created_at": "2026-12-18T03:24:00.000Z",
+  "cves": []
  }
 ]
