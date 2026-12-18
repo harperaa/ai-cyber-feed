@@ -53,10 +53,10 @@
   ]
  },
  {
-  "url": "https://x.com/fenzlabs/status/2133629954193768452",
-  "author": "fenzlabs",
-  "text": "🚨 Supply Chain Security Alert | Failed Conda install leaked Julia CI keys in 2023\nSafeDep: Attackers stole 4 AWS IAM keys, 2 PyPI publishing tokens, an SSH deploy key and other credentials from Julia ecosystem CI. The key that decrypts CI secrets had been public on a SciML",
-  "created_at": "2026-12-17T18:26:36.000Z",
+  "url": "https://x.com/dandev95/status/2133514988379660783",
+  "author": "dandev95",
+  "text": "The safest credential is the one your code never touches. Cloudflare just applied that idea to Workers.\n\nOn December 16, Cloudflare released two new Workers bindings in open beta. federated_credentials gives a Worker a scoped fetch() for AWS, Google Cloud, Anthropic, and OpenAI, with no static keys stored anywhere. oidc_tokens returns a signed OIDC JWT via getToken() for custom providers and internal APIs.\n\nWhy it matters: standard OIDC workload identity removes long-lived keys, but your app still holds two secrets in memory, the signed JWT and the short-lived provider credential. Debug logs, SSRF via redirects, or a compromised npm package can still leak them.\n\nWith federated_credentials, OIDC signing, token exchange, caching, and request signing (including AWS SigV4) happen outside the Worker's isolate. The binding rejects non-HTTPS URLs, custom ports, and hosts outside the provider's allowlist, blocks redirects, and signs a fresh five-minute JWT on a cache miss. On the AWS side, you pin the IAM role trust policy to the Worker's permanent ID, so deleting and recreating a Worker with the same name can't hijack the role.\n\nPractical takeaways:\n1. Audit where your services still store static cloud or LLM API keys as secrets. Those are the first candidates to move to workload identity.\n2. Whatever platform you run on, pin trust policies to an immutable workload identifier, not a name that can be reused.\n\nIt's open beta, so test it before moving production traffic.\n\nSource: https://t.co/mnC17s4rZA\n\n#DevOps #CloudSecurity #Cloudflare",
+  "created_at": "2026-12-17T10:49:46.000Z",
   "cves": []
  },
  {
@@ -74,10 +74,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/abh1sek/status/2133584903417811127",
-  "author": "abh1sek",
-  "text": "Julia ecosystem was stuck by a supply chain attack via its CI infrastructure. Attackers appears to have stolen:\n\n- 4 AWS IAM access keys\n- 2 PyPI publishing tokens\n- 1 SSH deploy key\n- 1 Cloudflare R2 access key\n- Package server HLL key\n\nThis seems bad with a wider impact.",
-  "created_at": "2026-12-17T15:27:35.000Z",
+  "url": "https://x.com/fenzlabs/status/2133629954193768452",
+  "author": "fenzlabs",
+  "text": "🚨 Supply Chain Security Alert | Failed Conda install leaked Julia CI keys in 2023\nSafeDep: Attackers stole 4 AWS IAM keys, 2 PyPI publishing tokens, an SSH deploy key and other credentials from Julia ecosystem CI. The key that decrypts CI secrets had been public on a SciML benchmark page since Aug 4, 2023, after a failed Conda install printed the whole job environment.\n🗓 Time: 12/17 16:50 UTC\n🏷 Category: CI/CD / Secrets Exposure / Cloud Credentials\n⚠️ How it works: An error message dumped every environment variable into build output that was published automatically as docs, including the agent private key that unlocks each repo's encrypted secrets. On Dec 7 the attacker used a stolen deploy key to push 19 commits to 10 new branches. Workflows on those branches read secrets and posted them base64-encoded to public https://t.co/ZCN4GL55UB topics, and the attacker also sprayed GitHub OIDC tokens at 40+ AWS roles across 8 accounts, 6 of them unrelated to Julia. Julia says narrow IAM scopes blocked access to its accounts and no releases were altered, and it has revoked all the stolen credentials.\n🔗 Details: https://t.co/obtjyfOR9K\n🛡 Tip: Search your published build output and git history for environment dumps (e.g. AWS_SECRET_ACCESS_KEY, BUILDKITE_). Rotate any exposed secret first, then purge it. Pin AWS OIDC trust policies to a single repo and branch, and check CloudTrail for AssumeRoleWithWebIdentity calls from repos you don't own.",
+  "created_at": "2026-12-17T18:26:36.000Z",
   "cves": []
  },
  {
@@ -97,10 +97,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Secureintent_ai/status/2133421636619747504",
-  "author": "Secureintent_ai",
-  "text": "🚨 Redis confirms its supply chain attack exposed customer data.\n\nThe numbers:\n\n• 8.4 MB of backup data stolen.\n• 26 customer databases affected.\n• 208 repositories had GitHub Actions disabled.\n• Developer credentials exposed through malicious workflows.\n\nSome exposed",
-  "created_at": "2026-12-17T04:38:49.000Z",
+  "url": "https://x.com/abh1sek/status/2133584903417811127",
+  "author": "abh1sek",
+  "text": "Julia ecosystem was stuck by a supply chain attack via its CI infrastructure. Attackers appears to have stolen:\n\n- 4 AWS IAM access keys\n- 2 PyPI publishing tokens\n- 1 SSH deploy key\n- 1 Cloudflare R2 access key\n- Package server HLL key\n\nThis seems bad with a wider impact.",
+  "created_at": "2026-12-17T15:27:35.000Z",
   "cves": []
  },
  {
@@ -120,10 +120,10 @@
   ]
  },
  {
-  "url": "https://x.com/NedPeterson99/status/2133610069900116027",
-  "author": "NedPeterson99",
-  "text": "A test-results service got popped on a Saturday. By Monday the attacker was running code on the build systems that ship Redis.\n\nRedis disclosed on Dec. 16 that an attacker entered through a third-party service it uses to manage test results on Dec. 13, used a compromised access",
-  "created_at": "2026-12-17T17:07:35.000Z",
+  "url": "https://x.com/Secureintent_ai/status/2133421636619747504",
+  "author": "Secureintent_ai",
+  "text": "🚨 Redis confirms its supply chain attack exposed customer data.\n\nThe numbers:\n\n• 8.4 MB of backup data stolen.\n• 26 customer databases affected.\n• 208 repositories had GitHub Actions disabled.\n• Developer credentials exposed through malicious workflows.\n\nSome exposed credentials reportedly included AWS keys, GitHub App keys, OpenAI and Claude Code tokens.\n\nHere's what stands out:\n\nAttackers aren't just looking for vulnerabilities anymore.\n\nThey're looking for the secrets hidden inside developer workflows.\n\nCI/CD pipelines, build logs, configuration files and AI credentials are all part of the attack surface.\n\nOne exposed secret can open doors far beyond the original system.\n\nProtect your secrets before they become an attacker's opportunity.",
+  "created_at": "2026-12-17T04:38:49.000Z",
   "cves": []
  },
  {
@@ -141,19 +141,19 @@
   "cves": []
  },
  {
-  "url": "https://x.com/disismohi/status/2133483941734805657",
-  "author": "disismohi",
-  "text": "Redis confirmed a CI/CD supply chain attack on Dec 14. Compromised GitHub tokens. Malicious workflows. Credentials leaked in Actions logs. Here are the 3 checks I'd run in my own pipeline this Thursday.",
-  "created_at": "2026-12-17T08:46:24.000Z",
+  "url": "https://x.com/NedPeterson99/status/2133610069900116027",
+  "author": "NedPeterson99",
+  "text": "A test-results service got popped on a Saturday. By Monday the attacker was running code on the build systems that ship Redis.\n\nRedis disclosed on Dec. 16 that an attacker entered through a third-party service it uses to manage test results on Dec. 13, used a compromised access key to read stored credentials, then on Dec. 14 pushed secret-dumping GitHub Actions workflows into internal repos and nine public ones, including RediSearch, RedisJSON and Redis Time Series. The workflows leaked credentials into job logs and files; the attacker also read Redis Software distribution storage and pulled 8.4 MB of backups from 26 entry-level customer databases. No confirmed tampering of packages or container images so far. Redis revoked the tokens, shut off Actions across 208 repos, replaced three GitHub App release keys, rotated its open-source signing key, and is moving signing into AWS KMS so private keys never sit in CI.\n\nWhy it matters: the weakest link was not the code or the cloud, it was a SaaS tool in the pipeline with a key that reached everything else. Inventory every service wired into your CI, scope what each key can reach, keep signing keys in an HSM or KMS, and if you install Redis from https://t.co/O4PN6at37C, swap the signing key before your next update.\n\nhttps://t.co/hn2Eb5N7dG\n\n#CloudSecurity #SupplyChain #CyberSecurity",
+  "created_at": "2026-12-17T17:07:35.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/moton/status/2133551482582761898",
+  "url": "https://x.com/moton/status/2133760320116261005",
   "author": "moton",
-  "text": "Barracuda Zero-Day CVE-2026-151754 Exploited in the Wild - https://t.co/4ooBHZDWY2",
-  "created_at": "2026-12-17T13:14:47.000Z",
+  "text": "Regular Labs Zero-Day CVE-2026-149344 Exploited in the Wild - https://t.co/5FOLGbj0Nq",
+  "created_at": "2026-12-18T03:04:38.000Z",
   "cves": [
-   "CVE-2026-151754"
+   "CVE-2026-149344"
   ]
  },
  {
@@ -164,10 +164,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Mohamed_Morsi_1/status/2133593064614609307",
-  "author": "Mohamed_Morsi_1",
-  "text": "Attackers behind the Bex supply chain attack pulled cloud API tokens, Kubernetes secrets, and secret-management and backup credentials out of public GitHub Actions logs. https://t.co/F72w0BEcUr",
-  "created_at": "2026-12-17T16:00:01.000Z",
+  "url": "https://x.com/disismohi/status/2133483941734805657",
+  "author": "disismohi",
+  "text": "Redis confirmed a CI/CD supply chain attack on Dec 14. Compromised GitHub tokens. Malicious workflows. Credentials leaked in Actions logs. Here are the 3 checks I'd run in my own pipeline this Thursday.",
+  "created_at": "2026-12-17T08:46:24.000Z",
   "cves": []
  },
  {
@@ -187,10 +187,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Qasimshah710/status/2133560537342472462",
-  "author": "Qasimshah710",
-  "text": "Your CI/CD pipeline might be the easiest way into your software supply chain.\n\nRedis just disclosed a security incident that every DevOps engineer should study.\n\nHere's what happened:\n\nAttackers compromised Redis development systems and used stolen GitHub tokens to inject https://t.co/ImKfWkCTsj",
-  "created_at": "2026-12-17T13:50:46.000Z",
+  "url": "https://x.com/Mohamed_Morsi_1/status/2133593064614609307",
+  "author": "Mohamed_Morsi_1",
+  "text": "Attackers behind the Bex supply chain attack pulled cloud API tokens, Kubernetes secrets, and secret-management and backup credentials out of public GitHub Actions logs. https://t.co/F72w0BEcUr",
+  "created_at": "2026-12-17T16:00:01.000Z",
   "cves": []
  },
  {
@@ -210,10 +210,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/rohanpaul_ai/status/2133612537254138280",
-  "author": "rohanpaul_ai",
-  "text": "Forbes:  Anthropic paused work with Mercor, the $20B AI training-data startup, about 2 weeks ago, after a late-November hack.\n\nGoogle, one of Mercor's largest customers, had already paused its work, and OpenAI was also affected by the breach. This is Mercor's second major breach https://t.co/OXF4grR1IT https://t.co/ItClCt0wev",
-  "created_at": "2026-12-17T17:17:24.000Z",
+  "url": "https://x.com/Qasimshah710/status/2133560537342472462",
+  "author": "Qasimshah710",
+  "text": "Your CI/CD pipeline might be the easiest way into your software supply chain.\n\nRedis just disclosed a security incident that every DevOps engineer should study.\n\nHere's what happened:\n\nAttackers compromised Redis development systems and used stolen GitHub tokens to inject malicious workflows into nine public repositories.\n\nThe impact?\n\n✓ CI/CD credentials were exposed.\n✓ Cloud and publishing credentials were at risk.\n✓ 8.4 MB of backups were stolen from 26 customer databases.\n✓ Redis had to rotate its software signing keys.\n\nNo tampering with official Redis packages or container images has been confirmed so far.\n\n5 security lessons every DevOps team should take from this incident:\n\n✓ Protect signing keys: Keep private signing keys outside CI/CD runners. Use services like AWS KMS.\n\n✓ Enforce branch protection: Require reviews before merging changes to critical build workflows.\n\n✓ Apply least privilege: Give GitHub Actions only the permissions required for each job.\n\n✓ Secure CI/CD secrets: Use short-lived credentials through OIDC instead of long-lived access keys wherever possible.\n\n✓ Audit workflow changes: Monitor unexpected workflow modifications, token usage and access to sensitive build environments.\n\nMy biggest takeaway:\n\nSecuring your source code is not enough.\n\nYou must also secure the systems that build, sign and publish your software.\n\nOne compromised pipeline can put your entire software supply chain at risk.\n\n#DevSecOps #SupplyChainSecurity #GitHubActions",
+  "created_at": "2026-12-17T13:50:46.000Z",
   "cves": []
  },
  {
@@ -234,10 +234,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/adeilsonrbrito/status/2133686989878599919",
-  "author": "adeilsonrbrito",
-  "text": "Redis Development Systems &amp; GitHub Supply-Chain Breach \n\nAttackers used stolen credentials and GitHub tokens to inject malicious workflows into nine public and internal Redis repositories with access to CI/CD secrets (including AWS/EC2 keys) and Redis's private APT package",
-  "created_at": "2026-12-17T22:13:15.000Z",
+  "url": "https://x.com/rohanpaul_ai/status/2133612537254138280",
+  "author": "rohanpaul_ai",
+  "text": "Forbes:  Anthropic paused work with Mercor, the $20B AI training-data startup, about 2 weeks ago, after a late-November hack.\n\nGoogle, one of Mercor's largest customers, had already paused its work, and OpenAI was also affected by the breach. This is Mercor's second major breach in 2026: the March LiteLLM supply-chain attack led Meta to suspend work, and it has not come back.",
+  "created_at": "2026-12-17T17:17:24.000Z",
   "cves": []
  },
  {
@@ -257,10 +257,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/kapilpoojari/status/2133487615802294732",
-  "author": "kapilpoojari",
-  "text": "A popular AI infrastructure tool became a delivery vehicle for credential theft.\n\nIn October, seven malicious versions of LiteLLM appeared on PyPI.\n\nLiteLLM is used as a gateway for connecting applications to different AI models.\n\nThe compromised packages contained a credential",
-  "created_at": "2026-12-17T09:01:00.000Z",
+  "url": "https://x.com/adeilsonrbrito/status/2133686989878599919",
+  "author": "adeilsonrbrito",
+  "text": "Redis Development Systems & GitHub Supply-Chain Breach \n\nAttackers used stolen credentials and GitHub tokens to inject malicious workflows into nine public and internal Redis repositories with access to CI/CD secrets (including AWS/EC2 keys) and Redis's private APT package signing key, while exfiltrating 8.4 MB of backup data from 26 entry-level customer databases. \n\nRedis reported no evidence of package or container tampering so far, migrated signing keys to Amazon KMS, and is instructing Linux APT/RPM repository users to remove the old trusted key and install the replacement (advising caution for updates installed on or after Dec 14).",
+  "created_at": "2026-12-17T22:13:15.000Z",
   "cves": []
  },
  {
@@ -280,10 +280,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/itsMikeKipruto/status/2133411870661050480",
-  "author": "itsMikeKipruto",
-  "text": "Redis has confirmed customer data exposure following the GitHub supply chain attack.\n\nThe attacker retrieved 8.4 MB of backup data from 26 customer databases using a compromised access key.\n\nRedis also disabled GitHub Actions across 208 repositories and is continuing its",
-  "created_at": "2026-12-17T04:00:01.000Z",
+  "url": "https://x.com/kapilpoojari/status/2133487615802294732",
+  "author": "kapilpoojari",
+  "text": "A popular AI infrastructure tool became a delivery vehicle for credential theft.\n\nIn October, seven malicious versions of LiteLLM appeared on PyPI.\n\nLiteLLM is used as a gateway for connecting applications to different AI models.\n\nThe compromised packages contained a credential stealer and a remote-code backdoor.\n\nThey targeted:\n\nSSH keys.\nCloud credentials.\nAI coding tool tokens.\nLLM provider API keys.\n\nThe malicious versions were removed and Docker images were redirected to clean versions.\n\nHere's what makes this particularly concerning.\n\nCompanies were installing a tool to manage their AI infrastructure.\n\nA compromised dependency could potentially expose the very credentials used to operate that infrastructure.\n\nAs businesses build more AI-powered systems, software supply-chain security becomes part of AI security too.",
+  "created_at": "2026-12-17T09:01:00.000Z",
   "cves": []
  },
  {
