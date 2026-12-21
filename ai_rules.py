@@ -245,6 +245,9 @@ MANUAL = {
     "CVE-2026-54143": [("product", "OpenHuman AI agent: external channel messages create unapproved persistent shell cron jobs for host RCE (CVSS 9.8); fixed in 0.57.13")],
     "CVE-2026-54141": [("product", "OpenHuman AI agent: Yuanbao DM channel can reach host actions while bypassing the human-approval gate; fixed in 0.57.13")],
     "CVE-2026-102895": [("product", "GPUStack (LLM/GPU cluster manager) admin access bypass via loopback: attackers can gain admin without credentials")],
+    "CVE-2026-155815": [("product", "mcp-python-interpreter MCP server (1.2.4-1.2.5): HTTP/SSE transports bind 0.0.0.0 with no auth and expose run_python_code, which eval/execs caller Python (CVSS 9.8)")],
+    "CVE-2026-156859": [("product", "HKUDS nanobot (lightweight personal AI assistant framework) before 0.3.0: WebUI gateway issues tokens without Host/Origin checks, so DNS rebinding lets a page message the agent to run shell commands")],
+    "CVE-2026-156788": [("product", "Maxim Bifrost AI/LLM gateway (bifrost-http before 2.2.6): inference auth off by default with wildcard CORS, so unauthenticated callers can spend the operator's provider API keys")],
 }
 
 # Per-feed fallback: items from these feeds are AI-security items even if no keyword matched
