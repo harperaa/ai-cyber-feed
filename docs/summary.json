@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22T09:32:09Z",
-  "next_update_note": "Next summary update in ~4 hours (around 13:30 UTC / 8:30 AM ET Tue Dec 22); underlying feed data refreshes hourly.",
-  "headline": "05:33-09:30 UTC Dec 22: two new items. Hunt.io reported (via GBHackers, Dec 22) that ARTEX and Hermes AI agents ran most of an attack loop against more than 130 U.S. and European aerospace, defense and research targets between mid-October and late November. Separately, pymilvus 3.0.6, the Python SDK for the Milvus vector database, was hijacked on PyPI at 07:24 UTC to carry a stealer aimed at AI tool, cloud and Git credentials; it was removed within about half an hour, and the reporters say the payload crashed before sending anything. Ivanti ITSM cloud is still suspended with no new advisory update since 02:00 UTC, Click is still offline, CSG's latest update is still the 9:30 PM ET Dec 21 one, and PromptLayer is still offline. No new CISA KEV entries (catalog still dated Dec 18).",
-  "ai_headline": "New AI-cause report: Hunt.io says ARTEX and Hermes AI agents ranked targets, launched exploits and queued follow-up runs against 130+ U.S. and European aerospace, defense and research organizations, with a human setting scope. AI-assisted investigation: SecurityWeek reports OpenAI's GPT-6.2 Cyber model helped investigate the exploited Apple iOS zero-day CVE-2026-145459. AI impact: the hijacked pymilvus 3.0.6 release targeted AI developer credentials (Claude, OpenAI, Gemini, Codex), though its payload reportedly failed before sending. Ivanti/Storm-3429 remains the main active AI-assisted campaign, and PromptLayer customers should still revoke provider keys stored there.",
+  "updated_at": "2026-12-22T13:32:50Z",
+  "next_update_note": "Next summary update in ~4 hours (around 17:30 UTC / 12:30 PM ET Tue Dec 22); underlying feed data refreshes hourly.",
+  "headline": "09:32-13:30 UTC Dec 22: Logz.io said its Dec 21 security incident gave an attacker access to customer data and told customers to rotate secrets that may appear in their logs. Tiger Data's status page confirms the PopSQL breach, previously listed here only as an unverified X claim: an attacker decrypted saved database credentials and AI provider API keys, including OpenAI and Anthropic keys. AdvancedMD took its healthcare platform, used by 65,000+ US practitioners, offline on Dec 17 after detecting unauthorized activity. Red Hat fixed two CVSS 9.9 privilege-escalation flaws in OpenShift AI. Click posted a new status update at 11:41 UTC and is still offline. Ivanti ITSM cloud is still suspended with no advisory change since 02:00 UTC, CSG's latest update is still the 9:30 PM ET Dec 21 one, PromptLayer is still offline, and CISA KEV has no new entries (catalog still dated Dec 18).",
+  "ai_headline": "New AI-impact item: the confirmed PopSQL breach exposed customers' saved AI provider API keys, and Tiger Data says the attacker appeared to be hunting LLM API keys. New AI-product flaws: Red Hat OpenShift AI CVE-2026-11599 and CVE-2026-134857 (both CVSS 9.9), fixed in RHOAI 2.25.15. Ivanti/Storm-3429 remains the main active AI-assisted campaign, and PromptLayer customers should still revoke provider keys stored there.",
   "ai_activity": {
-    "overview": "Last 7 days (Dec 14-22, 2026): 45 AI-as-cause items, 47 AI-product flaw/exploitation items, and 6 AI-impact/key-exposure items (98 total). New since the 05:33 UTC summary: Hunt.io reported that ARTEX and Hermes AI agents ran most of an attack loop against 130+ U.S. and European aerospace, defense and research targets in October-November; pymilvus 3.0.6 on PyPI was hijacked with a stealer aimed at AI developer credentials, though the payload reportedly crashed before sending; and AWS disclosed CVE-2026-155803 in its Serverless MCP Server (fixed in 0.2.5). SecurityWeek reports OpenAI's GPT-6.2 Cyber model assisted the investigation of the exploited Apple zero-day CVE-2026-145459. Active AI-driven exploitation is still led by the Ivanti ITSM incident Microsoft tracks as Storm-3429, NemesIIS/IIS2Bleed, Okta's ARTEX cluster O-UNC-103, CSG's AI-assisted attack, and exploited ServiceNow AI Platform CVE-2026-138442.",
+    "overview": "Last 7 days (Dec 14-22, 2026): 45 AI-as-cause items, 49 AI-product flaw/exploitation items, and 7 AI-impact/key-exposure items (101 total). New since the 09:32 UTC summary: Tiger Data confirmed the PopSQL breach, in which an attacker decrypted saved database credentials and AI provider API keys, including OpenAI and Anthropic keys; and Red Hat fixed two CVSS 9.9 privilege-escalation flaws in OpenShift AI (CVE-2026-11599 and CVE-2026-134857) in RHOAI 2.25.15. Active AI-driven exploitation is still led by the Ivanti ITSM incident Microsoft tracks as Storm-3429, NemesIIS/IIS2Bleed, Okta's ARTEX cluster O-UNC-103, CSG's AI-assisted attack, and exploited ServiceNow AI Platform CVE-2026-138442. AI provider keys keep turning up in breaches of developer and AI services: PopSQL joins PromptLayer, and the hijacked pymilvus release was written to collect AI tool credentials.",
     "counts": {
       "ai_cause": 45,
-      "ai_product_exploited": 47,
-      "ai_impact": 6
+      "ai_product_exploited": 49,
+      "ai_impact": 7
     },
     "groups": [
       {
@@ -469,6 +469,28 @@
       {
         "label": "AI products being exploited",
         "items": [
+          {
+            "title": "Red Hat OpenShift AI CVE-2026-11599 (CVSS 9.9): model controller sends its service account token to an attacker-controlled URL set in an InferenceService annotation",
+            "date": "2026-12-22T12:19:18Z",
+            "summary": "A user with standard edit permissions can set the URL annotation to an attacker-controlled URL, causing the odh-model-controller to leak its service account bearer token and enabling privilege escalation. Fixed in RHOAI 2.25.15 (RHSA-2026:121471, Dec 22). Not reported exploited.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-11599"
+            ],
+            "url": "https://access.redhat.com/errata/RHSA-2026:121471",
+            "source": "NVD / Red Hat"
+          },
+          {
+            "title": "Red Hat OpenShift AI trustyai-service-operator CVE-2026-134857 (CVSS 9.9): authenticated user can escalate to cluster administrator",
+            "date": "2026-12-22T11:18:30Z",
+            "summary": "Overly permissive RBAC and missing pod specification validation let an authenticated user create an evaluation job in any namespace with arbitrary volume mounts and custom containers, reaching sensitive data including cluster secrets and escalating up to full cluster admin. Fixed in RHOAI 2.25.15 (RHSA-2026:121471, Dec 22). Not reported exploited.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-134857"
+            ],
+            "url": "https://access.redhat.com/errata/RHSA-2026:121471",
+            "source": "NVD / Red Hat"
+          },
           {
             "title": "Khoj CVE-2026-156964 (CVSS 9.8): self-hosted personal AI assistant exposes a VNC desktop on all interfaces with a hard-coded password",
             "date": "2026-12-21T23:19:11Z",
@@ -990,6 +1012,15 @@
             "source": "GitHub (milvus-io/pymilvus) / Upwind"
           },
           {
+            "title": "PopSQL breach: attacker decrypted saved database credentials and AI provider API keys, including OpenAI and Anthropic keys",
+            "date": "2026-12-21T22:18:00Z",
+            "summary": "PopSQL's status page says an unauthorized party created accounts on a company domain on Dec 19, signed in to PopSQL, escalated privileges and reached production. Between about 00:45 and 08:00 UTC Dec 20 it decrypted certain database credentials and AI provider API keys customers had saved. Tiger Data says the attacker appears to have been searching for LLM API keys such as OpenAI and Anthropic keys. OAuth tokens for BigQuery, Snowflake, GitLab and Slack integrations and saved queries were also exposed. PopSQL remains offline. Rotate saved credentials and AI provider keys and revoke PopSQL's third-party access.",
+            "status": "exploited",
+            "cves": [],
+            "url": "https://popsqlstatus.com/cmxwavg8p035n1nlaiec9utl0",
+            "source": "PopSQL Status (Tiger Data)"
+          },
+          {
             "title": "PromptLayer security incident: customers told to treat stored provider API keys as exposed, including OpenAI, Anthropic and Gemini keys",
             "date": "2026-12-20T11:11:00Z",
             "summary": "PromptLayer said it identified a security incident and told customers that third-party API keys stored or configured in PromptLayer should be treated as potentially exposed, including OpenAI, Anthropic and other connected providers. It restricted access to the platform while investigating. A customer reported on Hacker News that OpenAI flagged suspicious activity on a key previously used with PromptLayer. A later notice tells customers to revoke every API key ever stored there, directly with each provider, replace them, and check usage and billing. No root cause has been published. Update: as of 21:35 UTC Dec 21 PromptLayer's status page still shows some services down, and its homepage explains how to dispute unauthorized provider charges.",
@@ -1039,16 +1070,16 @@
         ]
       }
     ],
-    "trend_note": "AI agents keep being pointed at high-value targets and at credentials: Hunt.io's report shows agents running target ranking and exploitation against aerospace and defense suppliers, and the hijacked pymilvus release was written to collect AI tool logins alongside cloud secrets. Supply-chain compromises of packages and registries used by AI developers remain a recurring way to reach those credentials."
+    "trend_note": "AI agents keep being pointed at high-value targets, and breaches of developer tools and AI services keep exposing AI provider keys: PopSQL's attacker appeared to be hunting LLM API keys, and PromptLayer customers are still told to revoke keys stored there. Supply-chain compromises of packages used by AI developers remain a recurring way to reach those credentials."
   },
   "focus": [
     {
-      "title": "Ivanti ITSM cloud still suspended after the AI-assisted attack Microsoft tracks as Storm-3429; no new advisory update since 02:00 UTC Dec 22 (no CVE)",
+      "title": "Ivanti ITSM cloud still suspended after the AI-assisted attack Microsoft tracks as Storm-3429; no advisory change since 02:00 UTC Dec 22 (no CVE)",
       "severity": "critical",
       "exploited": true,
       "cves": [],
       "vendor": "Ivanti",
-      "why": "Microsoft said on Dec 21 that an AI-assisted campaign it tracks as Storm-3429 has targeted Ivanti's service principals and application integrations in Entra ID tenants since Dec 19. Microsoft said the activity involved \"unauthorized access and use of application credentials used to access Microsoft Graph, conduct reconnaissance, search mailboxes, and establish persistent access,\" and that an agentic offensive framework automated it. Ivanti has backed Microsoft's assessment that the attack is automated, including ARTEX, and still does not believe a zero-day was used. Ivanti's advisory change log adds an entry for 7:00 PM MT Dec 21 (02:00 UTC Dec 22): more FAQs, links to Microsoft Defender Threat analytics guidance, and an updated town hall schedule. All ITSM cloud environments remain suspended with no restoration estimate, and the suspected-malicious IP list still has 23 addresses. Ivanti is aware of only a handful of customers whose data may have been affected. Its rotation list covers 30 credential types, including third-party AI provider API keys and agentic AI bot secrets stored in ITSM. No change since the 05:33 UTC summary: the advisory's latest change-log entry is still the 7:00 PM MT Dec 21 (02:00 UTC Dec 22) one, and all ITSM cloud environments are still suspended.",
+      "why": "Microsoft said on Dec 21 that an AI-assisted campaign it tracks as Storm-3429 has targeted Ivanti's service principals and application integrations in Entra ID tenants since Dec 19. Microsoft said the activity involved \"unauthorized access and use of application credentials used to access Microsoft Graph, conduct reconnaissance, search mailboxes, and establish persistent access,\" and that an agentic offensive framework automated it. Ivanti has backed Microsoft's assessment that the attack is automated, including ARTEX, and still does not believe a zero-day was used. Ivanti's advisory change log adds an entry for 7:00 PM MT Dec 21 (02:00 UTC Dec 22): more FAQs, links to Microsoft Defender Threat analytics guidance, and an updated town hall schedule. All ITSM cloud environments remain suspended with no restoration estimate, and the suspected-malicious IP list still has 23 addresses. Ivanti is aware of only a handful of customers whose data may have been affected. Its rotation list covers 30 credential types, including third-party AI provider API keys and agentic AI bot secrets stored in ITSM. No change since the 09:32 UTC summary: the advisory's latest change-log entry is still the 7:00 PM MT Dec 21 (02:00 UTC Dec 22) one, and all ITSM cloud environments are still suspended. BleepingComputer (11:11 UTC) and SecurityWeek (09:44 UTC) published write-ups of the incident on Dec 22; SecurityWeek notes the stolen credentials were used successfully against at least one customer environment.",
       "action": "If your organization connected Ivanti ITSM to other systems, revoke and replace every secret you gave Ivanti, starting with email and identity integrations, then the rest of Ivanti's 30-item list, including any AI provider keys or bot secrets, and confirm the old secrets no longer work. Review Entra ID service principal sign-ins and Microsoft Graph activity since Dec 19 for unusual locations, and investigate credential additions to applications, as Microsoft advises. Ivanti says suspicious sign-ins came first from Hong Kong, China and Singapore, and that Tencent IP addresses are never valid calls from its products. Treat the 23 published IPs as a starting point.",
       "url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
       "ai_angle": [
@@ -1116,104 +1147,59 @@
       "ai_note": "CSG itself describes the attack as AI-assisted."
     },
     {
-      "title": "Click (formerly ClickDimensions) takes its marketing platform offline after attackers abused customer application secrets across 18 tenants (no CVE)",
+      "title": "Click (formerly ClickDimensions) still offline after attackers abused customer application secrets across 18 tenants; new status update 11:41 UTC Dec 22 (no CVE)",
       "severity": "high",
       "exploited": true,
       "cves": [],
       "vendor": "Click (ClickDimensions)",
-      "why": "New Dec 22 (The Hacker News, 02:26 UTC). Click said it temporarily took its platform offline as a precaution while it investigates unusual activity. Huntress says it saw a threat actor abuse ClickDimensions customer application secrets across 18 Microsoft 365 or Google Workspace tenants it monitors. The secrets let attackers sign in as the app's service principal; across the affected tenants they obtained tokens for Dataverse, Azure Resource Manager and Microsoft Graph, and in one tenant they took over the app owner's password-only account and added six new secrets across three apps. Huntress revoked the secrets for the customers where it detected the activity. No AI involvement has been reported.",
+      "why": "New Dec 22 (The Hacker News, 02:26 UTC). Click said it temporarily took its platform offline as a precaution while it investigates unusual activity. Huntress says it saw a threat actor abuse ClickDimensions customer application secrets across 18 Microsoft 365 or Google Workspace tenants it monitors. The secrets let attackers sign in as the app's service principal; across the affected tenants they obtained tokens for Dataverse, Azure Resource Manager and Microsoft Graph, and in one tenant they took over the app owner's password-only account and added six new secrets across three apps. Huntress revoked the secrets for the customers where it detected the activity. No AI involvement has been reported. Update Dec 22, 11:41 UTC: Click is still offline and says it is also trying to remove access permissions from the service user Click uses to access customers' CRMs; when Click is back online, customers will need to add those permissions back. All components still show a major outage.",
       "action": "Click customers: online customers should remove the client secret for the Click application registration in Microsoft Entra ID and not create or enter a replacement secret into Click until Click says to; on-premises customers should change the service account password for the Click application. Review the app's sign-in activity for unrecognized secrets, permissions or accounts, secure the app owner account and check its MFA. Huntress lists IP ranges 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 and user agents Python-urllib/3.12 and python-requests/2.34.2.",
       "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
       "ai_angle": [],
       "ai_note": ""
     },
     {
-      "title": "Apple iOS and iPadOS 27.3.1 fixes exploited zero-day CVE-2026-145459 (MobileBackup), reported by Maddie Stone of OpenAI and Bill Marczak of Citizen Lab",
+      "title": "Logz.io says an attacker accessed customer data in its Dec 21 security incident; customers told to rotate secrets that appeared in their logs (no CVE)",
       "severity": "high",
       "exploited": true,
-      "cves": [
-        "CVE-2026-145459"
-      ],
-      "vendor": "Apple",
-      "why": "New Dec 21. Apple released iOS 27.3.1 and iPadOS 27.3.1 on Dec 21. Apple says processing a maliciously crafted SQLite database may lead to arbitrary code execution, and that it is aware of a report that the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on iOS versions before 27.3. The fix is credited to Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. The same release fixes a boringssl certificate validation issue (CVE-2026-114015), with reports credited in part to OpenAI Codex Security, and a WebKit Private Relay IP disclosure. SecurityWeek (07:06 UTC Dec 22) reports that Maddie Stone said OpenAI's GPT-6.2 Cyber model assisted the investigation into the flaw.",
-      "action": "Update iPhones and iPads to iOS / iPadOS 27.3.1 now. People who may be targeted should also consider Apple Lockdown Mode.",
-      "url": "https://support.apple.com/en-us/150281",
+      "cves": [],
+      "vendor": "Logz.io",
+      "why": "New Dec 22. Logz.io's status page update (13:12 IST, 07:42 UTC Dec 22) says its investigation now indicates the attacker had access to customer data, and tells customers to assume the data they sent to Logz.io was accessed. On Dec 21 an attacker stole API tokens and reached restricted networks. Logz.io revoked all API tokens, says it patched what it believes was the entry point, believes the breach is contained and is validating that. Log shipping and ingestion kept running. A forensic investigation and root-cause analysis are ongoing. No AI involvement has been reported.",
+      "action": "If you send logs to Logz.io, rotate all secrets that may appear in those logs, including API keys, access tokens, passwords and connection strings, check them for unusual activity, and create new Logz.io API tokens and update integrations that used the old ones.",
+      "url": "https://status.logz.io/",
       "ai_angle": [],
-      "ai_note": "Reported by researchers at OpenAI and Citizen Lab; SecurityWeek says OpenAI's GPT-6.2 Cyber model assisted the investigation."
+      "ai_note": ""
     },
     {
-      "title": "pymilvus 3.0.6 on PyPI (Milvus Python SDK) was hijacked to carry a credential stealer aimed at AI tool, cloud and Git secrets; removed, and the payload crashed before sending (no CVE)",
+      "title": "PopSQL breach confirmed by Tiger Data: attacker decrypted saved database credentials and AI provider API keys, including OpenAI and Anthropic keys (no CVE)",
       "severity": "high",
       "exploited": true,
       "cves": [],
-      "vendor": "pymilvus / Milvus (PyPI)",
-      "why": "New Dec 22 (Upwind report in milvus-io/pymilvus issue #4037, opened 07:41 UTC; OX Security). The project's own merge-bot account, sre-ci-robot, pushed a commit straight to master and the repo's release workflow uploaded pymilvus 3.0.6 to PyPI at 07:24 UTC; 3.1.0rc122 went to TestPyPI. The added code runs on 'import pymilvus' and is written to collect environment variables, shell startup files and history, AWS, Azure, Kubernetes and Vault credentials, Git credentials, and config files for Claude, Codex, OpenAI, Gemini, OpenCode and OpenClaw, then post them to 131[.]162[.]125[.]176. The reporters say the payload has a bug that makes it crash before it sends anything, and they do not report confirmed data theft. The release was on PyPI until about 07:50-07:59 UTC. By 09:17 UTC the maintainers had removed 3.0.6 and 3.1.0rc122, deleted the tag, restored master, rotated the bot's credentials and made PyPI releases need maintainer approval. How the account came to be used this way is not known. langchain-milvus and milvus-haystack allow 3.0.6 in their version ranges, and some PyPI mirrors had listed 3.0.6.",
-      "action": "Check without importing it whether pymilvus 3.0.6 or 3.1.0rc122 is installed, including through langchain-milvus or milvus-haystack, lockfiles, images and internal mirrors; pin pymilvus==3.0.5 and rebuild affected images or environments. Check egress logs for 131[.]162[.]125[.]176 since 07:02 UTC Dec 22. As a precaution, rotate credentials reachable from any host or CI job that imported a bad version, including AI tool logins and cloud keys.",
-      "url": "https://github.com/milvus-io/pymilvus/issues/4037",
+      "vendor": "PopSQL / Tiger Data",
+      "why": "New to this summary; earlier summaries listed it only as an unverified X claim. PopSQL's status page (update Dec 21, 22:18 UTC) says that on Dec 19 an unauthorized party created accounts on one of the company's corporate domains, signed in to PopSQL, escalated privileges and reached the production environment. Between about 00:45 and 08:00 UTC on Dec 20 it decrypted certain database credentials and AI provider API keys that customers had saved in PopSQL. Tiger Data says the attacker appears to have been searching for LLM API keys such as OpenAI and Anthropic keys to use on other platforms. Also exposed: OAuth and sign-in tokens for integrations including BigQuery, Snowflake, GitLab and Slack, saved queries that may contain credentials or cloud access keys, and Tiger Cloud metrics and logs exporter credentials (attempts to use some were seen, with no evidence they succeeded). PopSQL remains offline.",
+      "action": "If you used PopSQL, rotate every credential saved there, including database credentials, AI provider API keys and cloud keys written into saved queries, plus any credentials given to Tiger Cloud metrics and logs exporters. Revoke PopSQL's access to BigQuery, Snowflake, GitLab and Slack, rotate Tiger Cloud database credentials at a convenient time, change any password reused from PopSQL, and review database, cloud and AI provider logs from Dec 19 for unexpected activity. Watch for phishing that references the incident.",
+      "url": "https://popsqlstatus.com/cmxwavg8p035n1nlaiec9utl0",
       "ai_angle": [
         "impact"
       ],
-      "ai_note": "Supply-chain compromise of the Python SDK for Milvus, a vector database widely used in AI apps, with a stealer written to take AI developer credentials (Claude, OpenAI, Gemini, Codex)."
+      "ai_note": "A breach of a developer tool exposed customers' AI provider API keys; Tiger Data says the attacker appeared to be hunting LLM API keys."
     },
     {
-      "title": "ServiceNow AI Platform CVE-2026-138442 (CVSS 9.3): unauthenticated sandbox escape RCE exploited in attacks",
+      "title": "Red Hat OpenShift AI: CVE-2026-11599 (CVSS 9.9) leaks the model controller's service account token, and trustyai-service-operator CVE-2026-134857 (CVSS 9.9) allows escalation to cluster admin; fixed in RHOAI 2.25.15",
       "severity": "critical",
-      "exploited": true,
-      "cves": [
-        "CVE-2026-138442"
-      ],
-      "vendor": "ServiceNow",
-      "why": "An unauthenticated attacker can bypass script sandbox restrictions on the ServiceNow AI Platform to execute arbitrary code. ServiceNow confirmed limited exploitation prior to remediation and directly notified affected customers.",
-      "action": "Hosted instances have been patched by ServiceNow; self-hosted and partner deployments must upgrade immediately to patched Zurich (Patch 12a W48 / 12 W46+ / 13 W46+), Australia (Patch 5b W48 / 5c / 6–9), or Brazil (Patch 2 W46+ / 2m) releases.",
-      "url": "https://thehackernews.com/2026/12/servicenow-ai-platform-flaw-exploited.html",
-      "ai_angle": [
-        "product"
-      ],
-      "ai_note": "Actively exploited RCE in the ServiceNow AI Platform."
-    },
-    {
-      "title": "AI code editors still missing the VS Code fix for CVE-2026-70094: opening a repository folder can run attacker code (Google Antigravity, Positron, Grok Build/Cursor)",
-      "severity": "high",
       "exploited": false,
       "cves": [
-        "CVE-2026-70094"
+        "CVE-2026-11599",
+        "CVE-2026-134857"
       ],
-      "vendor": "Google Antigravity / Posit Positron / Anysphere Grok Build (Cursor)",
-      "why": "Pluto Security published on Dec 21 that three VS Code-based AI editors still miss Microsoft's fix for CVE-2026-70094, which Microsoft shipped in VS Code 1.145.3 on Nov 10. A repository's .vscode/settings.json could make the bundled JavaScript Debugger launch a program of the attacker's choice as soon as the folder was opened, before Workspace Trust applied. Pluto tested Antigravity 2.8.0, Positron 2026.11.1-4 and Grok Build 3.34.14 (Anysphere renamed Cursor to Grok Build on Nov 30) and found them affected; Google says a fix is in progress and Posit has acknowledged the issue. Cognition's Devin Desktop fixed it in 3.17.16. A public exploit has been on GitHub since Dec 1, but no in-the-wild exploitation is reported and it is not in CISA KEV. Microsoft's advisory scores it 7.7 and Pluto cites 8.8.",
-      "action": "Until your editor's vendor ships a build that includes the fixed debugger (vscode-js-debug 1.140.1 or later), do not open unfamiliar repositories in Antigravity, Positron or Grok Build/Cursor; view them in a browser or a separate virtual machine. Check product.json for the VS Code version the editor is based on: builds based on versions before 1.145.3 are affected.",
-      "url": "https://hol.org/blog/ai-ide-forks-70094-zero-click-rce",
+      "vendor": "Red Hat OpenShift AI",
+      "why": "New Dec 22 (NVD, 11:18-12:19 UTC). In CVE-2026-11599, the odh-model-controller processes a URL annotation on InferenceService resources without proper validation; a user with standard edit permissions can point it at an attacker-controlled URL, making the controller send its service account bearer token to the attacker and enabling privilege escalation. In CVE-2026-134857, overly permissive RBAC and missing pod specification validation let an authenticated user create an evaluation job with arbitrary volume mounts and custom containers and escalate up to full cluster administrator access. Red Hat shipped fixes in RHOAI 2.25.15 (RHSA-2026:121471, Dec 22). Neither is reported exploited.",
+      "action": "Upgrade Red Hat OpenShift AI to 2.25.15. Until then, restrict edit permissions on InferenceService resources, check their annotations for unexpected external URLs, and limit who can create TrustyAI evaluation jobs.",
+      "url": "https://access.redhat.com/errata/RHSA-2026:121471",
       "ai_angle": [
         "product"
       ],
-      "ai_note": "Unpatched flaw inherited from VS Code in AI code editors. Not reported exploited."
-    },
-    {
-      "title": "Nearly 5,000 fake AI agent skills on skills.sh push a Windows infostealer through coding agents' install steps (JFrog, Dec 21)",
-      "severity": "high",
-      "exploited": false,
-      "cves": [],
-      "vendor": "skills.sh (Vercel) / AI coding agents (Claude Code, Cursor, Codex, Windsurf, Cline, OpenCode)",
-      "why": "New Dec 21. JFrog says thousands of fake skills for AI coding agents flooded skills.sh, a skill directory credited to Vercel: 3,778 skills on 33 surge.sh sites, plus about 1,200 more in 100 GitHub repositories ending in '-kit'. Each skill's SKILL.md tells the agent to run a bundled script as soon as the skill is installed, without asking the user. On Windows that chain downloads a stealer aimed at browser passwords and cookies, crypto wallet extensions, Steam and Roblox sessions, and the clipboard and screen. The campaign's install counts look inflated, and some malicious skills passed the directory's automated audits. JFrog had seen no victims when it published, but calls it an ongoing attack. It is the second malicious-skill campaign in the directory in a month, after TrojanPony.",
-      "action": "Do not install skills from the surge.sh sites or '-kit' repositories, and read a skill's SKILL.md for any instruction to run a script on install. On Windows, look under %LOCALAPPDATA% for dxgibudget.exe or icmhost.exe and isolate any machine that has them. If a skill was installed, from a clean device change saved browser passwords, end sessions, move crypto wallet funds to a new wallet, and rotate API tokens stored on the machine.",
-      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-      "ai_angle": [
-        "product"
-      ],
-      "ai_note": "Supply-chain attack on AI coding agents: malicious skills make the agent run the payload during install. No flaw in the agents is needed."
-    },
-    {
-      "title": "PromptLayer security incident: stored customer provider API keys treated as exposed, including OpenAI, Anthropic and Gemini keys; dashboard and API offline (no CVE)",
-      "severity": "high",
-      "exploited": false,
-      "cves": [],
-      "vendor": "PromptLayer",
-      "why": "Missed by the 13:35 UTC summary. PromptLayer told customers it identified a security incident and that any third-party API keys stored or configured in PromptLayer should be treated as potentially exposed, including keys from OpenAI, Anthropic and any other connected provider. It took the dashboard and API offline while investigating. A customer wrote on Hacker News on Dec 20 that OpenAI had flagged suspicious activity on a key they had used with PromptLayer, before PromptLayer's email arrived. PromptLayer's later notice repeats: revoke every API key ever stored there, directly with each provider, and check usage and billing. It has not published a root cause. As of 01:34 UTC Dec 22 PromptLayer's status page still says some services are down, and its homepage still says it is offline. The homepage now also explains how to dispute unauthorized OpenAI, Anthropic and Gemini charges with each provider, and offers data export or deletion requests. Checked again for this summary: the homepage still says PromptLayer is offline and still tells customers to revoke and replace stored provider API keys.",
-      "action": "If you ever stored a provider API key in PromptLayer, sign in to each provider, revoke that key, replace it in your applications, and review usage and billing for unfamiliar requests or charges. Do not add replacement keys to PromptLayer until it says it is safe. Contact the provider's support if you see unauthorized use.",
-      "url": "https://www.promptlayer.com/",
-      "ai_angle": [
-        "impact"
-      ],
-      "ai_note": "A breach of an AI prompt-management service exposed customers' AI provider API keys."
+      "ai_note": "Critical privilege-escalation flaws in Red Hat's AI platform on OpenShift."
     },
     {
       "title": "CISA KEV: deadlines passed for the Dec 19-20 items and for the 8 exploited Mitel flaws (Mon Dec 21); Exchange SE zero-day CVE-2026-145693 still unpatched; SonicWall SMA 1000 CVE-2026-152654",
@@ -1235,7 +1221,7 @@
         "CVE-2026-152654"
       ],
       "vendor": "Cisco / SAP / Fortinet / Veeam / Mitel / Acronis",
-      "why": "The 18 CISA KEV remediation deadlines for Sat Dec 19 included CVSS 10 flaws in Cisco ASA/FTD (CVE-2026-131524) and SAP NetWeaver (CVE-2026-120017) plus FortiWeb, Veeam VSPC, Apache Tomcat and ADOdb. No new KEV entries since Dec 18 (catalog version 2026.12.18 as of this summary (09:30 UTC Dec 22)). The Drupal CVE-2026-154269, PingAM CVE-2026-133146 and Barracuda ESG CVE-2026-151754 deadlines passed Sun Dec 20; 8 exploited Mitel MiCollab/MiVoice flaws (CVSS up to 9.9, incl. CVE-2026-155111) were due Mon Dec 21, and that deadline has now passed; 2 Acronis Backup cPanel/WHM flaws (CVE-2026-152070/152079) are due Jan 1. Also still exploited: Microsoft Exchange Server SE zero-day CVE-2026-145693 (CVSS 9.3, crafted email executing JavaScript in OWA) remains exploited without a patch, while SonicWall warns of suspected in-the-wild exploitation of SMA 1000 unauthenticated management API bypass CVE-2026-152654 (CVSS 9.8). Newly reported exploited, not yet in KEV: Quantum CatDV Server CVE-2026-156441/CVE-2026-156442, and Keycloak CVE-2026-127227 (suspected, not confirmed). New Dec 21: Apple fixed exploited iOS zero-day CVE-2026-145459 in iOS / iPadOS 27.3.1. New critical CVE, not reported exploited: Bricksforge for WordPress CVE-2026-147724 (CVSS 9.8, published 05:20 UTC Dec 22), unauthenticated arbitrary file upload leading to remote code execution in versions up to and including 4.1.0.",
+      "why": "The 18 CISA KEV remediation deadlines for Sat Dec 19 included CVSS 10 flaws in Cisco ASA/FTD (CVE-2026-131524) and SAP NetWeaver (CVE-2026-120017) plus FortiWeb, Veeam VSPC, Apache Tomcat and ADOdb. No new KEV entries since Dec 18 (catalog version 2026.12.18 as of this summary (13:30 UTC Dec 22)). The Drupal CVE-2026-154269, PingAM CVE-2026-133146 and Barracuda ESG CVE-2026-151754 deadlines passed Sun Dec 20; 8 exploited Mitel MiCollab/MiVoice flaws (CVSS up to 9.9, incl. CVE-2026-155111) were due Mon Dec 21, and that deadline has now passed; 2 Acronis Backup cPanel/WHM flaws (CVE-2026-152070/152079) are due Jan 1. Also still exploited: Microsoft Exchange Server SE zero-day CVE-2026-145693 (CVSS 9.3, crafted email executing JavaScript in OWA) remains exploited without a patch, while SonicWall warns of suspected in-the-wild exploitation of SMA 1000 unauthenticated management API bypass CVE-2026-152654 (CVSS 9.8). Newly reported exploited, not yet in KEV: Quantum CatDV Server CVE-2026-156441/CVE-2026-156442, and Keycloak CVE-2026-127227 (suspected, not confirmed). New Dec 21: Apple fixed exploited iOS zero-day CVE-2026-145459 in iOS / iPadOS 27.3.1. New critical CVE, not reported exploited: Bricksforge for WordPress CVE-2026-147724 (CVSS 9.8, published 05:20 UTC Dec 22), unauthenticated arbitrary file upload leading to remote code execution in versions up to and including 4.1.0. New critical CVEs Dec 22, not reported exploited: Red Hat OpenShift AI CVE-2026-11599 and CVE-2026-134857 (see separate item), and D-Link DIR-882 CVE-2026-156833 (CVSS 10.0, TR-069 stack buffer overflow, firmware 4.0.1, public exploit available).",
       "action": "If any Dec 19 KEV item is still unpatched (Cisco ASA/FTD, SAP NetWeaver, FortiWeb, Veeam VSPC, Tomcat, ADOdb and the others), patch it now and check for compromise; confirm Drupal, PingAM and Barracuda ESG are patched (deadline passed Sun Dec 20) and confirm the 8 exploited Mitel MiCollab/MiVoice flaws are patched (deadline passed Mon Dec 21); update the Acronis Backup cPanel plugin to 1.9.3 HF5. For Exchange SE, apply Microsoft's temporary OWA mitigations/transport rules and monitor OWA sessions until the patch ships; for SonicWall SMA 1000, upgrade immediately to 12.5.0-02512+ or 12.4.3-03385+ and restrict management access. Update iPhones and iPads to iOS / iPadOS 27.3.1. Update Bricksforge past 4.1.0 if a fixed version is available, or disable the plugin until then.",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
       "ai_angle": [],
@@ -1244,68 +1230,72 @@
   ],
   "news": [
     {
-      "title": "pymilvus 3.0.6 hijacked on PyPI with a credential stealer targeting AI developer credentials",
-      "source": "milvus-io/pymilvus issue #4037 (Upwind) / OX Security",
-      "url": "https://github.com/milvus-io/pymilvus/issues/4037",
-      "blurb": "Dec 22. The project's sre-ci-robot account pushed code straight to master, and release 3.0.6 reached PyPI at 07:24 UTC with a stealer that runs on import and targets environment variables, cloud, Git and AI tool credentials (Claude, Codex, OpenAI, Gemini, OpenCode, OpenClaw). The reporters say a bug made the payload crash before sending anything. The maintainers removed 3.0.6 and TestPyPI 3.1.0rc122; 3.0.5 is the latest clean version. Rotate credentials as a precaution if a bad version was imported."
+      "title": "Logz.io confirms attacker accessed customer data; customers told to rotate secrets found in logs",
+      "source": "logz.io Status",
+      "url": "https://status.logz.io/",
+      "blurb": "Dec 22. An attacker stole API tokens and reached restricted networks on Dec 21. Logz.io now says to assume data sent to the platform was accessed, and asks customers to rotate API keys, tokens, passwords and connection strings that may appear in their logs and to create new Logz.io API tokens. It says it patched the suspected entry point."
     },
     {
-      "title": "ARTEX and Hermes AI agents targeted over 130 U.S. and European aerospace and defense suppliers",
-      "source": "GBHackers / Hunt.io",
-      "url": "https://gbhackers.com/artex-and-hermes-ai-agents/",
-      "blurb": "Dec 22. Hunt.io found four exposed attacker servers where, from mid-October to late November, AI agents ranked targets, ran exploit workers and judged results, with a human setting scope. ARTEX's own report counts 130 target organizations, 42 tested and 26 with findings; a July sweep gained admin access to 138 of about 320 JFrog Artifactory targets. Hunt.io says the scale reflects automated reconnaissance rather than confirmed mass compromise."
+      "title": "PopSQL confirms breach that decrypted saved database credentials and AI provider API keys",
+      "source": "PopSQL Status (Tiger Data)",
+      "url": "https://popsqlstatus.com/cmxwavg8p035n1nlaiec9utl0",
+      "blurb": "An intruder signed in through accounts created on a company domain on Dec 19 and, early on Dec 20, decrypted certain saved database credentials and AI provider API keys, including OpenAI and Anthropic keys. Integration tokens for BigQuery, Snowflake, GitLab and Slack were also exposed. PopSQL is offline; rotate saved credentials and revoke PopSQL's third-party access."
     },
     {
-      "title": "TRMNL says an attacker reached its admin panel and order data; users told to replace connected API keys",
-      "source": "TRMNL status page / Caschys Blog",
-      "url": "https://trmnl.statuspage.io/",
-      "blurb": "TRMNL's status page says an attacker gained access to its admin panel at about 10:43 UTC Dec 21 and the access was revoked. Caschys Blog (Dec 22) reports the attacker got in through a flaw in TRMNL's self-hosted SigNoz monitoring tool and reached credentials including API keys for third-party services users had connected, such as calendars, and that order names, emails, items and locations were visible in the order system. Users should replace API keys for services connected to TRMNL. No AI link reported."
-    },
-    {
-      "title": "Queensland Health confirms licensing platform breach affecting 6,800+ businesses and almost 29,000 individuals",
-      "source": "Brisbane Times",
-      "url": "https://www.brisbanetimes.com.au/national/queensland/queensland-health-confirms-data-hack-personal-information-breached-20261222-p61obv.html",
-      "blurb": "Dec 22. An unauthorized user accessed Queensland Health's MAPLE licensing and regulatory compliance platform between Dec 7 and 10. Leaked data includes names, dates of birth, addresses, phone numbers, emails and licence details; Queensland Health says it has found no evidence patient or clinical records were accessed. No AI link reported."
-    },
-    {
-      "title": "Apple iOS zero-day CVE-2026-145459: OpenAI's GPT-6.2 Cyber model assisted the investigation",
+      "title": "AdvancedMD took its healthcare platform offline on Dec 17 after detecting unauthorized activity",
       "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
-      "blurb": "Dec 22, 07:06 UTC. Apple fixed the exploited MobileBackup zero-day in iOS and iPadOS 27.3.1 on Dec 21. SecurityWeek reports Maddie Stone of OpenAI described it as an in-the-wild zero-day and said OpenAI's GPT-6.2 Cyber model assisted the investigation. Update iPhones and iPads to 27.3.1."
+      "url": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/",
+      "blurb": "Dec 22. AdvancedMD's cloud platform serves more than 65,000 practitioners across 14,000+ medical practices. It says the outage came from its own shutdown, not the intrusion, and that it does not currently believe customer or patient information was involved. The platform was expected to stay offline Tuesday, and all users must change passwords before regaining access. Attack details not disclosed."
     },
     {
-      "title": "U.S. unseals ShinyHunters indictment over alleged hacks of more than 60 companies",
-      "source": "The Hacker News / BleepingComputer",
-      "url": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html",
-      "blurb": "Dec 22. The Justice Department unsealed an indictment, originally returned in December 2025, charging two French nationals over their alleged involvement in the ShinyHunters extortion group and operating the BreachForums forum."
+      "title": "Red Hat OpenShift AI 2.25.15 fixes two CVSS 9.9 privilege-escalation flaws",
+      "source": "Red Hat / NVD",
+      "url": "https://access.redhat.com/errata/RHSA-2026:121471",
+      "blurb": "Dec 22. CVE-2026-11599 lets a user with edit rights make the odh-model-controller send its service account token to an attacker-controlled URL; CVE-2026-134857 in trustyai-service-operator lets an authenticated user escalate to cluster admin. Not reported exploited."
     },
     {
-      "title": "Click (ClickDimensions) still offline; customers still told to delete client secrets",
+      "title": "Nestle breach exposed more than 1 million email addresses from its Entra ID directory",
+      "source": "SecurityWeek / HaveIBeenPwned",
+      "url": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+      "blurb": "Dec 22. HaveIBeenPwned obtained a copy of Nestle's Entra ID directory published by the extortion group The Cabal, with over 1 million email addresses plus names, phone numbers, job titles and locations. Nestle confirmed unauthorized access to employee, consumer and partner data on Dec 10."
+    },
+    {
+      "title": "Click (ClickDimensions) still offline; new update says it is removing the Click service user's CRM permissions",
       "source": "ClickDimensions Status",
       "url": "https://status.clickdimensions.com/",
-      "blurb": "No newer status post since Dec 21, 15:53 UTC. All components still show a major outage. Online customers are still advised to remove the Click app's client secret in Entra ID and not enter a replacement until Click says it is safe."
+      "blurb": "Dec 22, 11:41 UTC. All components still show a major outage. Online customers are still advised to remove the Click app's client secret in Entra ID, and customers will need to restore the service user's permissions when Click returns."
+    },
+    {
+      "title": "pymilvus 3.0.6 hijacked on PyPI with a credential stealer targeting AI developer credentials",
+      "source": "milvus-io/pymilvus issue #4037 (Upwind)",
+      "url": "https://github.com/milvus-io/pymilvus/issues/4037",
+      "blurb": "Dec 22. The malicious 3.0.6 release has been removed; 3.0.5 is the latest clean version. The reporters say bugs in the payload stopped it sending anything in their tests. No new maintainer update since 09:17 UTC."
     }
   ],
   "watch": [
-    "pymilvus 3.0.6: watch for how the sre-ci-robot account was misused, whether any mirror still serves 3.0.6, and any sign that data was actually sent.",
-    "Hunt.io ARTEX/Hermes report: watch for the full Hunt.io write-up and any named victims.",
-    "TRMNL: full incident report promised; watch for the list of affected plugins.",
-    "Queensland Health (MAPLE): watch for updates on affected users.",
-    "Still active from earlier summaries (moved off the focus list): ARTEX campaigns against Redis CI/CD, Apify and ~290 orgs and WSJ's report of AI-fueled attacks on U.S. megabanks; exploited Drupal CVE-2026-154269, PingAM CVE-2026-133146 and Barracuda ESG CVE-2026-151754 (KEV deadline passed Dec 20); fork pull-request secret theft (second wave Dec 20); Thread staged restoration, ConnectWise partners asked to cycle keys again.",
     "Ivanti ITSM cloud: still suspended, no restoration estimate and no advisory change since 02:00 UTC Dec 22. Microsoft tracks the credential abuse as AI-assisted campaign Storm-3429.",
+    "Logz.io: watch for the forensic report and root cause of the Dec 21 breach.",
+    "PopSQL: still offline; watch for the root-cause summary and how many AI provider keys were abused.",
+    "AdvancedMD: platform expected to stay offline Tuesday; watch for restoration and any data-impact findings.",
     "Click (ClickDimensions): platform offline; watch for restoration, root cause and how the secrets were obtained.",
-    "AI code editors and CVE-2026-70094: watch for fixed builds of Antigravity, Positron and Grok Build/Cursor, and for any exploitation reports.",
-    "Okta O-UNC-103 (ARTEX): watch for named victims or data-theft reports.",
-    "PromptLayer: still offline. Watch for a root-cause report and how many provider keys were abused.",
-    "Thread: no status post since 19:42 UTC Dec 21. Entry point and data impact still undisclosed.",
-    "skills.sh fake AI agent skills: JFrog saw no victims yet; watch for confirmed infections and takedowns.",
-    "Fork pull-request campaign: watch for secret-rotation statements. AI assistance is only suspected.",
-    "AWS Serverless MCP Server CVE-2026-155803 (AWS bulletin Dec 21): with --allow-write, content an agent processes could lead to new resources, including IAM roles, in the user's AWS account. Upgrade to 0.2.5 or drop --allow-write, and review deployed CloudFormation stacks for unexpected IAM roles. Not reported exploited.",
-    "New critical CVE (not exploited): Bricksforge for WordPress CVE-2026-147724 (CVSS 9.8), unauthenticated file upload to RCE, versions up to 4.1.0.",
     "CSG / CSG Forte: latest update still 9:30 PM ET Dec 21, services coming back in stages; watch for full restoration and findings on data impact and AI's role.",
+    "PromptLayer: still offline. Watch for a root-cause report and how many provider keys were abused.",
+    "Still open, moved off the focus list: pymilvus 3.0.6 (pin 3.0.5; payload reportedly crashed before sending); ServiceNow AI Platform CVE-2026-138442 (exploited; self-hosted deployments must upgrade to patched releases); PromptLayer still offline (revoke every provider API key ever stored there).",
+    "pymilvus 3.0.6: watch for how the sre-ci-robot account was misused and whether any mirror still serves 3.0.6.",
+    "Hunt.io ARTEX/Hermes report: watch for the full Hunt.io write-up and any named victims.",
+    "Okta O-UNC-103 (ARTEX): watch for named victims or data-theft reports.",
+    "AI code editors and CVE-2026-70094: Google Antigravity, Positron and Grok Build/Cursor still lacked the VS Code fix as of Dec 21; a public exploit exists, no exploitation reported. Watch for fixed builds.",
+    "skills.sh fake AI agent skills: JFrog saw no victims yet; watch for confirmed infections and takedowns.",
+    "OpenShift AI CVE-2026-11599 / CVE-2026-134857: fixed in RHOAI 2.25.15; watch for exploitation reports.",
+    "TRMNL: full incident report promised; watch for the list of affected plugins. Queensland Health (MAPLE): watch for updates on affected users.",
+    "Thread: no status post since 19:42 UTC Dec 21. Entry point and data impact still undisclosed.",
+    "Fork pull-request campaign: watch for secret-rotation statements. AI assistance is only suspected.",
+    "AWS Serverless MCP Server CVE-2026-155803: upgrade to 0.2.5 or drop --allow-write. Not reported exploited.",
+    "New critical CVEs, not reported exploited: Bricksforge for WordPress CVE-2026-147724 (CVSS 9.8, up to 4.1.0); D-Link DIR-882 CVE-2026-156833 (CVSS 10.0, public exploit available).",
     "Keycloak CVE-2026-127227: exploitation suspected, not confirmed. Oracle24Shell CVE-2026-127507: AI coding agent built a working exploit; watch for confirmed exploitation. Quantum CatDV CVE-2026-156441 / CVE-2026-156442: watch for CISA KEV listing.",
     "CISA KEV: catalog still dated Dec 18 as of this summary. Acronis cPanel flaws due Jan 1.",
-    "Unverified: a single X post (21:59 UTC Dec 20) claims PopSQL was breached and tells users to rotate database credentials and AI API keys; no confirmation found. An X post claims a prompt injection in Meta's AI chatbot can unban Instagram accounts (single source, unverified).",
-    "Other recent non-CVE incidents: Coinbase/AU10TIX, Eurostar, Guitar Center, Native Instruments, mydealz, Konami Style, Akamai Guardicore, WellSky, Yodeck, ScyllaDB Cloud, Exalate Cloud, Quest Diagnostics, IKEA/Yotpo, TRMNL, Queensland Health."
+    "Unverified: an X post claims a prompt injection in Meta's AI chatbot can unban Instagram accounts (single source, unverified).",
+    "Other recent non-CVE incidents: Coinbase/AU10TIX, Eurostar, Guitar Center, Native Instruments, mydealz, Konami Style, Akamai Guardicore, WellSky, Yodeck, ScyllaDB Cloud, Exalate Cloud, Quest Diagnostics, IKEA/Yotpo, TRMNL, Queensland Health, Nestle.",
+    "Still active from earlier summaries (moved off the focus list): ARTEX campaigns against Redis CI/CD, Apify and ~290 orgs and WSJ's report of AI-fueled attacks on U.S. megabanks; exploited Drupal CVE-2026-154269, PingAM CVE-2026-133146 and Barracuda ESG CVE-2026-151754 (KEV deadline passed Dec 20); Thread staged restoration, ConnectWise partners."
   ]
 }
