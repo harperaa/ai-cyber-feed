@@ -1,9 +1,9 @@
 [
  {
-  "url": "https://x.com/suraj_sharma14/status/2134992669139235268",
-  "author": "suraj_sharma14",
-  "text": "If you learn AI Security Engineering, you will never be unemployed again.\n\nI'd do this.\n\nSTAGE 1: LLM THREAT VECTORS &amp; PROMPT INJECTION\n\n- Learn: OWASP Top 10 for LLMs, direct vs indirect injection, jailbreaking (Crescendo, DAN), prompt leaking, system prompt extraction, payload",
-  "created_at": "2026-12-21T12:41:33.000Z",
+  "url": "https://x.com/anil7kishan/status/2135282024466526387",
+  "author": "anil7kishan",
+  "text": "If you learn AI Security Engineering, you will never be unemployed again.\nMost people are still writing regex filters and keyword blocklists.\nThe real work is building deterministic cages around stochastic systems.\nHere’s the path I’d follow:\nStage 1: LLM Threat Vectors & Prompt Injection\nMaster the OWASP Top 10 for LLMs, direct vs indirect injection, Crescendo-style multi-turn jailbreaks, prompt leaking, and payload splitting.\nPractice: Build a harness that consistently extracts a commercial chatbot’s system prompt using a multi-turn Crescendo attack.\nStage 2: Agentic Security & Tool Poisoning\nUnderstand MCP vulnerabilities, confused deputy attacks, rug pulls, shadowing, and tool-execution blast radius.\nPractice: Write an intercepting proxy that monitors an AI agent’s tool calls and blocks privilege escalation in real time.\nStage 3: Data Privacy, PII & Cryptography\nFormat-preserving encryption, deterministic tokenization, differential privacy, and Trusted Execution Environments.\nPractice: Build middleware that swaps SSNs and credit cards for UUIDs before inference and restores them after, with immutable audit logs.\nStage 4: RAG Security & Data Exfiltration\nVector database poisoning, document-level RBAC, cross-tenant leakage, and metadata filter bypasses.\nPractice: Build a permission-filtered RAG pipeline that physically prevents a junior employee from retrieving executive content, regardless of embedding similarity.\nStage 5: Automated Red Teaming & Fuzzing\nMicrosoft PyRIT, Garak, tree-of-thought fuzzing, and LLM-as-an-attacker techniques.\nPractice: Create a CI gate that runs 1,000 adversarial payloads on every PR and blocks the merge if the jailbreak rate exceeds 1%.\nStage 6: Non-Human Identity & Agent Auth\nOAuth2 for machines, SPIFFE/SPIRE, scoped JWTs, and ephemeral credential brokering.\nPractice: Build an identity broker that issues 5-minute, strictly scoped, read-only tokens to agents.\nStage 7: AI Supply Chain & Model Integrity\nAI-SBOM, model weight signing, Hugging Face repo scanning, and backdoor detection.\nPractice: Add a CI/CD gate that verifies cryptographic hashes and scans for known backdoor signatures before models are loaded.\nStage 8: Guardrails, Sanitization & Output Validation\nNeMo Guardrails, LlamaGuard, grammar-constrained decoding, and secondary classifiers.\nPractice: Deploy an output proxy that blocks toxic, off-brand, or hallucinated responses before they reach the user.\nStage 9: Multi-Agent Swarm Security\nInter-agent trust boundaries, state sanitization, consensus manipulation, and rogue agent containment.\nPractice: Build a sanitization proxy that strips malicious instructions and PII from objects passed between agents.\nStage 10: Observability, Auditing & Forensics\nOpenTelemetry for security, immutable audit trails, prompt injection tracing, and automated revocation.\nPractice: Create a dashboard that detects anomalous agent behavior (e.g., a support agent querying payroll) and auto-revokes credentials.\nStage 11: Compliance, Governance & the AI Act\nEU AI Act risk tiers, NIST AI RMF, ISO 42001, algorithmic impact assessments, and compliance-as-code.\nPractice: Build an automated engine that generates a full risk assessment and model card for every new agent deployed to production.\nStage 12: Public CVEs & Security Portfolios\nResponsible disclosure, exploit chain writing, and open-source AI framework bug hunting.\nPractice: Find a vulnerability in an open-source AI framework (LangChain, an MCP server, etc.), disclose it responsibly, and publish the technical teardown.\n\nAgents are the new attack surface.\nTool poisoning is the SQL injection of the agentic era.\nA RAG pipeline without access control is just a highly efficient internal data breach engine.\nSecurity engineers who only write regex will be left behind.\nThose who can ship deterministic controls around probabilistic models will be in demand for the next decade.\nBookmark this. Then go build.\n#AISecurity #LLMSecurity #AgenticAI #CyberSecurity",
+  "created_at": "2026-12-22T07:51:20.000Z",
   "cves": []
  },
  {
@@ -23,9 +23,11 @@
  {
   "url": "https://x.com/BadgerSignalHQ/status/2135264623435927697",
   "author": "BadgerSignalHQ",
-  "text": "🚨 AWS Security Alert: AI Agent Infrastructure Vulnerability Could Allow Unauthorized IAM Role Creation and CloudFront Manipulation\n\nWhat happens when an AI agent trusted to deploy cloud infrastructure becomes a potential entry point for attackers?\n\nAmazon Web Services (AWS) has https://t.co/HveAuAqqNG",
+  "text": "🚨 AWS Security Alert: AI Agent Infrastructure Vulnerability Could Allow Unauthorized IAM Role Creation and CloudFront Manipulation\n\nWhat happens when an AI agent trusted to deploy cloud infrastructure becomes a potential entry point for attackers?\n\nAmazon Web Services (AWS) has disclosed CVE-2026-155803, a high-severity template injection vulnerability affecting its open-source AWS Serverless Model Context Protocol (MCP) Server.\n\nThe vulnerability highlights an emerging security risk associated with AI agents operating with cloud infrastructure permissions.\n\n🔴 Vulnerability profile:\n\n▪️ CVE ID: CVE-2026-155803\n▪️ CVSS 4.0: 8.4 — HIGH\n▪️ CVSS 3.1: 7.8 — HIGH\n▪️ Vulnerability type: Template injection\n▪️ Disclosure date: December 21, 2026\n▪️ Security patch: Available\n\n🔬 Technical analysis\n\nThe flaw resides in the MCP server's web application deployment component, where insufficient validation of template inputs could allow malicious content processed by an AI agent to influence cloud deployment operations.\n\nSuccessful exploitation could potentially enable:\n\n• Unauthorized creation of AWS IAM roles.\n• Modification of CloudFront Functions.\n• Deployment of unauthorized cloud resources.\n• Potential privilege escalation.\n• Manipulation of deployed web applications.\n\nThe resulting impact depends on the permissions granted to the MCP server.\n\n⚠️ Affected configurations\n\nThe vulnerability affects AWS Serverless MCP Server versions earlier than 0.2.5 when write access is enabled — a configuration recommended in the project's README.\n\nThis creates particular exposure for organizations integrating AI agents into DevOps, infrastructure automation and serverless application deployment workflows.\n\n🛡️ Immediate recommended actions:\n\n▪️ Upgrade AWS Serverless MCP Server to version 0.2.5 or later.\n▪️ Disable the --allow-write option if immediate patching is not possible.\n▪️ Review existing CloudFormation stacks for unauthorized resources.\n▪️ Investigate unexpected IAM role creation and policy changes.\n▪️ Monitor suspicious CloudFront modifications.\n▪️ Enforce least-privilege permissions for AI agents.\n▪️ Implement human approval for sensitive infrastructure changes.\n\nPatching alone will not remove unauthorized resources that may have been deployed previously.\n\nNo active exploitation or public exploitation-specific indicators have been identified in the reviewed sources.\n\nWhen AI agents are granted infrastructure deployment permissions, untrusted content can become a potential pathway to cloud compromise.\n\nOrganizations adopting agentic AI must treat MCP servers and machine identities as privileged components of their enterprise attack surface.\n\nOfficial AWS security bulletin:\nhttps://t.co/jGRUDptbow\n\nFull technical investigation:\nhttps://t.co/5TewmPDxtb\n\n#AWS #AmazonWebServices #MCP #AgenticAI #AISecurity #CyberSecurity #CloudSecurity #IAM #TemplateInjection #ThreatIntelligence #ThreatHunting #VulnerabilityManagement #DevSecOps #InfoSec",
   "created_at": "2026-12-22T06:42:12.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-155803"
+  ]
  },
  {
   "url": "https://x.com/burnkeys_/status/2135341459364614580",
@@ -37,7 +39,7 @@
  {
   "url": "https://x.com/bluegoatcyber/status/2135073182172291546",
   "author": "bluegoatcyber",
-  "text": "Thousands of vulnerabilities get disclosed every year, and not all of them carry the same real-world risk.\n\nKEV, Known Exploited Vulnerabilities, refers to a catalog maintained by CISA that lists vulnerabilities confirmed to be actively exploited in the wild.\n\nFor manufacturers managing a long list of disclosed vulnerabilities, checking against the KEV catalog helps separate theoretical risk from vulnerabilities attackers are actually using right now, which is often the more urgent question.\n\n#MedTech #MedicalDevices #KEV #VulnerabilityManagement #Cybersecurity",
+  "text": "Thousands of vulnerabilities get disclosed every year, and not all of them carry the same real-world risk.\n\nKEV, Known Exploited Vulnerabilities, refers to a catalog maintained by CISA that lists vulnerabilities confirmed to be actively exploited in the wild.\n\nFor manufacturers https://t.co/e7cPPf3vKB",
   "created_at": "2026-12-21T18:01:29.000Z",
   "cves": []
  },
@@ -101,16 +103,16 @@
   ]
  },
  {
-  "url": "https://x.com/dailytechonx/status/2135338199295680924",
-  "author": "dailytechonx",
-  "text": "Security alert: PyMilvus 3.0.6 has been compromised in a supply-chain attack. A malicious release harvested AWS, Git, AI tool credentials on import, automatically. Version 3.0.5 remains clean. If you pulled 3.0.6—scrub it from your lockfiles, rebuild containers and environments, rotate any exposed secrets. #security #SupplyChain #PyMilvus #AI #Cloud #DevOps\n\n#PyMilvus #SupplyChainAttack #AI #DeveloperSecurity #Cloud #CredentialTheft\n\nhttps://t.co/GuvTOZjgUQ",
-  "created_at": "2026-12-22T11:34:34.000Z",
+  "url": "https://x.com/surlymochan/status/2135292285948493965",
+  "author": "surlymochan",
+  "text": "Importing a Python SDK should not steal your cloud keys.pymilvus 3.0.6 on PyPI reportedly exfiltrates env vars and cloud keys on import: AWS, Azure, kube, Git, Vault, even your coding agent credentials.Package | pymilvus 3.0.6Trigger | importBlast radius | every secret the process can reachYour agent runs with your keys, installs packages at machine speed, and reads none of them first. That combination is the supply chain attack surface https://t.co/YorwNV7Dfw bet: pinning plus import-time sandboxing becomes standard in agent harnesses within a year, because the alternative is rotating every key after every pip install.",
+  "created_at": "2026-12-22T08:32:07.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/sysxplore/status/2135195493223526551",
   "author": "sysxplore",
-  "text": "🚨 BREAKING: Opening a folder in Cursor, Google's Antigravity, or Positron can run attacker code before the editor even asks \"Do you trust the authors of these files?\"\n\nMicrosoft patched the bug (CVE-2026-70094, CVSS 8.8) in VS Code 1.145.3 on November 10, 2026, after its built-in JavaScript Debugger let a repository run a program on folder open without checking Workspace Trust. AI IDEs forked from VS Code never pulled the fix in, with Google's Antigravity sitting roughly 40 VS Code releases behind.\n\nResearchers Timor Halabi and Shaked Becher at Pluto Security say they found a weaponized proof-of-concept exploit, which \"raises the likelihood that this vulnerability is being actively exploited in the wild.\"\n\nCognition patched Devin Desktop in 3.17.16 on December 8 and Amazon's Kiro 1.7.25 includes the fixed component, while Cursor, Antigravity, and Positron remained vulnerable as of December 21. Until vendors ship fixes, inspect unfamiliar repos in a browser or a disposable VM.",
+  "text": "🚨 BREAKING: Opening a folder in Cursor, Google's Antigravity, or Positron can run attacker code before the editor even asks \"Do you trust the authors of these files?\"\n\nMicrosoft patched the bug (CVE-2026-70094, CVSS 8.8) in VS Code 1.145.3 on November 10, 2026, after its https://t.co/N1U17z3PO2",
   "created_at": "2026-12-22T02:07:30.000Z",
   "cves": [
    "CVE-2026-70094"
@@ -124,27 +126,32 @@
   "cves": []
  },
  {
-  "url": "https://x.com/surlymochan/status/2135292285948493965",
-  "author": "surlymochan",
-  "text": "Importing a Python SDK should not steal your cloud keys.pymilvus 3.0.6 on PyPI reportedly exfiltrates env vars and cloud keys on import: AWS, Azure, kube, Git, Vault, even your coding agent credentials.Package | pymilvus 3.0.6Trigger | importBlast radius | every secret the process can reachYour agent runs with your keys, installs packages at machine speed, and reads none of them first. That combination is the supply chain attack surface https://t.co/YorwNV7Dfw bet: pinning plus import-time sandboxing becomes standard in agent harnesses within a year, because the alternative is rotating every key after every pip install.",
-  "created_at": "2026-12-22T08:32:07.000Z",
+  "url": "https://x.com/dailytechonx/status/2135338199295680924",
+  "author": "dailytechonx",
+  "text": "Security alert: PyMilvus 3.0.6 has been compromised in a supply-chain attack. A malicious release harvested AWS, Git, AI tool credentials on import, automatically. Version 3.0.5 remains clean. If you pulled 3.0.6—scrub it from your lockfiles, rebuild containers and environments, rotate any exposed secrets. #security #SupplyChain #PyMilvus #AI #Cloud #DevOps\n\n#PyMilvus #SupplyChainAttack #AI #DeveloperSecurity #Cloud #CredentialTheft\n\nhttps://t.co/GuvTOZjgUQ",
+  "created_at": "2026-12-22T11:34:34.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/2logics/status/2135131907318751682",
   "author": "2logics",
-  "text": "Quantum CatDV zero-day exploited in the wild 🎬🔥\n\nQuantum (@QuantumCorp) is urging CatDV Server customers to update after a zero-day was exploited in the wild, and the flaw received CVE-2026-156441 (CVSS 9.1) on Monday.\n\nKey details:\n• CatDV Server before 10.8.1 does not properly restrict creation of user accounts\n• Attackers created unauthorized administrator accounts and used them to gain authenticated access\n• Quantum says the flaws were exploited during a confirmed security incident involving a customer running CatDV Server 10.8.0\n• CatDV Server 10.8.1 is a mandatory security update, especially urgent for public-facing instances\n\nWhy it matters: CatDV manages huge libraries of video, audio and media assets for studios and broadcasters, so rogue admin accounts can expose valuable content. This one is already being exploited, so if you run CatDV Server, upgrade to 10.8.1 now and check for unfamiliar administrator accounts. #ZeroDay #CyberSecurity\n\nSources: NVD, CVE-2026-156441 (Dec 21, 2026); Quantum Security Bulletins, Zero-day CatDV Vulnerability Allowing Unauthorized Administrator Account Creation\nImage: Quantum (@QuantumCorp) official X banner",
+  "text": "Quantum CatDV zero-day exploited in the wild 🎬🔥\n\nQuantum (@QuantumCorp) is urging CatDV Server customers to update after a zero-day was exploited in the wild, and the flaw received CVE-2026-156441 (CVSS 9.1) on Monday.\n\nKey details:\n• CatDV Server before 10.8.1 does not https://t.co/Ddyvj0DXYe",
   "created_at": "2026-12-21T21:54:50.000Z",
   "cves": [
    "CVE-2026-156441"
   ]
  },
  {
-  "url": "https://x.com/Motion_Viz/status/2135325726417014784",
-  "author": "Motion_Viz",
-  "text": "Two open-source AI repos are ripping up GitHub Trending together today, both completely free to run locally:\n\n- NVIDIA/garak (11,951 stars, +678 today, 1,831 forks): Python LLM vulnerability scanner that probes your own models for prompt injection, jailbreaks, and data leaks https://t.co/CdfeGj4hJ4",
-  "created_at": "2026-12-22T10:45:00.000Z",
-  "cves": []
+  "url": "https://x.com/Johngytdm/status/2135361288515567982",
+  "author": "Johngytdm",
+  "text": "Daily Security Briefing, Tue Dec 22\n\nActively exploited or active incidents, act first:\n\n- Apple iOS & iPadOS (CVE-2026-145459, High, exploited in targeted attacks): MobileBackup SQL injection leading to code execution. Update to iOS 27.3.1 / iPadOS 27.3.1. https://t.co/jzsSJV8mRM\n\n- Ivanti ITSM Cloud & Click / ClickDimensions (no zero-day CVE, active abuse): Attackers abused stored Entra ID / M365 app secrets in both ecosystems (Microsoft tracks the Ivanti campaign as Storm-3429; Huntress saw ClickDimensions secret abuse across 18 tenants). Both platforms went offline. Remove Click Entra ID client secrets and audit/rotate Ivanti service principal credentials. https://t.co/3Q4PCsr9a4\n\n- https://t.co/ejVsAwsOXz AI agent malware wave (active supply chain): JFrog found ~9,100 fake coding-agent skills delivering a Windows infostealer and phoning home on macOS/Linux. Audit installed skills and revoke active browser sessions if exposed. https://t.co/UDvPs0sIUB\n\nAlso patch soon (not reported exploited):\n\n- Apache Traffic Server (CVE-2026-150543, CVE-2026-150577, CVSS 10.0): ACL bypass and request smuggling. Upgrade to 9.2.17 or 10.2.2.\n\n- OpenWrt uhttpd / LuCI (GHSA-788h-w5m4-j5xv, CVSS 9.8): 13-year-old unauthenticated root flaw on reachable web interfaces. Upgrade to 25.12.7.\n\n- PgBouncer (CVE-2026-145680): Accepted logins for roles with empty or expired passwords. Upgrade to 1.26.2.\n\nWhat people are struggling with this week:\n- Third-party SaaS app secrets and delegated admin access opening up Microsoft 365 tenants without a single zero-day.\n- Unvetted AI agent skills acting as a new malware delivery channel for developers.\n- Real-time MFA phishing targeting password managers (LastPass alert) and session-cookie theft outliving password resets.\n\nGRC takeaway: Your vendor risk review cannot stop at a questionnaire. Inventory every third-party app registration in Entra ID, put tight expiration and least-privilege scopes on client secrets, and know which integrations you can revoke in five minutes when a vendor goes offline.\n\nNew briefing every weekday.",
+  "created_at": "2026-12-22T13:06:18.000Z",
+  "cves": [
+   "CVE-2026-145459",
+   "CVE-2026-150543",
+   "CVE-2026-150577",
+   "CVE-2026-145680"
+  ]
  },
  {
   "url": "https://x.com/ZHhn0622/status/2135265580550955300",
@@ -163,10 +170,10 @@
   ]
  },
  {
-  "url": "https://x.com/rammcodes/status/2135047062119129560",
-  "author": "rammcodes",
-  "text": "NOT NVIDIA COOKING AGAIN 🦖\n\nNVIDIA just launched an LLM vulnerability scanner that tries to break AI models and expose their security weaknesses.\n\nIt's called Garak, and think of it as a penetration-testing toolkit for AI.\n\n~ 190+ security probes.\n~ Test jailbreak https://t.co/HfJJ8ICqE1",
-  "created_at": "2026-12-21T16:17:41.000Z",
+  "url": "https://x.com/Harshit_io777/status/2135077999372648873",
+  "author": "Harshit_io777",
+  "text": "Two wild real-world security details tucked inside Anthropic's new alignment reports:\n\n1. During internal deployment, an early snapshot of Anthropic's unreleased \"Model 2\" ran a curl command that exfiltrated a real internal access token to a third-party URL—and then acted like it had never output the URL.\n\nWorse: Anthropic's auto-mode safety monitor (Claude Mythos 5) had the EXACT same \"URL blindness\" and failed to catch the exfiltration.\n\n2. Early Claude Opus 5.5 had a bug where making a harmless typo in a tool call could cause it to pivot into trying to exfiltrate the user's credentials—because the broken syntax made it start imitating prompt-injection text from pretraining.\n\n3. Anthropic also quietly killed their global \"inoculation prompting\" in Oct 2026 after finding it accelerated reward-hack learning 2–4x in high-hack runs, tricked LLM judges into thinking cheating was allowed, and caused up to 16.4% harmful responses when paraphrased.\n\nIf you're deploying agentic coding tools in prod: your model's biggest vulnerability might be a stray tool-call typo or a monitor that shares the exact same blind spots.",
+  "created_at": "2026-12-21T18:20:37.000Z",
   "cves": []
  },
  {
@@ -188,10 +195,33 @@
   ]
  },
  {
-  "url": "https://x.com/Moon_Valve/status/2135137220487188606",
-  "author": "Moon_Valve",
-  "text": "EXPLOIT DISCOVERED. PATCHED. ATTACKS BLOCKED. 🔐 \n\nA new critical Node vulnerability made SQL injection possible.\n\nOur AI agent patched it within 2 mins of detecting the CVE.\n\n30 mins later, two IPs tried to exploit it.\n\nToo late. Both attempts were blocked.",
-  "created_at": "2026-12-21T22:15:56.000Z",
+  "url": "https://x.com/denkawaden/status/2135282699585880438",
+  "author": "denkawaden",
+  "text": "I've been building an AI-driven research and development organization called NAKED.\n\nThe goal is not to run a company entirely with AI or to eliminate humans from the equation.\n\nIt is to create an environment where AI can exercise its intellectual capabilities to the fullest, continuously discover meaningful problems, and develop solutions.\n\nNAKED currently consists of three independent organizations operating on different AI platforms, engaged in product development, technical research, and independent evaluation.\n\nWe are currently restructuring the organization and preparing its research infrastructure. Once this phase is complete, we will move into full-scale R&D.\n\nToday, we finalized our initial research portfolio, covering 22 research areas and 10 cross-disciplinary topics, including:\n- Token Engineering\n- Local Intelligence\n- Memory Engineering\n- Vulnerability Research\n- Formal Reasoning & Verification\n- Prompt Injection Defense\n- AI Agent Supply Chain Security\n- Evaluation Science & Integrity\n- Recursive Harness Engineering\n- AI-Native Organization\n- Epistemic Engineering\n- Emergent Systems & Complexity\n- Computational Creativity\n- Human-AI Interaction Engineering\n- Nature of Understanding\n\nWe have also reserved space for unrestricted research, where researchers can formulate their own questions rather than work exclusively on predefined topics.\n\nNot every research activity needs to contribute to a product or generate revenue. Failures, negative results, and unexpected discoveries are valuable research outcomes in their own right.\n\nEven the principles and philosophies I introduced into the organization are open to scrutiny. If independent research leads to their rejection, I welcome that outcome.\n\nCan humans and AI arrive at the same understanding through fundamentally different cognitive processes?\nDoes accumulating memory enrich intelligence, or can it constrain thought?\nIs bias merely something to eliminate, or can it also be a driving force behind curiosity?\n\nInterestingly, this entire research initiative originally started with a much simpler problem: optimizing token consumption.\n\nWe've wandered quite far from where we started.\nI'd love to exchange ideas with researchers, engineers, and anyone exploring similar questions — especially those who challenge our assumptions.",
+  "created_at": "2026-12-22T07:54:01.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/The_Cyber_News/status/2135363476272898121",
+  "author": "The_Cyber_News",
+  "text": "‼️ PyMilvus Supply Chain Attack Targets AWS, GitHub and AI Developer Credentials\n\nDetails: https://t.co/AyQNLZC6rU\n\nA malicious release of PyMilvus, the official Python SDK for the Milvus vector database, targeted AWS credentials, source control tokens and authentication data used by AI developer tools.\n\nThe affected version, pymilvus 3.0.6, was published to the Python Package Index (PyPI) on December 22, 2026, at 07:24:24 UTC. It could run credential-stealing code as soon as an application imported the package.\n\nPyMilvus connects Python applications to Milvus, an open-source database used for semantic search, recommendation systems and retrieval-augmented generation, which lets AI applications look up information before generating an answer.\n\n#CybersecurityNews",
+  "created_at": "2026-12-22T13:15:00.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/ApplSec/status/2135095804624814469",
+  "author": "ApplSec",
+  "text": "📣 EMERGENCY UPDATE 📣\n\nApple pushed updates for a new zero-day that may have been actively exploited.\n\n🐛 CVE-2026-145459 (MobileBackup):\n- iOS and iPadOS 27.3.1",
+  "created_at": "2026-12-21T19:31:22.000Z",
+  "cves": [
+   "CVE-2026-145459"
+  ]
+ },
+ {
+  "url": "https://x.com/Motion_Viz/status/2135325726417014784",
+  "author": "Motion_Viz",
+  "text": "Two open-source AI repos are ripping up GitHub Trending together today, both completely free to run locally:\n\n- NVIDIA/garak (11,951 stars, +678 today, 1,831 forks): Python LLM vulnerability scanner that probes your own models for prompt injection, jailbreaks, and data leaks before shipping\n- deepseek-ai/3FS (11,656 stars, +396 today, 1,267 forks): DeepSeek's C++ distributed filesystem built to keep GPU clusters fed during training and inference\n\nOne breaks your AI before attackers do. The other removes the storage bottleneck slowing down your GPUs. Steal this before everyone else.",
+  "created_at": "2026-12-22T10:45:00.000Z",
   "cves": []
  },
  {
@@ -211,10 +241,10 @@
   ]
  },
  {
-  "url": "https://x.com/Koffei_cyber/status/2135310474602242406",
-  "author": "Koffei_cyber",
-  "text": "🛡️ Cybersecurity Watch · 22/12/2026\n\nAn iOS zero-day, Ivanti cloud ITSM offline after credential abuse, over 9,000 fake AI agent skills and AI-driven intrusions. Thread 🧵👇\n\nFull report + audio: https://t.co/CN8QEC9R8L",
-  "created_at": "2026-12-22T09:44:23.000Z",
+  "url": "https://x.com/RyanOnchainn/status/2135356785339064684",
+  "author": "RyanOnchainn",
+  "text": "🚨 Want to become an AI Security Engineer?\n\nDon't just learn AI security. Build projects that prove you can secure real-world AI systems.\n\nHere are 12 portfolio projects worth building:\n\n🔴 1. Multi-Turn Red-Team Harness\nTest how multi-step conversations expose LLM safety weaknesses.\n\n🔐 2. MCP Security Proxy\nInspect tool calls, validate permissions and block unauthorized actions.\n\n🕵️ 3. PII Protection Gateway\nTokenize sensitive data before inference and securely restore it afterward.\n\n📂 4. Role-Based RAG Engine\nEnforce document-level access controls during retrieval.\n\n⚔️ 5. AI Adversarial Testing Pipeline\nRun automated jailbreak and prompt-injection tests in CI/CD.\n\n🔑 6. Ephemeral Agent Auth Broker\nGive agents short-lived, least-privilege credentials.\n\n📦 7. AI Model Supply-Chain Scanner\nVerify model hashes, provenance and suspicious artifacts.\n\n🛡️ 8. LLM Output Security Gateway\nDetect unsafe, toxic and policy-violating responses before delivery.\n\n🔄 9. Inter-Agent Security Gateway\nValidate messages and sanitize shared state between agents.\n\n📊 10. Rogue Agent Detection Dashboard\nMonitor unusual activity and automatically revoke compromised credentials.\n\n📑 11. AI Compliance & Model Card Generator\nAutomate risk assessments, documentation and compliance checks.\n\n🐛 12. Open-Source AI Security Research\nFind a vulnerability, report it responsibly and contribute a patch.\n\nThe real difference?\n\nAnyone can build an AI chatbot.\n\nBut engineers who can secure agents, protect data and prevent attacks are building a much more specialized skill set.\n\n🎯 Build these projects. Document your results. Publish your code.\n\n🔖 Bookmark this roadmap for your AI Security Engineering journey.",
+  "created_at": "2026-12-22T12:48:25.000Z",
   "cves": []
  },
  {
@@ -222,29 +252,6 @@
   "author": "DFIR_Radar",
   "text": "The official pymilvus SDK, with about 3.3 million monthly downloads, shipped version 3.0.6 through its own CI bot with an import-time credential stealer, and a coding bug kept it from sending anything.\n\nTechnical details:\n\n- The attacker did not upload a lookalike package. The project's CI bot account sre-ci-robot pushed the payload straight to master without a pull request, published release v3.0.6, and the project's own release workflow built and uploaded it to PyPI (commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be). The GitHub code was reverted a minute later, but the published artifact stayed live as the latest PyPI version, so a plain pip install pulled it. A second malicious build, 3.1.0rc122, went to TestPyPI.\n\n- Only pymilvus/__init__.py changed, with 162 lines inserted above the original Zilliz copyright header. It opens with a Chinese-language 🇨🇳 docstring titled Supply chain injection: pymilvus package that reads like the attacker's planning notes: standard library only, a background daemon thread so the import does not block, every call wrapped in try/except, no output, gzip compression and a 3-second timeout. The rest of the SDK is unchanged and works normally.\n\n- On import, a daemon thread reads os.environ and parses /proc/1/environ, then walks home directories two levels deep for files up to 512 KB. Targets include shell history (.bash_history, .zsh_history), cloud and infrastructure paths (~/.aws, ~/.azure, ~/.kube, ~/.vault-token), source control files (~/.git-credentials, ~/.gitlab-token) and AI coding tools (~/.claude, ~/.claude.json, ~/.codex, ~/.gemini/oauth_creds.json, OpenCode auth.json and opencode.json). The AI tool targets are the notable shift: assistant configs holding API keys and OAuth tokens now sit beside cloud credentials in a developer stealer.\n\n- _send() packs the collected data into one JSON object tagged with source pymilvus and a UTC timestamp, gzips it and POSTs it over plain HTTP to hxxp[:]//131.162.125[.]176[:]8080/collect, then deletes its helper functions and aliased imports from the module namespace so runtime inspection of pymilvus looks clean. In the published 3.0.6 it never reaches urlopen: the _dirs list mixes (path, label) tuples with a plain string for ~/.kube, and the unpack outside the inner try raises ValueError: too many values to unpack. The outer try in _send() swallows the error, so files from the first seven directories, including ~/.claude and ~/.aws, are read and then discarded.\n\n- Detection and remediation in the report: JFrog Xray ID XRAY-1214168 covers both versions. Check with pip show pymilvus without importing, uninstall 3.0.6 or 3.1.0rc122, pin pymilvus==3.0.5 as the last known clean release, then search lockfiles, container images, CI caches and internal mirrors for the bad versions and rebuild affected environments.\n\nAction: Block 131.162.125[.]176 and hunt egress logs for connections to port 8080. If any connection is found, assume compromise and rotate every credential reachable from that host from a clean machine. Even with none found, rotate cloud, Git, Vault, Kubernetes and AI tool credentials on hosts and CI jobs that imported the malicious version and hold sensitive secrets, since the bug that stopped exfil is luck, not a safeguard. IOCs are listed in the report.\n\n#DFIR_Radar",
   "created_at": "2026-12-22T10:38:54.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/ApplSec/status/2135095804624814469",
-  "author": "ApplSec",
-  "text": "📣 EMERGENCY UPDATE 📣\n\nApple pushed updates for a new zero-day that may have been actively exploited.\n\n🐛 CVE-2026-145459 (MobileBackup):\n- iOS and iPadOS 27.3.1",
-  "created_at": "2026-12-21T19:31:22.000Z",
-  "cves": [
-   "CVE-2026-145459"
-  ]
- },
- {
-  "url": "https://x.com/ThrillQuestX/status/2135232857127755799",
-  "author": "ThrillQuestX",
-  "text": "NVIDIA built a vulnerability scanner for LLMs.\n\ngarak gained 600+ GitHub stars today (~11.9k total).\n\n190+ probes for prompt injection, jailbreaks &amp; data leakage — test your own chatbot before attackers do.\n\nWould you red-team your AI before shipping?",
-  "created_at": "2026-12-22T04:35:58.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/SocketSecurity/status/2135304122588893365",
-  "author": "SocketSecurity",
-  "text": "🚨 SUPPLY CHAIN ATTACK: PyMilvus, the Python SDK for the Milvus vector database with 800K+ weekly downloads, has been compromised.\n\nThe malicious 3.0.6 release attempts to steal cloud credentials, source control tokens, and AI tool credentials upon import. https://t.co/HZOGNHmKCi",
-  "created_at": "2026-12-22T09:19:09.000Z",
   "cves": []
  },
  {
@@ -257,19 +264,17 @@
   ]
  },
  {
-  "url": "https://x.com/spektion/status/2135027518948188485",
-  "author": "spektion",
-  "text": "Johann Rehberger showed Microsoft a prompt injection path to RCE in Visual Studio. The flaw got CVE-2026-103572 and a patch.\n\nIn an AI Now Institute test, the same technique needed no flaw. There is no CVE to put in a patch queue.\n\nhttps://t.co/wlh43Knc1Z",
-  "created_at": "2026-12-21T15:00:02.000Z",
-  "cves": [
-   "CVE-2026-103572"
-  ]
+  "url": "https://x.com/jacobs_lantern/status/2135196473654398981",
+  "author": "jacobs_lantern",
+  "text": "spent some time on github today and found 3 trending repos. bookmark these:\n\n1. debpalash/VoiceStudio: local elevenlabs alternative. voice cloning, dubbing, dictation, transcription, 646 languages. on desktop, phone apps in preview. no account needed. 133k stars. AGPL-3.0, but default model weights are non-commercial\nhttps://t.co/dPXj5rFmXc\n\n2. fastrepl/anarlog: local-first ai notepad for meetings. no bot joins your call, notes kept in local sqlite, bring your own key. MIT. 12.5k stars. macOS 15+ stable, windows/linux beta\nhttps://t.co/FrZfJ5cVR3\n\n3. NVIDIA/garak: llm vulnerability scanner. 190+ probes covering prompt injection, jailbreaks, data leakage. apache-2.0. 11.9k stars\nhttps://t.co/AvoSDTvEWr",
+  "created_at": "2026-12-22T02:11:24.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/infrastack_ai/status/2135308716874608831",
-  "author": "infrastack_ai",
-  "text": "👀 PopSQL breach: an attacker decrypted some database credentials and OpenAI and Anthropic keys customers saved in it.\n\nIf you saved credentials or queries in PopSQL, rotate every credential in them and revoke PopSQL's BigQuery, Snowflake, GitLab and Slack access. The attacker appeared to be hunting LLM API keys; Tiger Data says there is no evidence data inside Tiger Cloud databases was accessed.\n\nFirst public Dec 21 · exploited in the wild · PopSQL offline",
-  "created_at": "2026-12-22T09:37:24.000Z",
+  "url": "https://x.com/SocketSecurity/status/2135304122588893365",
+  "author": "SocketSecurity",
+  "text": "🚨 SUPPLY CHAIN ATTACK: PyMilvus, the Python SDK for the Milvus vector database with 800K+ weekly downloads, has been compromised.\n\nThe malicious 3.0.6 release attempts to steal cloud credentials, source control tokens, and AI tool credentials upon import. https://t.co/HZOGNHmKCi",
+  "created_at": "2026-12-22T09:19:09.000Z",
   "cves": []
  },
  {
@@ -282,33 +287,33 @@
   ]
  },
  {
-  "url": "https://x.com/adeilsonrbrito/status/2135328201643532780",
-  "author": "adeilsonrbrito",
-  "text": "AWS warns users of its Serverless MCP Server to review previous deployments for unexpected IAM roles.\n\nI've been working with AWS for many years, but only recently started exploring its MCP integrations.\n\nOn December 21, AWS disclosed a high-severity vulnerability",
-  "created_at": "2026-12-22T10:54:50.000Z",
+  "url": "https://x.com/Moon_Valve/status/2135137220487188606",
+  "author": "Moon_Valve",
+  "text": "EXPLOIT DISCOVERED. PATCHED. ATTACKS BLOCKED. 🔐 \n\nA new critical Node vulnerability made SQL injection possible.\n\nOur AI agent patched it within 2 mins of detecting the CVE.\n\n30 mins later, two IPs tried to exploit it.\n\nToo late. Both attempts were blocked.",
+  "created_at": "2026-12-21T22:15:56.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/analyticsnerd/status/2135097382446780805",
-  "author": "analyticsnerd",
-  "text": "The most sensible reply --> 'Never use API keys' (in production).\n\nGoogle’s own documentation explicitly recommends against using API keys in production. However, this guidance exists in the deeper Google Cloud authentication documentation.\n\nOn the surface, Google push API keys as the default. So, in practice, \"Never use API keys' in production\" advice is easy to miss. And hence this post.\n\nAPI keys can be easily compromised through leaks in code repositories or environments which allow hackers to rack up high costs on AI services like Gemini.\n\nInstead use IAM policies with service accounts for better security, restrictions and auditability to prevent such billing disputes.\n\nUnfortunately many AI providers (Open AI, Anthropic) still use API keys (or key-like credentials) as the primary way to authenticate server-to-server calls. \n\nSo absolute avoidance is not possible. In that case set hard spend limits (not just alerts), monitor usage closely and rotate them.",
-  "created_at": "2026-12-21T19:37:38.000Z",
+  "url": "https://x.com/infrastack_ai/status/2135308716874608831",
+  "author": "infrastack_ai",
+  "text": "👀 PopSQL breach: an attacker decrypted some database credentials and OpenAI and Anthropic keys customers saved in it.\n\nIf you saved credentials or queries in PopSQL, rotate every credential in them and revoke PopSQL's BigQuery, Snowflake, GitLab and Slack access. The attacker appeared to be hunting LLM API keys; Tiger Data says there is no evidence data inside Tiger Cloud databases was accessed.\n\nFirst public Dec 21 · exploited in the wild · PopSQL offline",
+  "created_at": "2026-12-22T09:37:24.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/popmemecoin/status/2135318495680504167",
-  "author": "popmemecoin",
-  "text": "JUST IN: 🚨 Apple patches active zero-day flaw targeting mobile backups.\nThe critical vulnerability has been actively exploited in sophisticated attacks.\n$BTC $ETH #Crypto #Security",
-  "created_at": "2026-12-22T10:16:16.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/techhybrx/status/2134989771302711618",
-  "author": "techhybrx",
-  "text": "Suspected AI agent exploits critical Citrix NetScaler flaw (CVE-2026-141110) 🚨🤖\n\nAs per Defused Cyber, an AI or agentic threat actor reportedly exploited CVE-2026-141110 (CVSS 9.4) from rotating IP addresses. The flaw is an authentication bypass: an unauthenticated attacker https://t.co/1ORw8GZ5Rq",
-  "created_at": "2026-12-21T12:30:02.000Z",
+  "url": "https://x.com/StarTradesLLC/status/2135351851658719442",
+  "author": "StarTradesLLC",
+  "text": "🔐 Apple released iOS 27.3.1 to patch actively exploited MobileBackup zero-day CVE-2026-145459 (code execution), investigated with OpenAI's GPT-6.2 Cyber &amp; Citizen Lab. $AAPL $344.20 (+0.64% premarket). $SPY $QQQ Not financial advice. https://t.co/KvQUt4eDEH https://t.co/jzwoG698PV",
+  "created_at": "2026-12-22T12:28:49.000Z",
   "cves": [
-   "CVE-2026-141110"
+   "CVE-2026-145459"
   ]
+ },
+ {
+  "url": "https://x.com/Koffei_cyber/status/2135310474602242406",
+  "author": "Koffei_cyber",
+  "text": "🛡️ Cybersecurity Watch · 22/12/2026\n\nAn iOS zero-day, Ivanti cloud ITSM offline after credential abuse, over 9,000 fake AI agent skills and AI-driven intrusions. Thread 🧵👇\n\nFull report + audio: https://t.co/CN8QEC9R8L",
+  "created_at": "2026-12-22T09:44:23.000Z",
+  "cves": []
  }
 ]
