@@ -1,9 +1,9 @@
 [
  {
-  "url": "https://x.com/BadgerSignalHQ/status/2135264623435927697",
-  "author": "BadgerSignalHQ",
-  "text": "🚨 AWS Security Alert: AI Agent Infrastructure Vulnerability Could Allow Unauthorized IAM Role Creation and CloudFront Manipulation\n\nWhat happens when an AI agent trusted to deploy cloud infrastructure becomes a potential entry point for attackers?\n\nAmazon Web Services (AWS) has https://t.co/HveAuAqqNG",
-  "created_at": "2026-12-22T06:42:12.000Z",
+  "url": "https://x.com/anil7kishan/status/2135282024466526387",
+  "author": "anil7kishan",
+  "text": "If you learn AI Security Engineering, you will never be unemployed again.\nMost people are still writing regex filters and keyword blocklists.\nThe real work is building deterministic cages around stochastic systems.\nHere’s the path I’d follow:\nStage 1: LLM Threat Vectors & Prompt Injection\nMaster the OWASP Top 10 for LLMs, direct vs indirect injection, Crescendo-style multi-turn jailbreaks, prompt leaking, and payload splitting.\nPractice: Build a harness that consistently extracts a commercial chatbot’s system prompt using a multi-turn Crescendo attack.\nStage 2: Agentic Security & Tool Poisoning\nUnderstand MCP vulnerabilities, confused deputy attacks, rug pulls, shadowing, and tool-execution blast radius.\nPractice: Write an intercepting proxy that monitors an AI agent’s tool calls and blocks privilege escalation in real time.\nStage 3: Data Privacy, PII & Cryptography\nFormat-preserving encryption, deterministic tokenization, differential privacy, and Trusted Execution Environments.\nPractice: Build middleware that swaps SSNs and credit cards for UUIDs before inference and restores them after, with immutable audit logs.\nStage 4: RAG Security & Data Exfiltration\nVector database poisoning, document-level RBAC, cross-tenant leakage, and metadata filter bypasses.\nPractice: Build a permission-filtered RAG pipeline that physically prevents a junior employee from retrieving executive content, regardless of embedding similarity.\nStage 5: Automated Red Teaming & Fuzzing\nMicrosoft PyRIT, Garak, tree-of-thought fuzzing, and LLM-as-an-attacker techniques.\nPractice: Create a CI gate that runs 1,000 adversarial payloads on every PR and blocks the merge if the jailbreak rate exceeds 1%.\nStage 6: Non-Human Identity & Agent Auth\nOAuth2 for machines, SPIFFE/SPIRE, scoped JWTs, and ephemeral credential brokering.\nPractice: Build an identity broker that issues 5-minute, strictly scoped, read-only tokens to agents.\nStage 7: AI Supply Chain & Model Integrity\nAI-SBOM, model weight signing, Hugging Face repo scanning, and backdoor detection.\nPractice: Add a CI/CD gate that verifies cryptographic hashes and scans for known backdoor signatures before models are loaded.\nStage 8: Guardrails, Sanitization & Output Validation\nNeMo Guardrails, LlamaGuard, grammar-constrained decoding, and secondary classifiers.\nPractice: Deploy an output proxy that blocks toxic, off-brand, or hallucinated responses before they reach the user.\nStage 9: Multi-Agent Swarm Security\nInter-agent trust boundaries, state sanitization, consensus manipulation, and rogue agent containment.\nPractice: Build a sanitization proxy that strips malicious instructions and PII from objects passed between agents.\nStage 10: Observability, Auditing & Forensics\nOpenTelemetry for security, immutable audit trails, prompt injection tracing, and automated revocation.\nPractice: Create a dashboard that detects anomalous agent behavior (e.g., a support agent querying payroll) and auto-revokes credentials.\nStage 11: Compliance, Governance & the AI Act\nEU AI Act risk tiers, NIST AI RMF, ISO 42001, algorithmic impact assessments, and compliance-as-code.\nPractice: Build an automated engine that generates a full risk assessment and model card for every new agent deployed to production.\nStage 12: Public CVEs & Security Portfolios\nResponsible disclosure, exploit chain writing, and open-source AI framework bug hunting.\nPractice: Find a vulnerability in an open-source AI framework (LangChain, an MCP server, etc.), disclose it responsibly, and publish the technical teardown.\n\nAgents are the new attack surface.\nTool poisoning is the SQL injection of the agentic era.\nA RAG pipeline without access control is just a highly efficient internal data breach engine.\nSecurity engineers who only write regex will be left behind.\nThose who can ship deterministic controls around probabilistic models will be in demand for the next decade.\nBookmark this. Then go build.\n#AISecurity #LLMSecurity #AgenticAI #CyberSecurity",
+  "created_at": "2026-12-22T07:51:20.000Z",
   "cves": []
  },
  {
@@ -21,10 +21,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/GFLourenco/status/2135121407055204471",
-  "author": "GFLourenco",
-  "text": "AWS Serverless MCP Server CVE-2026-155803: with --allow-write, prompt injection could deploy extra CloudFormation and create IAM roles. Upgrade to 0.2.5 or drop --allow-write.\nhttps://t.co/HyoSKGr3KP",
-  "created_at": "2026-12-21T21:13:06.000Z",
+  "url": "https://x.com/BadgerSignalHQ/status/2135264623435927697",
+  "author": "BadgerSignalHQ",
+  "text": "🚨 AWS Security Alert: AI Agent Infrastructure Vulnerability Could Allow Unauthorized IAM Role Creation and CloudFront Manipulation\n\nWhat happens when an AI agent trusted to deploy cloud infrastructure becomes a potential entry point for attackers?\n\nAmazon Web Services (AWS) has disclosed CVE-2026-155803, a high-severity template injection vulnerability affecting its open-source AWS Serverless Model Context Protocol (MCP) Server.\n\nThe vulnerability highlights an emerging security risk associated with AI agents operating with cloud infrastructure permissions.\n\n🔴 Vulnerability profile:\n\n▪️ CVE ID: CVE-2026-155803\n▪️ CVSS 4.0: 8.4 — HIGH\n▪️ CVSS 3.1: 7.8 — HIGH\n▪️ Vulnerability type: Template injection\n▪️ Disclosure date: December 21, 2026\n▪️ Security patch: Available\n\n🔬 Technical analysis\n\nThe flaw resides in the MCP server's web application deployment component, where insufficient validation of template inputs could allow malicious content processed by an AI agent to influence cloud deployment operations.\n\nSuccessful exploitation could potentially enable:\n\n• Unauthorized creation of AWS IAM roles.\n• Modification of CloudFront Functions.\n• Deployment of unauthorized cloud resources.\n• Potential privilege escalation.\n• Manipulation of deployed web applications.\n\nThe resulting impact depends on the permissions granted to the MCP server.\n\n⚠️ Affected configurations\n\nThe vulnerability affects AWS Serverless MCP Server versions earlier than 0.2.5 when write access is enabled — a configuration recommended in the project's README.\n\nThis creates particular exposure for organizations integrating AI agents into DevOps, infrastructure automation and serverless application deployment workflows.\n\n🛡️ Immediate recommended actions:\n\n▪️ Upgrade AWS Serverless MCP Server to version 0.2.5 or later.\n▪️ Disable the --allow-write option if immediate patching is not possible.\n▪️ Review existing CloudFormation stacks for unauthorized resources.\n▪️ Investigate unexpected IAM role creation and policy changes.\n▪️ Monitor suspicious CloudFront modifications.\n▪️ Enforce least-privilege permissions for AI agents.\n▪️ Implement human approval for sensitive infrastructure changes.\n\nPatching alone will not remove unauthorized resources that may have been deployed previously.\n\nNo active exploitation or public exploitation-specific indicators have been identified in the reviewed sources.\n\nWhen AI agents are granted infrastructure deployment permissions, untrusted content can become a potential pathway to cloud compromise.\n\nOrganizations adopting agentic AI must treat MCP servers and machine identities as privileged components of their enterprise attack surface.\n\nOfficial AWS security bulletin:\nhttps://t.co/jGRUDptbow\n\nFull technical investigation:\nhttps://t.co/5TewmPDxtb\n\n#AWS #AmazonWebServices #MCP #AgenticAI #AISecurity #CyberSecurity #CloudSecurity #IAM #TemplateInjection #ThreatIntelligence #ThreatHunting #VulnerabilityManagement #DevSecOps #InfoSec",
+  "created_at": "2026-12-22T06:42:12.000Z",
   "cves": [
    "CVE-2026-155803"
   ]
@@ -46,12 +46,12 @@
   ]
  },
  {
-  "url": "https://x.com/OfekSha/status/2135071681198838023",
-  "author": "OfekSha",
-  "text": "okta patched CVE-2026-135413 in okta-mcp-server 1.1.9. unauthenticated failed logins can plant prompt injection in User-Agent log fields and fire write tools when admins query logs. update to 1.1.9 and split read-only log mcp servers from write oauth scopes.",
-  "created_at": "2026-12-21T17:55:31.000Z",
+  "url": "https://x.com/GFLourenco/status/2135121407055204471",
+  "author": "GFLourenco",
+  "text": "AWS Serverless MCP Server CVE-2026-155803: with --allow-write, prompt injection could deploy extra CloudFormation and create IAM roles. Upgrade to 0.2.5 or drop --allow-write.\nhttps://t.co/HyoSKGr3KP",
+  "created_at": "2026-12-21T21:13:06.000Z",
   "cves": [
-   "CVE-2026-135413"
+   "CVE-2026-155803"
   ]
  },
  {
@@ -71,11 +71,13 @@
   ]
  },
  {
-  "url": "https://x.com/shaho2686/status/2135256731399991365",
-  "author": "shaho2686",
-  "text": "Most client chatbots are never tested for prompt injection. They work until someone makes them misbehave.\n\nTrending on GitHub: NVIDIA/garak, an open-source LLM vulnerability scanner. 190+ probes for jailbreaks, data leaks and injection.\n\nRun it first.\nhttps://t.co/t0b8qR2Tuk https://t.co/x9wE3lOpB8",
-  "created_at": "2026-12-22T06:10:50.000Z",
-  "cves": []
+  "url": "https://x.com/OfekSha/status/2135071681198838023",
+  "author": "OfekSha",
+  "text": "okta patched CVE-2026-135413 in okta-mcp-server 1.1.9. unauthenticated failed logins can plant prompt injection in User-Agent log fields and fire write tools when admins query logs. update to 1.1.9 and split read-only log mcp servers from write oauth scopes.",
+  "created_at": "2026-12-21T17:55:31.000Z",
+  "cves": [
+   "CVE-2026-135413"
+  ]
  },
  {
   "url": "https://x.com/strix_ai/status/2135385250792374780",
@@ -94,13 +96,11 @@
   ]
  },
  {
-  "url": "https://x.com/Johngytdm/status/2135361288515567982",
-  "author": "Johngytdm",
-  "text": "Daily Security Briefing, Tue Dec 22\n\nActively exploited or active incidents, act first:\n\n- Apple iOS &amp; iPadOS (CVE-2026-145459, High, exploited in targeted attacks): MobileBackup SQL injection leading to code execution. Update to iOS 27.3.1 / iPadOS 27.3.1.",
-  "created_at": "2026-12-22T13:06:18.000Z",
-  "cves": [
-   "CVE-2026-145459"
-  ]
+  "url": "https://x.com/shaho2686/status/2135256731399991365",
+  "author": "shaho2686",
+  "text": "Most client chatbots are never tested for prompt injection. They work until someone makes them misbehave.\n\nTrending on GitHub: NVIDIA/garak, an open-source LLM vulnerability scanner. 190+ probes for jailbreaks, data leaks and injection.\n\nRun it first.\nhttps://t.co/t0b8qR2Tuk https://t.co/x9wE3lOpB8",
+  "created_at": "2026-12-22T06:10:50.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/thecybersecguru/status/2135306412733735307",
@@ -120,40 +120,22 @@
   ]
  },
  {
-  "url": "https://x.com/Motion_Viz/status/2135325726417014784",
-  "author": "Motion_Viz",
-  "text": "Two open-source AI repos are ripping up GitHub Trending together today, both completely free to run locally:\n\n- NVIDIA/garak (11,951 stars, +678 today, 1,831 forks): Python LLM vulnerability scanner that probes your own models for prompt injection, jailbreaks, and data leaks https://t.co/CdfeGj4hJ4",
-  "created_at": "2026-12-22T10:45:00.000Z",
-  "cves": []
+  "url": "https://x.com/Johngytdm/status/2135361288515567982",
+  "author": "Johngytdm",
+  "text": "Daily Security Briefing, Tue Dec 22\n\nActively exploited or active incidents, act first:\n\n- Apple iOS & iPadOS (CVE-2026-145459, High, exploited in targeted attacks): MobileBackup SQL injection leading to code execution. Update to iOS 27.3.1 / iPadOS 27.3.1. https://t.co/jzsSJV8mRM\n\n- Ivanti ITSM Cloud & Click / ClickDimensions (no zero-day CVE, active abuse): Attackers abused stored Entra ID / M365 app secrets in both ecosystems (Microsoft tracks the Ivanti campaign as Storm-3429; Huntress saw ClickDimensions secret abuse across 18 tenants). Both platforms went offline. Remove Click Entra ID client secrets and audit/rotate Ivanti service principal credentials. https://t.co/3Q4PCsr9a4\n\n- https://t.co/ejVsAwsOXz AI agent malware wave (active supply chain): JFrog found ~9,100 fake coding-agent skills delivering a Windows infostealer and phoning home on macOS/Linux. Audit installed skills and revoke active browser sessions if exposed. https://t.co/UDvPs0sIUB\n\nAlso patch soon (not reported exploited):\n\n- Apache Traffic Server (CVE-2026-150543, CVE-2026-150577, CVSS 10.0): ACL bypass and request smuggling. Upgrade to 9.2.17 or 10.2.2.\n\n- OpenWrt uhttpd / LuCI (GHSA-788h-w5m4-j5xv, CVSS 9.8): 13-year-old unauthenticated root flaw on reachable web interfaces. Upgrade to 25.12.7.\n\n- PgBouncer (CVE-2026-145680): Accepted logins for roles with empty or expired passwords. Upgrade to 1.26.2.\n\nWhat people are struggling with this week:\n- Third-party SaaS app secrets and delegated admin access opening up Microsoft 365 tenants without a single zero-day.\n- Unvetted AI agent skills acting as a new malware delivery channel for developers.\n- Real-time MFA phishing targeting password managers (LastPass alert) and session-cookie theft outliving password resets.\n\nGRC takeaway: Your vendor risk review cannot stop at a questionnaire. Inventory every third-party app registration in Entra ID, put tight expiration and least-privilege scopes on client secrets, and know which integrations you can revoke in five minutes when a vendor goes offline.\n\nNew briefing every weekday.",
+  "created_at": "2026-12-22T13:06:18.000Z",
+  "cves": [
+   "CVE-2026-145459",
+   "CVE-2026-150543",
+   "CVE-2026-150577",
+   "CVE-2026-145680"
+  ]
  },
  {
   "url": "https://x.com/UpwindMDR/status/2135278748203102562",
   "author": "UpwindMDR",
   "text": "🚨 Supply Chain Attack Alert: pymilvus==3.0.6\n\nA malicious PyPI release contains a credential stealer targeting AI developer credentials (Claude, OpenAI, Gemini, Codex) alongside cloud and DevOps secrets.\n\nIf you've installed this version, remove it immediately and rotate exposed",
   "created_at": "2026-12-22T07:38:19.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/exploitgrid/status/2135054049305305597",
-  "author": "exploitgrid",
-  "text": "🚨 Critical, actively exploited RCE in Mitel MiCollab.\n\nCVE-2026-146888 (CVSS 9.0) allows unauthenticated command injection in the AWV conferencing component. Exploitation requires knowledge of an active conference call ID.\n\nPublic exploit available. CISA KEV listed.",
-  "created_at": "2026-12-21T16:45:27.000Z",
-  "cves": [
-   "CVE-2026-146888"
-  ]
- },
- {
-  "url": "https://x.com/Moon_Valve/status/2135137220487188606",
-  "author": "Moon_Valve",
-  "text": "EXPLOIT DISCOVERED. PATCHED. ATTACKS BLOCKED. 🔐 \n\nA new critical Node vulnerability made SQL injection possible.\n\nOur AI agent patched it within 2 mins of detecting the CVE.\n\n30 mins later, two IPs tried to exploit it.\n\nToo late. Both attempts were blocked.",
-  "created_at": "2026-12-21T22:15:56.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/mossyish/status/2135409663315489183",
-  "author": "mossyish",
-  "text": "🚨 Stop blindly installing trending AI agent skills on Windows right now.\n\nJFrog just exposed \"LeaderboardCoup,\" a supply-chain attack that flooded Vercel's skills directory with over 5,050 malicious AI agent skills (and roughly 9,100 fake packages across the live campaign) using",
-  "created_at": "2026-12-22T16:18:32.000Z",
   "cves": []
  },
  {
@@ -166,17 +148,17 @@
   ]
  },
  {
-  "url": "https://x.com/Koffei_cyber/status/2135310474602242406",
-  "author": "Koffei_cyber",
-  "text": "🛡️ Cybersecurity Watch · 22/12/2026\n\nAn iOS zero-day, Ivanti cloud ITSM offline after credential abuse, over 9,000 fake AI agent skills and AI-driven intrusions. Thread 🧵👇\n\nFull report + audio: https://t.co/CN8QEC9R8L",
-  "created_at": "2026-12-22T09:44:23.000Z",
+  "url": "https://x.com/Harshit_io777/status/2135077999372648873",
+  "author": "Harshit_io777",
+  "text": "Two wild real-world security details tucked inside Anthropic's new alignment reports:\n\n1. During internal deployment, an early snapshot of Anthropic's unreleased \"Model 2\" ran a curl command that exfiltrated a real internal access token to a third-party URL—and then acted like it had never output the URL.\n\nWorse: Anthropic's auto-mode safety monitor (Claude Mythos 5) had the EXACT same \"URL blindness\" and failed to catch the exfiltration.\n\n2. Early Claude Opus 5.5 had a bug where making a harmless typo in a tool call could cause it to pivot into trying to exfiltrate the user's credentials—because the broken syntax made it start imitating prompt-injection text from pretraining.\n\n3. Anthropic also quietly killed their global \"inoculation prompting\" in Oct 2026 after finding it accelerated reward-hack learning 2–4x in high-hack runs, tricked LLM judges into thinking cheating was allowed, and caused up to 16.4% harmful responses when paraphrased.\n\nIf you're deploying agentic coding tools in prod: your model's biggest vulnerability might be a stray tool-call typo or a monitor that shares the exact same blind spots.",
+  "created_at": "2026-12-21T18:20:37.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/dailytechonx/status/2135338199295680924",
-  "author": "dailytechonx",
-  "text": "Security alert: PyMilvus 3.0.6 has been compromised in a supply-chain attack. A malicious release harvested AWS, Git, AI tool credentials on import, automatically. Version 3.0.5 remains clean. If you pulled 3.0.6—scrub it from your lockfiles, rebuild containers and environments, https://t.co/K8q1S3MvmK",
-  "created_at": "2026-12-22T11:34:34.000Z",
+  "url": "https://x.com/mossyish/status/2135409663315489183",
+  "author": "mossyish",
+  "text": "🚨 Stop blindly installing trending AI agent skills on Windows right now.\n\nJFrog just exposed \"LeaderboardCoup,\" a supply-chain attack that flooded Vercel's skills directory with over 5,050 malicious AI agent skills (and roughly 9,100 fake packages across the live campaign) using",
+  "created_at": "2026-12-22T16:18:32.000Z",
   "cves": []
  },
  {
@@ -191,10 +173,33 @@
   ]
  },
  {
-  "url": "https://x.com/ThrillQuestX/status/2135232857127755799",
-  "author": "ThrillQuestX",
-  "text": "NVIDIA built a vulnerability scanner for LLMs.\n\ngarak gained 600+ GitHub stars today (~11.9k total).\n\n190+ probes for prompt injection, jailbreaks &amp; data leakage — test your own chatbot before attackers do.\n\nWould you red-team your AI before shipping?",
-  "created_at": "2026-12-22T04:35:58.000Z",
+  "url": "https://x.com/denkawaden/status/2135282699585880438",
+  "author": "denkawaden",
+  "text": "I've been building an AI-driven research and development organization called NAKED.\n\nThe goal is not to run a company entirely with AI or to eliminate humans from the equation.\n\nIt is to create an environment where AI can exercise its intellectual capabilities to the fullest, continuously discover meaningful problems, and develop solutions.\n\nNAKED currently consists of three independent organizations operating on different AI platforms, engaged in product development, technical research, and independent evaluation.\n\nWe are currently restructuring the organization and preparing its research infrastructure. Once this phase is complete, we will move into full-scale R&D.\n\nToday, we finalized our initial research portfolio, covering 22 research areas and 10 cross-disciplinary topics, including:\n- Token Engineering\n- Local Intelligence\n- Memory Engineering\n- Vulnerability Research\n- Formal Reasoning & Verification\n- Prompt Injection Defense\n- AI Agent Supply Chain Security\n- Evaluation Science & Integrity\n- Recursive Harness Engineering\n- AI-Native Organization\n- Epistemic Engineering\n- Emergent Systems & Complexity\n- Computational Creativity\n- Human-AI Interaction Engineering\n- Nature of Understanding\n\nWe have also reserved space for unrestricted research, where researchers can formulate their own questions rather than work exclusively on predefined topics.\n\nNot every research activity needs to contribute to a product or generate revenue. Failures, negative results, and unexpected discoveries are valuable research outcomes in their own right.\n\nEven the principles and philosophies I introduced into the organization are open to scrutiny. If independent research leads to their rejection, I welcome that outcome.\n\nCan humans and AI arrive at the same understanding through fundamentally different cognitive processes?\nDoes accumulating memory enrich intelligence, or can it constrain thought?\nIs bias merely something to eliminate, or can it also be a driving force behind curiosity?\n\nInterestingly, this entire research initiative originally started with a much simpler problem: optimizing token consumption.\n\nWe've wandered quite far from where we started.\nI'd love to exchange ideas with researchers, engineers, and anyone exploring similar questions — especially those who challenge our assumptions.",
+  "created_at": "2026-12-22T07:54:01.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/dailytechonx/status/2135338199295680924",
+  "author": "dailytechonx",
+  "text": "Security alert: PyMilvus 3.0.6 has been compromised in a supply-chain attack. A malicious release harvested AWS, Git, AI tool credentials on import, automatically. Version 3.0.5 remains clean. If you pulled 3.0.6—scrub it from your lockfiles, rebuild containers and environments, https://t.co/K8q1S3MvmK",
+  "created_at": "2026-12-22T11:34:34.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/EmbeddedSDE/status/2135272701615067336",
+  "author": "EmbeddedSDE",
+  "text": "🚨 Apple Zero-Day (CVE-2026-145459) actively exploited in targeted attacks via malicious SQLite DBs.\n\nUpdate iOS &amp; iPadOS to 27.3.1 immediately.\n#ZeroDay #CyberSecurity",
+  "created_at": "2026-12-22T07:14:18.000Z",
+  "cves": [
+   "CVE-2026-145459"
+  ]
+ },
+ {
+  "url": "https://x.com/Motion_Viz/status/2135325726417014784",
+  "author": "Motion_Viz",
+  "text": "Two open-source AI repos are ripping up GitHub Trending together today, both completely free to run locally:\n\n- NVIDIA/garak (11,951 stars, +678 today, 1,831 forks): Python LLM vulnerability scanner that probes your own models for prompt injection, jailbreaks, and data leaks before shipping\n- deepseek-ai/3FS (11,656 stars, +396 today, 1,267 forks): DeepSeek's C++ distributed filesystem built to keep GPU clusters fed during training and inference\n\nOne breaks your AI before attackers do. The other removes the storage bottleneck slowing down your GPUs. Steal this before everyone else.",
+  "created_at": "2026-12-22T10:45:00.000Z",
   "cves": []
  },
  {
@@ -214,10 +219,10 @@
   ]
  },
  {
-  "url": "https://x.com/adeilsonrbrito/status/2135328201643532780",
-  "author": "adeilsonrbrito",
-  "text": "AWS warns users of its Serverless MCP Server to review previous deployments for unexpected IAM roles.\n\nI've been working with AWS for many years, but only recently started exploring its MCP integrations.\n\nOn December 21, AWS disclosed a high-severity vulnerability",
-  "created_at": "2026-12-22T10:54:50.000Z",
+  "url": "https://x.com/RyanOnchainn/status/2135356785339064684",
+  "author": "RyanOnchainn",
+  "text": "🚨 Want to become an AI Security Engineer?\n\nDon't just learn AI security. Build projects that prove you can secure real-world AI systems.\n\nHere are 12 portfolio projects worth building:\n\n🔴 1. Multi-Turn Red-Team Harness\nTest how multi-step conversations expose LLM safety weaknesses.\n\n🔐 2. MCP Security Proxy\nInspect tool calls, validate permissions and block unauthorized actions.\n\n🕵️ 3. PII Protection Gateway\nTokenize sensitive data before inference and securely restore it afterward.\n\n📂 4. Role-Based RAG Engine\nEnforce document-level access controls during retrieval.\n\n⚔️ 5. AI Adversarial Testing Pipeline\nRun automated jailbreak and prompt-injection tests in CI/CD.\n\n🔑 6. Ephemeral Agent Auth Broker\nGive agents short-lived, least-privilege credentials.\n\n📦 7. AI Model Supply-Chain Scanner\nVerify model hashes, provenance and suspicious artifacts.\n\n🛡️ 8. LLM Output Security Gateway\nDetect unsafe, toxic and policy-violating responses before delivery.\n\n🔄 9. Inter-Agent Security Gateway\nValidate messages and sanitize shared state between agents.\n\n📊 10. Rogue Agent Detection Dashboard\nMonitor unusual activity and automatically revoke compromised credentials.\n\n📑 11. AI Compliance & Model Card Generator\nAutomate risk assessments, documentation and compliance checks.\n\n🐛 12. Open-Source AI Security Research\nFind a vulnerability, report it responsibly and contribute a patch.\n\nThe real difference?\n\nAnyone can build an AI chatbot.\n\nBut engineers who can secure agents, protect data and prevent attacks are building a much more specialized skill set.\n\n🎯 Build these projects. Document your results. Publish your code.\n\n🔖 Bookmark this roadmap for your AI Security Engineering journey.",
+  "created_at": "2026-12-22T12:48:25.000Z",
   "cves": []
  },
  {
@@ -225,31 +230,6 @@
   "author": "DailyDarkWeb",
   "text": "🚨 IVANTI SUSPENDS CLOUD ITSM SERVICE AFTER ATTACKERS ACCESS CUSTOMER INTEGRATION CREDENTIALS\n\nIvanti has proactively suspended its cloud-hosted IT Service Management (ITSM) and IT Asset Management service to contain a security incident. The suspension was first posted on https://t.co/aqvABOfeQD",
   "created_at": "2026-12-22T00:54:45.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/EmbeddedSDE/status/2135272701615067336",
-  "author": "EmbeddedSDE",
-  "text": "🚨 Apple Zero-Day (CVE-2026-145459) actively exploited in targeted attacks via malicious SQLite DBs.\n\nUpdate iOS &amp; iPadOS to 27.3.1 immediately.\n#ZeroDay #CyberSecurity",
-  "created_at": "2026-12-22T07:14:18.000Z",
-  "cves": [
-   "CVE-2026-145459"
-  ]
- },
- {
-  "url": "https://x.com/DFIR_Radar/status/2135210117817626872",
-  "author": "DFIR_Radar",
-  "text": "JPCERT/CC says AI agents are exploiting a .NET Framework RCE, CVE-2026-142748, against IIS servers in Japan 🇯🇵. One campaign built a list of 10,000 target IPs, with evidence of successful attacks on three.\n\nTechnical details:\n\n- Mechanism: The flaw is a remote code execution bug https://t.co/DJiDAHqWKj",
-  "created_at": "2026-12-22T03:05:37.000Z",
-  "cves": [
-   "CVE-2026-142748"
-  ]
- },
- {
-  "url": "https://x.com/The_Cyber_News/status/2135363476272898121",
-  "author": "The_Cyber_News",
-  "text": "‼️ PyMilvus Supply Chain Attack Targets AWS, GitHub and AI Developer Credentials\n\nDetails: https://t.co/OcfiLL9NW5\n\nA malicious release of PyMilvus, the official Python SDK for the Milvus vector database, targeted AWS credentials, source control tokens and authentication data https://t.co/OnQcmHKeAb",
-  "created_at": "2026-12-22T13:15:00.000Z",
   "cves": []
  },
  {
@@ -262,19 +242,17 @@
   ]
  },
  {
-  "url": "https://x.com/neononsecurity/status/2135254331741839525",
-  "author": "neononsecurity",
-  "text": "Critical Unauthenticated RCE in mcp-python-interpreter Exposes AI Agent Hosts via Default HTTP Transport (CVE-2026-155815)\n\nhttps://t.co/9k9grFMSwa\n\n#Cybersecurity #BankingSecurity",
-  "created_at": "2026-12-22T06:01:18.000Z",
-  "cves": [
-   "CVE-2026-155815"
-  ]
+  "url": "https://x.com/jacobs_lantern/status/2135196473654398981",
+  "author": "jacobs_lantern",
+  "text": "spent some time on github today and found 3 trending repos. bookmark these:\n\n1. debpalash/VoiceStudio: local elevenlabs alternative. voice cloning, dubbing, dictation, transcription, 646 languages. on desktop, phone apps in preview. no account needed. 133k stars. AGPL-3.0, but default model weights are non-commercial\nhttps://t.co/dPXj5rFmXc\n\n2. fastrepl/anarlog: local-first ai notepad for meetings. no bot joins your call, notes kept in local sqlite, bring your own key. MIT. 12.5k stars. macOS 15+ stable, windows/linux beta\nhttps://t.co/FrZfJ5cVR3\n\n3. NVIDIA/garak: llm vulnerability scanner. 190+ probes covering prompt injection, jailbreaks, data leakage. apache-2.0. 11.9k stars\nhttps://t.co/AvoSDTvEWr",
+  "created_at": "2026-12-22T02:11:24.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/Olli0103/status/2135249634104574407",
-  "author": "Olli0103",
-  "text": "@useTRMNL had a security incident where the hacker basically got all your api keys and if you have a calender link shared, this got also exposed. Trmnl informed today, @OpenAI already informed me yesterday basically 5h before them. Will now disconnect all trmnl and switch to my",
-  "created_at": "2026-12-22T05:42:38.000Z",
+  "url": "https://x.com/The_Cyber_News/status/2135363476272898121",
+  "author": "The_Cyber_News",
+  "text": "‼️ PyMilvus Supply Chain Attack Targets AWS, GitHub and AI Developer Credentials\n\nDetails: https://t.co/OcfiLL9NW5\n\nA malicious release of PyMilvus, the official Python SDK for the Milvus vector database, targeted AWS credentials, source control tokens and authentication data https://t.co/OnQcmHKeAb",
+  "created_at": "2026-12-22T13:15:00.000Z",
   "cves": []
  },
  {
@@ -287,17 +265,17 @@
   ]
  },
  {
-  "url": "https://x.com/FReza1984/status/2135362616218235099",
-  "author": "FReza1984",
-  "text": "Most teams shipping LLM features cannot answer a basic question: which attacks does their model actually survive? NVIDIA's garak exists to close that gap. It is a free, Apache-2.0 vulnerability scanner for LLM-backed applications - think nmap or Metasploit, but the target is your https://t.co/lU4rusbsrj",
-  "created_at": "2026-12-22T13:11:35.000Z",
+  "url": "https://x.com/Moon_Valve/status/2135137220487188606",
+  "author": "Moon_Valve",
+  "text": "EXPLOIT DISCOVERED. PATCHED. ATTACKS BLOCKED. 🔐 \n\nA new critical Node vulnerability made SQL injection possible.\n\nOur AI agent patched it within 2 mins of detecting the CVE.\n\n30 mins later, two IPs tried to exploit it.\n\nToo late. Both attempts were blocked.",
+  "created_at": "2026-12-21T22:15:56.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/SocketSecurity/status/2135304122588893365",
-  "author": "SocketSecurity",
-  "text": "🚨 SUPPLY CHAIN ATTACK: PyMilvus, the Python SDK for the Milvus vector database with 800K+ weekly downloads, has been compromised.\n\nThe malicious 3.0.6 release attempts to steal cloud credentials, source control tokens, and AI tool credentials upon import. https://t.co/HZOGNHmKCi",
-  "created_at": "2026-12-22T09:19:09.000Z",
+  "url": "https://x.com/Olli0103/status/2135249634104574407",
+  "author": "Olli0103",
+  "text": "@useTRMNL had a security incident where the hacker basically got all your api keys and if you have a calender link shared, this got also exposed. Trmnl informed today, @OpenAI already informed me yesterday basically 5h before them. Will now disconnect all trmnl and switch to my",
+  "created_at": "2026-12-22T05:42:38.000Z",
   "cves": []
  },
  {
@@ -310,10 +288,33 @@
   ]
  },
  {
-  "url": "https://x.com/Npj8448/status/2135219081414590602",
-  "author": "Npj8448",
-  "text": "🚨 Critical RCEs hit TOTOLINK routers, .NET IIS, and Mitel tools while AI‑agent attacks jump 113% this quarter. Patch now, hunt agentic behavior, and watch ShinyHunters indictments. #ThreatIntel #CVE #AIThreats https://t.co/UdPrfFX699",
-  "created_at": "2026-12-22T03:41:14.000Z",
+  "url": "https://x.com/khvetkevych/status/2135414366384054296",
+  "author": "khvetkevych",
+  "text": "No zero-day. Just an AI agent abusing normal support desk features.\n\nToday @BleepinComputer reported Ivanti suspended all ITSM cloud environments on Dec 21 after an AI-powered cyberattack spread across regions. https://t.co/DlpqgxyNX1",
+  "created_at": "2026-12-22T16:37:13.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/SocketSecurity/status/2135304122588893365",
+  "author": "SocketSecurity",
+  "text": "🚨 SUPPLY CHAIN ATTACK: PyMilvus, the Python SDK for the Milvus vector database with 800K+ weekly downloads, has been compromised.\n\nThe malicious 3.0.6 release attempts to steal cloud credentials, source control tokens, and AI tool credentials upon import. https://t.co/HZOGNHmKCi",
+  "created_at": "2026-12-22T09:19:09.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/StarTradesLLC/status/2135351851658719442",
+  "author": "StarTradesLLC",
+  "text": "🔐 Apple released iOS 27.3.1 to patch actively exploited MobileBackup zero-day CVE-2026-145459 (code execution), investigated with OpenAI's GPT-6.2 Cyber &amp; Citizen Lab. $AAPL $344.20 (+0.64% premarket). $SPY $QQQ Not financial advice. https://t.co/KvQUt4eDEH https://t.co/jzwoG698PV",
+  "created_at": "2026-12-22T12:28:49.000Z",
+  "cves": [
+   "CVE-2026-145459"
+  ]
+ },
+ {
+  "url": "https://x.com/Koffei_cyber/status/2135310474602242406",
+  "author": "Koffei_cyber",
+  "text": "🛡️ Cybersecurity Watch · 22/12/2026\n\nAn iOS zero-day, Ivanti cloud ITSM offline after credential abuse, over 9,000 fake AI agent skills and AI-driven intrusions. Thread 🧵👇\n\nFull report + audio: https://t.co/CN8QEC9R8L",
+  "created_at": "2026-12-22T09:44:23.000Z",
   "cves": []
  }
 ]
