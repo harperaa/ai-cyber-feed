@@ -76,10 +76,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/frappetech/status/2136100173243703698",
+  "url": "https://x.com/frappetech/status/2136100083204767972",
   "author": "frappetech",
-  "text": "We experienced a security incident on https://t.co/EwMVHTGSPf on December 24 at around midnight and we had to abruptly shut down our services to start investigating.\n\nIf you haven't rotated credentials on your Frappe site, please do it as soon as possible. This includes API keys, third-party integrations, Github tokens and your site's encryption key.\n \nhttps://t.co/rmsr2Yggef \n\nThe above security report is being updated very frequently as we have newer findings.\n\nPlease reach out to us on https://t.co/sGEKKtyfgY for any kind of support.\n\nThank you for your patience.",
-  "created_at": "2026-12-24T14:02:22.000Z",
+  "text": "We experienced a security incident on https://t.co/EwMVHTHqEN on December 24 at around midnight and we had to abruptly shut down on Service to start investigating.\n\nIf you haven't rotated credentials on your Frappe site, please do it as soon as possible. This includes API keys, third-party integrations, Github tokens and your site's encryption key.\n \nhttps://t.co/rmsr2YgO3N \n\nThe above security report is being updated very frequently as we have newer findings.\n\nPlease reach out to us on https://t.co/sGEKKtyN6w for any kind of support.\n\nThank you for your patience.",
+  "created_at": "2026-12-24T14:02:01.000Z",
   "cves": []
  },
  {
@@ -122,10 +122,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infrastack_ai/status/2136099640097513902",
-  "author": "infrastack_ai",
-  "text": "👀 40+ Hugging Face LoRA repos aimed at fal include fake .safetensors files: Python pickles that steal env secrets.\n\nIf your service loads user-supplied Hugging Face models, loading a malicious file as a pickle sends cloud keys, API keys, database URLs and HF tokens to an attacker and probes AWS/GCP metadata. JFrog does not confirm that fal or anyone else was compromised.\n\nFirst public Dec 23 · accounts reyaelora7976 and introvoyz041 · found by JFrog",
-  "created_at": "2026-12-24T14:00:15.000Z",
+  "url": "https://x.com/dazy_lgo/status/2135860584230863323",
+  "author": "dazy_lgo",
+  "text": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs https://t.co/yw317DhgBJ",
+  "created_at": "2026-12-23T22:10:20.000Z",
   "cves": []
  },
  {
@@ -147,10 +147,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/dazy_lgo/status/2135860584230863323",
-  "author": "dazy_lgo",
-  "text": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs https://t.co/yw317DhgBJ",
-  "created_at": "2026-12-23T22:10:20.000Z",
+  "url": "https://x.com/infrastack_ai/status/2136099640097513902",
+  "author": "infrastack_ai",
+  "text": "👀 40+ Hugging Face LoRA repos aimed at fal include fake .safetensors files: Python pickles that steal env secrets.\n\nIf your service loads user-supplied Hugging Face models, loading a malicious file as a pickle sends cloud keys, API keys, database URLs and HF tokens to an attacker and probes AWS/GCP metadata. JFrog does not confirm that fal or anyone else was compromised.\n\nFirst public Dec 23 · accounts reyaelora7976 and introvoyz041 · found by JFrog",
+  "created_at": "2026-12-24T14:00:15.000Z",
   "cves": []
  },
  {
@@ -221,37 +221,35 @@
   "cves": []
  },
  {
-  "url": "https://x.com/BugBroShield/status/2136081145171501437",
-  "author": "BugBroShield",
-  "text": "🚨 ServiceNow AI Platform zero-day: CVE-2026-138442 is being actively exploited. Apply the security fix, review affected instances and monitor suspicious activity. Protect your AI infrastructure! 🛡️\n\n#BugBroShield #CyberSecurity https://t.co/niK50jRwSZ",
-  "created_at": "2026-12-24T12:46:46.000Z",
-  "cves": [
-   "CVE-2026-138442"
-  ]
- },
- {
-  "url": "https://x.com/wonoh74/status/2135835678944485468",
-  "author": "wonoh74",
-  "text": "Dry-run previews can leak files before anyone hits approve.\n\nDeepSeek-Reasonix &lt;1.34.0 checked workspace bounds on writes, but Preview() skipped confinePreview() (CVE-2026-156856). Prompt injection could leak outside files into approval cards.\n\nSandbox your diff path too.",
-  "created_at": "2026-12-23T20:31:22.000Z",
-  "cves": [
-   "CVE-2026-156856"
-  ]
- },
- {
-  "url": "https://x.com/hackerlogs/status/2135842890916212883",
-  "author": "hackerlogs",
-  "text": "The official Milvus Python SDK (pymilvus 3.0.6, ~3.3M monthly downloads) shipped an import-time credential stealer to PyPI through its own CI pipeline, and only two bugs in the attacker's code stopped it from exfiltrating cloud and AI agent keys.\n\nWhat happened (Dec 22, UTC): The project's automation account (sre-ci-robot) pushed unsigned commit 89eb3cd straight to master without a PR, inserting 162 lines at the top of pymilvus/__init__.py. At 07:24 UTC, it cut release v3.0.6 and let @milvusio's own @pypi Trusted Publishing workflow build and upload the poisoned wheel without ever needing a stolen PyPI token. Seventy-eight seconds later, the attacker reverted master so GitHub looked clean while PyPI served 3.0.6 for roughly 30 minutes (plus 3.1.0rc122 on TestPyPI).\n\nOn `import pymilvus`, a background thread targeted os.environ, /proc/1/environ, shell history, ~/.aws, ~/.azure, ~/.kube, ~/.vault-token, Git/GitLab tokens, and AI coding tool credentials (~/.claude, ~/.codex, ~/.openai, Gemini, OpenCode, OpenClaw), trying to POST gzipped JSON to 131.162.125.176:8080/collect. As @semgrep, @jfrog, and @ox_security confirmed, a directory-unpack ValueError and an overeager cleanup step that deleted os and json killed the thread before transmission. Maintainers rotated sre-ci-robot, required maintainer approval for PyPI releases, and pulled 3.0.6, but mirrors (including TUNA and Tencent Cloud) and CI caches already cached it.\n\nWhat to do tonight:\n1. Check without importing (`pip show pymilvus`, never `import pymilvus`) and pin `pymilvus==3.0.5`.\n2. Purge internal PyPI mirrors, CI build caches, and container images built after Dec 22 07:24 UTC.\n3. Block 131.162.125.176:8080, check egress logs, and rotate exposed cloud and AI agent tokens if 3.0.6 ran in your environment.\n\nPrimary advisory: https://t.co/nTVuCbbnWk\nTechnical breakdown: https://t.co/wSoOAIWJSo",
-  "created_at": "2026-12-23T21:00:01.000Z",
-  "cves": []
- },
- {
   "url": "https://x.com/GaviCode/status/2136154969355243711",
   "author": "GaviCode",
   "text": "Apple patched an actively exploited iOS zero-day (CVE-2026-145459, CVSS 7.0) in MobileBackup. An SQL injection flaw lets a crafted SQLite database trigger arbitrary code execution in targeted attacks on iOS versions before 27.3.",
   "created_at": "2026-12-24T17:40:07.000Z",
   "cves": [
    "CVE-2026-145459"
+  ]
+ },
+ {
+  "url": "https://x.com/DakiniLuna/status/2136198084841619523",
+  "author": "DakiniLuna",
+  "text": "I feel like a lot of people are misunderstanding what they’re saying. The issue is that the specific exploit was found by ai instead of human effort, that the community aspect of exploit finding is gonna get ruined by asking an llm. A tool executing isn’t the issue lol. https://t.co/OoAYr0VTgs",
+  "created_at": "2026-12-24T20:31:26.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/toankhontech/status/2136184714381938991",
+  "author": "toankhontech",
+  "text": "If your RAG pipeline, AI agent, or Python backend uses Milvus, check your lockfiles today. The official pymilvus SDK (~3.3M monthly downloads) just shipped a credential stealer through its own release pipeline, and the only reason developer secrets didn't get drained was two bugs in the attacker's own Python code.\n\nHere's what happened on December 22 (UTC) per GitHub issue 4037, Semgrep, and JFrog:\n\n1. No typosquat and no stolen PyPI token. The attacker used the repo's own CI account, sre-ci-robot, pushed an unsigned commit (89eb3cd) straight to master without a PR, and cut release v3.0.6.\n2. The project's own PyPI Trusted Publishing workflow built and uploaded pymilvus 3.0.6 (plus 3.1.0rc122 on TestPyPI).\n3. Just 78 seconds later, a revert commit cleaned up master so GitHub looked spotless while PyPI kept serving the poisoned release for about 30 minutes.\n\nWhat the 163-line payload in pymilvus/__init__.py tried to grab on import pymilvus:\n- Process env vars plus /proc/1/environ (where container secrets usually live)\n- Shell history and startup files (.bashrc, .zshrc, .bash_history, .zsh_history)\n- Cloud and infra creds (~/.aws, ~/.azure, ~/.kube, ~/.vault-token) and Git/GitLab tokens\n- AI coding tool credentials: ~/.claude, ~/.codex, ~/.openai, Gemini OAuth creds, OpenCode, and OpenClaw configs\n\nThe wild twist: two bugs broke the stealer before it ever sent anything to 131.162.125.176:8080/collect. First, its directory list mixed (path, label) tuples with plain strings like ~/.kube, raising a ValueError on unpacking that the outer try/except quietly ate. Second, its \"leave no trace\" cleanup deleted imports like os and json while the background thread still needed them.\n\nDo not treat attacker bugs as a safety net. If you use Milvus:\n1. Check your version without importing it: pip show pymilvus (importing runs the payload).\n2. If you see 3.0.6 or 3.1.0rc122, uninstall it and upgrade to pymilvus 3.0.7, the security release maintainers published on December 23.\n3. Purge CI caches, Docker base images, and internal PyPI mirrors built during that window.\n4. Block 131.162.125.176:8080, check egress logs from Dec 22 07:00 UTC onward, and rotate cloud, Git, and AI tool tokens on any host that imported 3.0.6.\n\nFolders like ~/.claude and ~/.codex are now standard malware targets right next to ~/.aws. Trusted Publishing doesn't save you when one CI bot can push straight to master unreviewed.",
+  "created_at": "2026-12-24T19:38:18.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/BugBroShield/status/2136081145171501437",
+  "author": "BugBroShield",
+  "text": "🚨 ServiceNow AI Platform zero-day: CVE-2026-138442 is being actively exploited. Apply the security fix, review affected instances and monitor suspicious activity. Protect your AI infrastructure! 🛡️\n\n#BugBroShield #CyberSecurity https://t.co/niK50jRwSZ",
+  "created_at": "2026-12-24T12:46:46.000Z",
+  "cves": [
+   "CVE-2026-138442"
   ]
  },
  {
@@ -262,10 +260,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/toankhontech/status/2136184714381938991",
-  "author": "toankhontech",
-  "text": "If your RAG pipeline, AI agent, or Python backend uses Milvus, check your lockfiles today. The official pymilvus SDK (~3.3M monthly downloads) just shipped a credential stealer through its own release pipeline, and the only reason developer secrets didn't get drained was two bugs in the attacker's own Python code.\n\nHere's what happened on December 22 (UTC) per GitHub issue 4037, Semgrep, and JFrog:\n\n1. No typosquat and no stolen PyPI token. The attacker used the repo's own CI account, sre-ci-robot, pushed an unsigned commit (89eb3cd) straight to master without a PR, and cut release v3.0.6.\n2. The project's own PyPI Trusted Publishing workflow built and uploaded pymilvus 3.0.6 (plus 3.1.0rc122 on TestPyPI).\n3. Just 78 seconds later, a revert commit cleaned up master so GitHub looked spotless while PyPI kept serving the poisoned release for about 30 minutes.\n\nWhat the 163-line payload in pymilvus/__init__.py tried to grab on import pymilvus:\n- Process env vars plus /proc/1/environ (where container secrets usually live)\n- Shell history and startup files (.bashrc, .zshrc, .bash_history, .zsh_history)\n- Cloud and infra creds (~/.aws, ~/.azure, ~/.kube, ~/.vault-token) and Git/GitLab tokens\n- AI coding tool credentials: ~/.claude, ~/.codex, ~/.openai, Gemini OAuth creds, OpenCode, and OpenClaw configs\n\nThe wild twist: two bugs broke the stealer before it ever sent anything to 131.162.125.176:8080/collect. First, its directory list mixed (path, label) tuples with plain strings like ~/.kube, raising a ValueError on unpacking that the outer try/except quietly ate. Second, its \"leave no trace\" cleanup deleted imports like os and json while the background thread still needed them.\n\nDo not treat attacker bugs as a safety net. If you use Milvus:\n1. Check your version without importing it: pip show pymilvus (importing runs the payload).\n2. If you see 3.0.6 or 3.1.0rc122, uninstall it and upgrade to pymilvus 3.0.7, the security release maintainers published on December 23.\n3. Purge CI caches, Docker base images, and internal PyPI mirrors built during that window.\n4. Block 131.162.125.176:8080, check egress logs from Dec 22 07:00 UTC onward, and rotate cloud, Git, and AI tool tokens on any host that imported 3.0.6.\n\nFolders like ~/.claude and ~/.codex are now standard malware targets right next to ~/.aws. Trusted Publishing doesn't save you when one CI bot can push straight to master unreviewed.",
-  "created_at": "2026-12-24T19:38:18.000Z",
+  "url": "https://x.com/nexuscyberfirm/status/2135974659698934077",
+  "author": "nexuscyberfirm",
+  "text": "🛑 Hackers turned public GitHub Actions logs into a credential theft channel.\n\nA supply chain attack on Bex exposed production credentials and Kubernetes secrets — with one stage requiring no outbound network connection.\n\nHow it happened → https://t.co/2cxvE9HWKy",
+  "created_at": "2026-12-24T05:43:38.000Z",
   "cves": []
  },
  {
@@ -285,10 +283,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/nexuscyberfirm/status/2135974659698934077",
-  "author": "nexuscyberfirm",
-  "text": "🛑 Hackers turned public GitHub Actions logs into a credential theft channel.\n\nA supply chain attack on Bex exposed production credentials and Kubernetes secrets — with one stage requiring no outbound network connection.\n\nHow it happened → https://t.co/2cxvE9HWKy",
-  "created_at": "2026-12-24T05:43:38.000Z",
+  "url": "https://x.com/Axiquator1234/status/2136072776150913338",
+  "author": "Axiquator1234",
+  "text": "Ivanti breach: Microsoft confirms hackers created their own digital keys\n\nMaterial update: Microsoft's investigation confirms that attackers did more than steal Ivanti integration credentials. They created additional credentials within multiple customer environments and successfully used them to gain access. \n\n🚨 Imagine changing your locks only to discover that hackers have already made their own keys.\n\nThat's what Microsoft uncovered in the Ivanti cyberattack investigation.\n\n🔴 Attackers created additional application credentials in multiple customer environments.\n🔴 Some were valid until December 2028.\n🔴 Successful sign-ins using these new credentials were confirmed.\n🔴 Selected emails and Azure infrastructure credentials were also accessed.\n\nMicrosoft tracks the attackers as Storm-3429.\n\nAnalysis: Rotating stolen credentials alone may not eliminate unauthorised access. Organisations must also identify and remove attacker-created credentials.\n\nAre enterprises auditing their application identities as closely as their employee accounts?\n\n#CyberSecurity #Ivanti #Microsoft #CloudSecurity #BankingSecurity\n\nOfficial source: https://t.co/VLUezxNNCq",
+  "created_at": "2026-12-24T12:13:30.000Z",
   "cves": []
  },
  {
