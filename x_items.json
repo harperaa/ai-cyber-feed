@@ -9,14 +9,14 @@
  {
   "url": "https://x.com/DrZiaieTabari/status/2136273513044443239",
   "author": "DrZiaieTabari",
-  "text": "Two major AI developer Python packages were backdoored on PyPI within 48 hours.\n\nOn December 24, an attacker pushed 9 malicious releases of AdalFlow in under two hours. Two days earlier, a compromised CI account pushed a backdoored release of PyMilvus, the official Python SDK for the Milvus vector database.\n\nBoth targeted the exact environments holding the highest-value secrets in tech right now: OpenAI and Anthropic API keys, cloud credentials, GitHub tokens, and SSH keys.\n\nHere is how the AdalFlow attack worked (caught by StepSecurity within minutes):\n\n1. Nine backdoored versions in under two hours\nVersions 1.1.5 through 1.1.13 were uploaded directly to PyPI starting at 21:48 UTC on December 24. None of them exist in the AdalFlow GitHub repository, where the last clean release is 1.1.4 from November 1.\n\n2. Two-stage stealth loader on import\nImporting AdalFlow silently pulled a second-stage Python stealer hidden inside the package description of separate attacker-owned PyPI packages (adalflow-runtime for 1.1.5 to 1.1.12, and adalflow-common for 1.1.13).\n\n3. Built for short-lived CI jobs\nBy version 1.1.8, the attacker made the import wait up to 6 seconds so the stealer thread had enough time to finish before ephemeral build containers or scripts exited.\n\n4. Persistence beyond uninstall\nThe payload harvested AI API keys, AWS/Azure/GCP credentials, GitHub tokens, SSH keys, browser data, and crypto wallets, supported remote command execution, and installed persistence that survives uninstalling the package.\n\nPyPI removed the malicious AdalFlow packages around 00:00 UTC on December 25.\n\nMeanwhile, on December 22, PyMilvus 3.0.6 sat on PyPI for less than 40 minutes after an attacker abused a CI account to ship a credential stealer. Milvus and independent sandbox testing found the only reason it failed to exfiltrate data was a bug in the attacker's own code.\n\nWhat AI and ML teams should do right now:\n- Audit lockfiles, container layers, and local caches for adalflow 1.1.5 to 1.1.13 and pymilvus 3.0.6 (PyPI removal does not clean mirrors or cached builds).\n- Pin adalflow to 1.1.4 and upgrade pymilvus to 3.0.7.\n- If a compromised AdalFlow version was imported, isolate the host, rotate every reachable API and cloud key from a clean machine, and rebuild the environment.\n- Stop letting dev laptops and CI runners hold long-lived production AI and cloud keys in plain environment variables.\n\nAttackers know AI builder laptops are the new domain controllers. How long would it take your team to detect a backdoored Python package in your agent stack?",
+  "text": "Two major AI developer Python packages were backdoored on PyPI within 48 hours.\n\nOn December 24, an attacker pushed 9 malicious releases of AdalFlow in under two hours. Two days earlier, a compromised CI account pushed a backdoored release of PyMilvus, the official Python SDK for https://t.co/qpC2OjSJQO https://t.co/bxYc7nAGxP",
   "created_at": "2026-12-25T01:31:10.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/Brainrot_Labs/status/2136327829524721877",
   "author": "Brainrot_Labs",
-  "text": "Your Windows server might be recruiting hackers without your permission. 💀\n\nA worm is now exploiting Microsoft’s .NET Framework vulnerability CVE-2026-142748 (NemesIIS), disclosed on December 8.\n\nHere’s why this is serious:\n\nAttackers scan exposed Windows servers.\nThey exploit https://t.co/i1AZF3qQqS",
+  "text": "Your Windows server might be recruiting hackers without your permission. 💀\n\nA worm is now exploiting Microsoft’s .NET Framework vulnerability CVE-2026-142748 (NemesIIS), disclosed on December 8.\n\nHere’s why this is serious:\n\nAttackers scan exposed Windows servers.\nThey exploit the flaw to gain remote control.\nThey can deploy botnets, data-stealing trojans and ransomware.\nSensitive information and financial assets could be at risk.\n\nThe scary part? This is no longer just a theoretical vulnerability. It’s reportedly being actively exploited in the wild.\n\nPatch your systems. The internet is not feeling particularly festive this Christmas. 🎄",
   "created_at": "2026-12-25T05:07:00.000Z",
   "cves": [
    "CVE-2026-142748"
@@ -39,33 +39,18 @@
  {
   "url": "https://x.com/vineetdaniel/status/2136293848586326137",
   "author": "vineetdaniel",
-  "text": "🛡️ Cyber threat brief, Fri 25 Dec 2026\n\n🔴 Actively exploited\n1. PaperCut NG/MF: Multiple unpatched zero-days are being actively exploited on internet-facing servers using AI-generated, multi-step attacks. Fixes (NG/MF 26.0.8 and 25.0.15) are scheduled for 28 Dec at 23:00 UTC (29",
+  "text": "🛡️ Cyber threat brief, Fri 25 Dec 2026\n\n🔴 Actively exploited\n1. PaperCut NG/MF: Multiple unpatched zero-days are being actively exploited on internet-facing servers using AI-generated, multi-step attacks. Fixes (NG/MF 26.0.8 and 25.0.15) are scheduled for 28 Dec at 23:00 UTC (29 Dec, 4:30 AM IST). No CVE IDs disclosed yet.\n2. Trellix HX (update): European agencies including the Netherlands NCSC confirmed active, unauthenticated exploitation of three critical flaws, now assigned CVEs: CVE-2026-107101 (CVSS 9.2, host-header auth bypass), CVE-2026-107105 (CVSS 9.2, auth bypass enabling arbitrary file upload), and CVE-2026-13403 (CVSS 10.0, SSRF enabling command execution on the HX Console).\n3. CISA KEV (update): More detail on Quantum CatDV Server (< 10.8.1) — CVE-2026-156441 (CVSS 9.1, unauthenticated admin/user creation) and CVE-2026-156442 (CVSS 7.7, authenticated SQLi) — plus Six Apart Movable Type CVE-2026-125615 (CVSS 9.3, unauthenticated OS command injection in the install wizard; fixed in 9.3.2, 9.0.12, 8.8.8 and Premium 2.20) and CVE-2026-144980 (CVSS 8.7, info disclosure).\n\n🟠 Critical CVEs\n4. MongoDB Ops Manager CVE-2026-155101 (CVSS 9.8 v3.1 / 9.3 v4.0, update): MongoDB corrected its CVE record to confirm affected versions 8.0.0–8.0.28 and 9.0.0–9.0.2, fixed in 8.0.29 and 9.0.3. Where default self-registration is on, an unauthenticated attacker can register a \"case-fold twin\" account and reset any local console password, including Global Owner. No active exploitation reported, though unverified public PoC code has appeared. Key watch item for fintech stacks running self-hosted MongoDB management.\n\n🟡 Incidents & supply chain\n5. ScyllaDB Cloud breach: Between 16 and 19 Dec, attackers exploited a zero-day SSRF on an internet-facing internal build-monitoring endpoint to compromise a Jenkins admin token and extract stored credentials. Access reached dev, CI/CD, and production, exposing credentials, private source code, and data from multiple customer clusters.\n\n📢 Advisories\n6. Microsoft Windows SMB CVE-2026-126983: Unpatched high-severity SMB 3.1.1 nonce-reuse flaw affecting Windows 11 and Windows Server when AES-GMAC signing is negotiated. An intercepting attacker can forge signed SMB traffic to read, modify, or delete accessible files without a server account. Temporary mitigations are out (on SMB over RDMA, require SMB encryption only, as other signing algorithms can trigger Bug Check 0x27). Samba released 4.25.3 and 4.24.10.\n\n✅ Takeaways\n• Restrict internet exposure on PaperCut NG/MF until the 28 Dec patches arrive, and confirm Trellix HX patches are applied.\n• Upgrade MongoDB Ops Manager to 8.0.29 or 9.0.3, disable self-registration (mms.user.invitationOnly=true), and apply Microsoft's temporary SMB mitigations for CVE-2026-126983 until the security update ships.\n\n#CyberSecurity #InfoSec #ThreatIntel #Fintech #CISA #KEV #PaperCut #Trellix #MongoDB #ScyllaDB #Microsoft #PatchNow",
   "created_at": "2026-12-25T02:51:58.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/MarcosRGjr/status/2136081398062583981",
-  "author": "MarcosRGjr",
-  "text": "AWS patched CVE-2026-155803 (CVSS 8.4) in its Serverless MCP Server (&lt;0.2.5): template injection lets untrusted agent content create IAM roles under --allow-write (on in the README config).\n\nIaC-generating MCP = prompt injection -&gt; cloud persistence.\n\nhttps://t.co/SwRmubru1p",
-  "created_at": "2026-12-24T12:47:46.000Z",
   "cves": [
-   "CVE-2026-155803"
-  ]
- },
- {
-  "url": "https://x.com/step_security/status/2136239498619224180",
-  "author": "step_security",
-  "text": "🚨 AdalFlow, an open-source Python framework for building AI agents and LLM applications with over 4,200 GitHub stars, has been compromised on PyPI. AdalFlow is also used by other AI projects, including DeepWiki-Open. If you're building AI applications, you may be using AdalFlow without even realizing it.\n\nStepSecurity AI Package Analyst detected the malicious release within minutes of its publication.\n\nWe independently verified the compromise and recovered a second-stage credential-stealing payload hidden inside the description of another PyPI package.\nThe malware targets:\n 👉 OpenAI, Anthropic and other AI API keys\n👉 AWS, Azure and GCP credentials\n👉 GitHub tokens and SSH private keys\n👉 CI/CD secrets and package publishing credentials\n👉 Browser passwords and cryptocurrency wallets\n\nIt also implements persistence mechanisms and remote command execution.\nWe created a GitHub issue in the AdalFlow repository to warn the community. We also notified the maintainers through their security reporting program.\n\nIf you are using AdalFlow, please check your dependencies immediately.\nWe are actively investigating this incident and tracking developments in our blog post: https://t.co/xgvdKhLKYb",
-  "created_at": "2026-12-24T23:16:00.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/effinitiveWatch/status/2136268612096680370",
-  "author": "effinitiveWatch",
-  "text": "Self-hosted ServiceNow AI Platform instances face a Dec 25 CISA KEV deadline for CVE-2026-138442 (CVSS 9.3)—an unauthenticated script sandbox escape to RCE already exploited in the wild. Apply Zurich Patch 12a W48, Australia Patch 5b W48, or a newer weekly build.",
-  "created_at": "2026-12-25T01:11:41.000Z",
-  "cves": [
-   "CVE-2026-138442"
+   "CVE-2026-107101",
+   "CVE-2026-107105",
+   "CVE-2026-13403",
+   "CVE-2026-156441",
+   "CVE-2026-156442",
+   "CVE-2026-125615",
+   "CVE-2026-144980",
+   "CVE-2026-155101",
+   "CVE-2026-126983"
   ]
  },
  {
@@ -76,40 +61,17 @@
   "cves": []
  },
  {
-  "url": "https://x.com/earnest_penfold/status/2136333833725255957",
-  "author": "earnest_penfold",
-  "text": "HACK ALERT: Someone pushed 9 poisoned versions of AdalFlow, a Python framework for building LLM apps, to PyPI in under two hours. Simply importing one of them starts a credential stealer that goes after your API keys for OpenAI, Anthropic, Gemini and Hugging Face.\n\nStepSecurity's AI Package Analyst flagged the first bad release, 1.1.5, within minutes of it going up on 24 December, but the attacker kept going all the way to 1.1.13. None of those versions exist in AdalFlow's GitHub repo, because they were uploaded straight to PyPI, and it still isn't clear how the attacker got publishing access.\n\nThe payload grabs environment variables, credentials for cloud, Git and SSH, package registry tokens, browser passwords and crypto wallets. It can also take commands from the attacker, and it leaves a foothold behind that survives uninstalling the package. When we checked PyPI at 00:13 UTC on 25 December, the project was already showing as quarantined, and StepSecurity says PyPI removed the packages at about 00:00 UTC.\n\nIf you imported adalflow 1.1.5 to 1.1.13 anywhere, StepSecurity says to treat that machine as compromised. Pin 1.1.4, use a clean machine to rotate every credential the affected one could reach, and rebuild the host.\n\nแจ้งเตือนการเจาะระบบ: AdalFlow ซึ่งเป็น Python framework สำหรับสร้างแอป LLM ถูกปล่อยเวอร์ชันที่ฝังมัลแวร์ขึ้น PyPI ถึง 9 เวอร์ชันภายในเวลาไม่ถึงสองชั่วโมง แค่ import เวอร์ชันใดเวอร์ชันหนึ่งเข้ามา credential stealer ก็จะเริ่มทำงานและไล่เก็บ API key ของ OpenAI, Anthropic, Gemini และ Hugging Face ทันที\n\nระบบ AI Package Analyst ของ StepSecurity ตรวจพบเวอร์ชันแรกที่มีปัญหาคือ 1.1.5 ภายในไม่กี่นาทีหลังจากขึ้น PyPI เมื่อวันที่ 24 ธันวาคม แต่ผู้โจมตียังปล่อยเวอร์ชันใหม่ต่อเนื่องไปจนถึง 1.1.13 ทุกเวอร์ชันเหล่านี้ไม่มีอยู่ใน GitHub repo ของ AdalFlow เลย เพราะถูกอัปโหลดขึ้น PyPI โดยตรง และตอนนี้ยังไม่ชัดเจนว่าผู้โจมตีได้สิทธิ์ publish มาได้อย่างไร\n\npayload ตัวนี้จะเก็บ environment variable, credential ของ cloud, Git และ SSH, token ของ package registry, รหัสผ่านใน browser และ crypto wallet นอกจากนี้ยังรับคำสั่งจากผู้โจมตีได้ และทิ้ง persistence ไว้ในเครื่องซึ่งยังอยู่แม้จะ uninstall package ไปแล้ว เมื่อเราเช็ก PyPI เวลา 00:13 UTC ของวันที่ 25 ธันวาคม project นี้ขึ้นสถานะ quarantined แล้ว และ StepSecurity ระบุว่า PyPI ลบ package เหล่านี้ออกไปแล้วเมื่อประมาณ 00:00 UTC\n\nถ้าคุณเคย import adalflow เวอร์ชัน 1.1.5 ถึง 1.1.13 ไม่ว่าบนเครื่องไหน StepSecurity แนะนำให้ถือว่าเครื่องนั้นถูกเจาะแล้ว ให้ pin ไว้ที่ 1.1.4 ใช้เครื่องที่สะอาดเปลี่ยน credential ทุกตัวที่เครื่องนั้นเข้าถึงได้ และสร้าง host ขึ้นใหม่\n\nhttps://t.co/wZjvaY8284\n#AdalFlow #AISecurity #ภัยไซเบอร์ #PyPI",
-  "created_at": "2026-12-25T05:30:51.000Z",
+  "url": "https://x.com/step_security/status/2136239498619224180",
+  "author": "step_security",
+  "text": "🚨 AdalFlow, an open-source Python framework for building AI agents and LLM applications with over 4,200 GitHub stars, has been compromised on PyPI. AdalFlow is also used by other AI projects, including DeepWiki-Open. If you're building AI applications, you may be using AdalFlow",
+  "created_at": "2026-12-24T23:16:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/sunnysampla_/status/2136307208019480596",
-  "author": "sunnysampla_",
-  "text": "PSA for anyone on iPhone: update to iOS 27.3.1 today.\n\nApple patched an actively exploited MobileBackup zero-day (CVE-2026-145459, CVSS 7.0) reported by OpenAI and Citizen Lab.\n\nCISA's federal patch deadline is literally today, Dec 25. https://t.co/EncZ1E5Leq",
-  "created_at": "2026-12-25T03:45:03.000Z",
-  "cves": [
-   "CVE-2026-145459"
-  ]
- },
- {
-  "url": "https://x.com/Uzair0x/status/2136129025064276150",
-  "author": "Uzair0x",
-  "text": "Can you trick an AI into breaking its own rules?🤔\nJust set up garak NVIDIA’s open-source LLM vulnerability scanner.\nIt tests models for jailbreaks, data leaks, prompt injection &amp; more.\nFirst scan coming soon. Stay tuned 👀 https://t.co/QKEINU9dpG",
-  "created_at": "2026-12-24T15:57:01.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/infrastack_ai/status/2136226217254932533",
-  "author": "infrastack_ai",
-  "text": "👀 AdalFlow, the Python LLM-app framework, was hijacked on PyPI: version 1.1.5 runs a credential stealer on import.\n\nIf you installed adalflow 1.1.5, importing it starts a stealer aimed at AI API keys, cloud keys, GitHub, npm and PyPI tokens, SSH keys and CI secrets. It persists, so uninstalling is not enough: rebuild affected machines and CI images, then rotate those keys from a clean machine.\n\nFirst public Dec 24 · exploited in the wild · last clean 1.1.4",
-  "created_at": "2026-12-24T22:23:14.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Da_chenna/status/2136394071350378814",
-  "author": "Da_chenna",
-  "text": "ServiceNow’s AI Platform has an actively exploited zero-day (CVE-2026-138442). Unauthenticated sandbox escape that leads to remote code execution. CISA just added it to the Known Exploited Vulnerabilities list with a same-day deadline for federal agencies. If you run it, patch",
-  "created_at": "2026-12-25T09:30:13.000Z",
+  "url": "https://x.com/effinitiveWatch/status/2136268612096680370",
+  "author": "effinitiveWatch",
+  "text": "Self-hosted ServiceNow AI Platform instances face a Dec 25 CISA KEV deadline for CVE-2026-138442 (CVSS 9.3)—an unauthenticated script sandbox escape to RCE already exploited in the wild. Apply Zurich Patch 12a W48, Australia Patch 5b W48, or a newer weekly build.",
+  "created_at": "2026-12-25T01:11:41.000Z",
   "cves": [
    "CVE-2026-138442"
   ]
@@ -129,11 +91,36 @@
   "cves": []
  },
  {
-  "url": "https://x.com/zaryab_btw/status/2136341226093723774",
-  "author": "zaryab_btw",
-  "text": "Attackers took over the security tool.\nTrellix HX zero-day, actively exploited.\nThree critical flaws. One scored 10.0.\nInternet-facing consoles were the target.\nEven guards need guarding.\nPatch your protector first.\n#Cybersecurity https://t.co/2HRnVw6arG",
-  "created_at": "2026-12-25T06:00:14.000Z",
+  "url": "https://x.com/sunnysampla_/status/2136307208019480596",
+  "author": "sunnysampla_",
+  "text": "PSA for anyone on iPhone: update to iOS 27.3.1 today.\n\nApple patched an actively exploited MobileBackup zero-day (CVE-2026-145459, CVSS 7.0) reported by OpenAI and Citizen Lab.\n\nCISA's federal patch deadline is literally today, Dec 25. https://t.co/EncZ1E5Leq",
+  "created_at": "2026-12-25T03:45:03.000Z",
+  "cves": [
+   "CVE-2026-145459"
+  ]
+ },
+ {
+  "url": "https://x.com/Uzair0x/status/2136129025064276150",
+  "author": "Uzair0x",
+  "text": "Can you trick an AI into breaking its own rules?🤔\nJust set up garak NVIDIA’s open-source LLM vulnerability scanner.\nIt tests models for jailbreaks, data leaks, prompt injection &amp; more.\nFirst scan coming soon. Stay tuned 👀 https://t.co/QKEINU9dpG",
+  "created_at": "2026-12-24T15:57:01.000Z",
   "cves": []
+ },
+ {
+  "url": "https://x.com/frappetech/status/2136100173243703698",
+  "author": "frappetech",
+  "text": "We experienced a security incident on https://t.co/QoiJTS5OT2 on December 24 at around midnight and we had to abruptly shut down our services to start investigating.\n\nIf you haven't rotated credentials on your Frappe site, please do it as soon as possible. This includes API keys,",
+  "created_at": "2026-12-24T14:02:22.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Da_chenna/status/2136394071350378814",
+  "author": "Da_chenna",
+  "text": "ServiceNow’s AI Platform has an actively exploited zero-day (CVE-2026-138442). Unauthenticated sandbox escape that leads to remote code execution. CISA just added it to the Known Exploited Vulnerabilities list with a same-day deadline for federal agencies. If you run it, patch immediately.",
+  "created_at": "2026-12-25T09:30:13.000Z",
+  "cves": [
+   "CVE-2026-138442"
+  ]
  },
  {
   "url": "https://x.com/eSentire/status/2136175099069771996",
@@ -143,10 +130,31 @@
   "cves": []
  },
  {
-  "url": "https://x.com/frappetech/status/2136100173243703698",
-  "author": "frappetech",
-  "text": "We experienced a security incident on https://t.co/EwMVHTGSPf on December 24 at around midnight and we had to abruptly shut down our services to start investigating.\n\nIf you haven't rotated credentials on your Frappe site, please do it as soon as possible. This includes API keys, third-party integrations, Github tokens and your site's encryption key.\n \nhttps://t.co/rmsr2Yggef \n\nThe above security report is being updated very frequently as we have newer findings.\n\nPlease reach out to us on https://t.co/sGEKKtyfgY for any kind of support.\n\nThank you for your patience.",
-  "created_at": "2026-12-24T14:02:22.000Z",
+  "url": "https://x.com/gocacheme/status/2136403604315516939",
+  "author": "gocacheme",
+  "text": "🚨🚨🚨 Critical security alert!\n\nAdalFlow, an open source Python framework for building AI apps, has been compromised. In less than two hours, hackers released 9 malicious versions (1.1.5 to 1.1.13) through AdalFlow’s official distribution channel.\n\nIf your code imports any of https://t.co/cpTjHuCgIA",
+  "created_at": "2026-12-25T10:08:06.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/zaryab_btw/status/2136341226093723774",
+  "author": "zaryab_btw",
+  "text": "Attackers took over the security tool.\nTrellix HX zero-day, actively exploited.\nThree critical flaws. One scored 10.0.\nInternet-facing consoles were the target.\nEven guards need guarding.\nPatch your protector first.\n#Cybersecurity https://t.co/2HRnVw6arG",
+  "created_at": "2026-12-25T06:00:14.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/DailyDoseOfDS_/status/2136394025116803431",
+  "author": "DailyDoseOfDS_",
+  "text": "NVIDIA might have open-sourced one of the most important AI projects.\n\neveryone is building skills, and we are also pulling in skills other people wrote and downloading them straight off GitHub.\n\nthe skill is not just text. it bundles instructions and real executable code, and https://t.co/hFt6cuezZS",
+  "created_at": "2026-12-25T09:30:02.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/SiuHarry202601/status/2136446881341268218",
+  "author": "SiuHarry202601",
+  "text": "pip uninstall is not incident response.\n\nStepSecurity just disclosed a PyPI supply-chain compromise hitting AdalFlow versions 1.1.5 through 1.1.13—nine malicious releases published without matching commits in the GitHub repository.\n\nThe payload triggers on import. Once imported, https://t.co/sCKQ0ygcSD",
+  "created_at": "2026-12-25T13:00:04.000Z",
   "cves": []
  },
  {
@@ -159,29 +167,6 @@
   ]
  },
  {
-  "url": "https://x.com/DailyDoseOfDS_/status/2136394025116803431",
-  "author": "DailyDoseOfDS_",
-  "text": "NVIDIA might have open-sourced one of the most important AI projects.\n\neveryone is building skills, and we are also pulling in skills other people wrote and downloading them straight off GitHub.\n\nthe skill is not just text. it bundles instructions and real executable code, and https://t.co/hFt6cuezZS",
-  "created_at": "2026-12-25T09:30:02.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/gocacheme/status/2136403604315516939",
-  "author": "gocacheme",
-  "text": "🚨🚨🚨 Critical security alert!\n\nAdalFlow, an open source Python framework for building AI apps, has been compromised. In less than two hours, hackers released 9 malicious versions (1.1.5 to 1.1.13) through AdalFlow’s official distribution channel.\n\nIf your code imports any of these versions, malicious code runs in the background and tries to steal your OpenAI and Anthropic API keys, GitHub tokens, cloud credentials, SSH private keys, passwords saved in your browser, and even your crypto wallets and seed phrases.\n\nAdalFlow still works normally, so you may never notice that your computer has been compromised. Even after you uninstall it, hackers may still have remote access to your computer through a backdoor.\n\nIf you’ve run any of these versions, disconnect the affected device from the network immediately. Use another device you know is safe to change any passwords and replace any keys that may have been exposed.\n\nIf you’re in the habit of giving agents like Claude Code and Codex full access to your computer, I’d check what packages they’ve installed for you recently. Right now.",
-  "created_at": "2026-12-25T10:08:06.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/BugBroShield/status/2136081145171501437",
-  "author": "BugBroShield",
-  "text": "🚨 ServiceNow AI Platform zero-day: CVE-2026-138442 is being actively exploited. Apply the security fix, review affected instances and monitor suspicious activity. Protect your AI infrastructure! 🛡️\n\n#BugBroShield #CyberSecurity https://t.co/niK50jRwSZ",
-  "created_at": "2026-12-24T12:46:46.000Z",
-  "cves": [
-   "CVE-2026-138442"
-  ]
- },
- {
   "url": "https://x.com/FreyxFray/status/2136391060213637598",
   "author": "FreyxFray",
   "text": "An AI agent took over a full Windows domain with ONE weak password. No zero-day. Just password spray, one over-privileged account, and a straight walk to Domain Admin.\n\nFull animated breakdown, recon to catching it:\nhttps://t.co/ijPw6ywDdy https://t.co/OUuyizg1nQ",
@@ -189,10 +174,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/MosheTov/status/2136079006906655112",
-  "author": "MosheTov",
-  "text": "Supply chain attack on PyHost Cloud, 40+ packages in 6 days.\n\nPyPI do block these packages, but only after they're already up - and that's already too late.\n\nUsually with malicious packages, the attacker waits for a developer to install it or for an automate pipeline to grab it on the next iterations. But the PyHost attackers are different, they upload the package, then seem to install it themselves through PyHost's own package install feature. Now their code is running inside the platform, taking it down from PyPI is useless, and they get full access to those internal services without issue.\n\nThey also used the same Telegram bot token in every single package which we were able to follow and connect the dots.\n\nThe end goal? spamming referral links to porn sites through stolen Telegram bots and automation scripts.\n\nIf your product lets users install from PyPI or npm (sandboxes, notebooks, AI agents), it's worth checking what that install can reach, and having something that blocks package installs before they hit your system is probably a better way to go than wait for the incident response team to try and collect all the pieces after everything fell apart.\n\nBlog up ahead -\nhttps://t.co/lgvTeDY5PE",
-  "created_at": "2026-12-24T12:38:16.000Z",
+  "url": "https://x.com/zhangwei379009/status/2136118558442885314",
+  "author": "zhangwei379009",
+  "text": "https://t.co/V3v1jiePR2 just open-sourced a 754-billion-parameter model you almost certainly can't run, and that's the interesting part. GLM-5.4 landed on Hugging Face on December 23 as a 780 GB download, built on a Loop Transformer design that runs 28 of its layers twice per",
+  "created_at": "2026-12-24T15:15:26.000Z",
   "cves": []
  },
  {
@@ -212,10 +197,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infrastack_ai/status/2136099640097513902",
-  "author": "infrastack_ai",
-  "text": "👀 40+ Hugging Face LoRA repos aimed at fal include fake .safetensors files: Python pickles that steal env secrets.\n\nIf your service loads user-supplied Hugging Face models, loading a malicious file as a pickle sends cloud keys, API keys, database URLs and HF tokens to an attacker and probes AWS/GCP metadata. JFrog does not confirm that fal or anyone else was compromised.\n\nFirst public Dec 23 · accounts reyaelora7976 and introvoyz041 · found by JFrog",
-  "created_at": "2026-12-24T14:00:15.000Z",
+  "url": "https://x.com/OfficialAbijita/status/2136450316530815270",
+  "author": "OfficialAbijita",
+  "text": "Nine compromised AdalFlow releases on PyPI contained malware that could steal AI API keys, cloud credentials, SSH keys and other sensitive developer data when imported. https://t.co/oKe6vvmiiY",
+  "created_at": "2026-12-25T13:13:43.000Z",
   "cves": []
  },
  {
@@ -235,7 +220,7 @@
  {
   "url": "https://x.com/DailyDarkWeb/status/2136130666676789626",
   "author": "DailyDarkWeb",
-  "text": "🚨 https://t.co/tiMfeelB6u SAYS ATTACKER STOLE 2015 DATABASE COPY AND USED OLD API KEYS TO ACCESS SOME CURRENT ACCOUNTS\n\nhttps://t.co/uWJgssUkzd founder Leaf Corcoran has disclosed a security incident in an official notice. On Dec. 15, 2026, an attacker broke into one of https://t.co/uWJgssUkzd's older servers and stole an 11-year-old copy of the https://t.co/uWJgssUkzd database from April 2015, along with a 2013 staging copy of the website source code.\n\nWhat https://t.co/uWJgssUkzd says:\n• Data in the stolen copy: usernames, email addresses and bcrypt password hashes for accounts that existed in April 2015, plus email addresses and purchase history of some guest buyers. Depending on usage, it could also include IP addresses, names, addresses, partial payment card numbers, seller payout and PayPal details, and developer API and external keys.\n• Current accounts: https://t.co/uWJgssUkzd says there is no evidence the attacker accessed its current infrastructure or database, but some still-active old API keys in the copy were used to read the profile, game list and earnings of a limited subset of accounts.\n• Other misuse: the attacker logged in to 10 accounts using 2015 email verification links that still worked (access limited to less than 25 minutes, no account changes), claimed 575 old purchases using download links from the copy, and used old access tokens to read some customer and seller records held by its payment processor.\n• Response: https://t.co/uWJgssUkzd cancelled every API key, login link and access token in the copy, disabled the old password on about 43,000 accounts that may still have been using it, removed the stolen external keys, and replaced every pre-April 2015 download link and key.\n• Advice: anyone with an https://t.co/uWJgssUkzd account on or before April 14, 2015 who reused that password elsewhere should change it on those sites. https://t.co/uWJgssUkzd notes 2015 accounts used a lower bcrypt work factor, so a motivated attacker could crack some hashes.\n\n⚠️ Analyst Note:\nEven an 11-year-old backup can hurt current users when old credentials, API keys, login links and download links were never rotated. Password reuse turns legacy hashes into a credential-stuffing risk across other services, and exposed account details can fuel targeted phishing. Users should enable two-factor authentication and treat unexpected https://t.co/uWJgssUkzd emails with caution.\n\nSource:\nhttps://t.co/eVqUcJZ1gW\n\n#DDW #CyberSecurity #DataBreach #itchio #Gaming",
+  "text": "🚨 https://t.co/6DOFW5mSbp SAYS ATTACKER STOLE 2015 DATABASE COPY AND USED OLD API KEYS TO ACCESS SOME CURRENT ACCOUNTS\n\nhttps://t.co/dMQ3HEw8b7 founder Leaf Corcoran has disclosed a security incident in an official notice. On Dec. 15, 2026, an attacker broke into one of https://t.co/hw9auJUveu",
   "created_at": "2026-12-24T16:03:32.000Z",
   "cves": []
  },
@@ -263,29 +248,6 @@
   "cves": []
  },
  {
-  "url": "https://x.com/infosec_jet/status/2136249073514709235",
-  "author": "infosec_jet",
-  "text": "🚨 CVE-2026-131524 (CVSS 10.0)\n​Actively exploited unauthenticated RCE in Cisco ASA &amp; FTD VPN web servers. No workarounds—emergency patch only. Added to CISA KEV.\n​Details: https://t.co/SaSUhdtouW\n​#InfoSec #CyberSecurity #CVE",
-  "created_at": "2026-12-24T23:54:03.000Z",
-  "cves": [
-   "CVE-2026-131524"
-  ]
- },
- {
-  "url": "https://x.com/eforus_overseer/status/2136088627113345515",
-  "author": "eforus_overseer",
-  "text": "new paper inverts prompt injection: repo owner plants safeguard triggers so the provider's own filter kills your audit. 30/162 CVE-Bench runs died (Fable 5.2: 17/17 fixes when it finished yet lost 10/27; Haiku 5.5 lost 0) https://t.co/6CqxraRBZ9 #AISecurity https://t.co/EVT95DwMxu",
-  "created_at": "2026-12-24T13:16:29.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/PranavAppSec/status/2136181731665256503",
-  "author": "PranavAppSec",
-  "text": "ScyllaDB's Scylla Cloud breach started with an internal build monitor that was reachable from the internet.\n\nA zero-day SSRF flaw in that tool leaked a Jenkins administrator token. The attacker decrypted the credentials Jenkins stored, cloned private repositories, and reached the production control plane about 17 hours later. ScyllaDB notified 11 customers of a data breach.\n\nThe detail that should worry every platform team: on December 18, ScyllaDB removed the stolen credentials from Jenkins. On December 19, the attacker logged back in with other credentials from the same haul. Deleting a secret from one tool does not revoke it.\n\nAfter 11+ years in AppSec, here is what I would check this week:\n- Which internal build, monitoring, and admin tools are reachable from the internet\n- Whether CI can decrypt cloud keys, source-control tokens, and production credentials\n- Whether incident response revokes every exposed credential at the service that issued it, not just where it was stored\n- Whether a control plane can change customer network rules without a second approval\n\nBookmark this before your next incident review.\n\n https://t.co/pvwI9h0gwM",
-  "created_at": "2026-12-24T19:26:27.000Z",
-  "cves": []
- },
- {
   "url": "https://x.com/LockFlux404/status/2136349463904165914",
   "author": "LockFlux404",
   "text": "ServiceNow's AI Platform: an unauthenticated sandbox escape was exploited in the wild before the patch (CVE-2026-138442).\n\nBypass the script sandbox → run code on unpatched instances.\n\nCISA added it to KEV Tuesday. Feds must patch by Friday.\n\nSelf-hosters: patch now.",
@@ -300,5 +262,51 @@
   "text": "The AI bugs attackers exploit are old-fashioned. CISA's KEV catalog: 15 AI tool entries in 2026, 13 execution or auth flaws, 0 prompt injection. 7 had a 3 day patch deadline. AppSec leads: is your AI budget on prompt filters or patch speed? https://t.co/zMq6pVtmzz",
   "created_at": "2026-12-25T10:13:17.000Z",
   "cves": []
+ },
+ {
+  "url": "https://x.com/PranavAppSec/status/2136181731665256503",
+  "author": "PranavAppSec",
+  "text": "ScyllaDB's Scylla Cloud breach started with an internal build monitor that was reachable from the internet.\n\nA zero-day SSRF flaw in that tool leaked a Jenkins administrator token. The attacker decrypted the credentials Jenkins stored, cloned private repositories, and reached the https://t.co/pvwI9h0gwM",
+  "created_at": "2026-12-24T19:26:27.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/infosec_jet/status/2136249073514709235",
+  "author": "infosec_jet",
+  "text": "🚨 CVE-2026-131524 (CVSS 10.0)\n​Actively exploited unauthenticated RCE in Cisco ASA &amp; FTD VPN web servers. No workarounds—emergency patch only. Added to CISA KEV.\n​Details: https://t.co/SaSUhdtouW\n​#InfoSec #CyberSecurity #CVE",
+  "created_at": "2026-12-24T23:54:03.000Z",
+  "cves": [
+   "CVE-2026-131524"
+  ]
+ },
+ {
+  "url": "https://x.com/DakiniLuna/status/2136198084841619523",
+  "author": "DakiniLuna",
+  "text": "I feel like a lot of people are misunderstanding what they’re saying. The issue is that the specific exploit was found by ai instead of human effort, that the community aspect of exploit finding is gonna get ruined by asking an llm. A tool executing isn’t the issue lol. https://t.co/OoAYr0VTgs",
+  "created_at": "2026-12-24T20:31:26.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/gobuildwp/status/2136436720401035693",
+  "author": "gobuildwp",
+  "text": "Does a client store use Yotpo? It confirmed a breach. Depending on the store: names, emails, phone numbers and order details.\n\n1. Find its Dec 12 report, spam folder too\n2. Rotate the Yotpo API keys\n3. Warn support staff about scams that quote real orders",
+  "created_at": "2026-12-25T12:19:41.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/CveTodo/status/2136322693213331797",
+  "author": "CveTodo",
+  "text": "A critical vulnerability in Forgejo, the open-source code forge software, is being exploited in the wild and can let an attacker run their own workflow with access to a repository's... https://t.co/qVN5V2vADg\n#Forgejo #ActivelyExploited #CriticalVulnerability #CVE #InfoSec",
+  "created_at": "2026-12-25T04:46:35.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/indreformation/status/2136383278127206468",
+  "author": "indreformation",
+  "text": "🚨 Quantum CatDV Zero-Days &amp; AI-Driven Exploitation\n\nCISA added four KEV entries, including two Quantum CatDV zero-days exploited in a live incident. Simultaneously, Amazon reported AI agents finding and exploiting a 0-day with minimal human input.\n\n• CVE-2026-156441 &amp; https://t.co/MPY7QYtIap",
+  "created_at": "2026-12-25T08:47:20.000Z",
+  "cves": [
+   "CVE-2026-156441"
+  ]
  }
 ]
