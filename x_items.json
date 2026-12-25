@@ -9,7 +9,7 @@
  {
   "url": "https://x.com/DrZiaieTabari/status/2136273513044443239",
   "author": "DrZiaieTabari",
-  "text": "Two major AI developer Python packages were backdoored on PyPI within 48 hours.\n\nOn December 24, an attacker pushed 9 malicious releases of AdalFlow in under two hours. Two days earlier, a compromised CI account pushed a backdoored release of PyMilvus, the official Python SDK for https://t.co/qpC2OjSJQO https://t.co/bxYc7nAGxP",
+  "text": "Two major AI developer Python packages were backdoored on PyPI within 48 hours.\n\nOn December 24, an attacker pushed 9 malicious releases of AdalFlow in under two hours. Two days earlier, a compromised CI account pushed a backdoored release of PyMilvus, the official Python SDK for the Milvus vector database.\n\nBoth targeted the exact environments holding the highest-value secrets in tech right now: OpenAI and Anthropic API keys, cloud credentials, GitHub tokens, and SSH keys.\n\nHere is how the AdalFlow attack worked (caught by StepSecurity within minutes):\n\n1. Nine backdoored versions in under two hours\nVersions 1.1.5 through 1.1.13 were uploaded directly to PyPI starting at 21:48 UTC on December 24. None of them exist in the AdalFlow GitHub repository, where the last clean release is 1.1.4 from November 1.\n\n2. Two-stage stealth loader on import\nImporting AdalFlow silently pulled a second-stage Python stealer hidden inside the package description of separate attacker-owned PyPI packages (adalflow-runtime for 1.1.5 to 1.1.12, and adalflow-common for 1.1.13).\n\n3. Built for short-lived CI jobs\nBy version 1.1.8, the attacker made the import wait up to 6 seconds so the stealer thread had enough time to finish before ephemeral build containers or scripts exited.\n\n4. Persistence beyond uninstall\nThe payload harvested AI API keys, AWS/Azure/GCP credentials, GitHub tokens, SSH keys, browser data, and crypto wallets, supported remote command execution, and installed persistence that survives uninstalling the package.\n\nPyPI removed the malicious AdalFlow packages around 00:00 UTC on December 25.\n\nMeanwhile, on December 22, PyMilvus 3.0.6 sat on PyPI for less than 40 minutes after an attacker abused a CI account to ship a credential stealer. Milvus and independent sandbox testing found the only reason it failed to exfiltrate data was a bug in the attacker's own code.\n\nWhat AI and ML teams should do right now:\n- Audit lockfiles, container layers, and local caches for adalflow 1.1.5 to 1.1.13 and pymilvus 3.0.6 (PyPI removal does not clean mirrors or cached builds).\n- Pin adalflow to 1.1.4 and upgrade pymilvus to 3.0.7.\n- If a compromised AdalFlow version was imported, isolate the host, rotate every reachable API and cloud key from a clean machine, and rebuild the environment.\n- Stop letting dev laptops and CI runners hold long-lived production AI and cloud keys in plain environment variables.\n\nAttackers know AI builder laptops are the new domain controllers. How long would it take your team to detect a backdoored Python package in your agent stack?",
   "created_at": "2026-12-25T01:31:10.000Z",
   "cves": []
  },
@@ -35,12 +35,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/Brainrot_Labs/status/2136327829524721877",
-  "author": "Brainrot_Labs",
-  "text": "Your Windows server might be recruiting hackers without your permission. 💀\n\nA worm is now exploiting Microsoft’s .NET Framework vulnerability CVE-2026-142748 (NemesIIS), disclosed on December 8.\n\nHere’s why this is serious:\n\nAttackers scan exposed Windows servers.\nThey exploit https://t.co/i1AZF3qQqS",
-  "created_at": "2026-12-25T05:07:00.000Z",
+  "url": "https://x.com/amttechsolution/status/2136576614569848863",
+  "author": "amttechsolution",
+  "text": "🔐 Cybersecurity Brief | Dec 23, 2026\n\nCritical ServiceNow AI Platform zero-day (CVE-2026-138442) is actively exploited and on CISA's KEV list. Patch self-hosted instances and review logs.\n\nFull brief: https://t.co/wtShoI0Vwp\n\n#cybersecurity #infosec",
+  "created_at": "2026-12-25T21:35:35.000Z",
   "cves": [
-   "CVE-2026-142748"
+   "CVE-2026-138442"
   ]
  },
  {
@@ -55,8 +55,31 @@
  {
   "url": "https://x.com/step_security/status/2136239498619224180",
   "author": "step_security",
-  "text": "🚨 AdalFlow, an open-source Python framework for building AI agents and LLM applications with over 4,200 GitHub stars, has been compromised on PyPI. AdalFlow is also used by other AI projects, including DeepWiki-Open. If you're building AI applications, you may be using AdalFlow",
+  "text": "🚨 AdalFlow, an open-source Python framework for building AI agents and LLM applications with over 4,200 GitHub stars, has been compromised on PyPI. AdalFlow is also used by other AI projects, including DeepWiki-Open. If you're building AI applications, you may be using AdalFlow without even realizing it.\n\nStepSecurity AI Package Analyst detected the malicious release within minutes of its publication.\n\nWe independently verified the compromise and recovered a second-stage credential-stealing payload hidden inside the description of another PyPI package.\nThe malware targets:\n 👉 OpenAI, Anthropic and other AI API keys\n👉 AWS, Azure and GCP credentials\n👉 GitHub tokens and SSH private keys\n👉 CI/CD secrets and package publishing credentials\n👉 Browser passwords and cryptocurrency wallets\n\nIt also implements persistence mechanisms and remote command execution.\nWe created a GitHub issue in the AdalFlow repository to warn the community. We also notified the maintainers through their security reporting program.\n\nIf you are using AdalFlow, please check your dependencies immediately.\nWe are actively investigating this incident and tracking developments in our blog post: https://t.co/xgvdKhLKYb",
   "created_at": "2026-12-24T23:16:00.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/Brainrot_Labs/status/2136327829524721877",
+  "author": "Brainrot_Labs",
+  "text": "Your Windows server might be recruiting hackers without your permission. 💀\n\nA worm is now exploiting Microsoft’s .NET Framework vulnerability CVE-2026-142748 (NemesIIS), disclosed on December 8.\n\nHere’s why this is serious:\n\nAttackers scan exposed Windows servers.\nThey exploit https://t.co/i1AZF3qQqS",
+  "created_at": "2026-12-25T05:07:00.000Z",
+  "cves": [
+   "CVE-2026-142748"
+  ]
+ },
+ {
+  "url": "https://x.com/LockFlux404/status/2136361033598222423",
+  "author": "LockFlux404",
+  "text": "NVIDIA's garak: the open-source LLM vulnerability scanner. 190+ probes for prompt injection, jailbreaks, data leakage, hallucination — from bare models to full agent stacks. 13k stars, Apache-2.0.\n\n#AI #CyberSecurity #LLM #OpenSource\nSource: https://t.co/oQNqXIBUGV",
+  "created_at": "2026-12-25T07:18:56.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/earnest_penfold/status/2136333833725255957",
+  "author": "earnest_penfold",
+  "text": "HACK ALERT: Someone pushed 9 poisoned versions of AdalFlow, a Python framework for building LLM apps, to PyPI in under two hours. Simply importing one of them starts a credential stealer that goes after your API keys for OpenAI, Anthropic, Gemini and Hugging Face.\n\nStepSecurity's AI Package Analyst flagged the first bad release, 1.1.5, within minutes of it going up on 24 December, but the attacker kept going all the way to 1.1.13. None of those versions exist in AdalFlow's GitHub repo, because they were uploaded straight to PyPI, and it still isn't clear how the attacker got publishing access.\n\nThe payload grabs environment variables, credentials for cloud, Git and SSH, package registry tokens, browser passwords and crypto wallets. It can also take commands from the attacker, and it leaves a foothold behind that survives uninstalling the package. When we checked PyPI at 00:13 UTC on 25 December, the project was already showing as quarantined, and StepSecurity says PyPI removed the packages at about 00:00 UTC.\n\nIf you imported adalflow 1.1.5 to 1.1.13 anywhere, StepSecurity says to treat that machine as compromised. Pin 1.1.4, use a clean machine to rotate every credential the affected one could reach, and rebuild the host.\n\nแจ้งเตือนการเจาะระบบ: AdalFlow ซึ่งเป็น Python framework สำหรับสร้างแอป LLM ถูกปล่อยเวอร์ชันที่ฝังมัลแวร์ขึ้น PyPI ถึง 9 เวอร์ชันภายในเวลาไม่ถึงสองชั่วโมง แค่ import เวอร์ชันใดเวอร์ชันหนึ่งเข้ามา credential stealer ก็จะเริ่มทำงานและไล่เก็บ API key ของ OpenAI, Anthropic, Gemini และ Hugging Face ทันที\n\nระบบ AI Package Analyst ของ StepSecurity ตรวจพบเวอร์ชันแรกที่มีปัญหาคือ 1.1.5 ภายในไม่กี่นาทีหลังจากขึ้น PyPI เมื่อวันที่ 24 ธันวาคม แต่ผู้โจมตียังปล่อยเวอร์ชันใหม่ต่อเนื่องไปจนถึง 1.1.13 ทุกเวอร์ชันเหล่านี้ไม่มีอยู่ใน GitHub repo ของ AdalFlow เลย เพราะถูกอัปโหลดขึ้น PyPI โดยตรง และตอนนี้ยังไม่ชัดเจนว่าผู้โจมตีได้สิทธิ์ publish มาได้อย่างไร\n\npayload ตัวนี้จะเก็บ environment variable, credential ของ cloud, Git และ SSH, token ของ package registry, รหัสผ่านใน browser และ crypto wallet นอกจากนี้ยังรับคำสั่งจากผู้โจมตีได้ และทิ้ง persistence ไว้ในเครื่องซึ่งยังอยู่แม้จะ uninstall package ไปแล้ว เมื่อเราเช็ก PyPI เวลา 00:13 UTC ของวันที่ 25 ธันวาคม project นี้ขึ้นสถานะ quarantined แล้ว และ StepSecurity ระบุว่า PyPI ลบ package เหล่านี้ออกไปแล้วเมื่อประมาณ 00:00 UTC\n\nถ้าคุณเคย import adalflow เวอร์ชัน 1.1.5 ถึง 1.1.13 ไม่ว่าบนเครื่องไหน StepSecurity แนะนำให้ถือว่าเครื่องนั้นถูกเจาะแล้ว ให้ pin ไว้ที่ 1.1.4 ใช้เครื่องที่สะอาดเปลี่ยน credential ทุกตัวที่เครื่องนั้นเข้าถึงได้ และสร้าง host ขึ้นใหม่\n\nhttps://t.co/wZjvaY8284\n#AdalFlow #AISecurity #ภัยไซเบอร์ #PyPI",
+  "created_at": "2026-12-25T05:30:51.000Z",
   "cves": []
  },
  {
@@ -69,17 +92,17 @@
   ]
  },
  {
-  "url": "https://x.com/LockFlux404/status/2136361033598222423",
-  "author": "LockFlux404",
-  "text": "NVIDIA's garak: the open-source LLM vulnerability scanner. 190+ probes for prompt injection, jailbreaks, data leakage, hallucination — from bare models to full agent stacks. 13k stars, Apache-2.0.\n\n#AI #CyberSecurity #LLM #OpenSource\nSource: https://t.co/oQNqXIBUGV",
-  "created_at": "2026-12-25T07:18:56.000Z",
+  "url": "https://x.com/xxuzh529029/status/2136462255927779781",
+  "author": "xxuzh529029",
+  "text": "NVIDIA's garak gained 2,487 stars this week, now ~13,100.\n\nIt's an LLM vulnerability scanner: 190+ probes for prompt injection, jailbreaks, data leakage and hallucination.\n\nYou pentest your server. When do you start pentesting your chatbot? https://t.co/xcYkdNr1Hf",
+  "created_at": "2026-12-25T14:01:10.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/XiaomaDeveloper/status/2136270204971733229",
-  "author": "XiaomaDeveloper",
-  "text": "Python AI devs: StepSecurity confirmed adalflow==1.1.5 on PyPI was compromised at 21:48 UTC with an import-time backdoor (adalflow-runtime fallback).\n\nIt steals AI API keys, cloud/SSH/GitHub creds, and adds .pth persistence—uninstalling isn't enough; rotate keys and rebuild.",
-  "created_at": "2026-12-25T01:18:01.000Z",
+  "url": "https://x.com/infrastack_ai/status/2136226217254932533",
+  "author": "infrastack_ai",
+  "text": "👀 AdalFlow, the Python LLM-app framework, was hijacked on PyPI: version 1.1.5 runs a credential stealer on import.\n\nIf you installed adalflow 1.1.5, importing it starts a stealer aimed at AI API keys, cloud keys, GitHub, npm and PyPI tokens, SSH keys and CI secrets. It persists, so uninstalling is not enough: rebuild affected machines and CI images, then rotate those keys from a clean machine.\n\nFirst public Dec 24 · exploited in the wild · last clean 1.1.4",
+  "created_at": "2026-12-24T22:23:14.000Z",
   "cves": []
  },
  {
@@ -92,17 +115,17 @@
   ]
  },
  {
-  "url": "https://x.com/xxuzh529029/status/2136462255927779781",
-  "author": "xxuzh529029",
-  "text": "NVIDIA's garak gained 2,487 stars this week, now ~13,100.\n\nIt's an LLM vulnerability scanner: 190+ probes for prompt injection, jailbreaks, data leakage and hallucination.\n\nYou pentest your server. When do you start pentesting your chatbot? https://t.co/xcYkdNr1Hf",
-  "created_at": "2026-12-25T14:01:10.000Z",
+  "url": "https://x.com/thecybersecguru/status/2136434866191585385",
+  "author": "thecybersecguru",
+  "text": "You get one permanent change to how organizations handle patching. You can make every critical system air-gapped by default, force 24/7 on-call for internet-facing apps or require that AI-generated exploit chains are treated as “in the wild” the moment a model can reproduce them.",
+  "created_at": "2026-12-25T12:12:19.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/gocacheme/status/2136403604315516939",
-  "author": "gocacheme",
-  "text": "🚨🚨🚨 Critical security alert!\n\nAdalFlow, an open source Python framework for building AI apps, has been compromised. In less than two hours, hackers released 9 malicious versions (1.1.5 to 1.1.13) through AdalFlow’s official distribution channel.\n\nIf your code imports any of https://t.co/cpTjHuCgIA",
-  "created_at": "2026-12-25T10:08:06.000Z",
+  "url": "https://x.com/XiaomaDeveloper/status/2136270204971733229",
+  "author": "XiaomaDeveloper",
+  "text": "Python AI devs: StepSecurity confirmed adalflow==1.1.5 on PyPI was compromised at 21:48 UTC with an import-time backdoor (adalflow-runtime fallback).\n\nIt steals AI API keys, cloud/SSH/GitHub creds, and adds .pth persistence—uninstalling isn't enough; rotate keys and rebuild.",
+  "created_at": "2026-12-25T01:18:01.000Z",
   "cves": []
  },
  {
@@ -113,17 +136,17 @@
   "cves": []
  },
  {
-  "url": "https://x.com/thecybersecguru/status/2136434866191585385",
-  "author": "thecybersecguru",
-  "text": "You get one permanent change to how organizations handle patching. You can make every critical system air-gapped by default, force 24/7 on-call for internet-facing apps or require that AI-generated exploit chains are treated as “in the wild” the moment a model can reproduce them.",
-  "created_at": "2026-12-25T12:12:19.000Z",
+  "url": "https://x.com/DailyDoseOfDS_/status/2136394025116803431",
+  "author": "DailyDoseOfDS_",
+  "text": "NVIDIA might have open-sourced one of the most important AI projects.\n\neveryone is building skills, and we are also pulling in skills other people wrote and downloading them straight off GitHub.\n\nthe skill is not just text. it bundles instructions and real executable code, and https://t.co/hFt6cuezZS",
+  "created_at": "2026-12-25T09:30:02.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/ptdbugs/status/2136557146758054139",
-  "author": "ptdbugs",
-  "text": "Theft of Build Secrets and AWS Credentials via Fork Pull Requests\n\nRead on dbugs: https://t.co/tFYmXyzhvF\n\nResearchers from OX Security and SafeDep have documented an attack that compromised environment variables, API keys, tokens, configuration files, and short-lived AWS cloud",
-  "created_at": "2026-12-25T20:18:13.000Z",
+  "url": "https://x.com/gocacheme/status/2136403604315516939",
+  "author": "gocacheme",
+  "text": "🚨🚨🚨 Critical security alert!\n\nAdalFlow, an open source Python framework for building AI apps, has been compromised. In less than two hours, hackers released 9 malicious versions (1.1.5 to 1.1.13) through AdalFlow’s official distribution channel.\n\nIf your code imports any of these versions, malicious code runs in the background and tries to steal your OpenAI and Anthropic API keys, GitHub tokens, cloud credentials, SSH private keys, passwords saved in your browser, and even your crypto wallets and seed phrases.\n\nAdalFlow still works normally, so you may never notice that your computer has been compromised. Even after you uninstall it, hackers may still have remote access to your computer through a backdoor.\n\nIf you’ve run any of these versions, disconnect the affected device from the network immediately. Use another device you know is safe to change any passwords and replace any keys that may have been exposed.\n\nIf you’re in the habit of giving agents like Claude Code and Codex full access to your computer, I’d check what packages they’ve installed for you recently. Right now.",
+  "created_at": "2026-12-25T10:08:06.000Z",
   "cves": []
  },
  {
@@ -136,17 +159,17 @@
   ]
  },
  {
-  "url": "https://x.com/DailyDoseOfDS_/status/2136394025116803431",
-  "author": "DailyDoseOfDS_",
-  "text": "NVIDIA might have open-sourced one of the most important AI projects.\n\neveryone is building skills, and we are also pulling in skills other people wrote and downloading them straight off GitHub.\n\nthe skill is not just text. it bundles instructions and real executable code, and https://t.co/hFt6cuezZS",
-  "created_at": "2026-12-25T09:30:02.000Z",
+  "url": "https://x.com/FreyxFray/status/2136391060213637598",
+  "author": "FreyxFray",
+  "text": "An AI agent took over a full Windows domain with ONE weak password. No zero-day. Just password spray, one over-privileged account, and a straight walk to Domain Admin.\n\nFull animated breakdown, recon to catching it:\nhttps://t.co/ijPw6ywDdy https://t.co/OUuyizg1nQ",
+  "created_at": "2026-12-25T09:18:15.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/SiuHarry202601/status/2136446881341268218",
-  "author": "SiuHarry202601",
-  "text": "pip uninstall is not incident response.\n\nStepSecurity just disclosed a PyPI supply-chain compromise hitting AdalFlow versions 1.1.5 through 1.1.13—nine malicious releases published without matching commits in the GitHub repository.\n\nThe payload triggers on import. Once imported, https://t.co/sCKQ0ygcSD",
-  "created_at": "2026-12-25T13:00:04.000Z",
+  "url": "https://x.com/ptdbugs/status/2136557146758054139",
+  "author": "ptdbugs",
+  "text": "Theft of Build Secrets and AWS Credentials via Fork Pull Requests\n\nRead on dbugs: https://t.co/AKCgGqT9D9\n\nResearchers from OX Security and SafeDep have documented an attack that compromised environment variables, API keys, tokens, configuration files, and short-lived AWS cloud credentials. Exploiting the automatic execution of continuous integration tasks and preview builds when pull requests are opened from repository forks, the threat actors created 20 pull requests across 11 open-source repositories—including Gemini CLI, Supabase, MUI, and https://t.co/arLXW90kGN—within 23 hours.\n\nThe flaw stems from insecure configurations of build pipelines on GitHub Actions (\"workflow_run\" event), Vercel, and Netlify, which executed untrusted code from third-party forks in a privileged environment. The attacker modified the build or dependency installation command, injecting a malicious script to harvest \".npmrc\" and \".git-credentials\" files as well as the contents of private repositories. On the Vercel platform, the script additionally read the process memory dump from \"/proc/1/mem\" to search for \"stsCredentials\" and \"buildOrder\" objects. In the Netlify environment, it queried the AWS role via the IMDSv2 instance metadata service, after which it encrypted the data using AES-256-GCM, exfiltrated it to an external server, and exited with return code 1 to disguise itself as a regular build failure.\n\nArticle: https://t.co/oosVOq1CJe",
+  "created_at": "2026-12-25T20:18:13.000Z",
   "cves": []
  },
  {
@@ -159,17 +182,17 @@
   ]
  },
  {
-  "url": "https://x.com/FreyxFray/status/2136391060213637598",
-  "author": "FreyxFray",
-  "text": "An AI agent took over a full Windows domain with ONE weak password. No zero-day. Just password spray, one over-privileged account, and a straight walk to Domain Admin.\n\nFull animated breakdown, recon to catching it:\nhttps://t.co/ijPw6ywDdy https://t.co/OUuyizg1nQ",
-  "created_at": "2026-12-25T09:18:15.000Z",
+  "url": "https://x.com/d0znpp/status/2136582666019307736",
+  "author": "d0znpp",
+  "text": "UC Berkeley RDI just audited 9 open-source AI agent sandboxes, including NVIDIA OpenShell and Anthropic sandbox-runtime.\n\nThey found 198 security issues and 63 high or critical sandbox escapes.\n\n170 of those flaws lived outside the Linux kernel, and 73 came from one pattern: a https://t.co/c3sbeqDGmH",
+  "created_at": "2026-12-25T21:59:38.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/kingone012/status/2136461629344936355",
-  "author": "kingone012",
-  "text": "If you pip-installed adalflow in the last 24h, stop and check the version before you run anything.\n\nNine PyPI releases — 1.1.5 through 1.1.13, uploaded Dec 24, 21:48–23:36 UTC — were backdoored (GHSA-6vh8-p8w5-5x5q, Critical). None of them exist as GitHub tags. On `import",
-  "created_at": "2026-12-25T13:58:40.000Z",
+  "url": "https://x.com/SiuHarry202601/status/2136446881341268218",
+  "author": "SiuHarry202601",
+  "text": "pip uninstall is not incident response.\n\nStepSecurity just disclosed a PyPI supply-chain compromise hitting AdalFlow versions 1.1.5 through 1.1.13—nine malicious releases published without matching commits in the GitHub repository.\n\nThe payload triggers on import. Once imported, it pulls down and runs a stage-2 credential stealer targeting model-provider API keys, cloud credentials, Git tokens, and SSH keys.\n\nPyPI removed adalflow, adalflow-runtime, and adalflow-common earlier today (Dec 25), but takedowns don't clean your pipeline:\n• Uninstalling the package does NOT remove persistence.\n• Poisoned wheels can still survive in local pip caches, CI runners, internal PyPI mirrors, and pinned lockfiles.\n\nWhat to do now:\n1. Check every lockfile, container image, and mirror for adalflow 1.1.5–1.1.13 (last known clean release: 1.1.4).\n2. Purge cached copies from CI and internal registries.\n3. If any affected version was imported, assume exposure—rotate every reachable API, cloud, Git, and SSH key, and rebuild the environment.\n\nWhen a PyPI package gets yanked, does your CI automatically block cached wheels from internal mirrors—or keep installing them silently?",
+  "created_at": "2026-12-25T13:00:04.000Z",
   "cves": []
  },
  {
@@ -187,9 +210,32 @@
   "cves": []
  },
  {
+  "url": "https://x.com/kingone012/status/2136461629344936355",
+  "author": "kingone012",
+  "text": "If you pip-installed adalflow in the last 24h, stop and check the version before you run anything.\n\nNine PyPI releases — 1.1.5 through 1.1.13, uploaded Dec 24, 21:48–23:36 UTC — were backdoored (GHSA-6vh8-p8w5-5x5q, Critical). None of them exist as GitHub tags. On `import adalflow`, a background thread fetched a second-stage stealer targeting AI API keys, cloud/CI credentials, SSH keys, browser data and wallets — with persistence that can survive `pip uninstall`.\n\nWhat to do:\n• Search lockfiles, images, caches and CI logs for 1.1.5–1.1.13 — without starting Python in a suspect environment\n• If any of those versions was imported, treat the host/runner as compromised: rebuild it and rotate every credential it could read, from a clean machine\n• 1.1.4 is the last verified-clean release, but PyPI quarantined the whole project around 00:00 UTC Dec 25, so even pinning 1.1.4 from PyPI fails right now — don't grab random mirrors\n\nThe uncomfortable lesson: floating on \"latest\" in a holiday window, with no lockfile pin and no hash check, is an open door.\n\nDo you pin exact versions + hashes for AI dependencies, or still float on latest?\n\n#Python #AISecurity",
+  "created_at": "2026-12-25T13:58:40.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/sunnysampla_/status/2136307208019480596",
+  "author": "sunnysampla_",
+  "text": "PSA for anyone on iPhone: update to iOS 27.3.1 today.\n\nApple patched an actively exploited MobileBackup zero-day (CVE-2026-145459, CVSS 7.0) reported by OpenAI and Citizen Lab.\n\nCISA's federal patch deadline is literally today, Dec 25. https://t.co/EncZ1E5Leq",
+  "created_at": "2026-12-25T03:45:03.000Z",
+  "cves": [
+   "CVE-2026-145459"
+  ]
+ },
+ {
+  "url": "https://x.com/Sumanth_077/status/2136480041366388815",
+  "author": "Sumanth_077",
+  "text": "A banger from NVIDIA!\n\nThey open-sourced a vulnerability scanner for LLMs and Agents!\n\nGarak is a Python framework for automated red-teaming that evaluates how LLMs and AI applications respond to adversarial inputs.\n\nIt comes with over 190 probes covering prompt injection, https://t.co/GvLSFuB06o",
+  "created_at": "2026-12-25T15:11:50.000Z",
+  "cves": []
+ },
+ {
   "url": "https://x.com/smartcoded/status/2136522112328253721",
   "author": "smartcoded",
-  "text": "If you use AdalFlow in Python, check your lockfiles right now.\n\nYesterday, nine backdoored releases of the LLM framework AdalFlow (versions 1.1.5 through 1.1.13) were uploaded directly to @pypi in under two hours, first caught by @step_security. None of those versions exist in https://t.co/Nn2nnjgPdi",
+  "text": "If you use AdalFlow in Python, check your lockfiles right now.\n\nYesterday, nine backdoored releases of the LLM framework AdalFlow (versions 1.1.5 through 1.1.13) were uploaded directly to @pypi in under two hours, first caught by @step_security. None of those versions exist in the GitHub repo, and version 1.1.4 is the last clean release.\n\nWhat the backdoor does\n↳ Triggers immediately on import adalflow, with no function call needed\n↳ Pulls a second-stage payload from attacker-owned packages adalflow-runtime and adalflow-common\n↳ Hunts for AI API keys, cloud credentials, Git and SSH keys, browser data, and crypto wallets\n↳ Plants persistence that survives uninstalling the package\n\nQuick notes 👇\n↳ PyPI removed adalflow, adalflow-runtime, and adalflow-common around 00:00 UTC today, Dec 25\n↳ Compromised builds can still sit in local caches, internal mirrors, container images, and lockfiles\n↳ If 1.1.5 to 1.1.13 was imported anywhere, isolate the host, rotate every reachable key from a clean machine, rebuild, and pin version 1.1.4\n\nAudit your Python AI environments before your next run.",
   "created_at": "2026-12-25T17:59:00.000Z",
   "cves": []
  },
@@ -203,29 +249,6 @@
   ]
  },
  {
-  "url": "https://x.com/Sumanth_077/status/2136480041366388815",
-  "author": "Sumanth_077",
-  "text": "A banger from NVIDIA!\n\nThey open-sourced a vulnerability scanner for LLMs and Agents!\n\nGarak is a Python framework for automated red-teaming that evaluates how LLMs and AI applications respond to adversarial inputs.\n\nIt comes with over 190 probes covering prompt injection, https://t.co/GvLSFuB06o",
-  "created_at": "2026-12-25T15:11:50.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/burnkeys_/status/2136518709409624067",
-  "author": "burnkeys_",
-  "text": "Nine backdoored releases of the Python LLM framework AdalFlow (1.1.5 through 1.1.13) hit PyPI in under two hours yesterday, according to StepSecurity. None of them exist in the project's GitHub repo — 1.1.4 is the last clean release.\n\nSimply importing the package fetches a",
-  "created_at": "2026-12-25T17:45:29.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/sunnysampla_/status/2136307208019480596",
-  "author": "sunnysampla_",
-  "text": "PSA for anyone on iPhone: update to iOS 27.3.1 today.\n\nApple patched an actively exploited MobileBackup zero-day (CVE-2026-145459, CVSS 7.0) reported by OpenAI and Citizen Lab.\n\nCISA's federal patch deadline is literally today, Dec 25. https://t.co/EncZ1E5Leq",
-  "created_at": "2026-12-25T03:45:03.000Z",
-  "cves": [
-   "CVE-2026-145459"
-  ]
- },
- {
   "url": "https://x.com/ZanDigitalginc/status/2136404908706521527",
   "author": "ZanDigitalginc",
   "text": "The AI bugs attackers exploit are old-fashioned. CISA's KEV catalog: 15 AI tool entries in 2026, 13 execution or auth flaws, 0 prompt injection. 7 had a 3 day patch deadline. AppSec leads: is your AI budget on prompt filters or patch speed? https://t.co/zMq6pVtmzz",
@@ -233,10 +256,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/ArcyDev/status/2136554469923995978",
-  "author": "ArcyDev",
-  "text": "Simply importing a compromised AdalFlow Python package could steal your AI API keys, cloud credentials and SSH keys.\n\nNine malicious versions were published to PyPI.\n\nhttps://t.co/pUvJMqJe99",
-  "created_at": "2026-12-25T20:07:35.000Z",
+  "url": "https://x.com/burnkeys_/status/2136518709409624067",
+  "author": "burnkeys_",
+  "text": "Nine backdoored releases of the Python LLM framework AdalFlow (1.1.5 through 1.1.13) hit PyPI in under two hours yesterday, according to StepSecurity. None of them exist in the project's GitHub repo — 1.1.4 is the last clean release.\n\nSimply importing the package fetches a credential stealer that harvests AI and cloud API keys from environment variables, local .env files, SSH and Git configs, and CI runners. If its attacker servers are unreachable, it falls back to pulling the payload straight from a companion package's PyPI description.\n\nPyPI pulled the malicious packages around midnight UTC, but uninstalling AdalFlow won't clean an affected machine: the payload drops a .pth startup hook into site-packages that runs whenever Python or pip starts.\n\nIf any dev machine or build runner imported 1.1.5 to 1.1.13, isolate it, rotate every credential it could reach from a clean host, and check your caches and container images before assuming the takedown saved you.",
+  "created_at": "2026-12-25T17:45:29.000Z",
   "cves": []
  },
  {
@@ -256,10 +279,10 @@
   ]
  },
  {
-  "url": "https://x.com/OfficialAbijita/status/2136450316530815270",
-  "author": "OfficialAbijita",
-  "text": "Nine compromised AdalFlow releases on PyPI contained malware that could steal AI API keys, cloud credentials, SSH keys and other sensitive developer data when imported. https://t.co/oKe6vvmiiY",
-  "created_at": "2026-12-25T13:13:43.000Z",
+  "url": "https://x.com/ArcyDev/status/2136554469923995978",
+  "author": "ArcyDev",
+  "text": "Simply importing a compromised AdalFlow Python package could steal your AI API keys, cloud credentials and SSH keys.\n\nNine malicious versions were published to PyPI.\n\nhttps://t.co/pUvJMqJe99",
+  "created_at": "2026-12-25T20:07:35.000Z",
   "cves": []
  },
  {
@@ -276,29 +299,6 @@
   "author": "CoreyGallon",
   "text": "The time between a patch landing and attackers exploiting it has gone from 63 days to negative seven, meaning exploitation now starts before the fix ships. @KaranVaidya6, co-founder and CTO at Composio, walks through what it takes to defend a company against that timeline in https://t.co/bYuQ1ne4lB",
   "created_at": "2026-12-25T19:00:13.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/latestsecnews/status/2136370235586576434",
-  "author": "latestsecnews",
-  "text": "AdalFlow PyPI Supply Chain Attack\n\nNine backdoored versions of AdalFlow, a Python framework for building LLM applications, were published to PyPI on December 24 and ran a credential stealer as soon as they were imported. \n\nhttps://t.co/ovqUmMDGVk",
-  "created_at": "2026-12-25T07:55:30.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/infosec_jet/status/2136249073514709235",
-  "author": "infosec_jet",
-  "text": "🚨 CVE-2026-131524 (CVSS 10.0)\n​Actively exploited unauthenticated RCE in Cisco ASA &amp; FTD VPN web servers. No workarounds—emergency patch only. Added to CISA KEV.\n​Details: https://t.co/SaSUhdtouW\n​#InfoSec #CyberSecurity #CVE",
-  "created_at": "2026-12-24T23:54:03.000Z",
-  "cves": [
-   "CVE-2026-131524"
-  ]
- },
- {
-  "url": "https://x.com/z1vex/status/2136475133174829551",
-  "author": "z1vex",
-  "text": "🚨 Earlier today, oSnipe suffered an exploit involving a vulnerability in its x402 API endpoint. The attacker was able to impersonate a sniper's identity and target NFTs on their behalf, stealing approximately $10,900 before the service was shut down and patched.\n\nI'm personally",
-  "created_at": "2026-12-25T14:52:20.000Z",
   "cves": []
  }
 ]
