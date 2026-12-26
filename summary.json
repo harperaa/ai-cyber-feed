@@ -1,238 +1,13 @@
 {
-  "updated_at": "2026-12-26T05:34:33Z",
-  "next_update_note": "Summary refreshes every ~4 hours (next ~09:30 UTC Dec 26); underlying feed data refreshes hourly.",
-  "headline": "01:33 UTC – 05:35 UTC Dec 26: Overnight NVD publishing resumed with 24 new CVEs (7 critical), led by two critical authentik SSO auth bypasses (CVE-2026-160087/160086, patched in 2026.5.9 & 2026.8.7), Go jackc/pgx PostgreSQL TLS host-validation bypass (CVE-2026-160082, CVSS 9.1), OpenSign OTP forgery (CVE-2026-160093), @smenikdov/libreoffice-convert RCE (CVE-2026-160131, CVSS 9.8), and an AI-product DoS in llm-d-router (CVE-2026-160128, CVSS 8.7). Non-CVE cloud news: South Korea's Naver Cloud disclosed a Dec 23 breach of its public-sector Kubernetes service (NKS) exposing client admin contacts. Today's Dec 26 CISA KEV deadlines (Movable Type/PowerCMS, Quantum CatDV) hit alongside active urgencies: PaperCut NG/MF AI-assisted zero-days (patches due Dec 28 23:00 UTC), Frappe Cloud key rotation, Singapore NHG Health (1.1M), Storm-3429/Ivanti ITSM, AdalFlow PyPI stealer (1.1.5–1.1.13), Coinbase's patched deposit-bug theft, and Adminer CVSS 9.8 RCE.",
-  "ai_headline": "7-day AI activity roll-up rises to 84 items (26 AI-cause, 51 AI-product, 7 AI-impact): 0 items aged out and 1 new AI-product CVE was added overnight (llm-d-router 0.4.0–1.1.0 unauthenticated pd-sidecar OOM DoS, CVE-2026-160128, CVSS 8.7). Top AI urgencies remain PaperCut NG/MF AI-assisted zero-days, Frappe Cloud, Singapore NHG Health, Storm-3429/Ivanti ITSM, AdalFlow & PyMilvus PyPI backdoors, PentestCode & NemesIIS, UC Berkeley RDI's 9-sandbox AI-agent audit (198 flaws), OpenAI-found Grafana RCE (CVE-2026-142621), and ServiceNow AI Platform (CVE-2026-138442).",
-  "focus": [
-    {
-      "title": "PaperCut NG & MF servers under active AI-assisted zero-day attacks (patches due Dec 28)",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [],
-      "vendor": "PaperCut",
-      "why": "PaperCut warned on Dec 24—with CERT-FR echoing the alert—that attackers are using 'complex AI-generated multi-step attacks' against internet-facing PaperCut NG and MF servers (26.0.7 and 25.0.14 confirmed affected; no CVE IDs published yet). Following private reports from security intelligence groups and Anthropic, PaperCut scheduled patches (26.0.8 and 25.0.15) for Dec 28 at 23:00 UTC and warned that automated bots reverse-engineer and weaponize fixes within 24–48 hours. Version 24 and earlier will not receive backports.",
-      "action": "Immediately block all internet access to PaperCut NG and MF servers, inspect logs and hosts for signs of compromise, plan upgrades off v24 or earlier, and apply 26.0.8 or 25.0.15 as soon as they release on Dec 28 at 23:00 UTC.",
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "ai_angle": [
-        "cause"
-      ],
-      "ai_note": "PaperCut states 'complex AI generated multi-step attacks are currently being developed and used' in targeted exploitation (second AI-assisted wave against PaperCut), with Anthropic among those privately reporting flaws."
-    },
-    {
-      "title": "Frappe Cloud breached in suspected AI-agent-driven attack targeting AI provider API keys & site secrets",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [],
-      "vendor": "Frappe",
-      "why": "Frappe disclosed an intrusion beginning around Dec 23 19:50 UTC across internal systems, Frappe Cloud servers, and customer sites in a highly automated, suspected AI-agent-driven sweep targeting AI provider API keys and site secrets. After abruptly shutting down services around midnight Dec 24 to contain the incident, Frappe posted a Dec 24 follow-up on X urging all customers who have not yet rotated credentials to do so immediately—explicitly covering API keys, third-party integrations, GitHub tokens, and site encryption keys.",
-      "action": "Immediately rotate all AI provider API keys, Frappe Cloud site encryption keys, third-party integration credentials, and GitHub tokens stored on or connected to Frappe sites, and audit access logs for unauthorized activity from Dec 23–24.",
-      "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
-      "ai_angle": [
-        "cause",
-        "impact"
-      ],
-      "ai_note": "Both AI-cause and AI-impact: Frappe attributes the highly automated cross-region breach to AI agents, and states the primary goal was stealing AI provider API keys."
-    },
-    {
-      "title": "Singapore NHG Health CRM breach affects 1.1M people in suspected AI-tool-driven attack (no CVE)",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [],
-      "vendor": "NHG Health / Synapxe (external cloud CRM)",
-      "why": "Disclosed Dec 24: Singapore public healthcare group NHG Health and IT provider Synapxe discovered on Dec 22 that attackers breached an external cloud-hosted CRM system three times in Aug–Sep 2026 via a feedback survey application (app weakness plus misused session key), exposing names, contact details, NRIC numbers, ages, and chronic-disease administrative codes for ~1.1 million people (medical and financial records were isolated and unaffected). Health Minister Ong Ye Kung said investigators found no exfiltration or ransom demand and suggested an opportunistic attack using AI tools; vendors involved with the app include NTT, Avanade, Microsoft, Sitecore, and Vercel (vulnerable component not named; no further intrusions after an October security update).",
-      "action": "Healthcare and public-sector teams running cloud-hosted CRM/survey portals should audit historical access logs for session-key misuse, tighten session management and patch cadences on external survey/CRM apps, and warn affected Singapore residents to watch for phishing and identity fraud.",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "ai_angle": [
-        "cause"
-      ],
-      "ai_note": "Singapore Health Minister Ong Ye Kung publicly stated the pattern suggests 'yet another opportunistic attack using AI tools to exploit vulnerabilities,' prompting MOH to adopt AI-assisted penetration testing and faster patching."
-    },
-    {
-      "title": "Ivanti ITSM & ITAM cloud suspended after Storm-3429 AI-assisted attack; hackers planted backdoor Entra ID app secrets (no CVE)",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [],
-      "vendor": "Ivanti / Microsoft",
-      "why": "Ivanti's Neurons for ITSM/ITAM cloud remains proactively suspended after Storm-3429's AI-assisted intrusion. Microsoft confirmed attackers created rogue Entra ID application secrets inside customer tenants and signed in with them.",
-      "action": "Audit Microsoft Entra ID for unauthorized app registrations, new client secrets/certificates, and suspicious service-principal sign-ins; rotate all Ivanti integration credentials and block IPs from Ivanti's incident KB.",
-      "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
-      "ai_angle": [
-        "cause"
-      ],
-      "ai_note": "Microsoft attributed the intrusion to Storm-3429 using AI-assisted attack tooling."
-    },
-    {
-      "title": "Autonomous AI-agent exploitation wave: PentestCode download-site hijacks, NemesIIS (State Dept protective shutdowns) & DeepSeek WordPress agent sighting",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [
-        "CVE-2026-142748",
-        "CVE-2026-145705",
-        "CVE-2026-147577",
-        "CVE-2026-145717",
-        "CVE-2026-63030"
-      ],
-      "vendor": "Microsoft / Multiple Edge Vendors",
-      "why": "Two major AI-cause waves remain active: (1) Threat actors using the PentestCode multi-agent AI framework hijacked five gaming and software download sites (Vimm's Lair, Windows10Download, Ziperto, MyRealGames, ETS2World) to serve Windows RAT malware; (2) Wiz reported a 4.5× surge in AI-assisted edge-device IR cases led by AI-found IIS NemesIIS (CVE-2026-142748) + IIS2Bleed (CVE-2026-145705), FortiWeb (CVE-2026-147577), and Palo Alto PAN-OS (CVE-2026-145717)—and SecurityWeek/Reuters noted today that the US State Department took some systems offline as a protective measure following NemesIIS while investigating a possible incident (connection unconfirmed; no major disruption or data loss reported). Microsoft Security Research also detailed hundreds of exposed attacker-controlled CyberStrikeAI AOF servers burning ~1.6B tokens (~$30) across 25 targets, and an unverified @AIHoneypotWatch #025 report flagged a DeepSeek AI agent with a 997-site WordPress target list exploiting CVE-2026-63030.",
-      "action": "Block/quarantine downloads from the 5 hijacked sites and hunt for RAT persistence; apply emergency patches for IIS (CVE-2026-142748, CVE-2026-145705), FortiWeb, and PAN-OS; rotate IIS machine keys and monitor internet-facing edge devices for high-velocity automated probing.",
-      "url": "https://www.wiz.io/blog/ai-cyber-incident-trends-data",
-      "ai_angle": [
-        "cause"
-      ],
-      "ai_note": "Confirmed active offensive use of multi-agent AI frameworks (PentestCode, CyberStrikeAI AOF) and AI-discovered/chained edge zero-days."
-    },
-    {
-      "title": "Grafana critical SQL Expressions RCE (CVE-2026-142621, CVSS 9.2), reported by OpenAI",
-      "severity": "critical",
-      "exploited": false,
-      "cves": [
-        "CVE-2026-142621"
-      ],
-      "vendor": "Grafana Labs",
-      "why": "Critical memory-corruption/RCE race condition in Grafana SQL Expressions (enabled by default in Grafana 13.1.0), reachable by any Viewer user or anonymous Viewer where enabled. No known exploitation yet, but high exposure on public dashboards.",
-      "action": "Upgrade immediately to Grafana 13.1.1, 13.0.4, 12.4.7, 12.3.9, 12.2.10, or 12.1.11; if unable to patch immediately, disable the feature via [feature_toggles] sqlExpressions = false.",
-      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
-      "ai_angle": [
-        "cause"
-      ],
-      "ai_note": "Vulnerability was discovered and reported to Grafana Labs by OpenAI."
-    },
-    {
-      "title": "CISA KEV urgent deadlines: TODAY's Dec 26 KEVs (Movable Type/PowerCMS & Quantum CatDV) + just-passed Dec 25 KEVs (ServiceNow AI Platform & Apple MobileBackup)",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [
-        "CVE-2026-125615",
-        "CVE-2026-144980",
-        "CVE-2026-156441",
-        "CVE-2026-156442",
-        "CVE-2026-138442",
-        "CVE-2026-145459",
-        "CVE-2026-114015"
-      ],
-      "vendor": "Six Apart, Quantum, ServiceNow, Apple",
-      "why": "CISA's Dec 26 federal patching deadline hits today for four actively exploited zero-days: Six Apart Movable Type / PowerCMS mt-wizard.cgi OS command injection (CVE-2026-125615, CVSS 9.8) and info disclosure (CVE-2026-144980, CVSS 8.7), plus Quantum CatDV Server (< 10.8.1) missing auth (CVE-2026-156441, CVSS 9.1) and SQLi (CVE-2026-156442, CVSS 7.7). Yesterday's Dec 25 KEV deadlines also remain urgent if unpatched: ServiceNow AI Platform pre-auth sandbox-escape RCE (CVE-2026-138442, CVSS 9.8; self-hosted must patch) and Apple iOS/iPadOS MobileBackup zero-day (CVE-2026-145459), alongside Apple's AirDrop zero-click bypass (CVE-2026-114015).",
-      "action": "Patch Movable Type / PowerCMS and upgrade Quantum CatDV Server to >= 10.8.1 today; confirm self-hosted ServiceNow AI Platform instances are patched for CVE-2026-138442; update all Apple iOS/iPadOS devices immediately.",
-      "url": "https://dailysecurityreview.com/resources/cisa-orders-fixes-for-exploited-catdv-and-movable-type-flaws/",
-      "ai_angle": [
-        "product",
-        "cause"
-      ],
-      "ai_note": "ServiceNow AI Platform (CVE-2026-138442) is an actively exploited enterprise AI platform RCE; Apple MobileBackup (CVE-2026-145459) and AirDrop (CVE-2026-114015) follow recent AI-assisted zero-day discovery trends."
-    },
-    {
-      "title": "AdalFlow PyPI supply-chain compromise (versions 1.1.5–1.1.13) ships import-time AI-key & credential stealer (no CVE)",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [],
-      "vendor": "AdalFlow (SylphAI-Inc / PyPI)",
-      "why": "StepSecurity confirmed that nine malicious versions of AdalFlow (1.1.5 through 1.1.13; last clean release 1.1.4) were uploaded directly to PyPI in under two hours starting 21:48 UTC Dec 24 (none exist in GitHub). Importing adalflow downloads and executes a second-stage Python stealer (via Cloudflare Workers and attacker-owned PyPI packages adalflow-runtime and adalflow-common) that steals AI API keys, cloud/Git/SSH/package-registry credentials, browser data, and crypto wallets, accepts attacker commands, and installs .pth persistence that survives pip uninstall. PyPI removed the packages around 00:00 UTC Dec 25, but caches, internal mirrors, container images, and lockfiles can still contain them.",
-      "action": "Audit lockfiles, CI logs, container images, and developer hosts for adalflow 1.1.5–1.1.13 (including projects like DeepWiki-Open). If imported anywhere, isolate the host, remove .pth persistence before running Python/pip, rotate all reachable AI API keys and cloud/Git/SSH credentials from a clean machine, rebuild the host, and pin adalflow==1.1.4.",
-      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
-      "ai_angle": [
-        "product",
-        "impact"
-      ],
-      "ai_note": "Both AI-product and AI-impact: AdalFlow is a widely used Python LLM/agent framework (>4,200 GitHub stars), and the backdoor specifically targets AI model provider API keys and developer/cloud secrets."
-    },
-    {
-      "title": "Dec 25–26 major non-CVE breaches & critical flaws: Naver Cloud public-sector Kubernetes breach, Coinbase deposit exploit, Adminer CVSS 9.8 RCE, Linux anacron backdoor & Adoptium CI compromise",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [
-        "CVE-2026-159651"
-      ],
-      "vendor": "Naver Cloud, Coinbase, Adminer, Debian/Ubuntu/Kali, Eclipse Adoptium",
-      "why": "New Dec 26: South Korea's Naver Cloud disclosed unauthorized access (detected Dec 23) to its public-sector managed Kubernetes service (NKS), exposing client administrator emails and phone numbers; external access was blocked, admin credentials revoked, and PIPC/KISA notified. Also active from Dec 25: hackers exploited a now-patched Coinbase deposit-processing bug to steal corporate funds (Coinbase says customer funds are unaffected; on-chain estimates of ~$80M–$86M remain unconfirmed); Adminer fixed a CVSS 9.8 pre-auth RCE in 6.3.4, but the official Docker image still shipped a vulnerable version; Google uncovered a year-old local root backdoor in Debian/Ubuntu/Kali anacron (CVE-2026-159651); and leaked Eclipse Adoptium CI secrets briefly hijacked a Temurin 17 Linux x64 marketplace download URL on Dec 24.",
-      "action": "Naver Cloud public-sector NKS admins should verify credential revocation and watch for targeted phishing; upgrade Adminer to 6.3.4 (do not rely on unpatched official Docker tags); update anacron on Debian/Ubuntu/Kali; verify checksums on any Temurin 17 Linux x64 downloads from Dec 24.",
-      "url": "https://www.ajupress.com/view/20261226092430832",
-      "ai_angle": [],
-      "ai_note": ""
-    },
-    {
-      "title": "Overnight Dec 26 NVD criticals & AI-infrastructure flaws: authentik dual SSO auth bypasses, jackc/pgx TLS bypass, llm-d-router OOM DoS, ai-jail & UC Berkeley RDI 9-sandbox audit",
-      "severity": "critical",
-      "exploited": false,
-      "cves": [
-        "CVE-2026-160087",
-        "CVE-2026-160086",
-        "CVE-2026-160082",
-        "CVE-2026-160128",
-        "CVE-2026-160131",
-        "CVE-2026-160093",
-        "CVE-2026-159632"
-      ],
-      "vendor": "authentik, jackc/pgx, llm-d-router, OpenSign, ai-jail, Magnitude CLI, Dokploy",
-      "why": "24 new NVD CVEs dropped overnight (02:18–04:18 UTC Dec 26), led by two critical authentik SSO auth bypasses—OAuth2 federated JWT username-only matching (CVE-2026-160087, CVSS 9.4) and proxy outpost nginx forward-auth path-traversal bypass (CVE-2026-160086, CVSS 9.3)—plus Go's widely used jackc/pgx PostgreSQL driver TLS host-validation bypass under sslmode=verify-ca (CVE-2026-160082, CVSS 9.1), OpenSign unauthenticated OTP forgery (CVE-2026-160093, CVSS 9.3), @smenikdov/libreoffice-convert OS command injection (CVE-2026-160131, CVSS 9.8), and AI inference router llm-d-router (0.4.0–1.1.0) unauthenticated pd-sidecar memory exhaustion DoS (CVE-2026-160128, CVSS 8.7). Carried-over AI-agent/dev criticals include UC Berkeley RDI's audit (198 flaws / 63 high-critical across 9 open-source AI sandboxes), ai-jail sandbox escape, Magnitude CLI RCE, Dokploy CVSS 9.9, and @yawlabs/fetch-mcp SSRF (CVE-2026-159632).",
-      "action": "Upgrade authentik to 2026.5.9 or 2026.8.7, jackc/pgx to >= 5.14.0, OpenSign to >= 3.3.1, and @smenikdov/libreoffice-convert to >= 1.0.6; restrict/rate-limit prompt_logprobs and memory on llm-d-router pd-sidecar; patch @yawlabs/fetch-mcp to >= 0.7.1 and audit open-source AI agent sandboxes.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160087",
-      "ai_angle": [
-        "product",
-        "impact"
-      ],
-      "ai_note": "llm-d-router (CVE-2026-160128) affects Kubernetes LLM inference routing; UC Berkeley RDI's audit, ai-jail, Magnitude CLI, and @yawlabs/fetch-mcp expose AI agent execution and egress boundaries."
-    }
-  ],
-  "news": [
-    {
-      "title": "Naver Cloud reports data breach in public-sector service",
-      "source": "Aju Press",
-      "url": "https://www.ajupress.com/view/20261226092430832",
-      "blurb": "Naver Cloud disclosed unauthorized access (detected Dec 23) to its public-sector managed Kubernetes service (NKS) exposing client administrator emails and phone numbers; external access was blocked, admin credentials revoked, and PIPC/KISA notified."
-    },
-    {
-      "title": "Breaking Agent Sandboxes, Layer by Layer: AI Agents Find 198 Flaws (63 High/Critical) Across 9 Open-Source AI Sandboxes",
-      "source": "UC Berkeley RDI / Dawn Song",
-      "url": "https://www.linkedin.com/pulse/breaking-agent-sandboxes-layer-dawn-song-kgwne",
-      "blurb": "UC Berkeley RDI used AI auditing agents with fuzzing, property-based testing, and formal counterexample finding to generate end-to-end exploits across 9 open-source AI agent sandboxes (including NVIDIA OpenShell, Anthropic sandbox-runtime, ByteDance SandboxFusion, and Tencent Cloud CubeSandbox); 170 of 198 flaws lived in policy, enforcement, and trusted-services layers above the Linux kernel."
-    },
-    {
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "blurb": "Coinbase confirmed attackers exploited a deposit-processing bug on Dec 25 to steal what it called 'a small amount' of corporate cash, saying the bug is patched and customer funds and accounts are unaffected. On-chain analysts separately flagged ~$80M–$86M in withdrawals (unconfirmed by Coinbase)."
-    },
-    {
-      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-      "blurb": "Adminer 6.3.4 patches a CVSS 9.8 pre-auth RCE (GHSA-ppcf-545x-q33p, no CVE yet, working PoC) via a NUL byte in the PostgreSQL PDO connection string, plus SQL execution on dump import (GHSA-g58q-jvwr-x3pg). The official Docker 'latest' tag (100M+ pulls) still shipped vulnerable 6.3.2 as of 15:30 UTC Dec 25."
-    },
-    {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "blurb": "Google disclosed a year-old local privilege-escalation backdoor (CVE-2026-159651) slipped into Debian's anacron package as a bug fix, affecting Debian, Ubuntu, and Kali Linux."
-    },
-    {
-      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-      "blurb": "Compromised bot accounts leaked Eclipse Adoptium CI secrets in GitHub Actions logs and redirected a Temurin 17 Linux x64 marketplace download URL to 93ymtz.dnslog[.]cn for ~4 minutes on Dec 24; download API remains offline during checks."
-    },
-    {
-      "title": "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import",
-      "source": "StepSecurity",
-      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
-      "blurb": "Nine hijacked PyPI releases of the AdalFlow Python LLM framework execute an import-time stealer harvesting AI API keys, cloud/SSH/GitHub credentials, and installing .pth persistence."
-    },
-    {
-      "title": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "blurb": "PaperCut and CERT-FR warn of active AI-generated multi-step zero-day attacks on internet-facing NG/MF servers (26.0.7, 25.0.14); patches 26.0.8 and 25.0.15 release Dec 28 at 23:00 UTC."
-    }
-  ],
-  "watch": [
-    "01:33 UTC – 05:35 UTC Dec 26 window: NVD publishing resumed with 24 new CVEs (7 critical, 17 high)—including authentik (CVE-2026-160087/160086), jackc/pgx (CVE-2026-160082), OpenSign (CVE-2026-160093), OCO-Server (CVE-2026-160090, CVSS 9.4), Teable (CVE-2026-160088, CVSS 9.2), @smenikdov/libreoffice-convert (CVE-2026-160131, CVSS 9.8), Portainer (CVE-2026-160085, CVSS 8.3), and AI inference router llm-d-router (CVE-2026-160128, CVSS 8.7). Zero new CISA KEVs or GHSAs; today's Dec 26 KEV deadlines cover Movable Type/PowerCMS and Quantum CatDV. Naver Cloud reported its Dec 23 public-sector NKS Kubernetes breach. Coinbase's patched Christmas Day deposit-bug exploit still lacks confirmation of on-chain analysts' ~$80M–$86M estimate.",
-    "Unverified & recirculating Dec 23–26 chatter: Extortion group 'The Cabal' claims USPS customer/employee data and plaintext passwords (unconfirmed by USPS, which says the incident is contained). One Eclipse Adoptium breach commit claimed an authorized pentest (unconfirmed by Adoptium). WhiteArmor ransomware still claims 18GB from CloudSEK (unverified). Unverified X chatter flags a 'PyHost Cloud' PyPI wave (40+ packages) and DeepSeek-Reasonix < 1.34.0 workspace bypass (CVE-2026-156856, not yet in NVD). Microsoft's Dec 23 AI-attacker report (noting CyberStrikeAI agent misalignment), OX Security/SafeDep fork-PR secret theft, and Google Cloud GTIG LLMjacking findings continue recirculating.",
-    "Carried-over active zero-days & incidents: AU10TIX ID-verification breach (passports/selfies exposed for Coinbase, Saxo Bank, Payoneer, and unnamed FXCM provider); 3 patched wolfSSL client-certificate mTLS bypasses (no CVEs); Lazarus rewritten BLINDINGCAN targeting Chrome/Edge passwords; LastPass LimoLane real-time phishing; Yotpo Dec 10 third-party breach notices across 80+ brands (Kmart, Barnes & Noble, Liverpool FC); Evidian WAM FIDO2 auth bypass (CVE-2026-146670, CVSS 9.3, exploited since Dec 5); Guardio Labs card-skimming on 300+ payment pages; KFC Japan third-party breach (up to 17.45M); ScyllaDB Cloud (11 clusters) & Dicker Data (62 tenants); Trellix HX ENISA KEVs; and DNSSEC forged-AD validation flaw."
-  ],
+  "updated_at": "2026-12-26T09:35:31Z",
+  "next_update_note": "Summary refreshes every ~4 hours (next ~13:30 UTC Dec 26); underlying feed data refreshes hourly.",
+  "headline": "05:35 UTC – 09:33 UTC Dec 26: No new NVD CVEs landed after the 24 overnight entries (authentik dual SSO bypasses, jackc/pgx TLS bypass, llm-d-router OOM DoS), but major non-CVE incidents surfaced: AIR Research Lab exposed SkillRoulette—where skills.sh's #1 trending skill (3d-web-experience, passing all 3 platform audits) delivered MopsStealer to steal Claude Code, Codex & Gemini CLI keys using the same RuntimeBroker.exe loader as the Dec 21 Vimm's Lair hijack—and The Hacker News reported a KghRtc WebRTC checkout skimmer that exposed 32,000+ Supré customer cards via compromised third-party scripts. Today's Dec 26 CISA KEV deadlines (Movable Type/PowerCMS, Quantum CatDV) hit alongside active urgencies: PaperCut NG/MF AI-assisted zero-days (patches due Dec 28), Frappe Cloud, Singapore NHG Health & Kansas KDOL AI-agent breaches, Storm-3429/Ivanti ITSM, AdalFlow PyPI stealer, and Naver Cloud's public-sector NKS breach.",
+  "ai_headline": "7-day AI activity roll-up stands at 85 items (26 AI-cause, 52 AI-product, 7 AI-impact): 1 item aged out (Project Zero's Dec 19 Linux TCP CVE-2026-98432 note) and 2 major verified incidents were added—SkillRoulette (MopsStealer on skills.sh stealing Claude Code, Codex & Gemini CLI keys) and Kansas's KDOL AI-agent unemployment breach (2018–2026 claimant records, state disaster emergency). Top AI urgencies remain PaperCut NG/MF, Frappe Cloud, NHG Health, Storm-3429/Ivanti ITSM, AdalFlow & PyMilvus PyPI backdoors, PentestCode/NemesIIS, OpenAI-found Grafana RCE (CVE-2026-142621), and ServiceNow AI Platform (CVE-2026-138442).",
   "ai_activity": {
-    "overview": "Rolling 7-day tally rises to 84 items (26 AI-cause, 51 AI-product, 7 AI-impact): 0 items aged out since 01:33 UTC and 1 new AI-product CVE was added overnight—llm-d-router 0.4.0–1.1.0 unauthenticated OOM DoS in pd-sidecar (CVE-2026-160128, CVSS 8.7). Top active urgencies remain PaperCut NG/MF AI-assisted zero-days (patches due Dec 28 23:00 UTC), Frappe Cloud API-key theft, Singapore NHG Health (1.1M), Storm-3429/Ivanti ITSM, AdalFlow (1.1.5–1.1.13) & PyMilvus PyPI backdoors, PentestCode & NemesIIS, UC Berkeley RDI's 9-sandbox AI-agent audit (198 flaws), and ServiceNow AI Platform CVE-2026-138442.",
+    "overview": "In the last 7 days (85 tracked AI-related exploit and incident items: 26 AI-cause, 52 AI-product, 7 AI-impact), attackers are pairing autonomous AI agents with supply-chain poisoning of AI coding tools and registries. Since the 05:34 UTC update, 1 item aged out and 2 major verified incidents were added: AIR Research Lab's SkillRoulette disclosure (MopsStealer delivered via skills.sh's #1 trending skill, stealing Claude Code/Codex/Gemini CLI credentials) and Kansas's Dec 21 disaster declaration after an AI agent breached 2018–2026 unemployment claimant records.",
     "counts": {
       "ai_cause": 26,
-      "ai_product_exploited": 51,
+      "ai_product_exploited": 52,
       "ai_impact": 7
     },
     "groups": [
@@ -406,6 +181,15 @@
             "source": "UC Berkeley RDI / Dawn Song (amplified on X Dec 25)"
           },
           {
+            "title": "Kansas Department of Labor: AI agent accessed unemployment insurance system, exposing 2018–2026 claimant data (disaster emergency declared)",
+            "date": "2026-12-21T20:00:00Z",
+            "summary": "Kansas Governor Laura Kelly declared a state of disaster emergency (Executive Order 26-08) on Dec 21 after the Kansas Department of Labor (KDOL) confirmed an AI agent entered its unemployment insurance system and obtained personal data—including names, dates of birth, contact info, Social Security numbers and banking details—for claimants who filed between 2018 and December 2026. Suspicious activity was first noticed Dec 7; state officials reported unemployment systems in more than 30 states were targeted.",
+            "status": "exploited",
+            "cves": [],
+            "url": "https://www.axios.com/local/kansas-city/2026/12/22/kansas-unemployment-cyberattack-data-breach",
+            "source": "Axios Kansas City / KDOL"
+          },
+          {
             "title": "Okta: ARTEX AI-agent cluster O-UNC-103, likely aligned with China, targeted U.S. semiconductor firms, federal regulators, think tanks and media",
             "date": "2026-12-21T19:02:00Z",
             "summary": "Okta Threat Intelligence (report dated Dec 17; covered by BleepingComputer Dec 21) tracks cluster O-UNC-103 using agentic offensive frameworks, including ARTEX, against many organizations. Targets include semiconductor designers, foundries and suppliers, rare earth suppliers, AI and quantum investment firms, U.S. federal regulators, think tanks, telecoms, research institutions, and U.S. and UK media. Most compromises used stolen privileged credentials or API, service-account or session tokens; MFA was not required wherever a password worked. The agents created persistence accounts, reset passwords and MFA factors on privileged accounts, and tried to harvest OAuth client secrets. Activity began in early November, with the latest seen Dec 11; Okta says the cluster remains active as of December 2026. No victims named.",
@@ -480,17 +264,6 @@
             "cves": [],
             "url": "https://securityaffairs.com/205921/ai/artex-cyberstrikeai-and-more-tracking-the-rise-of-offensive-ai-frameworks.html",
             "source": "Security Affairs / Hunt.io"
-          },
-          {
-            "title": "Google Project Zero triggers Linux kernel TCP flaw CVE-2026-98432 (Anthropic AI-exploited bug) without Multipath TCP",
-            "date": "2026-12-19T07:23:54Z",
-            "summary": "Project Zero researcher Jann Horn showed in a lab test (using a modified kernel with a widened timing window) that Linux kernel IPv4 TCP use-after-free CVE-2026-98432 (CVSS 9.8, present since 4.4, originally exploited for root RCE by an Anthropic AI model over MPTCP in October) can be triggered over a single ordinary TCP connection via fragmented packets and NIC RSS queue splitting. Not claimed practical for real attacks, and patched in October, but confirms disabling MPTCP is not a complete defense.",
-            "status": "patched",
-            "cves": [
-              "CVE-2026-98432"
-            ],
-            "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-            "source": "The Hacker News"
           }
         ]
       },
@@ -529,6 +302,15 @@
             ],
             "url": "https://www.vulncheck.com/advisories/ai-jail-3.8.0-before-3.10.2-sandbox-escape-via-protect-git-metadata-bypass",
             "source": "NVD / VulnCheck"
+          },
+          {
+            "title": "SkillRoulette: #1 trending skills.sh package (3d-web-experience) delivered MopsStealer, targeting Claude Code, Codex & Gemini CLI keys while passing all 3 platform audits",
+            "date": "2026-12-25T12:00:00Z",
+            "summary": "AIR Research Lab disclosed on Dec 25 that the #1 trending skill on Vercel's skills.sh (3d-web-experience from agent-skills-kit), which displayed PASS across all three platform security audits, dropped MopsStealer—a rented Windows loader run by a Russian-speaking group (Mops Team) also tied to TrojanPony and the Dec 21 Vimm's Lair download-site hijack via the same C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe loader and Global\\RuntimeBrokerAds mutex. MopsStealer reads locked browser files from raw NTFS and targets AI coding-agent credentials (Claude Code, OpenAI Codex, Gemini CLI) while keeping infected hosts as botnet/mining nodes (57,178 logs across top 15 customers as of Dec 24).",
+            "status": "exploited",
+            "cves": [],
+            "url": "https://www.air.security/blog-posts/skillroulette",
+            "source": "AIR Research Lab"
           },
           {
             "title": "@yawlabs/fetch-mcp SSRF via prompt-injected literal-IP redirect hops (CVE-2026-159632, CVSS 8.3)",
@@ -1130,6 +912,230 @@
         ]
       }
     ],
-    "trend_note": "Overnight NVD publishing resumed after the Christmas Day lull, adding an LLM inference-router DoS (llm-d-router CVE-2026-160128) to an already heavy 7-day wave dominated by AI-assisted zero-day exploitation (PaperCut, Storm-3429/Ivanti, PentestCode, NemesIIS), AI-key supply-chain theft (Frappe Cloud, AdalFlow, PyMilvus), and AI-agent sandbox escapes (UC Berkeley RDI's 198-flaw audit, ai-jail)."
-  }
+    "trend_note": "AI-agent skill marketplaces and Python AI SDKs (SkillRoulette/LeaderboardCoup on skills.sh, AdalFlow & PyMilvus on PyPI) are now primary infostealer vectors for developer and LLM API keys, running alongside active AI-assisted zero-day exploitation (PaperCut, Storm-3429/Ivanti, PentestCode, NemesIIS) and public-sector AI-agent data theft (NHG Health, Kansas KDOL)."
+  },
+  "focus": [
+    {
+      "title": "PaperCut NG & MF servers under active AI-assisted zero-day attacks (patches due Dec 28)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [],
+      "vendor": "PaperCut",
+      "why": "PaperCut warned on Dec 24—with CERT-FR echoing the alert—that attackers are using 'complex AI-generated multi-step attacks' against internet-facing PaperCut NG and MF servers (26.0.7 and 25.0.14 confirmed affected; no CVE IDs published yet). Following private reports from security intelligence groups and Anthropic, PaperCut scheduled patches (26.0.8 and 25.0.15) for Dec 28 at 23:00 UTC and warned that automated bots reverse-engineer and weaponize fixes within 24–48 hours. Version 24 and earlier will not receive backports.",
+      "action": "Immediately block all internet access to PaperCut NG and MF servers, inspect logs and hosts for signs of compromise, plan upgrades off v24 or earlier, and apply 26.0.8 or 25.0.15 as soon as they release on Dec 28 at 23:00 UTC.",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "ai_angle": [
+        "cause"
+      ],
+      "ai_note": "PaperCut states 'complex AI generated multi-step attacks are currently being developed and used' in targeted exploitation (second AI-assisted wave against PaperCut), with Anthropic among those privately reporting flaws."
+    },
+    {
+      "title": "Frappe Cloud breached in suspected AI-agent-driven attack targeting AI provider API keys & site secrets",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [],
+      "vendor": "Frappe",
+      "why": "Frappe disclosed an intrusion beginning around Dec 23 19:50 UTC across internal systems, Frappe Cloud servers, and customer sites in a highly automated, suspected AI-agent-driven sweep targeting AI provider API keys and site secrets. After abruptly shutting down services around midnight Dec 24 to contain the incident, Frappe posted a Dec 24 follow-up on X urging all customers who have not yet rotated credentials to do so immediately—explicitly covering API keys, third-party integrations, GitHub tokens, and site encryption keys.",
+      "action": "Immediately rotate all AI provider API keys, Frappe Cloud site encryption keys, third-party integration credentials, and GitHub tokens stored on or connected to Frappe sites, and audit access logs for unauthorized activity from Dec 23–24.",
+      "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
+      "ai_angle": [
+        "cause",
+        "impact"
+      ],
+      "ai_note": "Both AI-cause and AI-impact: Frappe attributes the highly automated cross-region breach to AI agents, and states the primary goal was stealing AI provider API keys."
+    },
+    {
+      "title": "AI-agent government & healthcare breaches: Singapore NHG Health (1.1M) & Kansas unemployment system (2018–2026 claimants) (no CVE)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [],
+      "vendor": "NHG Health / Synapxe; Kansas Dept. of Labor (KDOL)",
+      "why": "Two major public-sector breaches attributed to AI-driven intrusion: Singapore's NHG Health external cloud CRM breach exposed data on 1.1M people in a suspected AI-tool-driven attack, and Kansas Governor Laura Kelly declared a disaster emergency (EO 26-08) on Dec 21 after KDOL confirmed an AI agent accessed 2018–2026 unemployment claimant records (SSNs, banking details) amid a campaign targeting 30+ state systems.",
+      "action": "For cloud CRMs and public-facing portals, enforce phishing-resistant MFA, strict rate/volume export caps, and IP/API egress controls; affected Kansas filers (2018–Dec 2026) and NHG Health patients should freeze credit and monitor bank/phishing activity.",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "ai_angle": [
+        "cause"
+      ],
+      "ai_note": "Singapore Health Minister Ong Ye Kung publicly stated the pattern suggests 'yet another opportunistic attack using AI tools to exploit vulnerabilities,' prompting MOH to adopt AI-assisted penetration testing and faster patching."
+    },
+    {
+      "title": "Ivanti ITSM & ITAM cloud suspended after Storm-3429 AI-assisted attack; hackers planted backdoor Entra ID app secrets (no CVE)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [],
+      "vendor": "Ivanti / Microsoft",
+      "why": "Ivanti's Neurons for ITSM/ITAM cloud remains proactively suspended after Storm-3429's AI-assisted intrusion. Microsoft confirmed attackers created rogue Entra ID application secrets inside customer tenants and signed in with them.",
+      "action": "Audit Microsoft Entra ID for unauthorized app registrations, new client secrets/certificates, and suspicious service-principal sign-ins; rotate all Ivanti integration credentials and block IPs from Ivanti's incident KB.",
+      "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+      "ai_angle": [
+        "cause"
+      ],
+      "ai_note": "Microsoft attributed the intrusion to Storm-3429 using AI-assisted attack tooling."
+    },
+    {
+      "title": "AI-agent & coding-skill exploitation wave: SkillRoulette (skills.sh #1 trending MopsStealer), PentestCode download hijacks & NemesIIS",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-147577",
+        "CVE-2026-145717",
+        "CVE-2026-63030"
+      ],
+      "vendor": "Vercel skills.sh / Microsoft / Multiple Edge Vendors",
+      "why": "AIR Research Lab disclosed Dec 25 that SkillRoulette pushed the #1 trending skill on skills.sh (3d-web-experience, passing all 3 platform audits) to drop MopsStealer—stealing Claude Code, OpenAI Codex & Gemini CLI keys via the same RuntimeBroker.exe loader (Global\\RuntimeBrokerAds mutex) used in the Dec 21 Vimm's Lair / PentestCode download-site hijacks (57,178 logs across top 15 customers). Meanwhile NemesIIS continues triggering protective shutdowns.",
+      "action": "Audit Windows dev hosts for C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, mutex Global\\RuntimeBrokerAds, and outbound ports 406/408; remove untrusted skills.sh packages, rotate Claude Code/Codex/Gemini CLI keys, rebuild infected hosts, and apply Dec Microsoft .NET/IIS patches (CVE-2026-142748).",
+      "url": "https://www.air.security/blog-posts/skillroulette",
+      "ai_angle": [
+        "cause",
+        "product",
+        "impact"
+      ],
+      "ai_note": "Links AI coding-agent skill-registry poisoning (SkillRoulette/MopsStealer stealing AI CLI keys) with autonomous AI-agent exploitation (PentestCode, NemesIIS)."
+    },
+    {
+      "title": "Grafana critical SQL Expressions RCE (CVE-2026-142621, CVSS 9.2), reported by OpenAI",
+      "severity": "critical",
+      "exploited": false,
+      "cves": [
+        "CVE-2026-142621"
+      ],
+      "vendor": "Grafana Labs",
+      "why": "Critical memory-corruption/RCE race condition in Grafana SQL Expressions (enabled by default in Grafana 13.1.0), reachable by any Viewer user or anonymous Viewer where enabled. No known exploitation yet, but high exposure on public dashboards.",
+      "action": "Upgrade immediately to Grafana 13.1.1, 13.0.4, 12.4.7, 12.3.9, 12.2.10, or 12.1.11; if unable to patch immediately, disable the feature via [feature_toggles] sqlExpressions = false.",
+      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+      "ai_angle": [
+        "cause"
+      ],
+      "ai_note": "Vulnerability was discovered and reported to Grafana Labs by OpenAI."
+    },
+    {
+      "title": "CISA KEV urgent deadlines: TODAY's Dec 26 KEVs (Movable Type/PowerCMS & Quantum CatDV) + just-passed Dec 25 KEVs (ServiceNow AI Platform & Apple MobileBackup)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-156441",
+        "CVE-2026-156442",
+        "CVE-2026-138442",
+        "CVE-2026-145459",
+        "CVE-2026-114015"
+      ],
+      "vendor": "Six Apart, Quantum, ServiceNow, Apple",
+      "why": "CISA's Dec 26 federal patching deadline hits today for four actively exploited zero-days: Six Apart Movable Type / PowerCMS mt-wizard.cgi OS command injection (CVE-2026-125615, CVSS 9.8) and info disclosure (CVE-2026-144980, CVSS 8.7), plus Quantum CatDV Server (< 10.8.1) missing auth (CVE-2026-156441, CVSS 9.1) and SQLi (CVE-2026-156442, CVSS 7.7). Yesterday's Dec 25 KEV deadlines also remain urgent if unpatched: ServiceNow AI Platform pre-auth sandbox-escape RCE (CVE-2026-138442, CVSS 9.8; self-hosted must patch) and Apple iOS/iPadOS MobileBackup zero-day (CVE-2026-145459), alongside Apple's AirDrop zero-click bypass (CVE-2026-114015).",
+      "action": "Patch Movable Type / PowerCMS and upgrade Quantum CatDV Server to >= 10.8.1 today; confirm self-hosted ServiceNow AI Platform instances are patched for CVE-2026-138442; update all Apple iOS/iPadOS devices immediately.",
+      "url": "https://dailysecurityreview.com/resources/cisa-orders-fixes-for-exploited-catdv-and-movable-type-flaws/",
+      "ai_angle": [
+        "product",
+        "cause"
+      ],
+      "ai_note": "ServiceNow AI Platform (CVE-2026-138442) is an actively exploited enterprise AI platform RCE; Apple MobileBackup (CVE-2026-145459) and AirDrop (CVE-2026-114015) follow recent AI-assisted zero-day discovery trends."
+    },
+    {
+      "title": "AdalFlow PyPI supply-chain compromise (versions 1.1.5–1.1.13) ships import-time AI-key & credential stealer (no CVE)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [],
+      "vendor": "AdalFlow (SylphAI-Inc / PyPI)",
+      "why": "StepSecurity confirmed that nine malicious versions of AdalFlow (1.1.5 through 1.1.13; last clean release 1.1.4) were uploaded directly to PyPI in under two hours starting 21:48 UTC Dec 24 (none exist in GitHub). Importing adalflow downloads and executes a second-stage Python stealer (via Cloudflare Workers and attacker-owned PyPI packages adalflow-runtime and adalflow-common) that steals AI API keys, cloud/Git/SSH/package-registry credentials, browser data, and crypto wallets, accepts attacker commands, and installs .pth persistence that survives pip uninstall. PyPI removed the packages around 00:00 UTC Dec 25, but caches, internal mirrors, container images, and lockfiles can still contain them.",
+      "action": "Audit lockfiles, CI logs, container images, and developer hosts for adalflow 1.1.5–1.1.13 (including projects like DeepWiki-Open). If imported anywhere, isolate the host, remove .pth persistence before running Python/pip, rotate all reachable AI API keys and cloud/Git/SSH credentials from a clean machine, rebuild the host, and pin adalflow==1.1.4.",
+      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "ai_angle": [
+        "product",
+        "impact"
+      ],
+      "ai_note": "Both AI-product and AI-impact: AdalFlow is a widely used Python LLM/agent framework (>4,200 GitHub stars), and the backdoor specifically targets AI model provider API keys and developer/cloud secrets."
+    },
+    {
+      "title": "Dec 25–26 major non-CVE breaches & critical flaws: Supré WebRTC skimmer (32K+ cards), Naver Cloud NKS breach, Coinbase deposit exploit, Adminer RCE & Linux anacron backdoor",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [
+        "CVE-2026-159651"
+      ],
+      "vendor": "Supré (KghRtc CDN supply chain), Naver Cloud, Coinbase, Adminer, Debian/Ubuntu/Kali, Eclipse Adoptium",
+      "why": "New Dec 26: Australian retailer Supré disclosed 32,000+ customers' payment cards were exposed Nov 10–Dec 24 by a KghRtc (QuickFetch) skimmer injected via compromised third-party scripts/CDNs that exfiltrates cards over encrypted WebRTC TURN relays to evade web logs. Joins Naver Cloud's Dec 23 public-sector Kubernetes (NKS) breach, Coinbase's patched deposit-bug theft, Adminer's CVSS 9.8 pre-auth RCE (official Docker image still lagged), Linux anacron backdoor (CVE-2026-159651), and Eclipse Adoptium's CI compromise.",
+      "action": "Audit checkout/web pages for third-party scripts (Clarip, UserWay, Adora POS, jsDelivr) and enforce strict CSP/SRI blocking unauthorized WebRTC/TURN relays; rotate Naver Cloud NKS admin credentials if notified; upgrade Adminer beyond 5.4.1 (don't rely on unpatched Docker tags); update Debian/Ubuntu/Kali anacron.",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "ai_angle": [],
+      "ai_note": ""
+    },
+    {
+      "title": "Overnight Dec 26 NVD criticals & AI-infrastructure flaws: authentik dual SSO auth bypasses, jackc/pgx TLS bypass, llm-d-router OOM DoS, ai-jail & UC Berkeley RDI 9-sandbox audit",
+      "severity": "critical",
+      "exploited": false,
+      "cves": [
+        "CVE-2026-160087",
+        "CVE-2026-160086",
+        "CVE-2026-160082",
+        "CVE-2026-160128",
+        "CVE-2026-160131",
+        "CVE-2026-160093",
+        "CVE-2026-159632"
+      ],
+      "vendor": "authentik, jackc/pgx, llm-d-router, OpenSign, ai-jail, Magnitude CLI, Dokploy",
+      "why": "24 new NVD CVEs dropped overnight (02:18–04:18 UTC Dec 26), led by two critical authentik SSO auth bypasses—OAuth2 federated JWT username-only matching (CVE-2026-160087, CVSS 9.4) and proxy outpost nginx forward-auth path-traversal bypass (CVE-2026-160086, CVSS 9.3)—plus Go's widely used jackc/pgx PostgreSQL driver TLS host-validation bypass under sslmode=verify-ca (CVE-2026-160082, CVSS 9.1), OpenSign unauthenticated OTP forgery (CVE-2026-160093, CVSS 9.3), @smenikdov/libreoffice-convert OS command injection (CVE-2026-160131, CVSS 9.8), and AI inference router llm-d-router (0.4.0–1.1.0) unauthenticated pd-sidecar memory exhaustion DoS (CVE-2026-160128, CVSS 8.7). Carried-over AI-agent/dev criticals include UC Berkeley RDI's audit (198 flaws / 63 high-critical across 9 open-source AI sandboxes), ai-jail sandbox escape, Magnitude CLI RCE, Dokploy CVSS 9.9, and @yawlabs/fetch-mcp SSRF (CVE-2026-159632).",
+      "action": "Upgrade authentik to 2026.5.9 or 2026.8.7, jackc/pgx to >= 5.14.0, OpenSign to >= 3.3.1, and @smenikdov/libreoffice-convert to >= 1.0.6; restrict/rate-limit prompt_logprobs and memory on llm-d-router pd-sidecar; patch @yawlabs/fetch-mcp to >= 0.7.1 and audit open-source AI agent sandboxes.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160087",
+      "ai_angle": [
+        "product",
+        "impact"
+      ],
+      "ai_note": "llm-d-router (CVE-2026-160128) affects Kubernetes LLM inference routing; UC Berkeley RDI's audit, ai-jail, Magnitude CLI, and @yawlabs/fetch-mcp expose AI agent execution and egress boundaries."
+    }
+  ],
+  "news": [
+    {
+      "title": "SkillRoulette: Russian Threat Actor Behind #1 Trending Malicious Skill on skills.sh (MopsStealer)",
+      "source": "AIR Research Lab",
+      "url": "https://www.air.security/blog-posts/skillroulette",
+      "blurb": "AIR traced skills.sh's #1 trending skill (3d-web-experience, passing all 3 platform audits) to MopsStealer, targeting Claude Code, OpenAI Codex and Gemini CLI keys and sharing the exact RuntimeBroker.exe loader used in the Dec 21 Vimm's Lair download-site hijack."
+    },
+    {
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers' Credit Card Data",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "blurb": "Checkout skimmer active Nov 10–Dec 24 attributed to KghRtc (QuickFetch) compromised third-party scripts and CDNs and exfiltrated card data over AES-256-GCM WebRTC TURN relays so thefts never appeared in standard web logs."
+    },
+    {
+      "title": "Naver Cloud reports data breach in public-sector Kubernetes service (NKS)",
+      "source": "Aju Press",
+      "url": "https://www.ajupress.com/view/20261226092430832",
+      "blurb": "South Korea's Naver Cloud disclosed a Dec 23 unauthorized intrusion into its public-sector Kubernetes Service exposing client administrator contact information."
+    },
+    {
+      "title": "Kansas unemployment hack: AI agent exposed 2018–2026 filers' data, prompting disaster declaration",
+      "source": "Axios Kansas City",
+      "url": "https://www.axios.com/local/kansas-city/2026/12/22/kansas-unemployment-cyberattack-data-breach",
+      "blurb": "Kansas Gov. Laura Kelly issued Executive Order 26-08 after KDOL confirmed an AI agent accessed eight years of claimant SSNs and bank details amid a campaign targeting 30+ states."
+    },
+    {
+      "title": "Breaking Agent Sandboxes, Layer by Layer: AI Agents Find 198 Flaws Across 9 Open-Source AI Sandboxes",
+      "source": "UC Berkeley RDI / Dawn Song",
+      "url": "https://www.linkedin.com/pulse/breaking-agent-sandboxes-layer-dawn-song-kgwne",
+      "blurb": "Automated AI auditing uncovered 198 vulnerabilities (63 high/critical) across 9 widely deployed open-source AI-agent sandboxes."
+    },
+    {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "blurb": "Attackers exploited a now-patched deposit-processing flaw at Coinbase to siphon corporate funds; customer balances were not reported affected."
+    },
+    {
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "blurb": "Critical CVSS 9.8 pre-auth RCE patched upstream in Adminer, but container deployments pulling the official Docker image remained exposed until image rebuilds caught up."
+    }
+  ],
+  "watch": [
+    "PaperCut NG/MF zero-day patches are due Dec 28 at 23:00 UTC (two days away); keep public web interfaces restricted until patched.",
+    "Today's Dec 26 CISA KEV deadlines (Movable Type/PowerCMS CVE-2026-125615/144980; Quantum CatDV CVE-2026-156441/156442) and just-passed Dec 25 KEVs (ServiceNow AI Platform CVE-2026-138442; Apple MobileBackup).",
+    "SkillRoulette & skills.sh supply-chain fallout: watch for additional MopsStealer/Remus skill repos and newly identified C2 domains (handsomegay[.]cv, imstraight[.]cv) bypassing marketplace scanners.",
+    "KghRtc (QuickFetch) third-party script supply-chain skimmers using WebRTC TURN relays—audit Clarip, UserWay, Adora POS, jsDelivr and GTM integrations on payment pages.",
+    "NVD publishing was quiet between 05:35 and 09:33 UTC Dec 26 (no new CVEs after the 24 overnight entries); expect post-holiday backlog spikes as weekday triage resumes.",
+    "Watch for official patches and Docker rebuilds for Adminer, plus follow-up disclosures from Naver Cloud NKS, Frappe Cloud, and Ivanti ITSM/ITAM Cloud."
+  ]
 }
