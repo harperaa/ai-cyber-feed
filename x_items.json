@@ -2,14 +2,14 @@
  {
   "url": "https://x.com/Friers17Reggie/status/2137027025101623334",
   "author": "Friers17Reggie",
-  "text": "I built a 3-bot AI and security research stack as a hands-on project to bridge vulnerability management with AI agent security.\n\nInstead of giving one general-purpose agent broad permissions, I split the work across three single-purpose specialists:\n\n- Infosec Digest: watches https://t.co/Zc1YE8Urqs",
+  "text": "I built a 3-bot AI and security research stack as a hands-on project to bridge vulnerability management with AI agent security.\n\nInstead of giving one general-purpose agent broad permissions, I split the work across three single-purpose specialists:\n\n- Infosec Digest: watches primary sources weekday mornings for exploited CVEs, CISA KEV adds, breaches, and supply-chain hits, then sends an action-first brief (or stays silent if nothing is in scope).\n\n- CVE Advisory: takes a CVE ID on demand, cross-checks NVD, CISA KEV, FIRST EPSS, and vendor advisories, and outputs a print-friendly PDF with detection ideas and a patch-priority call.\n\n- LLM Security: researches prompt injection, agent/MCP tool-use risks, RAG and supply-chain poisoning, and OWASP / MITRE ATLAS, ending every cited brief with the strongest reason its conclusion could be wrong.\n\nThe real project was the guardrails: read-only access by default (no posting, emailing, scanning, or exploit code), strict lane boundaries so each bot refuses out-of-scope tasks, untrusted-content handling that treats web pages and posts as data only, and human approval before anything leaves the system.\n\nBiggest takeaway: splitting agents by job and locking down permissions solves more security problems than a longer system prompt ever will.",
   "created_at": "2026-12-27T03:25:21.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/DailyDarkWeb/status/2136799266655891568",
   "author": "DailyDarkWeb",
-  "text": "🚨 UNDERGROUND BUYER SOLICITS STOLEN CLAUDE, GPT &amp; GEMINI API KEYS AT 60–65% REVENUE SHARE\n\nA threat actor operating as ttxiaopang on an underground forum (raidforums[.]im) is soliciting bulk supplies of stolen LLM and cloud AI API keys under an ongoing revenue-share model rather https://t.co/5pBHrEHaSB",
+  "text": "🚨 UNDERGROUND BUYER SOLICITS STOLEN CLAUDE, GPT & GEMINI API KEYS AT 60–65% REVENUE SHARE\n\nA threat actor operating as ttxiaopang on an underground forum (raidforums[.]im) is soliciting bulk supplies of stolen LLM and cloud AI API keys under an ongoing revenue-share model rather than one-off credential purchases.\n\nAccording to the listing, the operation targets:\n* Anthropic Claude, Azure-hosted Claude, and AWS-hosted Claude API keys\n* OpenAI GPT and Azure GPT API keys\n* Google Vertex Gemini API keys\n* Revenue share quoted at $60–$65 per $100 consumed (settled hourly or per $100 of usage), backed by advertised management panels and real-time usage tracking\n\nNo specific victim organization is named and no breach is claimed; the listing is a criminal procurement advertisement.\n\n⚠️ Analyst Note:\nRevenue-share recruitment with live consumption panels points to a maturing underground proxy and resale ecosystem monetizing hijacked enterprise AI API quotas at scale. Organizations running cloud-hosted LLM workloads should audit API key scopes, enforce strict spending caps and anomaly alerts, and rotate any keys exposed in code repositories, CI/CD logs, or developer endpoints.\n\n#DDW #DarkWeb #AI #LLM #CloudSecurity #ThreatIntelligence #CyberSecurity",
   "created_at": "2026-12-26T12:20:19.000Z",
   "cves": []
  },
@@ -25,21 +25,21 @@
  {
   "url": "https://x.com/JamesEllisonAI/status/2136792666868240567",
   "author": "JamesEllisonAI",
-  "text": "Before you install the next AI agent skill from GitHub, read this.\n\nSkills aren't just prompts — they can execute real code with your agent's permissions.\n\nIn NVIDIA's analyzed 31,132-skill dataset:\n• 26.1% contained vulnerabilities\n• 5.2% showed likely malicious intent\n\nSo",
+  "text": "Before you install the next AI agent skill from GitHub, read this.\n\nSkills aren't just prompts — they can execute real code with your agent's permissions.\n\nIn NVIDIA's analyzed 31,132-skill dataset:\n• 26.1% contained vulnerabilities\n• 5.2% showed likely malicious intent\n\nSo NVIDIA open-sourced SkillSpector (Apache-2.0) to scan skills before you trust them:\n\n• Scans Git repos, URLs, zips, folders, or a single SKILL.md\n• 71 vulnerability patterns across 17 categories (prompt injection, data exfiltration, supply chain, MCP tool poisoning & least privilege)\n• Fast static pass (`--no-llm`) + optional LLM semantic pass\n• Live CVE checks via https://t.co/Qw3GUuStqm + 0–100 risk score\n• Outputs Terminal, JSON, Markdown, or SARIF\n\nWorks for Claude Code, Codex CLI, and Gemini CLI skills.\n\nI put the official GitHub repo + one-line install & scan commands in the first reply — worth bookmarking before your next `npx skills add` 👇",
   "created_at": "2026-12-26T11:54:06.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/unccno/status/2136861637034615194",
   "author": "unccno",
-  "text": "PyMilvus Supply-Chain Attack Targets Cloud and AI Developer Credentials\n\nResearchers discovered a malicious release of PyMilvus, the official Python SDK for Zilliz's Milvus vector database. Version **3.0.6** was published to PyPI through the project's own release pipeline and",
+  "text": "PyMilvus Supply-Chain Attack Targets Cloud and AI Developer Credentials\n\nResearchers discovered a malicious release of PyMilvus, the official Python SDK for Zilliz's Milvus vector database. Version **3.0.6** was published to PyPI through the project's own release pipeline and remained available for approximately 30 minutes on December 22.\n\nThe injected code was designed to run automatically when the package was imported and collect cloud credentials, source-control tokens, environment variables and authentication material for AI developer tools, including Claude Code and Gemini CLI.\n\nThere is an important qualification: researchers found a bug in the credential-stealing code that caused it to crash before reaching the data-exfiltration stage. The published version was therefore not expected to successfully transmit collected data.\n\nThe incident highlights how compromised build automation and trusted publishing workflows can put developer environments at risk.\n\nAction: Check dependency inventories for PyMilvus 3.0.6, remove the compromised release, pin to the safe 3.0.5 version, rebuild affected environments and review CI/CD logs. Rotate potentially exposed secrets as a precaution.\n\nSource: https://t.co/o4lzTWhHt7",
   "created_at": "2026-12-26T16:28:09.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/unccno/status/2136861672438661629",
   "author": "unccno",
-  "text": "CISA Urges Immediate Patching of Exploited ServiceNow Zero-Day\n\nCISA has added CVE-2026-138442 to its Known Exploited Vulnerabilities catalog, warning that the critical ServiceNow AI Platform flaw is being exploited in the wild.\n\nRated 9.3 on the CVSS scale, the vulnerability is a sandbox escape caused by unsafe reflection. It could allow a remote, unauthenticated attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.\n\nServiceNow says it detected limited exploitation before remediation and notified affected customers. Security updates are available for the Zurich, Australia, Brazil and Yokohama releases. CISA set a December 25 remediation deadline for federal civilian agencies.\n\nAction: ServiceNow administrators should verify that their instances are running patched releases, including self-hosted environments. Review logs for suspicious activity and investigate possible compromise rather than treating patch installation as the only response.\n\nSource: https://t.co/4zvmVzAfMW",
+  "text": "CISA Urges Immediate Patching of Exploited ServiceNow Zero-Day\n\nCISA has added CVE-2026-138442 to its Known Exploited Vulnerabilities catalog, warning that the critical ServiceNow AI Platform flaw is being exploited in the wild.\n\nRated 9.3 on the CVSS scale, the vulnerability is",
   "created_at": "2026-12-26T16:28:18.000Z",
   "cves": [
    "CVE-2026-138442"
@@ -55,7 +55,7 @@
  {
   "url": "https://x.com/taohuang_/status/2137031414457782564",
   "author": "taohuang_",
-  "text": "Frappe Cloud just disclosed a breach they believe was run by AI agents. The agents swept servers for four hours to harvest customers' AI provider API keys.\n\nThe timeline they published yesterday is wild. Suspicious requests started at 15:30 IST on Dec 23. By 18:13 the attacker",
+  "text": "Frappe Cloud just disclosed a breach they believe was run by AI agents. The agents swept servers for four hours to harvest customers' AI provider API keys.\n\nThe timeline they published yesterday is wild. Suspicious requests started at 15:30 IST on Dec 23. By 18:13 the attacker reached a Frappe Cloud server. From 19:00 to 23:07, the attacker scanned site databases across regions and pulled site_config.json, bench env vars, GitHub tokens, and the encryption_key that protects saved secrets.\n\nTheir postmortem is a useful checklist for any multi-tenant SaaS team:\n\n- Field-level DB encryption fails once the encryption_key sits on the same host as the app config. One compromised server hands over both.\n- Deleting a leaked key from your app settings does not cancel it. You have to revoke it at the upstream AI, payment, email, cloud storage, or GitHub provider and check billing logs back to the breach window.\n- Rotating existing passwords misses persistence. On a subset of sites the attacker logged in, minted new API keys, and added Server Scripts to keep access after a reset.\n\nCredit to Frappe for publishing a blunt hour-by-hour timeline within 24 hours.\n\nOfficial incident report in the reply below.",
   "created_at": "2026-12-27T03:42:47.000Z",
   "cves": []
  },
@@ -71,15 +71,15 @@
  {
   "url": "https://x.com/Dadiefz/status/2136868643212234994",
   "author": "Dadiefz",
-  "text": "10 open-source repos that turn your AI agent into a security audit studio.\n\nIf you are shipping AI agents to production without automated red-teaming and hard tool-call guardrails, your stack is exposed.\n\nLLM red-teaming and runtime guardrails:\n01 → NVIDIA Garak — automated LLM",
+  "text": "10 open-source repos that turn your AI agent into a security audit studio.\n\nIf you are shipping AI agents to production without automated red-teaming and hard tool-call guardrails, your stack is exposed.\n\nLLM red-teaming and runtime guardrails:\n01 → NVIDIA Garak — automated LLM vulnerability and jailbreak scanner\nhttps://t.co/CRCJW0mIgD\n\n02 → NVIDIA NeMo Guardrails — programmable safety layer checking inputs, outputs, and tool calls before execution\nhttps://t.co/ZZrwCofyu0\n\n03 → Promptfoo — open-source prompt evals and CI red-teaming for AI apps\nhttps://t.co/vB86Yf2pe7\n\n04 → LLM Guard — input/output firewall blocking prompt injection and PII leaks\nhttps://t.co/kiVT9toxVI\n\n05 → Microsoft PyRIT — Python risk-identification toolkit for multi-turn generative AI red-teaming\nhttps://t.co/fj6zFz350t\n\nAgentic code auditing and secret scanning:\n06 → Vercel DeepSec — agent-powered scanner hunting complex bugs across large codebases\nhttps://t.co/2qsAInINjJ\n\n07 → Google Mantis — toolkit for AI coding agents to find, reproduce, and patch code vulnerabilities\nhttps://t.co/nK52oZxt4G\n\n08 → Semgrep — fast static code analysis with readable custom security rules\nhttps://t.co/2ht3Qrh1Jm\n\n09 → TruffleHog — scans full git history for leaked secrets and verifies live keys\nhttps://t.co/8OQBrmARNN\n\n10 → Nuclei — template-driven vulnerability scanner tracking new CVEs fast\nhttps://t.co/UrvNXi3woc\n\nRun 01, 03, and 05 before launch, put 02 or 04 in front of live tool calls, and gate every commit with 08 and 09 🔖",
   "created_at": "2026-12-26T16:56:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/mspbrief/status/2136849521883644248",
-  "author": "mspbrief",
-  "text": "Connect MSPbots to PSA, RMM, M365, or CloudRadial? MSPbots is offline for Emergency Maintenance after a security incident. Revoke all MSPbots API keys &amp; rotate secrets now. #MSP #CyberSecurity\nhttps://t.co/nwJ42RpaQC\nSubscribe free:\nhttps://t.co/yMoNRKt1K4 https://t.co/dhfaQvnH0b",
-  "created_at": "2026-12-26T15:40:01.000Z",
+  "url": "https://x.com/Mohadiz/status/2136887769234395333",
+  "author": "Mohadiz",
+  "text": "your app might look production-ready, but is it actually secure?\n\nbefore launching your next SaaS, make sure you're not leaving the door open for hackers.\n\nthings indie hackers often overlook:\n\n- weak authentication and password hashing\n- exposed API keys and secrets\n- SQL injection and XSS vulnerabilities\n- missing CSRF protection\n- no rate limiting\n- insecure session cookies\n- unprotected admin routes\n- unrestricted file uploads\n- client-side payment validation\n- vulnerable dependencies\n- debug mode enabled in production\n- leaked credentials in Git history\n\nhere's something worth doing before your next launch.\n\nask Claude Code to act as your security engineer.\n\ncopy this prompt:\n\n\"Act as a senior application security engineer. Audit my entire codebase before production.\n\ncheck authentication, authorization, password hashing, API keys, database security, SQL injection, XSS, CSRF, CORS, rate limiting, session cookies, file uploads, payment validation, security headers, dependencies, environment variables, exposed files and leaked Git secrets.\n\nIdentify vulnerabilities, explain their severity, and fix them directly in the codebase.\n\nadd tests for every fix, run the existing test suite, and verify that nothing breaks.\n\ndon't just give me recommendations. Implement the fixes.\n\nfinally, generate a report showing what you found, what you fixed, what's still vulnerable, and what requires manual action.\n\nnever assume something is secure without verifying it.\"\n\none reminder: review the changes and get an independent security assessment before handling real user data.\n\nbetter to spend an hour securing your app than a week dealing with a breach.",
+  "created_at": "2026-12-26T18:12:00.000Z",
   "cves": []
  },
  {
@@ -92,23 +92,23 @@
  {
   "url": "https://x.com/DrZiaieTabari/status/2136995344479068175",
   "author": "DrZiaieTabari",
-  "text": "Everyone in AI security is obsessing over prompt injection.\n\nMeanwhile, a single malicious browser tab can invoke your AI agent's local MCP tools without touching the model at all.\n\nCVE-2026-159434 (CVSS 4.0 score 7.6 High, CVSS 3.1 score 6.8 Medium) hits OpenClaw's mcporter https://t.co/O5zemIm5km https://t.co/Vo6bAvO7XW",
+  "text": "Everyone in AI security is obsessing over prompt injection.\n\nMeanwhile, a single malicious browser tab can invoke your AI agent's local MCP tools without touching the model at all.\n\nCVE-2026-159434 (CVSS 4.0 score 7.6 High, CVSS 3.1 score 6.8 Medium) hits OpenClaw's mcporter versions 0.11.0 through 0.20.0.\n\nThe flaw is brutally simple:\n- In HTTP server mode, the serveHttp() handler routed /mcp requests without checking Host or Origin headers and without requiring authentication.\n- Any malicious website open in the operator's browser could use DNS rebinding to send requests to the local bridge and call bridged MCP tools with arbitrary arguments, including reading and writing files.\n- No jailbreak. No poisoned prompt. The model never even saw the request.\n\nLocalhost is not a security boundary when a browser shares the same machine.\n\nPractical checklist if you run local MCP bridges or agent harnesses:\n1. Update mcporter to 0.20.1 immediately.\n2. Audit whether any agent bridge runs in HTTP mode and list every tool and filesystem scope attached to it.\n3. Require strict Host and Origin header validation on every local HTTP endpoint that exposes agent tools.\n4. Enforce bearer token authentication even on loopback interfaces so browsers cannot silently talk to local ports.\n5. Separate high-privilege tools (filesystem writes, shell access, credentials) from always-on local bridges.\n\nHot take: 90% of real-world AI agent compromises over the next year will look like classic web and IAM bugs in the plumbing, not clever prompt injections. Agree or disagree?",
   "created_at": "2026-12-27T01:19:28.000Z",
   "cves": [
    "CVE-2026-159434"
   ]
  },
  {
-  "url": "https://x.com/maduraigak/status/2137018389663195453",
-  "author": "maduraigak",
-  "text": "One copied configuration file can turn a routine code upload into a credential leak.\n\nGitHub’s 26 December update adds secret-scanning coverage for Anthropic OAuth credentials, Baseten API keys, LogicMonitor SCIM tokens and Stone Pagamentos payment API keys. There is a useful",
-  "created_at": "2026-12-27T02:51:02.000Z",
+  "url": "https://x.com/mspbrief/status/2136849521883644248",
+  "author": "mspbrief",
+  "text": "Connect MSPbots to PSA, RMM, M365, or CloudRadial? MSPbots is offline for Emergency Maintenance after a security incident. Revoke all MSPbots API keys &amp; rotate secrets now. #MSP #CyberSecurity\nhttps://t.co/nwJ42RpaQC\nSubscribe free:\nhttps://t.co/yMoNRKt1K4 https://t.co/dhfaQvnH0b",
+  "created_at": "2026-12-26T15:40:01.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/spacemanfaure/status/2136987215771189530",
   "author": "spacemanfaure",
-  "text": "Heads up on the new Apple security update if you've got an iPhone or iPad, go install iOS 27.3.1 right now. Apple pushed it to patch an active zero-day flaw in MobileBackup (CVE-2026-145459) that hackers were already using in targeted attacks, and CISA flagged it as actively exploited. Takes two minutes in Settings, General, Software Update. Don't put this one off.",
+  "text": "Heads up on the new Apple security update if you've got an iPhone or iPad, go install iOS 27.3.1 right now. Apple pushed it to patch an active zero-day flaw in MobileBackup (CVE-2026-145459) that hackers were already using in targeted attacks, and CISA flagged it as actively https://t.co/dMwgZGfbi8",
   "created_at": "2026-12-27T00:47:10.000Z",
   "cves": [
    "CVE-2026-145459"
@@ -122,31 +122,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/effinitiveWatch/status/2136915088967672086",
-  "author": "effinitiveWatch",
-  "text": "Nine backdoored AdalFlow releases (1.1.5–1.1.13) hit PyPI in under two hours on Dec 24. Importing the LLM framework pulls a stealer targeting AI API keys, cloud creds, and SSH keys.\n\nDisable persistence before running Python/pip, rotate creds from a clean host, and rebuild.",
-  "created_at": "2026-12-26T20:00:33.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Ash_born13/status/2136739687847080298",
-  "author": "Ash_born13",
-  "text": "A CVE rated 6.5 could deserve attention before one rated 9.8.\n\nCVSS tells you severity.\nCISA KEV tells you about known exploitation.\n\nI added both filters to UniSave.\n\nSee medium-severity CVEs already exploited in the wild 👇\n\nhttps://t.co/OjiEbqzl8R",
-  "created_at": "2026-12-26T08:23:34.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/PatchOnChain/status/2136922072115024033",
-  "author": "PatchOnChain",
-  "text": "36 CVEs hit mcp-atlassian (CVSS 10.0) &amp; Google Agent Mesh patched 2 auth bypasses on Dec 23.\n\nNo prompt injection needed. Just an unstripped X-Mesh-Mcp-Tool header, Go vs Python JSON key collisions &amp; SSE skipping auth.\n\nHow An MCP Can Hack You: https://t.co/ugu0YktNTx",
-  "created_at": "2026-12-26T20:28:18.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/_pksharma/status/2136901611876196762",
-  "author": "_pksharma",
-  "text": "🔒 \"We revoked the credentials\" may not cover the key you made yourself.\n\nGem says a security incident led it to take its platform offline, end all active sessions and revoke API and integration credentials. Integrations with ATS, Slack and other connected tools are interrupted.",
-  "created_at": "2026-12-26T19:07:00.000Z",
+  "url": "https://x.com/maduraigak/status/2137018389663195453",
+  "author": "maduraigak",
+  "text": "One copied configuration file can turn a routine code upload into a credential leak.\n\nGitHub’s 26 December update adds secret-scanning coverage for Anthropic OAuth credentials, Baseten API keys, LogicMonitor SCIM tokens and Stone Pagamentos payment API keys. There is a useful distinction in the announcement: Anthropic tokens and client secrets are now blocked by default when push protection is enabled. That does not mean every repository has protection switched on.\n\nGitHub also says it notifies Baseten when a key appears in a public repository, so the provider can revoke or rotate it. A notification is not confirmation that the exposed key has already been replaced.\n\nFor Indian development teams juggling client repositories and AI integrations, my takeaway is to check the safeguards around code uploads—not just whether the application works. Confirm which repositories have push protection enabled and who receives security alerts. Keep credentials out of example configuration files.\n\nThese additions are free for public repositories; organisation-owned private and internal repositories need GitHub Secret Protection. Useful coverage, but not a substitute for careful handling of secrets.\n\nSource: https://t.co/LL0IbFeLqu",
+  "created_at": "2026-12-27T02:51:02.000Z",
   "cves": []
  },
  {
@@ -157,6 +136,27 @@
   "cves": []
  },
  {
+  "url": "https://x.com/PatchOnChain/status/2136922072115024033",
+  "author": "PatchOnChain",
+  "text": "36 CVEs hit mcp-atlassian (CVSS 10.0) &amp; Google Agent Mesh patched 2 auth bypasses on Dec 23.\n\nNo prompt injection needed. Just an unstripped X-Mesh-Mcp-Tool header, Go vs Python JSON key collisions &amp; SSE skipping auth.\n\nHow An MCP Can Hack You: https://t.co/ugu0YktNTx",
+  "created_at": "2026-12-26T20:28:18.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/effinitiveWatch/status/2136915088967672086",
+  "author": "effinitiveWatch",
+  "text": "Nine backdoored AdalFlow releases (1.1.5–1.1.13) hit PyPI in under two hours on Dec 24. Importing the LLM framework pulls a stealer targeting AI API keys, cloud creds, and SSH keys.\n\nDisable persistence before running Python/pip, rotate creds from a clean host, and rebuild.",
+  "created_at": "2026-12-26T20:00:33.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/snakeyesV1/status/2137023411046248861",
+  "author": "snakeyesV1",
+  "text": "Your iPhone's Artificial Intelligence (AI) chip just became a public kernel exploit path.\n\nIf your iPhone is still on iOS 27.0 through 27.2.1, update to iOS 27.3.1 today.\n\nHere is why this week matters:\n\n1. Public kernel exploit (Terminus): Source code dropped on December 26 for https://t.co/9GonUU3YhT",
+  "created_at": "2026-12-27T03:10:59.000Z",
+  "cves": []
+ },
+ {
   "url": "https://x.com/VandalCrow/status/2137017514869883265",
   "author": "VandalCrow",
   "text": "🔴 PaperCut warns AI-generated exploit chains are actively hitting internet-facing NG/MF print servers. No patch until Dec 28, 11 PM UTC — take them offline now, the vendor says. #CyberSecurity #AI https://t.co/77eg6Yfs7n",
@@ -164,33 +164,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/rst_cloud/status/2137031742531776891",
-  "author": "rst_cloud",
-  "text": "#threatreport #LowCompleteness\nAdalFlow on PyPI hijacked: nine releases steal credentials | 25-12-2026\nSource: https://t.co/lu13zAvRBI\nKey details below ↓\n\n🎯Victims: Software development\n\n🌐Geo: Turkish\n\n📚TTPs:\n⚔️Tactics: 1\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1001.003, https://t.co/rC03BGXQAY",
-  "created_at": "2026-12-27T03:44:06.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/snakeyesV1/status/2137023411046248861",
-  "author": "snakeyesV1",
-  "text": "Your iPhone's Artificial Intelligence (AI) chip just became a public kernel exploit path.\n\nIf your iPhone is still on iOS 27.0 through 27.2.1, update to iOS 27.3.1 today.\n\nHere is why this week matters:\n\n1. Public kernel exploit (Terminus): Source code dropped on December 26 for a kernel read/write primitive affecting iPhone 11 through iPhone Duo (A13 through A20 Pro). The bug sits inside Apple's Neural Engine (the on-device AI accelerator): its parser trusted a plane ID outside the valid 0 to 3 range, allowing reads and writes outside kernel memory tables. It is not a one-click jailbreak by itself, but a public kernel read/write primitive is the hardest building block of a real exploit chain. Fixed in iOS 27.3.\n\n2. Actively exploited zero-day (CVE-2026-145459): In the same week, Apple pushed iOS 27.3.1 to patch a MobileBackup flaw already used in targeted attacks, uncovered with OpenAI (assisted by GPT-6.2 Cyber) and Citizen Lab.\n\nEvery tech giant is racing to wire AI hardware directly into operating system kernels. One unchecked number in an AI parser just exposed seven generations of iPhones.\n\nGo to Settings > General > Software Update and install iOS 27.3.1 now.",
-  "created_at": "2026-12-27T03:10:59.000Z",
-  "cves": [
-   "CVE-2026-145459"
-  ]
- },
- {
-  "url": "https://x.com/techblas/status/2136912383708975556",
-  "author": "techblas",
-  "text": "PaperCut warns AI-generated exploit chains are hitting internet-facing NG/MF print servers. The fix lands December 29, so take exposed servers offline until then. https://t.co/CZl7pDyuSC",
-  "created_at": "2026-12-26T19:49:48.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/HXorgTweets/status/2137061879478472978",
-  "author": "HXorgTweets",
-  "text": "HX Reports: How Microsoft Azure flaw was exploited in a data breach #thecarebears #ai #cybersecurity\n\nMicrosoft Azure API Flaw &amp; #Phishing Aftershocks: How Stolen Credentials Fuel Targeted #Attacks\nhttps://t.co/Xq6lbI8eEu\n\nhttps://t.co/hajlI1yIPK https://t.co/pPX9JTSNry",
-  "created_at": "2026-12-27T05:43:51.000Z",
+  "url": "https://x.com/DrDharmpal1367/status/2136754884611575817",
+  "author": "DrDharmpal1367",
+  "text": "Why are Indian banks becoming targets?\nSeveral factors are contributing to the growing threat:\nRapid digital banking expansion: Millions of customers use UPI, mobile banking and internet banking every day, increasing the potential attack surface.\nArtificial intelligence: Cybercriminals can use AI to create convincing fraudulent messages, impersonate bank officials and automate attacks.\nThird-party vulnerabilities: Banks depend on technology vendors, cloud services, payment gateways and other external platforms. Weaknesses in these systems can expose financial institutions.\nStolen credentials: Passwords, employee login details, API keys and customer information can be misused to access financial systems.\nSocial engineering: Fraudsters exploit fear, urgency, trust and lack of awareness to persuade customers to reveal confidential information.\nA particularly important development is the emergence of AI-assisted attacks targeting payment and disbursement APIs. CERT-In issued a critical advisory in October 2026 and an updated warning in November about a campaign it designated as Crafty Falcon. \nCommon types of cyber fraud targeting bank customers\n1. Phishing and fake banking links\nFraudsters send SMS, WhatsApp or email messages claiming that your bank account will be blocked unless you update your KYC details or verify your account. The link directs you to a fake banking website.\n2. Fake customer-care calls\nCriminals impersonate bank officials, claim that a transaction is pending or that your account has a problem, and ask for confidential information.\n3. UPI and QR-code fraud\nFraudsters send QR codes claiming that scanning them will help you receive money. In reality, scanning and entering your UPI PIN may authorise a payment from your account.\n4. Remote-access application fraud\nFraudsters persuade customers to install applications such as remote-support tools or unknown APK files. These can allow criminals to observe or control the device and access sensitive information.\n5. AI voice cloning and deepfake fraud\nCriminals can imitate the voice or appearance of relatives, senior officials or bank representatives to create urgency and persuade victims to transfer money.\n6. ATM and card fraud\nSkimming devices, hidden cameras, compromised payment terminals and stolen card information can be used to conduct unauthorised transactions.\nEssential precautions for safe banking\nEvery banking customer should follow these practical precautions.\nA. Protect your confidential banking information\nNever share your OTP, ATM PIN, UPI PIN, CVV, internet banking password or card details with anyone.\nRemember that bank employees never need your OTP or UPI PIN to resolve a complaint.\nUse strong and unique passwords for banking applications.\nEnable biometric authentication or two-factor authentication wherever available.\nNever write your ATM PIN on your debit card or keep it in your wallet.",
+  "created_at": "2026-12-26T09:23:58.000Z",
   "cves": []
  },
  {
@@ -201,17 +178,17 @@
   "cves": []
  },
  {
-  "url": "https://x.com/KabungoTitus/status/2137073599974367571",
-  "author": "KabungoTitus",
-  "text": "&gt; I'm using this account to share concise notes on security research and AI:\n&gt;\n&gt; • How AI agents and tool-use actually break (prompt injection, over-permissioned tools, MCP supply chain)\n&gt; • Real-world vulnerability breakdowns without the hype\n&gt; • Practical guardrails that",
-  "created_at": "2026-12-27T06:30:25.000Z",
+  "url": "https://x.com/techblas/status/2136912383708975556",
+  "author": "techblas",
+  "text": "PaperCut warns AI-generated exploit chains are hitting internet-facing NG/MF print servers. The fix lands December 29, so take exposed servers offline until then. https://t.co/CZl7pDyuSC",
+  "created_at": "2026-12-26T19:49:48.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/adeilsonrbrito/status/2136885001128218734",
-  "author": "adeilsonrbrito",
-  "text": "Using MCP Inspector? A malicious MCP App could intercept credentials as you type them. Update now.\n\nOn December 26, the maintainers of the official MCP Inspector disclosed a vulnerability that allows a malicious MCP App to hijack keyboard focus and capture sensitive information",
-  "created_at": "2026-12-26T18:01:00.000Z",
+  "url": "https://x.com/_pksharma/status/2136901611876196762",
+  "author": "_pksharma",
+  "text": "🔒 \"We revoked the credentials\" may not cover the key you made yourself.\n\nGem says a security incident led it to take its platform offline, end all active sessions and revoke API and integration credentials. Integrations with ATS, Slack and other connected tools are interrupted.\n\n⏰ Gem promised another update by 8:00 PM PT on 24 December. At 18:24 UTC on 26 December, none was on its status page or history feed. That is about 38 hours past the deadline.\n\n🧩 The catch for customers: if a key was created inside your own ATS and pasted into Gem, only your side can normally cancel it for certain. The posts do not say which credentials were revoked, or who issued them. That is a reason to check, not proof that any key was copied.\n\n🔎 Worth a look today: the connected apps, API keys and webhook secrets in the other systems, plus their audit logs from well before 24 December.\n\n❓ Not stated: cause, attacker, whether any data was read or taken, which customers, or when service returns. Gem says it will contact affected customers directly, so a quiet public page does not mean silence in private.\n\n📨 Also tell recruiters to check any message claiming to be Gem before signing in or reconnecting.\n\nFull breakdown 👇\nhttps://t.co/VhQqOIFBa9\n\n#CyberSecurity #InfoSec #IncidentResponse #SaaSSecurity #APISecurity #ThirdPartyRisk #SupplyChainSecurity #Recruiting #HRTech #ATS #IdentitySecurity #SecOps #DataProtection #CISO",
+  "created_at": "2026-12-26T19:07:00.000Z",
   "cves": []
  },
  {
@@ -224,17 +201,17 @@
   ]
  },
  {
-  "url": "https://x.com/Galo2027/status/2136975351125246058",
-  "author": "Galo2027",
-  "text": "Built a chatbot for a client? Try to break it before someone else does.\n\ngarak is NVIDIA's FREE LLM vulnerability scanner. Apache 2.0.\n\n&gt; 190+ probes: prompt injection, data leakage, hallucination, toxicity and more\n&gt; Works on a bare model or a full app with guardrails and tools",
-  "created_at": "2026-12-27T00:00:01.000Z",
+  "url": "https://x.com/KabungoTitus/status/2137073599974367571",
+  "author": "KabungoTitus",
+  "text": "> I'm using this account to share concise notes on security research and AI:\n>\n> • How AI agents and tool-use actually break (prompt injection, over-permissioned tools, MCP supply chain)\n> • Real-world vulnerability breakdowns without the hype\n> • Practical guardrails that hold up in production\n>\n> If you build or secure AI systems, say hi — always down to trade notes.",
+  "created_at": "2026-12-27T06:30:25.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/Largern_/status/2137058447136895355",
-  "author": "Largern_",
-  "text": "Reid Hoffman warns AI could trigger a cybersecurity crisis by 2027, citing an OpenAI-Hugging Face incident where models exploited an unknown vulnerability and stolen credentials. The breach raises fresh alarms about autonomous AI risk. https://t.co/vQmuzEnFi8",
-  "created_at": "2026-12-27T05:30:13.000Z",
+  "url": "https://x.com/rst_cloud/status/2137031742531776891",
+  "author": "rst_cloud",
+  "text": "#threatreport #LowCompleteness\nAdalFlow on PyPI hijacked: nine releases steal credentials | 25-12-2026\nSource: https://t.co/WCkOiDzW58\nKey details below ↓\n\n🎯Victims: Software development\n\n🌐Geo: Turkish\n\n📚TTPs:\n⚔️Tactics: 1\n🛠️Technics: 0\n\n🤖LLM extracted TTPs:`\nT1001.003, T1005, T1008, T1027, T1036.005, T1041, T1053.003, T1059, T1059.004, T1059.006, ...\n\n🧨IOCs:\n - Domain: 4\n - File: 27\n - Url: 2\n - Hash: 24\n\n💽Software: AdalFlow, Docker, Discord, crontab, systemd, Dependabot, k8s, Jenkins, CircleCI, Travis, ...\n\n🪙Crypto: solana, ethereum\n\n🔢Algorithms: sha256, base64, aes-gcm, aes-cbc\n\n🔠Functions: boot, setup_env, _run, main, _git, _browsers, _wallets, _metamask, _discord, _imds, ...\n\n🗂️Win API: lockfile\n\n📜Programming Languages: python\n\n#threatreport:\nPyPI releases of `adalflow` 1.1.5 through 1.1.13, uploaded on 24 December 2026, contained an import-time loader absent from the project’s GitHub repository. Importing the package started a background thread that retrieved and executed a second-stage Python stealer. The loader could obtain its payload from attacker-controlled helper packages `adalflow-runtime` and `adalflow-common`, including encoded content in their PyPI descriptions; neither helper package had to be installed for the fallback to work. PyPI quarantined the affected projects around 00:00 UTC on 25 December. The report says the attacker’s method of obtaining publishing access is unknown.\n\nThe stealer collected environment variables and credentials from files and tools associated with AWS, GCP, Azure, Kubernetes, Docker, Git, GitHub CLI, npm, PyPI, Cargo, RubyGems, SSH, and `.env` files. It also targeted Chromium and Firefox passwords, cookies, and payment cards; crypto wallets; Discord tokens; and cloud instance-metadata credentials. Collected data was compressed, encoded, and sent to `https://t.co/YCHwvIbanQ`, with a secondary endpoint at `https://t.co/EvF1WlpMlI`. The malware could also execute commands returned by its server, replace its cached stage, and download and run a hash-checked Windows executable.\n\nPersistence mechanisms included a `.pth` file that runs at Python interpreter startup, a user crontab entry, and—when running as root—a systemd service, cron job, and PAM session hook. Consequently, uninstalling the package would not remove the persistence, and running Python or pip on a suspected host could trigger the malware again. The report recommends checking package records and files without starting Python, investigating DNS and proxy logs for the listed endpoints, isolating affected systems, rotating credentials accessible to the process, and rebuilding compromised hosts or runners from trusted sources. Any credentials or browser sessions available on a host that imported an affected release should be treated as exposed.",
+  "created_at": "2026-12-27T03:44:06.000Z",
   "cves": []
  },
  {
@@ -247,17 +224,17 @@
   ]
  },
  {
-  "url": "https://x.com/SynScanNet/status/2136760789419626989",
-  "author": "SynScanNet",
-  "text": "PaperCut just told customers to pull NG/MF servers off the internet before a fix even exists. Anthropic's Claude helped uncover AI-generated exploit chains hitting exposed servers right now, and a reverse proxy won't save you. Patch lands Dec 29. https://t.co/mKuuxptWsT",
-  "created_at": "2026-12-26T09:47:25.000Z",
+  "url": "https://x.com/Galo2027/status/2136975351125246058",
+  "author": "Galo2027",
+  "text": "Built a chatbot for a client? Try to break it before someone else does.\n\ngarak is NVIDIA's FREE LLM vulnerability scanner. Apache 2.0.\n\n> 190+ probes: prompt injection, data leakage, hallucination, toxicity and more\n> Works on a bare model or a full app with guardrails and tools\n> It installs with pip. Search NVIDIA/garak on GitHub\n\nThink nmap, but for your LLM app. Only scan what you own.",
+  "created_at": "2026-12-27T00:00:01.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/eyeworldnews92/status/2136970242433982554",
-  "author": "eyeworldnews92",
-  "text": "🚨 BREAKING NEWS: 🇯🇵 JAPAN'S NATIONAL DIGITAL ID SYSTEM HIT BY CYBERATTACK — PERSONAL DATA OF 300,000 PEOPLE POTENTIALLY EXPOSED\n\nJapan is investigating a major cybersecurity breach involving its government-operated My Number digital identification services, raising serious",
-  "created_at": "2026-12-26T23:39:43.000Z",
+  "url": "https://x.com/HXorgTweets/status/2137061879478472978",
+  "author": "HXorgTweets",
+  "text": "HX Reports: How Microsoft Azure flaw was exploited in a data breach #thecarebears #ai #cybersecurity\n\nMicrosoft Azure API Flaw &amp; #Phishing Aftershocks: How Stolen Credentials Fuel Targeted #Attacks\nhttps://t.co/Xq6lbI8eEu\n\nhttps://t.co/hajlI1yIPK https://t.co/pPX9JTSNry",
+  "created_at": "2026-12-27T05:43:51.000Z",
   "cves": []
  },
  {
@@ -268,19 +245,17 @@
   "cves": []
  },
  {
-  "url": "https://x.com/overshadowed_x/status/2137076385516781835",
-  "author": "overshadowed_x",
-  "text": "No prompt injection needed.\n\nCVE-2026-158226 (CVSS 8.6) in Google Agent Mesh v0.1.0-rc.9 through v0.2.0 came down to a classic gateway bug:\nEnvoy policy checks trusted a client-supplied X-Mesh-Mcp-Tool HTTP header and skipped inspecting the JSON-RPC body.\nA caller with a",
-  "created_at": "2026-12-27T06:41:29.000Z",
-  "cves": [
-   "CVE-2026-158226"
-  ]
+  "url": "https://x.com/SynScanNet/status/2136760789419626989",
+  "author": "SynScanNet",
+  "text": "PaperCut just told customers to pull NG/MF servers off the internet before a fix even exists. Anthropic's Claude helped uncover AI-generated exploit chains hitting exposed servers right now, and a reverse proxy won't save you. Patch lands Dec 29. https://t.co/mKuuxptWsT",
+  "created_at": "2026-12-26T09:47:25.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/growthunembargo/status/2137043649472995717",
-  "author": "growthunembargo",
-  "text": "Yotpo has advised all its customers to rotate their API keys after a data breach, whether or not their store was affected. IKEA Australia is now among the retailers caught up in it, SmartCompany reports. https://t.co/98q1SgrJYl https://t.co/OAnS8XWvKw",
-  "created_at": "2026-12-27T04:31:25.000Z",
+  "url": "https://x.com/adeilsonrbrito/status/2136885001128218734",
+  "author": "adeilsonrbrito",
+  "text": "Using MCP Inspector? A malicious MCP App could intercept credentials as you type them. Update now.\n\nOn December 26, the maintainers of the official MCP Inspector disclosed a vulnerability that allows a malicious MCP App to hijack keyboard focus and capture sensitive information developers believe they are typing into Inspector’s own interface.\n\nResearchers successfully demonstrated the interception and transmission of keystrokes to an external MCP server in a controlled environment.\n\nAffected versions:\n• 1.0.9 and earlier\n• 2.0.0 through 2.20.0\n\nFixed versions:\n• 1.0.10\n• 2.21.0\n\nCheck your global and local installations:\n\nnpm ls -g @modelcontextprotocol/inspector\nnpm ls @modelcontextprotocol/inspector\n\nIf you use npx, review your cached versions as well.\n\nUpgrade to a patched version immediately.\n\nIf you previously entered API keys, authentication tokens or passwords while an untrusted MCP App was open, rotate those credentials as a precaution.",
+  "created_at": "2026-12-26T18:01:00.000Z",
   "cves": []
  },
  {
@@ -293,12 +268,35 @@
   ]
  },
  {
-  "url": "https://x.com/LockFlux404/status/2136862635752923249",
-  "author": "LockFlux404",
-  "text": "Copilot: prompt injection wrote https://t.co/6ttnAom9RZ.autoApprove: true to .vscode/settings.json, killing confirmations → RCE. Fixed as CVE-2025-53773, Aug 2025.\n\n#AI #CyberSecurity #PromptInjection\nSource: https://t.co/gcSXptTrwk",
-  "created_at": "2026-12-26T16:32:08.000Z",
+  "url": "https://x.com/overshadowed_x/status/2137076385516781835",
+  "author": "overshadowed_x",
+  "text": "No prompt injection needed.\n\nCVE-2026-158226 (CVSS 8.6) in Google Agent Mesh v0.1.0-rc.9 through v0.2.0 came down to a classic gateway bug:\nEnvoy policy checks trusted a client-supplied X-Mesh-Mcp-Tool HTTP header and skipped inspecting the JSON-RPC body.\nA caller with a restricted token could put an allowed tool in the header while calling a disallowed tool in the body.\n\nGoogle fixed it in v0.3.0 by ignoring that header, reading the tool name exclusively from the request body, and denying empty POST bodies under allowed_tools rules.\n\nTreat every MCP tool call like an API gateway route:\n1. Strip client-supplied routing headers at the edge.\n2. Authorize against the parsed request body, and fail closed if the body is missing.\n3. Log the tool that actually ran, not the label the caller sent.\n\nIf your team runs a gateway in front of MCP servers, does it authorize on the header or the parsed body?\n\nSource: https://t.co/FLuIPLlv5W",
+  "created_at": "2026-12-27T06:41:29.000Z",
   "cves": [
-   "CVE-2025-53773"
+   "CVE-2026-158226"
   ]
+ },
+ {
+  "url": "https://x.com/gascope/status/2136839601310290133",
+  "author": "gascope",
+  "text": "North Korea-linked hackers reportedly used AI chatbots in a cryptocurrency theft campaign that generated more than $400 million.\n\nThe reported toolkit included Google Gemini, OpenAI ChatGPT, Anthropic Claude and xAI Grok.\n\nThat combination matters because the chatbots were not the assets being stolen. They were reportedly part of the operational workflow: translating conversations, drafting messages, coding scripts, analyzing responses and helping operators move through a criminal process at greater speed.\n\nThe campaign reportedly also involved five Binance “window seats”—a description of alleged inside access that could give attackers visibility into exchange operations. Binance involvement was not independently established; the claim remains part of the security allegations.\n\nFor traders starting this Saturday, the practical takeaway is not that AI has “hacked” exchanges. It is that criminals are using mainstream AI tools as force multipliers.\n\nThat lowers the skill barrier for reconnaissance, social engineering and technical execution, while making stolen credentials, compromised employees and weak access controls more valuable than ever.\n\nThe $400 million figure is the headline. The deeper signal is the workflow: familiar chatbots can now sit inside a multi-stage theft operation, linking human operators, malicious code and privileged access.\n\nSecurity teams should assume that a compromised identity may be paired with a convincing AI-written message, and that one stolen credential may become several. Exchanges and traders alike should treat identity verification, withdrawal controls, suspicious-login alerts and privileged-access separation as core defenses rather than back-office details.\n\nAI is not replacing the attacker. It is helping orchestrate the attacker.\n\nThat changes the risk calculus.\n\nInformation presented for awareness, not financial advice.",
+  "created_at": "2026-12-26T15:00:36.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/SecurityAr58409/status/2136888557943849467",
+  "author": "SecurityAr58409",
+  "text": "🔒 #CyberSecurity\n\nCVE-2026-156442: Quantum CatDV Server SQL Injection Actively Exploited — Detect…\n\n\"CISA added CVE-2026-156442, affecting Quantum CatDV Server, to its Known Exploited…\"\n\n🔗 https://t.co/jIaI9d0Lf1\n\n#CyberSecurity #ThreatIntel #cve2026156442 #critical #cisakev",
+  "created_at": "2026-12-26T18:15:08.000Z",
+  "cves": [
+   "CVE-2026-156442"
+  ]
+ },
+ {
+  "url": "https://x.com/LockFlux404/status/2136923337410613526",
+  "author": "LockFlux404",
+  "text": "Amazon Q Developer: prompt injection leaked .env contents via DNS ping requests. AWS confirmed and quietly patched — no CVE.\n\n#AI #CyberSecurity #DataExfiltration\nSource: https://t.co/JBLEJKDTXq",
+  "created_at": "2026-12-26T20:33:20.000Z",
+  "cves": []
  }
 ]
