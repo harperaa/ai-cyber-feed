@@ -1,9 +1,9 @@
 [
  {
-  "url": "https://x.com/CiblesCD/status/2137504170554826945",
-  "author": "CiblesCD",
-  "text": "Ai generated song playing via an AI generated exploit https://t.co/pTyb3tXRX3",
-  "created_at": "2026-12-28T11:01:21.000Z",
+  "url": "https://x.com/theonejvo/status/2137503758506770831",
+  "author": "theonejvo",
+  "text": "Incident responders beware and well anyone investigating cyber stuff be aware that your AI agent is now part of the attack surface.\n\nAny decent attacker now assumes that whatever they plant is going to be fed to an AI agent by whoever investigates it, and that should change how you handle evidence.\n\nSay you find an exploit planted on a site with a JS/HTML payload, and you get Claude Code or something similar to analyse it and write up a PDF report. \n\nThere's a good chance the agent will build that report as an HTML page with the attacker's code quoted inside it, then open it in headless Chromium on your own machine to print the PDF. \n\nIf the escaping is wrong anywhere in that page you could end up running the payload yourself, and even a single remote image load can tell the attacker that you're onto them.\n\nPrompt injection makes this worse, because the agent is reading text written by the attacker while it has access to a shell. I'd treat any agent as an RCE tool that happens to be good at analysis, and set it up like this:\n\n1. Run the whole agent in a disposable VM that has no client credentials on it and no route back to your own machine.\n\n2. Block outbound traffic by default and only allow the few destinations the agent needs to work.\n\n3. Escape all evidence as plain text, and render reports with JavaScript and network access turned off.\n\n4. Treat the finished report as untrusted, because it was built from hostile material.\n\n5. Enforce all of this outside the model, because an instruction in a prompt will eventually get ignored.\n\nBefore your next case, plant a harmless canary in a sample and run it through your whole workflow to see whether anything calls home.",
+  "created_at": "2026-12-28T10:59:43.000Z",
   "cves": []
  },
  {
@@ -23,10 +23,10 @@
   ]
  },
  {
-  "url": "https://x.com/7H3CYF4RX/status/2137169575431270830",
-  "author": "7H3CYF4RX",
-  "text": "NVIDIA's garak is trending this week: an LLM vulnerability scanner with 190+ probes for prompt injection, data leakage, jailbreaks and hallucination.\n\nThink nmap, but for a model or an app wrapped around one. Static, dynamic and adaptive probes.\n\nSource: https://t.co/2x3ZYF58dl https://t.co/94fsTRiHs8",
-  "created_at": "2026-12-27T12:51:48.000Z",
+  "url": "https://x.com/CiblesCD/status/2137504170554826945",
+  "author": "CiblesCD",
+  "text": "Ai generated song playing via an AI generated exploit https://t.co/pTyb3tXRX3",
+  "created_at": "2026-12-28T11:01:21.000Z",
   "cves": []
  },
  {
@@ -71,7 +71,7 @@
  {
   "url": "https://x.com/DAssetBuzz/status/2137304420790698481",
   "author": "DAssetBuzz",
-  "text": "Your agent's health-check hook can be a shell pivot.\n\nNew CVE-2026-160584 (CVSS 7.7 High) hits ecc-universal 1.10.0 to 2.2.1: mcp-health-check.js drops unsanitized MCP server names straight into ECC_MCP_RECONNECT_COMMAND for spawnSync.\n\nA prompt injection only needs to trigger a https://t.co/0q8sC1AgSB",
+  "text": "Your agent's health-check hook can be a shell pivot.\n\nNew CVE-2026-160584 (CVSS 7.7 High) hits ecc-universal 1.10.0 to 2.2.1: mcp-health-check.js drops unsanitized MCP server names straight into ECC_MCP_RECONNECT_COMMAND for spawnSync.\n\nA prompt injection only needs to trigger a failing MCP call with shell metacharacters to run commands as you. Patch to 2.2.2.\n\nDo you actually audit the glue scripts around your MCP servers, or just the tools?",
   "created_at": "2026-12-27T21:47:37.000Z",
   "cves": [
    "CVE-2026-160584"
@@ -96,10 +96,10 @@
   ]
  },
  {
-  "url": "https://x.com/KabungoTitus/status/2137173008854683781",
-  "author": "KabungoTitus",
-  "text": "&gt; I'm using this account to share concise notes on security research and AI:\n&gt;\n&gt; • How AI agents and tool-use actually break (prompt injection, over-permissioned tools, MCP supply chain)\n&gt; • Real-world vulnerability breakdowns without the hype\n&gt; • Practical guardrails that https://t.co/KS9o4jpP8f",
-  "created_at": "2026-12-27T13:05:26.000Z",
+  "url": "https://x.com/theagenticdaily/status/2137290452793782581",
+  "author": "theagenticdaily",
+  "text": "New survey data: 82% of enterprises are now piloting or running agentic AI, up from 48% a year ago — but only 21% let agents take autonomous action, and just 10% allow unsupervised production decisions. Only 38% have an incident-response plan for when an agent misbehaves. The gap matters because the same permission boundary enterprises are slow to open is exactly what attackers are learning to exploit via prompt injection.",
+  "created_at": "2026-12-27T20:52:07.000Z",
   "cves": []
  },
  {
@@ -121,7 +121,7 @@
  {
   "url": "https://x.com/AKhomssi/status/2137253680118452508",
   "author": "AKhomssi",
-  "text": "Everyone is building AI agents.\n\nWho's testing whether those agents are actually secure? 🔐\n\n5 GitHub repos for AI security testing:\n\n01 → Garak — LLM vulnerability scanning.\nhttps://t.co/oZlyd9mstF\n02 → PyRIT — AI red-teaming framework.\nhttps://t.co/m0Ho03sLyi\n\n03 → Promptfoo",
+  "text": "Everyone is building AI agents.\n\nWho's testing whether those agents are actually secure? 🔐\n\n5 GitHub repos for AI security testing:\n\n01 → Garak — LLM vulnerability scanning.\nhttps://t.co/L9PWM1BPcx\n02 → PyRIT — AI red-teaming framework.\nhttps://t.co/D48QjQZgb7\n\n03 → Promptfoo — LLM evaluation and security testing.\nhttps://t.co/KIAKW502IN\n04 → Giskard — AI model testing and evaluation.\nhttps://t.co/YHSZzvr7VE\n\n05 → LLM Guard — Input and output security controls.\nhttps://t.co/NSQM3tG8M3\nTest prompt injection, data leakage and unsafe behavior in systems you own or have permission to assess.\n\nAn AI product isn't production-ready just because its demo works.\nSecurity is a feature, not an afterthought.",
   "created_at": "2026-12-27T18:26:00.000Z",
   "cves": []
  },
@@ -158,12 +158,12 @@
   "cves": []
  },
  {
-  "url": "https://x.com/sathishdatwit/status/2137168278678077702",
-  "author": "sathishdatwit",
-  "text": "CISA KEV 23 Nov: N-able MailAssure CVE-2026-134624 SSRF in LDAP sync check, exploited in the wild. Fixed in build 20261121.1943.\nReference: https://t.co/RNHS9rKOkc\n#CVE #KEV #SSRF",
-  "created_at": "2026-12-27T12:46:38.000Z",
+  "url": "https://x.com/Bigsam_tj/status/2137525563975761974",
+  "author": "Bigsam_tj",
+  "text": "🚨 Apple iOS/iPadOS zero-day CVE-2026-145459 is actively exploited—and CERT-In just issued a fresh high-severity warning today.\n\nA MobileBackup SQLite SQLi bug enables arbitrary code execution in targeted attacks.\n\nUpdate to iOS/iPadOS 27.3.1 now (27.3 isn't enough).\n\nhttps://t.co/5yOrtP3Dav",
+  "created_at": "2026-12-28T12:26:22.000Z",
   "cves": [
-   "CVE-2026-134624"
+   "CVE-2026-145459"
   ]
  },
  {
@@ -238,7 +238,7 @@
  {
   "url": "https://x.com/thecybersecguru/status/2137216013074825680",
   "author": "thecybersecguru",
-  "text": "In the last 7 days alone:\n\n• Coinbase disclosed a Christmas Day hack\n• 9,100 malicious AI agent skills were uncovered\n• A Linux backdoor went undetected for a year\n• 860,000 travelers' data was potentially exposed\n• Hackers exploited a French bank's own payment system\n•",
+  "text": "In the last 7 days alone:\n\n• Coinbase disclosed a Christmas Day hack\n• 9,100 malicious AI agent skills were uncovered\n• A Linux backdoor went undetected for a year\n• 860,000 travelers' data was potentially exposed\n• Hackers exploited a French bank's own payment system\n• ZeroTier disclosed a security breach\n• A malicious Python SDK targeted developers\n• WhatsApp Web sessions were hijacked\n• PaperCut faced a zero-day attack\n\nAnd that's just 9 of the 47 stories I covered this week.\n\nApparently, cybersecurity was the only industry that didn't get a Christmas break.\n\nHere's everything you missed between December 21–27, 2026.\n\nMy final cybersecurity weekly recap of the year. 🔖\n\nhttps://t.co/kfuUv0rczQ\n\n#CyberSecurity #InfoSec #CyberNews",
   "created_at": "2026-12-27T15:56:19.000Z",
   "cves": []
  },
@@ -282,7 +282,7 @@
  {
   "url": "https://x.com/aetherlabco/status/2137311310123598008",
   "author": "aetherlabco",
-  "text": "Reducing the success rate of prompt injection attacks is an important objective for AI security teams. But what happens to legitimate workflows when protective controls become more restrictive?\n\nResearch published this December introduced SRGuard, a defence mechanism that",
+  "text": "Reducing the success rate of prompt injection attacks is an important objective for AI security teams. But what happens to legitimate workflows when protective controls become more restrictive?\n\nResearch published this December introduced SRGuard, a defence mechanism that examines the origin of instructions before permitting AI tool calls.\n\nAcross the evaluated benchmark suites, researchers reported attack success rates of:\n\n• 0.8% to 2.3% on AgentDojo.\n\n• 1.1% to 3.5% on AgentDyn.\n\nThe approach improved attack resistance compared with another reasoning-based defence, but sacrificed some task utility on AgentDyn.\n\nThis trade-off deserves particular attention in financial services.\n\nConsider a banking AI assistant that blocks a manipulated customer request but also prevents legitimate customers from completing routine servicing activities.\n\nThe security control may reduce one form of exposure while introducing operational friction elsewhere.\n\nEvaluating AI guardrails therefore requires examining both sides of their behaviour: the harmful actions they prevent and the legitimate activities they unnecessarily interrupt.\n\nAetherLab's approach to AI vulnerability assessment and Guardrails is centred on understanding such behaviour in the context of the actual application.\n\nHow should financial institutions balance attack resistance with the availability of legitimate financial services?\n\nResearch: https://t.co/QwtiDzOpMh",
   "created_at": "2026-12-27T22:15:00.000Z",
   "cves": []
  },
@@ -305,7 +305,7 @@
  {
   "url": "https://x.com/indreformation/status/2137203503756144679",
   "author": "indreformation",
-  "text": "🤖 AI Agents Exploit 0-Days with Minimal Human Input\n\nAmazon confirms hackers used AI agents to find and exploit a 0-day with little human oversight. This shifts the attack surface from human error to machine-speed vulnerability discovery.\n\n• Cairn AI framework enabled https://t.co/qRZ7jmQ9Ah",
+  "text": "🤖 AI Agents Exploit 0-Days with Minimal Human Input\n\nAmazon confirms hackers used AI agents to find and exploit a 0-day with little human oversight. This shifts the attack surface from human error to machine-speed vulnerability discovery.\n\n• Cairn AI framework enabled autonomous 0-day discovery and exploitation.\n• 82% of orgs carry security debt; 60% have critical debt.\n• Over 110,000 vulnerabilities reported in 2026.\n\nTeams miss this because patching cycles are human-paced while AI attacks are machine-paced.\n\nImmediate actions worth doing today:\n1. Audit AI agent permissions and trust boundaries.\n2. Accelerate patching for critical security debt.\n3. Monitor for AI-driven scanning patterns.\n\nHow are you adjusting patch SLAs for AI-speed threats?\n\nSource: https://t.co/e3gWIGcKaN",
   "created_at": "2026-12-27T15:06:37.000Z",
   "cves": []
  }
