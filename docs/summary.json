@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-28T13:40:00Z",
-  "next_update_note": "Summary refreshes every ~4 hours (next ~17:45 UTC Dec 28); underlying feed data refreshes hourly.",
-  "headline": "09:40 – 13:40 UTC Dec 28: no new CISA KEV entries, no newly exploited CVEs and no new AI-caused attack in the feed. New confirmed incidents with no CVE: Springer Nature (publisher of Nature) has kept Nature, Springer Nature Link, BioMed Central and its article-processing platform offline since a cyberattack found Dec 24, with phased restoration expected starting this week (it says customer data and research records were not accessed); Maybank Singapore says about 1,160 web-banking customers were affected and 138 lost S$227,000 to unauthorised transfers (web banking restricted since Dec 25; losses to be reimbursed). Mistral formally disclosed the Vibe sandbox breach (SecurityWeek); no new facts. Top urgency unchanged: PaperCut NG/MF AI-assisted zero-days — fixes 26.0.8 / 25.0.15 due Dec 28 23:00 UTC (about 9 hours away); keep servers off the internet until then.",
-  "ai_headline": "7-day AI roll-up: 97 items (27 AI-cause, 62 AI-product, 8 AI-impact). No new AI-cause attack, exploited AI product or AI-key breach since 09:40 UTC; Mistral's formal Vibe disclosure (SecurityWeek) adds no new facts, and Dec 28 press on Microsoft's CyberStrikeAI ($30, 25 financial-firm targets) and Hunt.io's Hermes/ARTEX agents (130 defense suppliers) re-reports earlier research. Top AI urgencies unchanged: PaperCut NG/MF (patch Dec 28 23:00 UTC, ~9 h), China payment-firm ERP attacks (Kingdee/Yonyou), Frappe Cloud, Orlando Health (ARTEX)/HelloFresh/Korea Customs/NHG Health, Storm-3429/Ivanti, SkillRoulette and fake Bitget Wallet skill/MCP, AdalFlow & PyMilvus, Cacti (found with Claude, no fix).",
+  "updated_at": "2026-12-28T17:35:14Z",
+  "next_update_note": "Summary refreshes every ~4 hours (next ~21:45 UTC Dec 28, around the PaperCut patch release); underlying feed data refreshes hourly.",
+  "headline": "13:40 – 17:35 UTC Dec 28: no new CISA KEV entries and no new AI-caused attack. New: Lupovis (via The Hacker News) documents two crews that broke into LiteLLM AI gateways — one used React2Shell (CVE-2025-55182) on a Turkish company's Next.js front end, took the LiteLLM master key, minted a $1M-budget virtual key and validated nine live Anthropic/OpenAI/Gemini/Replicate/ElevenLabs keys; another used LiteLLM SQL injection CVE-2026-42208 to pull stored provider credentials. Systancia CyberElements Gate/Cleanroom (CVE-2026-145722, CVSS 10, chains with CVE-2026-145723 to no-login root) is reported exploited in the wild by its CNA (CISA's SSVC disagrees). Mistral's Vibe breach notice is now covered by BleepingComputer with no new facts. Top urgency unchanged: PaperCut NG/MF AI-assisted zero-days — fixes 26.0.8 / 25.0.15 due Dec 28 23:00 UTC (about 5 hours away).",
+  "ai_headline": "7-day AI roll-up: 97 items (27 AI-cause, 61 AI-product, 9 AI-impact). New since 13:40 UTC: confirmed LiteLLM gateway break-ins (React2Shell → master key, $1M virtual key, nine live AI provider keys validated; SQL injection CVE-2026-42208) — patch Next.js and LiteLLM, keep LiteLLM admin endpoints private and rotate the master and provider keys if exposed. No new AI-caused attack. Top AI urgencies unchanged: PaperCut NG/MF (patch Dec 28 23:00 UTC, ~5 h), China payment-firm ERP attacks (Kingdee/Yonyou), Frappe Cloud, Orlando Health (ARTEX)/HelloFresh/Korea Customs/NHG Health, Storm-3429/Ivanti, SkillRoulette and fake Bitget Wallet skill/MCP, AdalFlow & PyMilvus, Cacti (found with Claude, no fix).",
   "ai_activity": {
-    "overview": "In the last 7 days (97 tracked AI-related exploit and incident items: 27 AI-cause, 62 AI-product, 8 AI-impact), state-backed and criminal groups keep putting commercial LLMs and autonomous attack agents (ARTEX, PentestCode, CyberStrikeAI) into every stage of intrusions, while poisoned AI coding tools, agent skills, MCP servers, CI workflows and SDKs harvest developer keys, LLM API keys and crypto wallet keys. Since the 09:40 UTC update: no new AI-caused attack, exploited AI product or AI-key exposure was reported. Mistral formally disclosed the Nov 3–4 Vibe sandbox intrusion (source code, uploaded files and session histories in a limited number of sandboxes; rotate keys and GitHub tokens used there). New press on Microsoft's CyberStrikeAI findings and Hunt.io's Hermes/ARTEX agent campaign re-reports research from Dec 21–23. 4 items older than 7 days were dropped from the roll-up.",
+    "overview": "In the last 7 days (97 tracked AI-related exploit and incident items: 27 AI-cause, 61 AI-product, 9 AI-impact), state-backed and criminal groups keep putting commercial LLMs and autonomous attack agents (ARTEX, PentestCode, CyberStrikeAI) into every stage of intrusions, while poisoned AI coding tools, agent skills, MCP servers, CI workflows and SDKs harvest developer keys, LLM API keys and crypto wallet keys. Since the 13:40 UTC update: Lupovis documented two real break-ins at LiteLLM AI gateways (React2Shell into Kubernetes to steal the master key and nine live AI provider keys; SQL injection CVE-2026-42208 to dump stored provider credentials), the clearest new case of attackers going after AI gateway keys. Also new: an MCP TypeScript SDK DoS fix (CVE-2026-160880) and an ECC MCP hook command injection (CVE-2026-160584). No new AI-caused attack was reported; Mistral's Vibe disclosure got wider coverage (BleepingComputer) with no new facts. 3 items older than 7 days were dropped from the roll-up.",
     "counts": {
       "ai_cause": 27,
-      "ai_product_exploited": 62,
-      "ai_impact": 8
+      "ai_product_exploited": 61,
+      "ai_impact": 9
     },
     "groups": [
       {
@@ -274,6 +274,28 @@
       {
         "label": "AI products being exploited",
         "items": [
+          {
+            "title": "MCP TypeScript SDK: unauthenticated resource-exhaustion DoS in Streamable HTTP server transport (CVE-2026-160880, fixed 1.30.1 / 2.1.0)",
+            "date": "2026-12-28T17:00:00Z",
+            "summary": "MCP TypeScript SDK 1.10.0 before 1.30.1 and 2.0.0 before 2.1.0 lacks limits in handlePostRequest() of the Streamable HTTP server transport, so unauthenticated clients can exhaust server resources. No attacks reported. Upgrade MCP servers built on the SDK.",
+            "status": "patched",
+            "cves": [
+              "CVE-2026-160880"
+            ],
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160880",
+            "source": "NVD"
+          },
+          {
+            "title": "ECC MCP health-check hook OS command injection (CVE-2026-160584, CVSS 7.7)",
+            "date": "2026-12-28T13:51:22Z",
+            "summary": "ECC 1.10.0 to 2.2.1: the mcp-health-check hook pastes a failing MCP server's name into a shell reconnect command without sanitizing it, so a malicious server name (or prompt injection that sets one) can run commands. No attacks reported.",
+            "status": "reported",
+            "cves": [
+              "CVE-2026-160584"
+            ],
+            "url": "https://x.com/UpwindMDR/status/2137580180436631969",
+            "source": "X (Upwind)"
+          },
           {
             "title": "OpenBMB ChatDev 0.1.0 CVE-2026-160600 (CVSS 7.3): remote code injection in the local tool installation endpoint",
             "date": "2026-12-28T06:00:00Z",
@@ -907,45 +929,24 @@
             ],
             "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156788",
             "source": "NVD"
-          },
-          {
-            "title": "gpt4free CVE-2026-156570 (CVSS 9.8): unauthenticated /mcp endpoint can run shell commands when no API key is set",
-            "date": "2026-12-21T15:38:00Z",
-            "summary": "Published Dec 21. gpt4free through 9.2.8 has a missing authentication flaw in POST /mcp that lets unauthenticated remote attackers execute shell commands via the shell_execute tool on containerized deployments lacking G4F_API_KEY, where safe mode is disabled. Not reported exploited.",
-            "status": "reported",
-            "cves": [
-              "CVE-2026-156570"
-            ],
-            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156570",
-            "source": "NVD"
-          },
-          {
-            "title": "Flowise CVE-2026-156574: missing authorization in the NVIDIA NIM router lets low-privileged users manage Docker containers",
-            "date": "2026-12-21T15:38:00Z",
-            "summary": "Published Dec 21. Flowise through 3.1.4 lets users with any workspace role list running containers, pull and start NIM images, and stop containers on the server's Docker daemon, because the NVIDIA NIM router routes lack permission checks. Not reported exploited.",
-            "status": "reported",
-            "cves": [
-              "CVE-2026-156574"
-            ],
-            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156574",
-            "source": "NVD"
-          },
-          {
-            "title": "LobeChat CVE-2026-156250: missing authentication in an API route; public exploit reported",
-            "date": "2026-12-21T15:38:00Z",
-            "summary": "Published Dec 21. LobeHub LobeChat up to 1.143.3 has a missing authentication issue in an API route handler. NVD says the exploit has been made public. Not reported exploited in the wild.",
-            "status": "reported",
-            "cves": [
-              "CVE-2026-156250"
-            ],
-            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156250",
-            "source": "NVD"
           }
         ]
       },
       {
         "label": "AI impact / AI keys & infrastructure",
         "items": [
+          {
+            "title": "Two crews broke into LiteLLM AI gateways to steal AI provider keys: React2Shell → LiteLLM master key → $1M virtual key; SQL injection CVE-2026-42208 (Lupovis); Broadcom's 'Mooncrack' honeypot probe failed",
+            "date": "2026-12-28T16:27:40Z",
+            "summary": "Lupovis says one attacker got into a Turkish company through its Next.js front end with React2Shell (CVE-2025-55182), moved into Kubernetes, took the LiteLLM master key from the app's environment, created a virtual key with a $1,000,000 budget, then reached the Infisical secrets manager and validated nine live AI provider keys (Anthropic, OpenAI, Gemini, Replicate, ElevenLabs) before going to Gmail, Drive, App Store Connect and a finance database. A second crew used the now-patched LiteLLM SQL injection CVE-2026-42208 to pull encrypted provider credentials from LiteLLM_CredentialsTable. Separately, Broadcom saw an Oct 10–16 campaign ('Mooncrack') try MCP code injection, SQL injection and AWS metadata theft against a LiteLLM honeypot; it failed and showed a human in the loop.",
+            "status": "exploited",
+            "cves": [
+              "CVE-2025-55182",
+              "CVE-2026-42208"
+            ],
+            "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+            "source": "The Hacker News (Lupovis, Broadcom)"
+          },
           {
             "title": "Underground buyer (ttxiaopang) solicits bulk stolen Claude, GPT & Gemini API keys on 60–65% revenue share (unverified)",
             "date": "2026-12-26T12:20:19Z",
@@ -1020,11 +1021,11 @@
         ]
       }
     ],
-    "trend_note": "AI-assisted attacks on money flows are spreading: after the $30 CyberStrikeAI run on 25 financial-firm sites (Microsoft) and Coinbase, Caixin now reports the first mainland China case, with attackers abusing ERP systems (Kingdee, Yonyou) that send payment orders straight to banks. Governments are also naming suspected AI attacks in public breach notices (Korea Customs, Kansas KDOL, Singapore NHG Health), alongside hospitals (Orlando Health via ARTEX), consumer brands (HelloFresh) and nation-state LLM use (DPRK FaceStealer). AI-skill, CI and SDK supply-chain stealers (SkillRoulette, AI Hulud, AdalFlow, PyMilvus, the Gemini CLI PR attack) keep feeding underground LLM API key markets. On defense, AI scanners (Anthropic OSS Scanner, OpenAI's Grafana find) are driving a flood of fixes. Earlier Dec 27: attackers are squatting brand names for AI-agent skills and MCP servers (fake Bitget Wallet skill/MCP on PyPI) to steal crypto wallet keys, extending the skill-store poisoning seen with SkillRoulette. Earlier today: AI coding-agent add-ons kept shipping with unauthenticated local servers (agent-orchestrator, opencode-plugin MCP) and prompt injection reached shell commands via agent hooks (ECC); Mistral says its Vibe sandbox breach was contained in hours. Earlier Dec 28: another agent framework shipped an insecure default that exposes its MCP endpoint (Aegra-cli). New this window: AI-assisted bug hunting keeps surfacing critical flaws in widely deployed open-source tools faster than releases ship (Cacti has a public PoC and no fixed version), and Bloomberg reports Asian banks recalling staff over the holiday as AI-assisted attacks spread across the region. Quiet window Dec 28 09:40–13:40 UTC: coverage is catching up on earlier AI-agent research rather than reporting new AI-driven victims; the next likely spike is exploitation of PaperCut once fixes ship at 23:00 UTC."
+    "trend_note": "AI gateways (LiteLLM proxies, MCP endpoints) are now a direct target: they hold the master key and every provider key behind them, and attackers are reaching them through ordinary web bugs (React2Shell, SQL injection). Combined with the PaperCut AI-built zero-days and ARTEX/CyberStrikeAI campaigns, the week's pattern is AI speeding up attacks while AI infrastructure becomes the loot."
   },
   "focus": [
     {
-      "title": "PaperCut NG & MF servers under active AI-assisted zero-day attacks (patches due Dec 28 23:00 UTC, ~9 h)",
+      "title": "PaperCut NG & MF servers under active AI-assisted zero-day attacks (patches due Dec 28 23:00 UTC, ~5 h)",
       "severity": "critical",
       "exploited": true,
       "cves": [],
@@ -1131,6 +1132,21 @@
       "ai_note": "AI-found flaw: the researcher used Claude to find the bug, build the reproducer and write the report."
     },
     {
+      "title": "Systancia CyberElements Gate & Cleanroom: no-login root RCE chain reported exploited in the wild (CVE-2026-145722, CVSS 10)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [
+        "CVE-2026-145722",
+        "CVE-2026-145723"
+      ],
+      "vendor": "Systancia",
+      "why": "A local file inclusion in the mediation server of CyberElements Gate (formerly IPdiva) through 8.9.1 and Cleanroom through 4.6.1 lets remote attackers run commands; chained with CVE-2026-145723 it gives pre-auth root. The CVE's issuer reports in-the-wild exploitation; CISA's SSVC entry disagrees and it is not in CISA KEV. New in this update.",
+      "action": "Apply Systancia's patches from the customer portal now, restrict the Gate/Cleanroom management and mediation interfaces to trusted networks, and check servers for unknown files, accounts and processes.",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-145722/",
+      "ai_angle": [],
+      "ai_note": ""
+    },
+    {
       "title": "HaloPSA: public no-login RCE chain (Halo2Shell) — hosted platform patched and back online, self-hosted servers must install Halo's fixed files (no CVE)",
       "severity": "critical",
       "exploited": false,
@@ -1143,18 +1159,22 @@
       "ai_note": ""
     },
     {
-      "title": "Apache ActiveMQ Classic critical pre-auth RCE via WebSocket connector (CVE-2026-149118)",
-      "severity": "critical",
-      "exploited": false,
+      "title": "LiteLLM AI gateways broken into to steal AI provider keys: React2Shell → master key → $1M virtual key, and SQL injection CVE-2026-42208",
+      "severity": "high",
+      "exploited": true,
       "cves": [
-        "CVE-2026-149118"
+        "CVE-2025-55182",
+        "CVE-2026-42208"
       ],
-      "vendor": "Apache",
-      "why": "A crafted connection request makes the broker load attacker-controlled configuration before authentication, so passwords and access rules do not help. Affects 5.14.0–5.19.12 and 6.0.0–6.4.0 when a WS/WSS connector is enabled and reachable; WebSockets are off by default now, but 5.19.6/6.2.5 configs shipped it listening on 61614 on all interfaces and old config files can survive upgrades. Not reported exploited; ActiveMQ flaws have been mass-exploited quickly before.",
-      "action": "Upgrade to 5.19.13 or 6.4.1. Until then, check the effective activemq.xml for a ws/wss transportConnector and disable it or firewall port 61614.",
-      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-      "ai_angle": [],
-      "ai_note": ""
+      "vendor": "LiteLLM (BerriAI) / Next.js",
+      "why": "Lupovis (reported by The Hacker News Dec 28) documented two crews compromising LiteLLM deployments. One got in through a Turkish company's Next.js front end with React2Shell (CVE-2025-55182), moved into Kubernetes, took the LiteLLM master key, minted a virtual key with a $1,000,000 budget, then validated nine live Anthropic, OpenAI, Gemini, Replicate and ElevenLabs keys and went on to Gmail, Drive, App Store Connect and a finance database. The other used the now-patched LiteLLM SQL injection CVE-2026-42208 to pull encrypted provider credentials from LiteLLM_CredentialsTable. Broadcom separately logged an Oct 10–16 'Mooncrack' probe of a LiteLLM honeypot (MCP code injection, SQLi, AWS metadata theft) that failed.",
+      "action": "Upgrade LiteLLM to a release that fixes CVE-2026-42208 and patch Next.js/React for React2Shell; keep LiteLLM admin and key endpoints (/key/*, /config) off the internet and never use default master keys; if a gateway was exposed, rotate the LiteLLM master key, delete unknown virtual keys and rotate every provider key it stores; enforce IMDSv2 and block 192.255.229.92, 172.86.86.97 and 15.235.119.50.",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "ai_angle": [
+        "product",
+        "impact"
+      ],
+      "ai_note": "Attackers targeted AI gateways specifically for the AI provider keys behind them (LLMjacking / resale); Broadcom judged its campaign human-in-the-loop, not fully AI-driven."
     },
     {
       "title": "AI dev-tool breaches: Mistral Vibe sandboxes accessed (Nov 3–4, now confirmed and contained) and Open Mercato/Cezar CI secrets dumped (Dec 26); rotate exposed keys (no CVE)",
@@ -1162,7 +1182,7 @@
       "exploited": true,
       "cves": [],
       "vendor": "Mistral AI / Open Mercato (Cezar)",
-      "why": "Mistral AI emailed some Vibe users on Dec 24 that an intruder accessed Vibe task sandboxes created Nov 3–4; code from linked GitHub repos, uploaded files, session history and any passwords or API keys in those sandboxes may have been exposed (theft not confirmed, user count and entry point not disclosed). Updated Dec 27: Mistral told Radio France the access was contained within hours, stolen system credentials were revoked and the affected sandboxes shut down; X claims of a full source-code theft are unverified. Separately, StepSecurity reports a compromised Open Mercato maintainer account printed 32 CI secrets (npm publish tokens, GitHub App private key, Apple/SignPath/Tauri signing material, Cloudflare/GHCR tokens, deploy SSH key) from six repos including Cezar into public GitHub Actions logs on Dec 26; follow-on AWS and SSH logins failed, and no rotation is confirmed yet. Updated Dec 28 (The Hacker News): Vibe coding sandboxes include a GitHub token that lets the agent clone repos; Mistral says it 'cannot confirm precisely what data was present in each sandbox or what was actually copied' and has posted no advisory or trust-center note.",
+      "why": "Mistral AI emailed some Vibe users on Dec 24 that an intruder accessed Vibe task sandboxes created Nov 3–4; code from linked GitHub repos, uploaded files, session history and any passwords or API keys in those sandboxes may have been exposed (theft not confirmed, user count and entry point not disclosed). Updated Dec 27: Mistral told Radio France the access was contained within hours, stolen system credentials were revoked and the affected sandboxes shut down; X claims of a full source-code theft are unverified. Separately, StepSecurity reports a compromised Open Mercato maintainer account printed 32 CI secrets (npm publish tokens, GitHub App private key, Apple/SignPath/Tauri signing material, Cloudflare/GHCR tokens, deploy SSH key) from six repos including Cezar into public GitHub Actions logs on Dec 26; follow-on AWS and SSH logins failed, and no rotation is confirmed yet. Updated Dec 28 (The Hacker News): Vibe coding sandboxes include a GitHub token that lets the agent clone repos; Mistral says it 'cannot confirm precisely what data was present in each sandbox or what was actually copied' and has posted no advisory or trust-center note. Dec 28: BleepingComputer confirms Mistral began emailing affected customers Dec 24 and calls it Mistral's second breach disclosed this year; user count and attribution still undisclosed.",
       "action": "If you got Mistral's Dec 24 email: revoke and replace every token, password and API key that was in Vibe sessions on Nov 3–4 and the tokens of GitHub repos linked to Vibe, then review those repos' history. If you use @open-mercato or Cezar npm packages: pin known-good versions, hold upgrades until maintainers confirm token rotation, and check new releases for unexpected install scripts.",
       "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html",
       "ai_angle": [
@@ -1203,6 +1223,18 @@
   ],
   "news": [
     {
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "blurb": "Lupovis and Broadcom detail attacks on LiteLLM AI gateways: one crew stole a master key and validated nine live AI provider keys; another used SQL injection CVE-2026-42208."
+    },
+    {
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "blurb": "Vibe sandboxes created Nov 3–4 were accessed; code from GitHub repos, uploaded files and session history may be exposed. Rotate secrets used there."
+    },
+    {
       "title": "Academic publishing giant Springer Nature hit by cyberattack",
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
@@ -1221,22 +1253,10 @@
       "blurb": "Cacti 1.2.0–1.2.31 behind nginx without a file check lets anyone create an admin account; public PoC, no fixed release yet. The researcher used Claude to find and reproduce it."
     },
     {
-      "title": "Blackboard confirms unauthorised access, plans to restore most universities over 24 to 36 hours",
-      "source": "CASRAI",
-      "url": "https://casrai.org/news/blackboard-unauthorised-access-restoration-24-36-hours-2026",
-      "blurb": "Dec 27 update: remediation nearly done; some customers must change configuration before access returns. Who got in and whether data was taken is not disclosed."
-    },
-    {
-      "title": "bitget-wallet-skill-cli & bitget-wallet-mcp (PyPI): malicious packages steal wallet keys, swap recipients",
-      "source": "Helix threat watch",
-      "url": "https://helix.ml/threat-watch/i/2026-12-bitget-wallet-skill-bitget-wallet-skill-cli-bitget-wallet-mcp-pypi-malicious-packages-exfiltrate-private-keys-an",
-      "blurb": "Fake Bitget Wallet AI skill and MCP packages flagged malicious Dec 25; quarantined on PyPI, no safe version."
-    },
-    {
-      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
       "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-      "blurb": "Sandboxes from Nov 3–4 could hold GitHub code, uploads, session history and a GitHub clone token; Mistral cannot say what was copied, told users to rotate secrets and has posted no advisory."
+      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "blurb": "SafeDep: three npm packages (now removed) split a Windows RAT installer across them so no single package looks malicious."
     },
     {
       "title": "AI-powered hack hits over 50 Chinese payment firms, Caixin reports",
@@ -1245,14 +1265,20 @@
       "blurb": "Attackers used AI tools to get into Kingdee and Yonyou accounting systems linked to banks, altered code and issued forged payment orders; one firm lost several million yuan."
     },
     {
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "blurb": "The Florida health system took IT offline Dec 20 after an attack using the ARTEX AI-agent framework; staff are on paper. It says the attack is now contained, and EHR systems will come back after verification."
+      "title": "28th December – Threat Intelligence Report",
+      "source": "Check Point Research",
+      "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+      "blurb": "Weekly roll-up: Coinbase $85.6M theft, Japan Mynaportal breach, ARTEX hits on Orlando Health and Ivanti, AI agents against 130+ defense firms, IBM Verify Access CVSS 9.8 fix, ShinyHunters/BreachForums indictment."
     }
   ],
   "watch": [
-    "PaperCut NG/MF zero-day fixes (26.0.8 and 25.0.15) are due Dec 28 at 23:00 UTC (~9 hours away); keep public web interfaces blocked until patched, then patch fast (PaperCut expects fixes to be weaponized within 24–48 hours).",
+    "PaperCut NG/MF zero-day fixes (26.0.8 and 25.0.15) are due Dec 28 at 23:00 UTC (~5 hours away); keep public web interfaces blocked until patched, then patch fast (PaperCut expects fixes to be weaponized within 24–48 hours).",
+    "LiteLLM: watch for which LiteLLM release fixes CVE-2026-42208 being widely deployed, more gateway break-ins and resale of stolen AI provider keys; check your gateway for unknown virtual keys or big budgets.",
+    "Systancia CyberElements (CVE-2026-145722/145723): watch for CISA KEV listing or a CERT-FR alert and details of the reported attacks.",
+    "Apache ActiveMQ Classic critical pre-auth RCE via WebSocket connector (CVE-2026-149118; moved from focus, not exploited): upgrade to the fixed release or disable the WebSocket connector.",
+    "New critical fixes with no attacks reported (Check Point / CyberExperts Dec 28): IBM Security Verify Access / Verify Identity Access CVE-2026-125351 (CVSS 9.8, no-login command execution; 10.0.9.5 / 11.0.4), RSA Authentication Manager CT-KIP CVE-2026-103052 (CVSS 9.8, no login), Adobe Experience Manager 6.5 CVE-2026-121278 (CVSS 9.9). Apache's own infrastructure was breached Dec 8 through a public Syncope demo (CVE-2026-149407, fixed 4.1.5 / 4.2.0).",
+    "New Dec 28 NVD criticals (none exploited): Pangolin < 1.26.0 auth bypass (CVE-2026-160887), Authorizer < 2.5.4 MFA bypass (CVE-2026-160897), phpxmlrpc < 4.11.8 code injection from malicious servers (CVE-2026-160850), Baihu Panel < 1.8.2 and PCLink < 5.2.1 missing auth, Little Backup Box command injection.",
+    "Unverified: X post claiming 'active exploitation confirmed' at FREAKHOSTING hosting platform — no vendor or press confirmation yet.",
     "Springer Nature: watch for the restoration timeline, the cause (ransomware claim or not) and any revision of its 'no customer data accessed' statement. Maybank Singapore: watch for how attackers got into web-banking accounts (credential theft, malware or a platform flaw) and when Maybank2u SG returns.",
     "HaloPSA: hosted service restored 06:25 UTC Dec 28; watch for a published fixed version number and CVE, the outcome of Halo's log review and remaining high-severity findings, and any exploitation of unpatched self-hosted servers now that Halo2Shell code is public.",
     "Mistral Vibe: watch for how the intruder got in and how many users were hit; Mistral says it was contained in hours. Treat X claims that Mistral's entire source code was stolen as unverified until Mistral or a credible outlet confirms. Open Mercato/Cezar: watch for a maintainer statement, token rotation and any unexpected npm releases.",
