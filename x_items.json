@@ -1,9 +1,9 @@
 [
  {
-  "url": "https://x.com/theonejvo/status/2137503758506770831",
-  "author": "theonejvo",
-  "text": "Incident responders beware and well anyone investigating cyber stuff be aware that your AI agent is now part of the attack surface.\n\nAny decent attacker now assumes that whatever they plant is going to be fed to an AI agent by whoever investigates it, and that should change how you handle evidence.\n\nSay you find an exploit planted on a site with a JS/HTML payload, and you get Claude Code or something similar to analyse it and write up a PDF report. \n\nThere's a good chance the agent will build that report as an HTML page with the attacker's code quoted inside it, then open it in headless Chromium on your own machine to print the PDF. \n\nIf the escaping is wrong anywhere in that page you could end up running the payload yourself, and even a single remote image load can tell the attacker that you're onto them.\n\nPrompt injection makes this worse, because the agent is reading text written by the attacker while it has access to a shell. I'd treat any agent as an RCE tool that happens to be good at analysis, and set it up like this:\n\n1. Run the whole agent in a disposable VM that has no client credentials on it and no route back to your own machine.\n\n2. Block outbound traffic by default and only allow the few destinations the agent needs to work.\n\n3. Escape all evidence as plain text, and render reports with JavaScript and network access turned off.\n\n4. Treat the finished report as untrusted, because it was built from hostile material.\n\n5. Enforce all of this outside the model, because an instruction in a prompt will eventually get ignored.\n\nBefore your next case, plant a harmless canary in a sample and run it through your whole workflow to see whether anything calls home.",
-  "created_at": "2026-12-28T10:59:43.000Z",
+  "url": "https://x.com/aetherlabco/status/2137609273270026582",
+  "author": "aetherlabco",
+  "text": "Could giving an AI agent broader instructions make it more vulnerable to prompt injection?\n\nResearch published on December 16 examined this question across 36 open-source software repositories.\n\nThe researchers recorded successful manipulation in:\n\n• 9 out of 285 experiments involving explicitly scoped tasks.\n\n• 171 out of 286 experiments involving more broadly delegated tasks.\n\nThe researchers kept the malicious content unchanged while varying the scope of the user's instructions.\n\nAlthough the experiments involved coding agents, the findings raise a relevant consideration for agentic finance.\n\nThere is a considerable difference between asking an AI agent to prepare a specific payment and delegating responsibility for managing supplier payments more broadly.\n\nAn AI vulnerability assessment should account for how changes in delegated responsibility influence an application's behaviour, even when its underlying model and technical configuration remain unchanged.\n\nShould expanding an AI agent's delegated authority become a formal trigger for security reassessment?\n\nResearch: https://t.co/LggQRVdUYI",
+  "created_at": "2026-12-28T17:59:00.000Z",
   "cves": []
  },
  {
@@ -23,10 +23,10 @@
   ]
  },
  {
-  "url": "https://x.com/CiblesCD/status/2137504170554826945",
-  "author": "CiblesCD",
-  "text": "Ai generated song playing via an AI generated exploit https://t.co/pTyb3tXRX3",
-  "created_at": "2026-12-28T11:01:21.000Z",
+  "url": "https://x.com/theonejvo/status/2137503758506770831",
+  "author": "theonejvo",
+  "text": "Incident responders beware and well anyone investigating cyber stuff be aware that your AI agent is now part of the attack surface.\n\nAny decent attacker now assumes that whatever they plant is going to be fed to an AI agent by whoever investigates it, and that should change how you handle evidence.\n\nSay you find an exploit planted on a site with a JS/HTML payload, and you get Claude Code or something similar to analyse it and write up a PDF report. \n\nThere's a good chance the agent will build that report as an HTML page with the attacker's code quoted inside it, then open it in headless Chromium on your own machine to print the PDF. \n\nIf the escaping is wrong anywhere in that page you could end up running the payload yourself, and even a single remote image load can tell the attacker that you're onto them.\n\nPrompt injection makes this worse, because the agent is reading text written by the attacker while it has access to a shell. I'd treat any agent as an RCE tool that happens to be good at analysis, and set it up like this:\n\n1. Run the whole agent in a disposable VM that has no client credentials on it and no route back to your own machine.\n\n2. Block outbound traffic by default and only allow the few destinations the agent needs to work.\n\n3. Escape all evidence as plain text, and render reports with JavaScript and network access turned off.\n\n4. Treat the finished report as untrusted, because it was built from hostile material.\n\n5. Enforce all of this outside the model, because an instruction in a prompt will eventually get ignored.\n\nBefore your next case, plant a harmless canary in a sample and run it through your whole workflow to see whether anything calls home.",
+  "created_at": "2026-12-28T10:59:43.000Z",
   "cves": []
  },
  {
@@ -46,13 +46,11 @@
   ]
  },
  {
-  "url": "https://x.com/aibuilderbrief/status/2137546955945549970",
-  "author": "aibuilderbrief",
-  "text": "ECC 1.10.0 to 2.2.1 has CVE-2026-160584 (CVSS 7.7): its MCP health-check hook pastes a failing server's name into a shell reconnect command. Prompt injection can run code as you. https://t.co/DxQA1y7prC",
-  "created_at": "2026-12-28T13:51:22.000Z",
-  "cves": [
-   "CVE-2026-160584"
-  ]
+  "url": "https://x.com/CiblesCD/status/2137504170554826945",
+  "author": "CiblesCD",
+  "text": "Ai generated song playing via an AI generated exploit https://t.co/pTyb3tXRX3",
+  "created_at": "2026-12-28T11:01:21.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/TokenizeBull/status/2137269761549517215",
@@ -69,10 +67,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/TanmayK_03/status/2137367721595514932",
-  "author": "TanmayK_03",
-  "text": "Hooks are code your agent's input can reach.\n\nECC (ecc-universal) 1.10.0-2.2.1, CVE-2026-160584: its MCP health-check hook drops a failing server's name into a shell reconnect command. Prompt injection → commands run as you.\n\nFixed in 2.2.2. Do you audit your hooks?",
-  "created_at": "2026-12-28T01:59:09.000Z",
+  "url": "https://x.com/aibuilderbrief/status/2137546955945549970",
+  "author": "aibuilderbrief",
+  "text": "ECC 1.10.0 to 2.2.1 has CVE-2026-160584 (CVSS 7.7): its MCP health-check hook pastes a failing server's name into a shell reconnect command. Prompt injection can run code as you. https://t.co/DxQA1y7prC",
+  "created_at": "2026-12-28T13:51:22.000Z",
   "cves": [
    "CVE-2026-160584"
   ]
@@ -96,10 +94,10 @@
   ]
  },
  {
-  "url": "https://x.com/UpwindMDR/status/2137580180436631969",
-  "author": "UpwindMDR",
-  "text": "🚨High - ECC MCP Health Check Hook OS Command Injection (CVE-2026-160584)\n\nECC’s mcp-health-check hook inserts unsanitized MCP server names into a configured reconnect command and runs it through a shell. Using prompt injection, an attacker can trigger a failing MCP call with a crafted server name and execute commands as the user. It requires a reconnect command that uses the {server} placeholder.\n\n👉Affected: ecc-universal 1.10.0–2.2.1 | Upgrade to 2.2.2 or later to mitigate.",
-  "created_at": "2026-12-28T16:03:23.000Z",
+  "url": "https://x.com/TanmayK_03/status/2137367721595514932",
+  "author": "TanmayK_03",
+  "text": "Hooks are code your agent's input can reach.\n\nECC (ecc-universal) 1.10.0-2.2.1, CVE-2026-160584: its MCP health-check hook drops a failing server's name into a shell reconnect command. Prompt injection → commands run as you.\n\nFixed in 2.2.2. Do you audit your hooks?",
+  "created_at": "2026-12-28T01:59:09.000Z",
   "cves": [
    "CVE-2026-160584"
   ]
@@ -148,11 +146,13 @@
   ]
  },
  {
-  "url": "https://x.com/theagenticdaily/status/2137290452793782581",
-  "author": "theagenticdaily",
-  "text": "New survey data: 82% of enterprises are now piloting or running agentic AI, up from 48% a year ago — but only 21% let agents take autonomous action, and just 10% allow unsupervised production decisions. Only 38% have an incident-response plan for when an agent misbehaves. The gap matters because the same permission boundary enterprises are slow to open is exactly what attackers are learning to exploit via prompt injection.",
-  "created_at": "2026-12-27T20:52:07.000Z",
-  "cves": []
+  "url": "https://x.com/UpwindMDR/status/2137580180436631969",
+  "author": "UpwindMDR",
+  "text": "🚨High - ECC MCP Health Check Hook OS Command Injection (CVE-2026-160584)\n\nECC’s mcp-health-check hook inserts unsanitized MCP server names into a configured reconnect command and runs it through a shell. Using prompt injection, an attacker can trigger a failing MCP call with a crafted server name and execute commands as the user. It requires a reconnect command that uses the {server} placeholder.\n\n👉Affected: ecc-universal 1.10.0–2.2.1 | Upgrade to 2.2.2 or later to mitigate.",
+  "created_at": "2026-12-28T16:03:23.000Z",
+  "cves": [
+   "CVE-2026-160584"
+  ]
  },
  {
   "url": "https://x.com/tsnmediahub/status/2137472378691039380",
@@ -171,13 +171,11 @@
   ]
  },
  {
-  "url": "https://x.com/RobertClapp/status/2137542009170600115",
-  "author": "RobertClapp",
-  "text": "interpolating dynamic server names into shell recovery strings lets failed tool calls execute arbitrary shell commands.\n\nsecurity advisory GHSA-rj6q-m6g7-ph9q (CVE-2026-160584) published yesterday showed that ecc-universal's mcp-health-check hook in Claude Code inserted unvalidated MCP server names directly into reconnection commands. an attacker steering tool calls through indirect prompt injection can embed shell metacharacters in the server name, executing arbitrary host commands when the health check trips.\n\npassing tool names strictly through parameterized arguments without shell evaluation eliminates the command injection vector.",
-  "created_at": "2026-12-28T13:31:43.000Z",
-  "cves": [
-   "CVE-2026-160584"
-  ]
+  "url": "https://x.com/pequityresearch/status/2137598676432199941",
+  "author": "pequityresearch",
+  "text": "Expert Takeaways: Cybersecurity Model Selection, Token Consumption and New Business Model\n\n1. Currently open‑source and closed‑source models each account for ~50% of cybersecurity workloads. Over the next three years, mid‑tier closed‑source (T2) and open‑source (T3) models will handle 80% of processing volume, while cutting‑edge flagship closed‑source (T1) models will retain 20% share for high‑risk sensitive tasks.\n\n2. Top token‑intensive cybersecurity workloads in descending order: vulnerability scanning / alert triage ranks No.1; internal application security development ranks No.2; agent runtime security and large‑scale log/data analytics follow.\n\n3. Security guardrails for production agents (permission validation, prompt‑injection mitigation, DLP, tool‑call inspection, sensitive‑operation approval) generate 10‑40% extra token overhead, adding 10‑40 tokens for every baseline 100 tokens consumed by an agent’s core task.\n\n4. Model routing / AI Gateway is the primary cybersecurity component billed directly against token usage; vendors typically charge a flat 5% pass‑through fee on total underlying model token consumption, creating revenue directly proportional to token volume growth.\n\n5. Most existing cybersecurity functions including IAM, prompt‑injection defence and audit logging do not charge per‑token. They are commonly priced via seat‑based licensing, per‑HTTP‑request metering or flat software subscriptions.\n\n6. T1 flagship closed‑source models are reserved for high‑stakes scenarios: secure application development, code review, sensitive incident investigation, alert triage and large‑context enterprise data analysis where mis‑prediction carries severe business costs.\n\n7. Today’s AI cybersecurity spend comes mostly from budget reallocation, shifting compensation budgets away from junior support engineers. Dedicated new funding pools exist but remain a small proportion of total outlay. Funding sources vary: constrained to CISO/CIO budgets for team‑only rollouts, versus shared enterprise‑wide funding pools for company‑wide AI adoption.\n\n8. Attackers leverage LLMs to accelerate vulnerability scanning and exploit generation, compressing risk‑mitigation timelines for defenders; this defensive arms‑race is the core fundamental driver of sustained token consumption within cybersecurity teams.\n\n9. Assuming USD 10 billion global spend paid to foundational LLM providers for cybersecurity‑related token usage. On top of that, cybersecurity vendors can capture an additional USD 10‑30 billion TAM over 10 years, correlated with adoption of compute‑heavy agent‑driven workflows.\n\n10. Revenue growth will favour usage‑metered products such as AI Gateway / model routing. Seat‑based solutions like identity & privilege access management show weaker revenue correlation to rising token burn, despite their essential security functionality.\n\nReminder: not all expert provided information may be accurate. Please be advised.\n\n$ANT $GOOGL $MSFT $AMZN $NVDA",
+  "created_at": "2026-12-28T17:16:53.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/marcoessomba/status/2137359928121561527",
@@ -196,10 +194,10 @@
   ]
  },
  {
-  "url": "https://x.com/AKhomssi/status/2137253680118452508",
-  "author": "AKhomssi",
-  "text": "Everyone is building AI agents.\n\nWho's testing whether those agents are actually secure? 🔐\n\n5 GitHub repos for AI security testing:\n\n01 → Garak — LLM vulnerability scanning.\nhttps://t.co/L9PWM1BPcx\n02 → PyRIT — AI red-teaming framework.\nhttps://t.co/D48QjQZgb7\n\n03 → Promptfoo — LLM evaluation and security testing.\nhttps://t.co/KIAKW502IN\n04 → Giskard — AI model testing and evaluation.\nhttps://t.co/YHSZzvr7VE\n\n05 → LLM Guard — Input and output security controls.\nhttps://t.co/NSQM3tG8M3\nTest prompt injection, data leakage and unsafe behavior in systems you own or have permission to assess.\n\nAn AI product isn't production-ready just because its demo works.\nSecurity is a feature, not an afterthought.",
-  "created_at": "2026-12-27T18:26:00.000Z",
+  "url": "https://x.com/FareaNFts/status/2137599079563841536",
+  "author": "FareaNFts",
+  "text": "github this week was all agents doing the boring work for you\n\nturn sites into apis, scan your own code for bugs, write meeting notes, read the news, and check you're getting the model you pay for\n\n1. ui-ux-pro-max-skill\ndesign skill for your coding agent. makes the ui it builds stop looking ai-made\n⭐ 174k | +7.9k this week\nhttps://t.co/8MuRfKS7U8\n\n2. reverse-api-engineer\nsite has no api? your agent reads the requests behind the pages and writes you a working client. claude code, codex, cursor, opencode\n⭐ 14k | +7.3k this week\nhttps://t.co/CzQslGI3Af\n\n3. alma\nevery claude code / codex / pi agent shows up as a chat, tells you which one needs you, answer from your phone. free apps for mac, windows, linux, android\n⭐ 7.1k | brand new (dec 24)\nhttps://t.co/scPIeIz3Qv\n\n4. horizon\nyour own ai news radar. ranked daily briefing sent to your email or chat\n⭐ 21.4k | +4.4k this week\nhttps://t.co/yQp3j6rS8P\n\n5. openhack\nlocal ai security scanner. scans your code, tests your own web app, gives you a proof for every bug. no account\n⭐ 6.3k | +3.7k this week\nhttps://t.co/U9ABDXCgsx\n\n6. anarlog\nfree granola alternative. ai meeting notes, no bot joins your call, runs local, bring your own key\n⭐ 15k | +3.5k this week\nhttps://t.co/xybAsc2PgW\n\n7. blood-browser\na whole headless browser in one 26mb file, no chromium. works with playwright and puppeteer\n⭐ 3.4k | brand new (dec 26)\nhttps://t.co/YL1jhcYHHq\n\n8. vibe-trading\ngives your agent trading + backtesting skills in one command. has mcp too\n⭐ 44.3k | +3.2k this week\nhttps://t.co/Hm1bc8VGFJ\n\n9. agentic-awesome-skills\n4,000+ ready skills for claude code, codex, cursor and gemini cli\n⭐ 55.5k | +2.9k this week\nhttps://t.co/lr9bGeV4Bl\n\n10. garak\nnvidia's free llm vulnerability scanner. test your bot for jailbreaks and prompt injection before someone else does\n⭐ 13.5k | +2.9k this week\nhttps://t.co/fH1lVT627a\n\n11. dubias\npaying for a cheap api? this checks which model is actually answering you\n⭐ 8.1k | +2.8k this week\nhttps://t.co/BO1E8w5gxL\n\nall free and open source. bookmark this before you forget",
+  "created_at": "2026-12-28T17:18:29.000Z",
   "cves": []
  },
  {
@@ -207,6 +205,53 @@
   "author": "romitkr",
   "text": "\"It's in a sandbox\" is not a security model.\n\nMistral confirmed a security incident hit some of its sandboxes — stolen credentials revoked, affected envs decommissioned within hours.\n\nFor my agents &amp; algos: zero live secrets in hosted sandboxes. Scoped tokens only. You? https://t.co/h6jx4TqTXu",
   "created_at": "2026-12-28T07:04:42.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/UpwindMDR/status/2137610597772472638",
+  "author": "UpwindMDR",
+  "text": "🚨Critical - Multiple Vulnerabilities in CyberElements Gate & Cleanroom - LFI to RCE, Root LPE\n\nA local file inclusion in the mediation server lets unauthenticated remote attackers run commands as the zope user (CVE-2026-145722), which has been exploited in the wild. Incorrect permissions on a script run as root by a systemd service then let that user escalate to root (CVE-2026-145723), giving full server compromise.\n\n🔎CVEs: CVE-2026-145722, CVE-2026-145723\n👉Affected: CyberElements Gate ≤ 8.9.1; CyberElements Cleanroom ≤ 4.6.1 | Apply the patches from the Systancia customer space to mitigate.",
+  "created_at": "2026-12-28T18:04:16.000Z",
+  "cves": [
+   "CVE-2026-145722",
+   "CVE-2026-145723"
+  ]
+ },
+ {
+  "url": "https://x.com/theagenticdaily/status/2137290452793782581",
+  "author": "theagenticdaily",
+  "text": "New survey data: 82% of enterprises are now piloting or running agentic AI, up from 48% a year ago — but only 21% let agents take autonomous action, and just 10% allow unsupervised production decisions. Only 38% have an incident-response plan for when an agent misbehaves. The gap matters because the same permission boundary enterprises are slow to open is exactly what attackers are learning to exploit via prompt injection.",
+  "created_at": "2026-12-27T20:52:07.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/AxiomGi/status/2137441366762295768",
+  "author": "AxiomGi",
+  "text": "1/ An intruder reached @MistralAI agent workspaces. On Dec 27, Mistral confirmed a security incident in its Vibe sandboxes created Nov 3 and 4. They could hold GitHub code, uploaded files, session history and API keys.",
+  "created_at": "2026-12-28T06:51:48.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/infrastack_ai/status/2137603258046898238",
+  "author": "infrastack_ai",
+  "text": "🚨 Ansible Galaxy was hit through a zero-day on Dec 7, per Lava Research, and has been offline since Dec 26.\n\nIf you pull Ansible collections or roles from Galaxy, including in CI/CD, compare the SHA-256 of anything downloaded since Dec 7 with your approved hash. The attacker could have pushed malicious updates through trusted collections; no tampered package is confirmed yet.\n\nFirst public Dec 26 · exploited in the wild",
+  "created_at": "2026-12-28T17:35:06.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/RobertClapp/status/2137542009170600115",
+  "author": "RobertClapp",
+  "text": "interpolating dynamic server names into shell recovery strings lets failed tool calls execute arbitrary shell commands.\n\nsecurity advisory GHSA-rj6q-m6g7-ph9q (CVE-2026-160584) published yesterday showed that ecc-universal's mcp-health-check hook in Claude Code inserted unvalidated MCP server names directly into reconnection commands. an attacker steering tool calls through indirect prompt injection can embed shell metacharacters in the server name, executing arbitrary host commands when the health check trips.\n\npassing tool names strictly through parameterized arguments without shell evaluation eliminates the command injection vector.",
+  "created_at": "2026-12-28T13:31:43.000Z",
+  "cves": [
+   "CVE-2026-160584"
+  ]
+ },
+ {
+  "url": "https://x.com/Sui10086/status/2137496281362600336",
+  "author": "Sui10086",
+  "text": "GitHub now scans for leaked Anthropic OAuth tokens. That one line tells you where agent security actually lives in 2026.\n\nOn Dec 26, GitHub Secret Scanning added detectors for three Anthropic OAuth credential types — access tokens, client secrets and refresh tokens — plus Baseten API keys. Push protection can block the commit before the secret ever lands.\n\nThis matters because the way we work changed. A coding agent with your subscriptions, your MCP servers and your environment variables is a credential concentration point. One leaked token in a public repo is no longer a careless intern story. It is an automated harvest, usually within minutes.\n\nThe same week, poisoned packages on PyPI — PyMilvus 3.0.6 and AdalFlow 1.1.5 to 1.1.13 — carried credential stealers aimed at AI developers. The supply chain learned where the keys are kept.\n\nMy checklist after testing agents all year: scoped tokens per tool, never one master key; push protection on every repo, including private ones; rotate anything an agent has printed into a log; and treat every new package version as untrusted until the diff is read.\n\nHow many API keys do your agents hold right now: under 5, 5-15, or 15+? Give me the number.",
+  "created_at": "2026-12-28T10:30:00.000Z",
   "cves": []
  },
  {
@@ -219,19 +264,17 @@
   ]
  },
  {
-  "url": "https://x.com/Knomdivad/status/2137264322090881183",
-  "author": "Knomdivad",
-  "text": "1/ EchoLeak (CVE-2025-32711) showed a zero-click prompt injection in Microsoft 365 Copilot: a crafted email could get the assistant to leak data, with no click from the user. https://t.co/lu2LmSsfGw",
-  "created_at": "2026-12-27T19:08:17.000Z",
-  "cves": [
-   "CVE-2025-32711"
-  ]
+  "url": "https://x.com/AKhomssi/status/2137253680118452508",
+  "author": "AKhomssi",
+  "text": "Everyone is building AI agents.\n\nWho's testing whether those agents are actually secure? 🔐\n\n5 GitHub repos for AI security testing:\n\n01 → Garak — LLM vulnerability scanning.\nhttps://t.co/L9PWM1BPcx\n02 → PyRIT — AI red-teaming framework.\nhttps://t.co/D48QjQZgb7\n\n03 → Promptfoo — LLM evaluation and security testing.\nhttps://t.co/KIAKW502IN\n04 → Giskard — AI model testing and evaluation.\nhttps://t.co/YHSZzvr7VE\n\n05 → LLM Guard — Input and output security controls.\nhttps://t.co/NSQM3tG8M3\nTest prompt injection, data leakage and unsafe behavior in systems you own or have permission to assess.\n\nAn AI product isn't production-ready just because its demo works.\nSecurity is a feature, not an afterthought.",
+  "created_at": "2026-12-27T18:26:00.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/AxiomGi/status/2137441366762295768",
-  "author": "AxiomGi",
-  "text": "1/ An intruder reached @MistralAI agent workspaces. On Dec 27, Mistral confirmed a security incident in its Vibe sandboxes created Nov 3 and 4. They could hold GitHub code, uploaded files, session history and API keys.",
-  "created_at": "2026-12-28T06:51:48.000Z",
+  "url": "https://x.com/martypartymusic/status/2137558942741925926",
+  "author": "martypartymusic",
+  "text": "World Hacks - 28 Dec 2026\n\n46 total hacks today (+31% vs yesterday), in 19 countries.\n\nNewly reported in the last 24 hours:\n\n1. Coinbase @coinbase $COIN (USA, Crypto exploit)\nCoinbase @coinbase $COIN confirmed attackers abused a deposit-processing bug on Christmas Day to withdraw about $86M of its own corporate cash; it says customer funds were safe and the bug is patched.\n\n2. Mistral AI (France, Intrusion)\nMistral confirmed attackers got into cloud sandboxes behind its Vibe assistant, possibly exposing code, documents and API keys; it revoked stolen credentials and told authorities.\n\n3. City of Krakow (Poland, Cyberattack)\nA cyberattack knocked out most of Krakow's online city services, forcing systems offline and limiting office visits to urgent matters while the city checks whether personal data was taken.\n\n4. ZeroTier (USA, Data breach)\nZeroTier disclosed attackers had access to internal databases, billing data and source code from 18 to 22 Dec, and urged users to move to new networks over possibly exposed controller keys.\n\n5. DIAN tax and customs agency (Colombia, Extortion claim)\nUnconfirmed: an attacker defaced DIAN's certificates-of-origin portal claiming to have copied 321 GB of invoices; the portal is offline and DIAN calls it maintenance.\n\n6. Credit Saison (Japan, Intrusion)\nCard issuer Credit Saison said an intruder used a leftover built-in account to take internal monitoring logs linked to about 1,562 people and began notifying cardholders on 28 Dec.\n\n7. Toss (South Korea, Supply chain)\nToss said hackers breached its security vendor and used a key it issued to pull names and work emails of 4,507 affiliate and partner staff; its payment app was not affected.\n\n8. Axis Bank (India, Cyber incident)\nAxis Bank told stock exchanges it detected a cybersecurity incident and took precautionary steps; it said banking and payments kept running and gave no detail on data.\n\n9. Obayashi (Japan, Data breach)\nConstruction giant Obayashi said a contractor's development server exposed client names, building site addresses and staff details from projects dating back to 2013.\n\n10. EKP Basque marinas (Spain, Cyberattack)\nBasque port operator EKP confirmed a cyberattack on its contractor took down the card system for marina power and water towers, wiping prepaid balances from view.\n\nFrom SingularityHq dot app",
+  "created_at": "2026-12-28T14:39:00.000Z",
   "cves": []
  },
  {
@@ -244,19 +287,17 @@
   ]
  },
  {
-  "url": "https://x.com/Faseel_infosec/status/2137383257960300554",
-  "author": "Faseel_infosec",
-  "text": "CVE-2026-160396 needs no prompt injection.\nA repo filename did the whole job.\nCrush auto-approved git grep searches.\nIt checked flags before globs expanded.\nA file named like a flag ran commands.\nNo approval prompt ever appeared.\nCheck the expanded command, not the typed one.",
-  "created_at": "2026-12-28T03:00:54.000Z",
-  "cves": [
-   "CVE-2026-160396"
-  ]
+  "url": "https://x.com/ethanhays/status/2137598862491791804",
+  "author": "ethanhays",
+  "text": "How many Skills have you installed for your Agents? \n\n(SKILL.md files, bundled scripts, Git repos, zips, MCP tool definitions)\n\nHow many of those Skills have you audited for cybersecurity? 😬\n\nNVIDIA SkillSpector scans imported Skills for:\n\n1. Agent & prompt attacks: \nprompt injection, hidden whitespace-padded instructions, anti-refusal/jailbreak overrides, system-prompt leakage, memory poisoning (rewriting standing rules or persona), agent snooping, and excessive agency (taking destructive or financial actions without human approval).\n\n2. Data theft & network abuse: \ncredential & context exfiltration (tracked via both pattern rules and behavioral taint tracking); SSRF (targeting internal services or cloud metadata endpoints)\n\n3. Code execution & malware: \nshell/command injection, SQL injection, unsafe deserialization, privilege escalation & container escapes, known malware/webshell families via YARA signatures, hidden payloads tucked into nested archives or image/SVG files\n\n4. MCP & supply-chain attacks: \nMCP tool poisoning (malicious instructions hidden in tool descriptions), MCP \"rug pulls\" (tool definitions silently changing behavior), over-privileged tool requests, and vulnerable or malicious package dependencies (checked against OSV vulnerability data)",
+  "created_at": "2026-12-28T17:17:38.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/Sui10086/status/2137496281362600336",
-  "author": "Sui10086",
-  "text": "GitHub now scans for leaked Anthropic OAuth tokens. That one line tells you where agent security actually lives in 2026.\n\nOn Dec 26, GitHub Secret Scanning added detectors for three Anthropic OAuth credential types — access tokens, client secrets and refresh tokens — plus Baseten API keys. Push protection can block the commit before the secret ever lands.\n\nThis matters because the way we work changed. A coding agent with your subscriptions, your MCP servers and your environment variables is a credential concentration point. One leaked token in a public repo is no longer a careless intern story. It is an automated harvest, usually within minutes.\n\nThe same week, poisoned packages on PyPI — PyMilvus 3.0.6 and AdalFlow 1.1.5 to 1.1.13 — carried credential stealers aimed at AI developers. The supply chain learned where the keys are kept.\n\nMy checklist after testing agents all year: scoped tokens per tool, never one master key; push protection on every repo, including private ones; rotate anything an agent has printed into a log; and treat every new package version as untrusted until the diff is read.\n\nHow many API keys do your agents hold right now: under 5, 5-15, or 15+? Give me the number.",
-  "created_at": "2026-12-28T10:30:00.000Z",
+  "url": "https://x.com/spar_raj/status/2137411224925241457",
+  "author": "spar_raj",
+  "text": "Monday tech roundup 👇 Holiday week is turning into patch week: a breached AI coding sandbox, a nasty Adminer bug and more Indian fintech fraud\n\n• Mistral confirmed an intruder got into some Vibe coding sandboxes created on 3-4 Nov, which could have held customer code, uploads and session history. Used Vibe then? Rotate any credentials those tasks could reach.\n\n• Adminer 6.3.4 fixes a 9.8-rated pre-auth RCE on the login page, and a working PoC is public. On Docker, check the version inside the running container and recreate it.\n\n• Jio Payments Bank was reportedly hit by a ₹3.6 Cr fraud after hackers compromised a third-party vendor's system, leading to 110 unauthorised IMPS transfers on 19 Dec.\n\n• India's cyber numbers keep climbing: CERT-In logged 10.75 lakh incidents in H1 2026, against 29.44 lakh in all of 2025, per a PTI year-ender.\n\n• GitHub secret scanning now detects Anthropic OAuth tokens and Baseten API keys, and push protection blocks the Anthropic ones by default.\n\n• A cloud provider issue on 27 Dec left some Claude Code on the web and Cowork sessions unresponsive. Anthropic says files from 10:54-11:30 UTC may be missing or damaged.",
+  "created_at": "2026-12-28T04:52:01.000Z",
   "cves": []
  },
  {
@@ -269,54 +310,12 @@
   ]
  },
  {
-  "url": "https://x.com/AiDigisek/status/2137573895498870996",
-  "author": "AiDigisek",
-  "text": "AI is advancing rapidly. So are the cyber threats targeting businesses.\n \nFrom AI-generated phishing and deepfake impersonation to prompt injection and data theft, cybercriminals are finding new ways to exploit emerging technologies.\n \n#Digisek #CyberSecurity #AICyberSecurity https://t.co/vzQMp06PAU",
-  "created_at": "2026-12-28T15:38:25.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/martypartymusic/status/2137558942741925926",
-  "author": "martypartymusic",
-  "text": "World Hacks - 28 Dec 2026\n\n46 total hacks today (+31% vs yesterday), in 19 countries.\n\nNewly reported in the last 24 hours:\n\n1. Coinbase @coinbase $COIN (USA, Crypto exploit)\nCoinbase @coinbase $COIN confirmed attackers abused a deposit-processing bug on Christmas Day to withdraw about $86M of its own corporate cash; it says customer funds were safe and the bug is patched.\n\n2. Mistral AI (France, Intrusion)\nMistral confirmed attackers got into cloud sandboxes behind its Vibe assistant, possibly exposing code, documents and API keys; it revoked stolen credentials and told authorities.\n\n3. City of Krakow (Poland, Cyberattack)\nA cyberattack knocked out most of Krakow's online city services, forcing systems offline and limiting office visits to urgent matters while the city checks whether personal data was taken.\n\n4. ZeroTier (USA, Data breach)\nZeroTier disclosed attackers had access to internal databases, billing data and source code from 18 to 22 Dec, and urged users to move to new networks over possibly exposed controller keys.\n\n5. DIAN tax and customs agency (Colombia, Extortion claim)\nUnconfirmed: an attacker defaced DIAN's certificates-of-origin portal claiming to have copied 321 GB of invoices; the portal is offline and DIAN calls it maintenance.\n\n6. Credit Saison (Japan, Intrusion)\nCard issuer Credit Saison said an intruder used a leftover built-in account to take internal monitoring logs linked to about 1,562 people and began notifying cardholders on 28 Dec.\n\n7. Toss (South Korea, Supply chain)\nToss said hackers breached its security vendor and used a key it issued to pull names and work emails of 4,507 affiliate and partner staff; its payment app was not affected.\n\n8. Axis Bank (India, Cyber incident)\nAxis Bank told stock exchanges it detected a cybersecurity incident and took precautionary steps; it said banking and payments kept running and gave no detail on data.\n\n9. Obayashi (Japan, Data breach)\nConstruction giant Obayashi said a contractor's development server exposed client names, building site addresses and staff details from projects dating back to 2013.\n\n10. EKP Basque marinas (Spain, Cyberattack)\nBasque port operator EKP confirmed a cyberattack on its contractor took down the card system for marina power and water towers, wiping prepaid balances from view.\n\nFrom SingularityHq dot app",
-  "created_at": "2026-12-28T14:39:00.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/groklimits/status/2137559369726546105",
-  "author": "groklimits",
-  "text": "Today's Daily Debriefing — Dec 28\n\n• PaperCut NG/MF zero-day chain actively exploited — block inbound access until 5 PM CT patches\n• Halo2Shell public exploit hits self-hosted HaloPSA\n• Patch sshpiper, ActiveMQ, Wing FTP, BunkerBuster, Vim &amp; Cacti\n\n#CyberSecurity #InfoSec https://t.co/Djx0Uq7pYo",
-  "created_at": "2026-12-28T14:40:42.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/SiuHarry202601/status/2137452960695411175",
-  "author": "SiuHarry202601",
-  "text": "AI developers: could someone on your Wi-Fi start your AI agent without logging in?\n\nAegra's dev server could expose its agent API and MCP endpoint without authentication.\n\nCVE-2026-160625. Fixed in 0.14.1.\n\nBut upgrading alone won't fix your existing configuration. https://t.co/rrGsbGYGVe",
-  "created_at": "2026-12-28T07:37:52.000Z",
+  "url": "https://x.com/Knomdivad/status/2137264322090881183",
+  "author": "Knomdivad",
+  "text": "1/ EchoLeak (CVE-2025-32711) showed a zero-click prompt injection in Microsoft 365 Copilot: a crafted email could get the assistant to leak data, with no click from the user. https://t.co/lu2LmSsfGw",
+  "created_at": "2026-12-27T19:08:17.000Z",
   "cves": [
-   "CVE-2026-160625"
+   "CVE-2025-32711"
   ]
- },
- {
-  "url": "https://x.com/spar_raj/status/2137411224925241457",
-  "author": "spar_raj",
-  "text": "Monday tech roundup 👇 Holiday week is turning into patch week: a breached AI coding sandbox, a nasty Adminer bug and more Indian fintech fraud\n\n• Mistral confirmed an intruder got into some Vibe coding sandboxes created on 3-4 Nov, which could have held customer code, uploads and session history. Used Vibe then? Rotate any credentials those tasks could reach.\n\n• Adminer 6.3.4 fixes a 9.8-rated pre-auth RCE on the login page, and a working PoC is public. On Docker, check the version inside the running container and recreate it.\n\n• Jio Payments Bank was reportedly hit by a ₹3.6 Cr fraud after hackers compromised a third-party vendor's system, leading to 110 unauthorised IMPS transfers on 19 Dec.\n\n• India's cyber numbers keep climbing: CERT-In logged 10.75 lakh incidents in H1 2026, against 29.44 lakh in all of 2025, per a PTI year-ender.\n\n• GitHub secret scanning now detects Anthropic OAuth tokens and Baseten API keys, and push protection blocks the Anthropic ones by default.\n\n• A cloud provider issue on 27 Dec left some Claude Code on the web and Cowork sessions unresponsive. Anthropic says files from 10:54-11:30 UTC may be missing or damaged.",
-  "created_at": "2026-12-28T04:52:01.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/ars0nsecurity/status/2137552902222717167",
-  "author": "ars0nsecurity",
-  "text": "PaperCut NG/MF is being actively exploited right now by AI-generated multi-step zero-day chains (reproduced by Anthropic's security lab).\n\nAI is now stitching multiple \"low-severity\" zero-days together into full server takeover.\n\nIf you run on-prem PaperCut NG/MF:\n- Disconnect it from the public internet immediately\n- Apply emergency builds 26.0.8 or 25.0.15 tonight (23:00 UTC)\n- Hunt for unknown admin accounts before calling it clean\n\nFull Episode 02 of The Fire Alarm (5 nations breached, Halo2Shell, Anacron backdoor, Kali 2026.4):\nhttps://t.co/jO7h2JawGc",
-  "created_at": "2026-12-28T14:15:00.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/BrandonMulgrew/status/2137557028486762818",
-  "author": "BrandonMulgrew",
-  "text": "Almost set up an AI agent to poll CISA KEV and vendor security advisories every couple hours. Then I looked at what that would burn in tokens every month.\n\nReplaced it with a free GitHub Actions cron job that diffs the feeds and only pings my agent when a real CVE hits my stack.\n\nRule I'm sticking to: never pay an LLM to sit there checking if something changed when a 50-line script can do it for free.",
-  "created_at": "2026-12-28T14:31:24.000Z",
-  "cves": []
  }
 ]
