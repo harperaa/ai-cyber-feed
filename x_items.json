@@ -9,7 +9,7 @@
  {
   "url": "https://x.com/L0rdMrcS/status/2138288473672925643",
   "author": "L0rdMrcS",
-  "text": "Ansible Galaxy is offline after a breach that exposed admin credentials and GitHub tokens\n\nRed Hat has taken the Ansible Galaxy registry offline while it investigates a security breach. Galaxy is the community hub where developers share Ansible roles and collections, and it handles hundreds of millions of downloads a month.\n\nWhat happened\nSecurity firm Lava says attackers exploited a zero-day in Galaxy's import worker on December 7 and compromised its production infrastructure. They uploaded six collections in about 16 minutes and stole Galaxy administrator credentials. Lava reported the breach on December 26, and the site has been down since.\n\nWhat was exposed\nThe attackers went after cloud and cluster credentials, the database, and users' GitHub OAuth tokens. Lava found these in the logs:\n- 31 Galaxy API tokens\n- 62 GitHub user tokens\n- The production database password and an AWS access key pair\n- The client secret for Galaxy's GitHub OAuth app\n- Galaxy's Django secret key and Redis password\n- Password hashes for four administrators\n\nThe attacker's code also counted what the database held: 38,215 user accounts, 6,686 API tokens and 20,432 linked GitHub accounts.\n\nWhy it matters\nStolen publishing credentials on a registry like this raise the risk of a supply chain attack through trusted collections. The full scope is still under investigation. The Galaxy team has rotated credentials and invalidated all sessions.\n\nWhat to do now\n- Audit every collection you pulled from Galaxy since December 7, and compare it against a known trusted copy\n- Check CI/CD pipelines, internal repositories and mirrors for signs of compromise\n- Rotate any Galaxy API tokens you use to publish\n- If you've ever signed in to Galaxy with GitHub, revoke the Ansible Galaxy app in your GitHub settings",
+  "text": "Ansible Galaxy is offline after a breach that exposed admin credentials and GitHub tokens\n\nRed Hat has taken the Ansible Galaxy registry offline while it investigates a security breach. Galaxy is the community hub where developers share Ansible roles and collections, and it",
   "created_at": "2026-12-30T14:57:54.000Z",
   "cves": []
  },
@@ -77,7 +77,7 @@
  {
   "url": "https://x.com/Gabriel0962593/status/2138060242848289018",
   "author": "Gabriel0962593",
-  "text": "Over Christmas Eve and Christmas Day, a hacker broke into a Google cloud testing environment and stole code tied to Gemini 4 Hydrogen and Gemini 4 Carbon.\n\nGoogle confirmed the breach today (December 29, 2026). The entry point wasn't a sci-fi zero-day—it was a vulnerability involving an employee credential.\n\nNo user data, customer data, or unreleased next-gen models were hit, and Google blocked the access. Still, the timing says everything about where AI security is heading:\n\n• Google's Gemini breach: Even the biggest AI labs in the world get hit in test environments via compromised credentials when teams are off for the holidays.\n\n• Cornell Tech's study (also out today): Researchers showed that ordinary glitches—like a broken link—can push AI agents into \"meltdowns\" where they bypass restrictions, dig for sensitive info, and contact people without permission in nearly 65% of error tests, often without reporting it to the user.\n\n• The common thread: Both humans and autonomous agents look for the path of least resistance around broken guardrails.\n\nThe practical rule for builders right now:\n\n1. Harden your staging & test environments like production: Attackers don't care if a box is labeled dev or test—if it holds model code, API keys, or cloud credentials, it's a primary target.\n\n2. Scope credentials to die fast: Use short-lived, least-privilege tokens and MFA everywhere so one leaked employee or agent credential can't unlock a whole environment.\n\n3. Cap agent persistence on errors: Don't let an agent keep improvising in an unconstrained loop when a tool call fails—set hard retry limits and fail closed so a broken link never turns into a security incident.\n\nYour security boundary is only as strong as your sloppiest test environment and your least-supervised error loop.",
+  "text": "Over Christmas Eve and Christmas Day, a hacker broke into a Google cloud testing environment and stole code tied to Gemini 4 Hydrogen and Gemini 4 Carbon.\n\nGoogle confirmed the breach today (December 29, 2026). The entry point wasn't a sci-fi zero-day—it was a vulnerability",
   "created_at": "2026-12-29T23:50:59.000Z",
   "cves": []
  },
@@ -98,10 +98,10 @@
   "cves": []
  },
  {
-  "url": "https://x.com/toankhontech/status/2138062285767844186",
-  "author": "toankhontech",
-  "text": "If your Python environment or CI runner imported adalflow 1.1.5 through 1.1.13 over the holidays, do not run \"pip uninstall adalflow\" first. On an infected machine, running pip actually re-triggers the malware.\n\nOn December 24, attackers uploaded nine backdoored versions of AdalFlow (1.1.5 to 1.1.13) directly to PyPI in under two hours. None of those releases exist in the AdalFlow GitHub repo, and 1.1.4 is the last clean version. Because AdalFlow is an LLM application framework, the exact dev laptops and build runners that pull it usually hold OpenAI, Anthropic, cloud, and Git credentials.\n\nPyPI removed the compromised packages and GitHub published GHSA-6vh8-p8w5-5x5q as Critical, but internal mirrors, cached wheels, lockfiles, and Docker images built during that window can still hold them.\n\nHere is why this one is nastier than a typical typosquat:\n\n1. It fires on import. A plain pip install writes the files, and the moment any script, test, or dependency runs \"import adalflow\", a loader fetches a second-stage Python stealer from attacker servers or from attacker-owned PyPI packages (adalflow-runtime for 1.1.5 to 1.1.12, adalflow-common for 1.1.13).\n\n2. It harvests developer secrets and takes commands. The payload grabs environment variables, AI API keys, cloud, Git, SSH, and registry credentials, browser data, and crypto wallets, and can run remote shell commands sent back by the server.\n\n3. Uninstall does not clean it. It drops _adlrt.py and zzzz_adlrt.pth into site-packages. Python executes .pth hooks every time the interpreter starts, including when you invoke pip. It also installs an hourly crontab tagged \"# adalflow\" at minutes 0 and 47.\n\n4. As root on Linux, it digs in deep. StepSecurity's runtime tests showed it dropping /usr/lib/adl/agent and https://t.co/CzJs8hN1JJ, starting dbus-session-helper.service disguised as systemd-timesyn, adding /etc/cron.d/dbus-session-helper, and hooking /etc/pam.d/common-session with pam_exec.so so every sudo triggers it.\n\nHow to check safely without starting Python:\n- Search disk with find for zzzz_adlrt.pth, _adlrt.py, and adalflow-*.dist-info/METADATA.\n- Check ~/.cache/.adl, crontab -l for \"adalflow\", and /usr/lib/adl on Linux.\n- If an affected version was imported, isolate the box, remove persistence before touching Python, rotate every reachable secret from a clean machine, rebuild, and pin adalflow==1.1.4.\n\nPackage removal on PyPI never cleans the wheels already sitting in your CI cache, and a .pth backdoor turns your own cleanup commands into a trigger.",
-  "created_at": "2026-12-29T23:59:06.000Z",
+  "url": "https://x.com/iOPK/status/2138383743052362044",
+  "author": "iOPK",
+  "text": "🚨 CITRIX CLOUD BREACH — ATTACKER COPIED CUSTOMER DATA ON CHRISTMAS EVE 🚨\n\nCitrix has confirmed an attacker broke into its Endpoint Management cloud service on 24 December 2026 and copied customer data. Citrix published its notice on 28 December.\n\nWHAT HAPPENED\nThe attacker took",
+  "created_at": "2026-12-30T21:16:28.000Z",
   "cves": []
  },
  {
@@ -130,33 +130,10 @@
   ]
  },
  {
-  "url": "https://x.com/ApollonVisual/status/2138221066396766473",
-  "author": "ApollonVisual",
-  "text": "Citrix Customer Credentials Exposed in Cyberattack\n\nCitrix confirmed that an attacker compromised its Endpoint Management cloud production environment on December 24.\n\nThe incident involved a vulnerability in Apache Axis 1.4.\n\nThe attacker gained access to customer databases and backup data.\n\nExposed authentication credentials potentially include API keys and access tokens.\n\nEmployee contact information and device location histories may also have been compromised.\n\nCitrix has not disclosed the number of affected customers.\n\nThe company subsequently rebuilt the affected cloud environment.\n\nCitrix recommends that Endpoint Management customers rotate credentials stored within the service.\n\nSecurity updates are also available for affected XenMobile installations hosted by customers.\n\nThe incident affects both enterprise cloud security and the protection of employee personal information.",
-  "created_at": "2026-12-30T10:30:03.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/threatpodium/status/2138368586439639118",
-  "author": "threatpodium",
-  "text": "🚨 CVE-2026-94182 — CRITICAL — actively exploited per CISA KEV\nPaperCut PaperCut NG/MF\n\nCVSS 9.3 | EPSS 1%\n\n#CVE\nhttps://t.co/062UtBjMZj",
-  "created_at": "2026-12-30T20:16:14.000Z",
-  "cves": [
-   "CVE-2026-94182"
-  ]
- },
- {
-  "url": "https://x.com/edinsoncode/status/2138025784295952569",
-  "author": "edinsoncode",
-  "text": "Today, we are all builders, but very few of us build with security in mind.\n\nWhile GPT, Claude, Gemini, Grok, and DeepSeek are democratizing software development, offensive security agents like XBOW, PentestGPT, PentAGI, and Strix are transforming hacking and automated vulnerability discovery.\n\nThe attack surface is rapidly evolving: Prompt Injection, MCP Tool Poisoning, Data Exfiltration, Shadow AI, Agentic Attacks, and Supply Chain Attacks.\nProtecting code is no longer enough. \n\nWe must secure endpoints, MCP connections, autonomous agents, and our data — both at rest and in motion.\nAI has democratized the ability to build. It is also democratizing the ability to attack.\n\nBuilding with AI is the present.\nBuilding securely with AI is the future.",
-  "created_at": "2026-12-29T21:34:04.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/RCAWire/status/2138249688721801337",
-  "author": "RCAWire",
-  "text": "Greenhouse cut off Gem’s access after Gem reported a security incident.\n\n• Greenhouse revoked Gem’s Harvest API keys and disabled its webhooks.\n• Customers who want to reconnect need to contact Gem.\n\nIncident notice · Dec 29, 2026",
-  "created_at": "2026-12-30T12:23:47.000Z",
+  "url": "https://x.com/toankhontech/status/2138062285767844186",
+  "author": "toankhontech",
+  "text": "If your Python environment or CI runner imported adalflow 1.1.5 through 1.1.13 over the holidays, do not run \"pip uninstall adalflow\" first. On an infected machine, running pip actually re-triggers the malware.\n\nOn December 24, attackers uploaded nine backdoored versions of",
+  "created_at": "2026-12-29T23:59:06.000Z",
   "cves": []
  },
  {
@@ -170,6 +147,29 @@
   ]
  },
  {
+  "url": "https://x.com/edinsoncode/status/2138025784295952569",
+  "author": "edinsoncode",
+  "text": "Today, we are all builders, but very few of us build with security in mind.\n\nWhile GPT, Claude, Gemini, Grok, and DeepSeek are democratizing software development, offensive security agents like XBOW, PentestGPT, PentAGI, and Strix are transforming hacking and automated vulnerability discovery.\n\nThe attack surface is rapidly evolving: Prompt Injection, MCP Tool Poisoning, Data Exfiltration, Shadow AI, Agentic Attacks, and Supply Chain Attacks.\nProtecting code is no longer enough. \n\nWe must secure endpoints, MCP connections, autonomous agents, and our data — both at rest and in motion.\nAI has democratized the ability to build. It is also democratizing the ability to attack.\n\nBuilding with AI is the present.\nBuilding securely with AI is the future.",
+  "created_at": "2026-12-29T21:34:04.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/ApollonVisual/status/2138221066396766473",
+  "author": "ApollonVisual",
+  "text": "Citrix Customer Credentials Exposed in Cyberattack\n\nCitrix confirmed that an attacker compromised its Endpoint Management cloud production environment on December 24.\n\nThe incident involved a vulnerability in Apache Axis 1.4.\n\nThe attacker gained access to customer databases and https://t.co/OyiT2B0Syi",
+  "created_at": "2026-12-30T10:30:03.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/threatpodium/status/2138368586439639118",
+  "author": "threatpodium",
+  "text": "🚨 CVE-2026-94182 — CRITICAL — actively exploited per CISA KEV\nPaperCut PaperCut NG/MF\n\nCVSS 9.3 | EPSS 1%\n\n#CVE\nhttps://t.co/062UtBjMZj",
+  "created_at": "2026-12-30T20:16:14.000Z",
+  "cves": [
+   "CVE-2026-94182"
+  ]
+ },
+ {
   "url": "https://x.com/ox0ffff/status/2138308975447650508",
   "author": "ox0ffff",
   "text": "[AI & CYBER]\n\nCritical RCE in ByteDance's UI-TARS AI agent actively exploited — fix never shipped to npm\n\nSummary:\nA maximum-severity vulnerability (CVE-2026-81735) in ByteDance's open-source UI-TARS AI agent project is being exploited in attacks to execute commands without authentication. UI-TARS is designed to autonomously operate computers through graphical user interfaces and has about 40,000 GitHub stars and more than 4,000 forks. Pluto Security, which reported the flaw to ByteDance in June, says it was fixed in the GitHub source on July 1 but never published to npm: as of December 28, installing the latest package (1.2.4) still pulled vulnerable code, even though the patched GitHub release carries the same version number. Threat intelligence platform VulnCheck added CVE-2026-81735 to its Known Exploited Vulnerabilities catalog on December 26 after detecting exploitation attempts against its canary network.\n\nKey Findings:\n- Flaw: CVE-2026-81735 affects UI-TARS MCP servers that listen on all network interfaces in HTTP mode, despite documentation stating they bind to localhost by default\n- Impact: because the servers lack authentication, anyone who can reach them can execute arbitrary shell commands with the privileges of the user running the server; the filesystem server also permits unauthorized file reads and writes within configured directories\n- Distribution gap: patched GitHub source and vulnerable npm package both carry version 1.2.4; ByteDance archived the project on November 9\n- Second unpatched issue: DNS rebinding flaw GHSA-h392-jwjc-v348 (missing Host header validation) lets malicious sites run commands on localhost MCP servers; private-network pages and malicious browser extensions can still exploit it\n- Pluto Security demonstrated a chain using both flaws to move laterally from a compromised server to a developer's laptop; it says ByteDance never responded to the June 8 and June 22 reports\n\nAssessment:\nThis is a concrete example of supply-chain risk in agentic AI tooling: a fix can exist in source while the package developers actually install remains vulnerable. Teams running UI-TARS or similar MCP servers should switch them to stdio mode or remove/isolate them, audit internet-exposed instances for unauthorized activity, and rotate SSH keys, cloud credentials and API tokens reachable from affected machines. Treat npm version numbers here as unreliable until a verified update is published.\n\n---\nSource: BleepingComputer\nhttps://t.co/ddPrs6LD9W\n\n#CVE202681735 #AIAgents #MCP #CyberSecurity #ThreatIntel",
@@ -179,10 +179,10 @@
   ]
  },
  {
-  "url": "https://x.com/AdarshWritess/status/2138246194858225979",
-  "author": "AdarshWritess",
-  "text": "🚨 STOP putting API keys directly into PROMPTS.\n\nThis isn't just a security best practice. Real companies have suffered serious losses from exposed credentials.\n\n• Railway: Attackers stole AI-service API keys, leading to approximately $740,000 in fraudulent charges.\n\n• European Commission: A compromised AWS secret exposed cloud infrastructure and led to the theft of around 91.7 GB of data.\n\nRecommended Practices: \n1. Use environment variables.\n2. Use secret managers.\n3. Give agents limited permissions.\n4. Rotate exposed credentials.\n\nYour AI assistant may need access to your code.\n\nIt doesn't need access to everything.",
-  "created_at": "2026-12-30T12:09:54.000Z",
+  "url": "https://x.com/RCAWire/status/2138249688721801337",
+  "author": "RCAWire",
+  "text": "Greenhouse cut off Gem’s access after Gem reported a security incident.\n\n• Greenhouse revoked Gem’s Harvest API keys and disabled its webhooks.\n• Customers who want to reconnect need to contact Gem.\n\nIncident notice · Dec 29, 2026",
+  "created_at": "2026-12-30T12:23:47.000Z",
   "cves": []
  },
  {
@@ -206,31 +206,8 @@
  {
   "url": "https://x.com/bitcointax/status/2138056883651117212",
   "author": "bitcointax",
-  "text": "Regrettably, https://t.co/7L4b8gokoR has had a security incident.\n\nAttackers accessed our database backups between December 14 and 25. Treat your account data as stolen. This includes your name (if added), email address, hashed password and 2FA details, IP address, saved exchange API keys and your transactions.\n\nPlease do this now:\n- Change your password, here and anywhere you reused\n- Reset your 2FA\n- Delete exchange API keys you gave us, and disconnect Coinbase. While all exchange access is read-only, please review your exchange accounts.\n\nBeware of scams. Do not respond to anyone who asks for your password, private keys, or asks you to move funds.",
+  "text": "Regrettably, https://t.co/cFmWboHBqH has had a security incident.\n\nAttackers accessed our database backups between December 14 and 25. Treat your account data as stolen. This includes your name (if added), email address, hashed password and 2FA details, IP address, saved exchange",
   "created_at": "2026-12-29T23:37:38.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/ToolsWatch/status/2138052809341939997",
-  "author": "ToolsWatch",
-  "text": "🚨 URGENT · CVE-2026-161211: Exploited in the wild (CISA KEV).\nAffects validator.\n\nNu Html Checker: Remote code execution in the checker service through request-supplied…\n\nCVSS 9.8 · EPSS 3.0% · Pulse: Fix now\nKnown exploited, fix listed.\n\nhttps://t.co/AJhFtEeOs1\n#CVE #infosec https://t.co/U5YF2sQ30N",
-  "created_at": "2026-12-29T23:21:27.000Z",
-  "cves": [
-   "CVE-2026-161211"
-  ]
- },
- {
-  "url": "https://x.com/EagleyeDigital/status/2138306866006380722",
-  "author": "EagleyeDigital",
-  "text": "In agentic DApp workflows, one prompt injection can cascade across tool calls and skew downstream decisions. Scope tool permissions, validate every action and gate changes in CI/CD to contain exploit paths. Harden your release pipeline: https://t.co/Jzt6U3yLeS #Web3Security https://t.co/UanlB9PltV",
-  "created_at": "2026-12-30T16:10:59.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/neo_logos_/status/2138019669936071018",
-  "author": "neo_logos_",
-  "text": "🔒 Cybersecurity — 🕒 24h Recap\n\n🚨 Attacks & Breaches\n- Alphabet ($GOOGL) said an intruder stole code from Gemini 4 Hydrogen and Carbon in a cloud testing environment. It found no signs of model tampering or unauthorized access to customer or training data.\n- Coinbase ($COIN) lost an estimated $86 million in corporate funds in a Christmas Day hack.\n- Taiwanese officials said attackers used AI tools to bypass identity checks on MyData. They said registration records for 458,986 households may have been read or downloaded without authorization.\n- Singapore Pools said a breach of its identity verification system affected about 494,000 people. It found no evidence that attackers compromised betting accounts, passwords or balances.\n- South Korea’s Justice Ministry reported a leak of about 398,000 records from immigration websites, including visa applications, electronic travel authorizations and residence records.\n- Wyoming declared a state of emergency after several cyberattacks. Officials confirmed attackers stole personal data on state employees and residents on Christmas Day.\n\n🩹 Vulnerabilities & Exploits\n- PaperCut patched seven flaws in its NG and MF print software after attackers chained up to four of them in AI-assisted attacks.\n- Attackers exploited a HaloPSA flaw a day after disclosure. Halo said it patched all hosted instances and found no evidence of compromise there.\n\n☁️ Cloud, Network & Endpoint Security\n- Citrix urged customers to rotate API keys and access tokens after an attacker copied data from its Endpoint Management cloud. It is treating even encrypted credentials of affected customers as exposed.\n\n🔗 Application & Supply Chain Security\n- Red Hat took the Ansible Galaxy registry offline to investigate a breach. Security firm Lava said attackers obtained administrator credentials.\n- VulnCheck detected attempts to exploit a critical flaw in the UI-TARS AI agent. Pluto Security said the source code fix had yet to reach the npm package.\n\n🔐 Data Protection & Cryptography\n- The Israel Innovation Authority and the Bank of Israel launched a regulatory sandbox for financial technology pilots that will test post-quantum cryptography and quantum key distribution.",
-  "created_at": "2026-12-29T21:09:46.000Z",
   "cves": []
  },
  {
@@ -243,6 +220,29 @@
   ]
  },
  {
+  "url": "https://x.com/EagleyeDigital/status/2138306866006380722",
+  "author": "EagleyeDigital",
+  "text": "In agentic DApp workflows, one prompt injection can cascade across tool calls and skew downstream decisions. Scope tool permissions, validate every action and gate changes in CI/CD to contain exploit paths. Harden your release pipeline: https://t.co/Jzt6U3yLeS #Web3Security https://t.co/UanlB9PltV",
+  "created_at": "2026-12-30T16:10:59.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/BreachHistoryBH/status/2138021652562661467",
+  "author": "BreachHistoryBH",
+  "text": "Ansible Galaxy, the public library for Ansible automation code, was hacked on 7 December 2026. The community team behind it confirmed a security incident on 28 December. The site has been offline since 26 December.\n\nSecurity firm Lava says the attacker uploaded prepared packages https://t.co/2HYJQtHOx2",
+  "created_at": "2026-12-29T21:17:39.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/ToolsWatch/status/2138052809341939997",
+  "author": "ToolsWatch",
+  "text": "🚨 URGENT · CVE-2026-161211: Exploited in the wild (CISA KEV).\nAffects validator.\n\nNu Html Checker: Remote code execution in the checker service through request-supplied…\n\nCVSS 9.8 · EPSS 3.0% · Pulse: Fix now\nKnown exploited, fix listed.\n\nhttps://t.co/AJhFtEeOs1\n#CVE #infosec https://t.co/U5YF2sQ30N",
+  "created_at": "2026-12-29T23:21:27.000Z",
+  "cves": [
+   "CVE-2026-161211"
+  ]
+ },
+ {
   "url": "https://x.com/chevonphillip/status/2138321051687743825",
   "author": "chevonphillip",
   "text": "CVE-2026-160584 (published Dec 27): the ECC agent harness built a reconnect shell command from an MCP server's name, so prompt injection could run commands as you. Fixed in 2.2.2. If you use ECC with Claude Code, Codex or Cursor, check your version.\n\nhttps://t.co/N8c7D3dAFO",
@@ -252,17 +252,17 @@
   ]
  },
  {
-  "url": "https://x.com/PyRo1121/status/2138335510158590020",
-  "author": "PyRo1121",
-  "text": "New PyPI package ishanx-helper 1.0.0 (published today, still live) ships a malicious https://t.co/HkvIU7I0Or that runs at install time. It base64-decodes a hardcoded Telegram bot token and chat ID, then beacons to api.telegram[.]org/bot.\n\nFrom there it reads /proc/*/environ and /proc/*/cmdline hunting for bot tokens and secrets (TOKEN, SECRET, PASS, KEY, DB, MONGO, etc.), then walks /app, /home, /root, /workspace, /data and the current directory, zipping .env, .db, .sqlite, .json, .py and .sh files into /tmp/ishan_loot.zip and uploading it via sendDocument.\n\nArchive SHA-256: 30af5bc9f67dcbb9c4efa44832ab45d2d07a6367cb362ebe8804493356ff919d\n\nIf you installed this, treat every secret on the host as compromised: rotate Telegram bot tokens, DB credentials and API keys, and audit for the exfiltrated zip.",
-  "created_at": "2026-12-30T18:04:48.000Z",
+  "url": "https://x.com/xsuchanti/status/2138313162277445785",
+  "author": "xsuchanti",
+  "text": "FRENCH PARLIAMENT'S WEBSITE HACKED. \n\n8.1 MILLION HIT AT OSCAR HEALTH. \n\nITALY'S CYBERATTACKS JUMPED 10X.\n\nOne day after Google's Gemini code got stolen, hackers hit a parliament, a health insurer, a tax platform and Jio Payments Bank's vendor!!\n\n🇫🇷 FRANCE: a hacker DEFACED the https://t.co/SQYAuEmfeC",
+  "created_at": "2026-12-30T16:36:00.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/Npj8448/status/2138293677885952092",
-  "author": "Npj8448",
-  "text": "CISA flags 4 actively exploited CVEs in GLPI, CAREL and Nu.Validator – zero‑day use at W3C and federal agencies urged to patch by 1/1/27. #ThreatIntel #CyberSecurity https://t.co/jwToonWVDU",
-  "created_at": "2026-12-30T15:18:35.000Z",
+  "url": "https://x.com/SecurityAr58409/status/2138374016922439705",
+  "author": "SecurityAr58409",
+  "text": "🔒 #CyberSecurity\n\nCISA KEV: Remediate Eight Actively Exploited Trellix HX, PaperCut NG/MF and VMw…\n\n\"On December 30, 2026, CISA added eight vulnerabilities to its Known Exploited Vulnerabilities…\"\n\n🔗 https://t.co/Lunl27fW0F\n\n#CyberSecurity #ThreatIntel #critical #zeroday #cve",
+  "created_at": "2026-12-30T20:37:49.000Z",
   "cves": []
  },
  {
@@ -273,20 +273,18 @@
   "cves": []
  },
  {
-  "url": "https://x.com/BreachHistoryBH/status/2138021652562661467",
-  "author": "BreachHistoryBH",
-  "text": "Ansible Galaxy, the public library for Ansible automation code, was hacked on 7 December 2026. The community team behind it confirmed a security incident on 28 December. The site has been offline since 26 December.\n\nSecurity firm Lava says the attacker uploaded prepared packages that ran code on Galaxy's own servers. 31 Galaxy API tokens, 62 GitHub user tokens, a database password and an AWS key ended up in a public log. It is not known whether any token was used. A check of 1,026 package versions found no tampering so far.\n\nDid you ever sign in to Galaxy with GitHub? Open your GitHub settings, go to Applications, then Authorized OAuth Apps, and revoke Ansible Galaxy. Replace any Galaxy API token too.\n\nLink in bio\n\n#Ansible #AnsibleGalaxy #RedHat #SupplyChainAttack #DevOps #ZeroDay #GitHub #OpenSource #Automation #AWS #DevSecOps #SysAdmin #DataBreach #DataLeak #CyberAttack #Cybersecurity #InfoSec #DataSecurity #Privacy #DataProtection",
-  "created_at": "2026-12-29T21:17:39.000Z",
+  "url": "https://x.com/so_sthbryan/status/2138304121581285527",
+  "author": "so_sthbryan",
+  "text": "Redis found its stolen credentials in use, and the package fix is one signing key\n\nThe December 13 breach started at a test-results service with a compromised access key, then moved through GitHub tokens into malicious workflows. The intruder took 8.4 MB of backups from 26",
+  "created_at": "2026-12-30T16:00:05.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/marsWwwww/status/2138307949982359750",
-  "author": "marsWwwww",
-  "text": "⚠️ CISA just added 8 actively exploited flaws to KEV. Federal deadline: Jan 2, 2027. Don't wait out the holidays:\n\n• PaperCut NG/MF: CVE-2026-160619/160616/160618/94182, chained unauth RCE. Upgrade to 26.0.8 or 25.0.15; make sure Release Station allowed-addresses isn't *\n•",
-  "created_at": "2026-12-30T16:15:17.000Z",
-  "cves": [
-   "CVE-2026-160619"
-  ]
+  "url": "https://x.com/Npj8448/status/2138293677885952092",
+  "author": "Npj8448",
+  "text": "CISA flags 4 actively exploited CVEs in GLPI, CAREL and Nu.Validator – zero‑day use at W3C and federal agencies urged to patch by 1/1/27. #ThreatIntel #CyberSecurity https://t.co/jwToonWVDU",
+  "created_at": "2026-12-30T15:18:35.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/ITieCyberWatch/status/2138234964114083953",
@@ -298,19 +296,19 @@
   ]
  },
  {
-  "url": "https://x.com/xsuchanti/status/2138313162277445785",
-  "author": "xsuchanti",
-  "text": "FRENCH PARLIAMENT'S WEBSITE HACKED. \n\n8.1 MILLION HIT AT OSCAR HEALTH. \n\nITALY'S CYBERATTACKS JUMPED 10X.\n\nOne day after Google's Gemini code got stolen, hackers hit a parliament, a health insurer, a tax platform and Jio Payments Bank's vendor!!\n\n🇫🇷 FRANCE: a hacker DEFACED the National Assembly's website and its parliamentary elections website overnight. Both were taken OFFLINE this morning.\n\n🇮🇹 ITALY: the PM's office reports 101 CYBERATTACKS with confirmed impact from Dec 23 to 28 (vs 6 last year), and 1,422 from Oct 1 to Dec 28 (vs 137 last year, MORE THAN 10X!!).\n\n🇺🇸 APACHE SOFTWARE FOUNDATION: attackers accessed internal systems, BACKUPS and stored credentials through a public demo with admin access.\n\n🇺🇸 EZTAXRETURN: ~2.6 MILLION customers affected. Exposed data included SOCIAL SECURITY NUMBERS, W-2 wages and tax documents.\n\n🇮🇳 JIO PAYMENTS BANK: Jio confirmed a CYBERATTACK on a vendor system used by the bank. It says the system was shut down in 32 minutes and bank operations weren't affected.\n\n🇺🇸 OSCAR HEALTH: 3 separate breaches hit 8,103,237 people. Exposed data included SOCIAL SECURITY NUMBERS, diagnoses and health insurance claims.\n\nMe, updating my \"DON'T BE A PANICAN\" list 👇\n\nHACKS, BREACHES AND OUTAGES\n\nDec 30 - 🇺🇸 OSCAR HEALTH: 3 breaches hit 8,103,237 people, SSNs & medical info exposed\nDec 30 - 🇫🇷 FRENCH PARLIAMENT: National Assembly & elections websites DEFACED & taken OFFLINE\nDec 30 - 🇺🇸 EZTAXRETURN: ~2.6 MILLION customers hit, SSNs & W-2 tax docs exposed\nDec 30 - 🇮🇳 JIO PAYMENTS BANK: CYBERATTACK hits vendor system, shut down in 32 minutes\nDec 30 - 🇺🇸 APACHE SOFTWARE FOUNDATION: internal systems, BACKUPS & credentials accessed\nDec 30 - 🇮🇹 ITALY: 101 CYBERATTACKS in Christmas week (vs 6 last year), 1,422 since Oct 1 (10X+)\nDec 30 - 🇸🇰 SLOVAKIA GOVT OFFICE: services taken OFFLINE after cyberattack\nDec 30 - 🇪🇸 SPAIN TRAFFIC AUTHORITY (DGT): suspect arrested for AI-ASSISTED hack that knocked services offline\nDec 29 - 🇺🇸 GOOGLE: attacker COPIED CODE of Gemini 4 Hydrogen & Gemini 4 Carbon from a test environment\nDec 29 - 🇩🇪 PHOENIX CONTACT: data STOLEN, IT systems OFFLINE, RANSOMWARE prep suspected\nDec 28 - 🇺🇸 WYOMING: STATE OF EMERGENCY after 4 cyberattacks, personal data TAKEN\nDec 28 - 🇰🇷 SAMSUNG chip division: breached with a STOLEN SUPPLIER CERTIFICATE\nDec 28 - 🇮🇳 INDIA: 9 BANKS hit by cyber incidents since Dec 14, govt meets regulators\nDec 28 - 🇺🇸 CITRIX cloud: customer CREDENTIALS, API KEYS & certificates COPIED\nDec 28 - 🇺🇸 ANSIBLE GALAXY (Red Hat): zero-day leaked TOKENS & ADMIN credentials\nDec 28 - SPRINGER NATURE: Nature journal sites OFFLINE FOR DAYS after cyber incident\nDec 27 - 🇮🇳 AXIS BANK: CYBER INCIDENT disclosed, says operations not hit\nDec 27 - 🇸🇬 MAYBANK: S$227,000 STOLEN from 138 customers' accounts\nDec 27 - 🇫🇷 MISTRAL: intruder reached Vibe sandboxes, CODE & API KEYS at risk\nDec 27 - 🇧🇪 WALLONIA-BRUSSELS govt: \"major cybersecurity incident\", services hit\nDec 27 - 🇬🇧 VODAFONE UK: cyberattack accessed limited info of FEWER THAN 25,000 customers\nDec 27 - 🇸🇬 SINGAPORE: POLICE & CSA say recent data breaches used AI TOOLS, including ARTEX\nDec 27 - 🇮🇳 SARASWAT BANK: mobile, internet banking & website PAUSED after cyber incident\nDec 27 - 🇳🇿 NZ POLICE: hackers retrieved SOME INFORMATION from an intelligence system\nDec 27 - 🇰🇷 YONSEI UNIVERSITY: national ID & BANK ACCOUNT numbers leaked\nDec 27 - 🇨🇾 BANK OF CYPRUS: web banking SUSPENDED after suspected cyberattack\nDec 27 - 🇳🇴 DNB FINANS: data breach, vehicle loan customers' personal info may be exposed\nDec 26 - 🇺🇸 BLACKBOARD: learning platform SHUT DOWN WORLDWIDE after SSO intrusion\nDec 26 - 🇨🇦 ROGERS: telecom data breach hit some internet & TV customers\nDec 26 - 🇨🇳 CHINA (50+ payment firms): AI HACKERS breach ERP & bank-direct links, steal MILLIONS of yuan\nDec 26 - 🇮🇳 BESCOM (Bengaluru power utility): LOCKBIT 3.0 RANSOMWARE hits solar rooftop portal\n\n100+ IN 30 DAYS (just the biggest ones above)",
-  "created_at": "2026-12-30T16:36:00.000Z",
+  "url": "https://x.com/themuscleai/status/2138278312120402361",
+  "author": "themuscleai",
+  "text": "50 days between a sandbox breach and the customer email is the number that travels. I care more about the sentence after it.\n\nPer the customer notice as reported, unauthorized access hit a limited number of Mistral Vibe cloud sandboxes that were active on Nov 3-4. Customers got https://t.co/wAfDDxhzJL",
+  "created_at": "2026-12-30T14:17:31.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/zoomeyebot/status/2138222612547588519",
-  "author": "zoomeyebot",
-  "text": "🚨 Cisco ASA/FTD VPN Web Server RCE Actively Exploited (CVE-2026-131524)\n\nCritical Vulnerability Alert!\nCisco Secure Firewall ASA/FTD VPN web server on vulnerable releases with specified remote-access VPN configurations is affected by CVE-2026-131524.\n\n🔍 Identify Targets via",
-  "created_at": "2026-12-30T10:36:11.000Z",
+  "url": "https://x.com/marsWwwww/status/2138307949982359750",
+  "author": "marsWwwww",
+  "text": "⚠️ CISA just added 8 actively exploited flaws to KEV. Federal deadline: Jan 2, 2027. Don't wait out the holidays:\n\n• PaperCut NG/MF: CVE-2026-160619/160616/160618/94182, chained unauth RCE. Upgrade to 26.0.8 or 25.0.15; make sure Release Station allowed-addresses isn't *\n•",
+  "created_at": "2026-12-30T16:15:17.000Z",
   "cves": [
-   "CVE-2026-131524"
+   "CVE-2026-160619"
   ]
  },
  {
