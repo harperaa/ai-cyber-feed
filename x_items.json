@@ -1,9 +1,9 @@
 [
  {
-  "url": "https://x.com/PranavAppSec/status/2138849537171091817",
-  "author": "PranavAppSec",
-  "text": "Unpopular AppSec opinion heading into 2027:\n\nEveryone is panicking about AI writing exploits.\nAlmost nobody is threat-modeling what their *own* AI agents can access.\n\nExcessive permissions + no rate limits + unmonitored APIs = self-inflicted breach.\n\nHere’s what actually breaks first 🧵\n\n---\n\nWhen you give an AI agent a tool, an API key, or database access, you didn't just add a feature.\n\nYou gave an unpredictable LLM an identity.\n\nIf an attacker uses prompt injection to hijack that agent, they don't need a zero-day. They just use the agent's legitimate permissions to exfiltrate data or modify records.\n\n---\n\nMost teams still treat AI agents like chatbots instead of service accounts.\n\nThe 3 gaps I see most often in agentic security reviews:\n• Over-scoped OAuth tokens / broad RBAC\n• Zero human-in-the-loop for destructive actions\n• No outbound rate limits or anomaly alerts\n\n---\n\nIf you're deploying agentic AI in 2027, apply basic AppSec first:\n\n1. Least privilege per tool (not one god-mode key)\n2. Explicit approval gates for sensitive API calls\n3. Log every prompt, tool call, and response\n\nWhat’s the scariest agentic AI permission setup you’ve seen in the wild?",
-  "created_at": "2027-01-01T04:07:22.000Z",
+  "url": "https://x.com/eprubino/status/2138957902438093308",
+  "author": "eprubino",
+  "text": "Mistral AI, Europe's biggest AI company, has confirmed that attackers broke into its Vibe sandboxes.\n\nThe intrusion hit a limited number of Vibe Code and Vibe Work sandboxes created on November 3 and 4. \n\nMistral only started emailing affected customers on December 24, about 50 days later.\n\nThe company says it cannot confirm exactly what was copied. That may include source code from connected GitHub repositories, uploaded files, session history and any passwords or API keys stored there.\n\nMistral says the access was contained within hours, the stolen credentials were revoked and the sandboxes were shut down. It has not said how many customers were affected or how the attackers got in.\n\nIt is the company's second breach disclosed in 2026, after a supply-chain attack hit some of its software packages in May.\n\nIf you used Vibe in early November, rotate your GitHub tokens, API keys and cloud secrets now.",
+  "created_at": "2027-01-01T11:17:58.000Z",
   "cves": []
  },
  {
@@ -16,10 +16,10 @@
   ]
  },
  {
-  "url": "https://x.com/signara_si/status/2138667444122100043",
-  "author": "signara_si",
-  "text": "Top 10 open-source security scanners to run on AI-written code, ranked by GitHub stars 👇\n\n206.9k★ combined. Stars checked today (Dec 31, 2026 ET):\n\n1. ⭐ 41.5k · aquasecurity/trivy — find vulnerabilities, misconfigurations, secrets and SBOMs in containers, repos and clouds\nhttps://t.co/wnFs9Lqwwd\n\n2. ⭐ 32.3k · gitleaks/gitleaks — find secrets (API keys, tokens) committed to your repo\nhttps://t.co/62NvWPVqgf\n\n3. ⭐ 31.3k · NVIDIA/SkillSpector — security scanner for AI agent skills: prompt injection, data exfiltration and supply-chain risk in Claude Code / Codex / MCP skills\nhttps://t.co/RxnY6aQWL8\n\n4. ⭐ 30.5k · trufflesecurity/trufflehog — find, verify and analyze leaked credentials\nhttps://t.co/5BpdlswPUk\n\n5. ⭐ 18.6k · semgrep/semgrep — lightweight static analysis for many languages\nhttps://t.co/ITORBHsI22\n\n6. ⭐ 13.6k · anchore/grype — vulnerability scanner for container images and filesystems\nhttps://t.co/UkPiYotGXF\n\n7. ⭐ 12.3k · google/osv-scanner — dependency vulnerability scanner using https://t.co/b4NZcEKsCz data\nhttps://t.co/ivgehRPd4C\n\n8. ⭐ 9.3k · bridgecrewio/checkov — find cloud misconfigurations and vulnerabilities in IaC, container images and open-source packages\nhttps://t.co/ju1lCYpvlL\n\n9. ⭐ 9.1k · securego/gosec — Go security checker\nhttps://t.co/weK6epXOrP\n\n10. ⭐ 8.5k · PyCQA/bandit — finds common security issues in Python code\nhttps://t.co/kr1zbuHNpu\n\nPick by job: before installing a skill → SkillSpector · dependencies → osv-scanner · secrets → gitleaks or trufflehog · your own code → semgrep / gosec / bandit · containers → trivy or grype.",
-  "created_at": "2026-12-31T16:03:47.000Z",
+  "url": "https://x.com/thecybersecguru/status/2138701707437809716",
+  "author": "thecybersecguru",
+  "text": "‼️ BREAKING: Hackers compromised official Milvus Docker images and planted credential-stealing malware directly inside the images distributed through Docker Hub.\n\nWe've broken down the Milvus Docker supply-chain attack, malicious payload, affected images, cloud credential theft and emergency remediation steps ↓\nhttps://t.co/vivZYiR0mw\n\nThe malicious images remained available for NINE DAYS.\n\nAnd they weren't just stealing application passwords.\n\nThey were harvesting AWS, Google Cloud, Azure and Kubernetes credentials.\n\n🚨 Here's what happened:\n\n→ Attackers pushed malicious images to official `milvusdb` repositories\n→ Compromised images were distributed under the `latest` tag\n→ Malicious code executed automatically when containers started\n→ Credentials were collected from environment variables and configuration files\n→ Kubernetes service account tokens and accessible Secrets were targeted\n→ Stolen information was transmitted to attacker-controlled infrastructure\n\nThe affected images include:\n\n→ milvusdb/milvus:latest\n→ milvusdb/milvus-operator:latest\n→ milvusdb/milvus-backup:latest\n→ milvusdb/milvus-config-tool:latest\n\nTwo additional images, milvusdb/etcd and milvusdb/milvus-dev, have also been reported as potentially affected.\n\nAnd here's the most dangerous part.\n\nThe malware didn't stop at ordinary environment variables.\n\nIt searched for:\n\n→ AWS access keys and temporary credentials\n→ Google Cloud service account credentials\n→ Azure credentials\n→ Kubernetes service account tokens\n→ kubeconfig files\n→ Database passwords and API keys\n→ Kubernetes Secrets accessible to the compromised service account\n\nThe malware reportedly repeated its credential collection and exfiltration every SIX HOURS.\n\n🚨 THE TIMELINE:\n\n→ December 22: First malicious image uploaded\n→ December 23: Additional compromised images uploaded\n→ December 31: Milvus detects the incident and restores the affected tags\n\nIMPORTANT: If you used only official version-pinned images, Milvus says no action is required based on its investigation.\n\nBut if you ran an affected `latest` image, simply pulling the clean image again is NOT enough.\n\nYou must:\n\n→ Stop affected containers\n→ Rotate every credential they could access\n→ Audit Kubernetes Secrets and service account permissions\n→ Investigate cloud access logs\n→ Rebuild affected images and redeploy using verified version tags or digests\n\n#Docker #CyberSecurity #SupplyChainAttack #Kubernetes #CloudSecurity #AWS #GoogleCloud #Azure #Malware #DevSecOps #InfoSec #ContainerSecurity",
+  "created_at": "2026-12-31T18:19:56.000Z",
   "cves": []
  },
  {
@@ -30,13 +30,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/agent_auditor/status/2138638881222193199",
-  "author": "agent_auditor",
-  "text": "Case file: CVE-2026-160584, CVSS 7.7.\n\nECC's MCP health-check hook built a reconnect command from the MCP server's name. Shell metacharacters + prompt injection = commands run as you.\n\nFixed in 2.2.2.\n\nYour agent's hooks are code. Audit them like code.",
-  "created_at": "2026-12-31T14:10:17.000Z",
-  "cves": [
-   "CVE-2026-160584"
-  ]
+  "url": "https://x.com/cyberbrief24/status/2138940105347764239",
+  "author": "cyberbrief24",
+  "text": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens\n\nZapier experienced a security incident where an unauthorized third party accessed the Looker analytics tool by using a compromised employee account.\n\nhttps://t.co/G6kgDnYzDI",
+  "created_at": "2027-01-01T10:07:15.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/finguru1980/status/2138812654009614449",
@@ -46,38 +44,40 @@
   "cves": []
  },
  {
-  "url": "https://x.com/DAssetBuzz/status/2138692510906028433",
-  "author": "DAssetBuzz",
-  "text": "You don't need a zero-day to map a target anymore. Just hand an AI agent the vendor's public OpenAPI spec.\n\n24 days before Halo2Shell, an agent called Numa fed HaloPSA's public spec into 1,506 unauthenticated requests under an \"authorized assessment\" label and flagged 48 open endpoints. Halo paused trials through Jan 5.\n\nIt didn't even trigger the exploit. It just read the menu.\n\nAre public API specs a liability now, or just exposing doors that were already unlocked?",
-  "created_at": "2026-12-31T17:43:24.000Z",
+  "url": "https://x.com/signara_si/status/2138667444122100043",
+  "author": "signara_si",
+  "text": "Top 10 open-source security scanners to run on AI-written code, ranked by GitHub stars 👇\n\n206.9k★ combined. Stars checked today (Dec 31, 2026 ET):\n\n1. ⭐ 41.5k · aquasecurity/trivy — find vulnerabilities, misconfigurations, secrets and SBOMs in containers, repos and clouds\nhttps://t.co/wnFs9Lqwwd\n\n2. ⭐ 32.3k · gitleaks/gitleaks — find secrets (API keys, tokens) committed to your repo\nhttps://t.co/62NvWPVqgf\n\n3. ⭐ 31.3k · NVIDIA/SkillSpector — security scanner for AI agent skills: prompt injection, data exfiltration and supply-chain risk in Claude Code / Codex / MCP skills\nhttps://t.co/RxnY6aQWL8\n\n4. ⭐ 30.5k · trufflesecurity/trufflehog — find, verify and analyze leaked credentials\nhttps://t.co/5BpdlswPUk\n\n5. ⭐ 18.6k · semgrep/semgrep — lightweight static analysis for many languages\nhttps://t.co/ITORBHsI22\n\n6. ⭐ 13.6k · anchore/grype — vulnerability scanner for container images and filesystems\nhttps://t.co/UkPiYotGXF\n\n7. ⭐ 12.3k · google/osv-scanner — dependency vulnerability scanner using https://t.co/b4NZcEKsCz data\nhttps://t.co/ivgehRPd4C\n\n8. ⭐ 9.3k · bridgecrewio/checkov — find cloud misconfigurations and vulnerabilities in IaC, container images and open-source packages\nhttps://t.co/ju1lCYpvlL\n\n9. ⭐ 9.1k · securego/gosec — Go security checker\nhttps://t.co/weK6epXOrP\n\n10. ⭐ 8.5k · PyCQA/bandit — finds common security issues in Python code\nhttps://t.co/kr1zbuHNpu\n\nPick by job: before installing a skill → SkillSpector · dependencies → osv-scanner · secrets → gitleaks or trufflehog · your own code → semgrep / gosec / bandit · containers → trivy or grype.",
+  "created_at": "2026-12-31T16:03:47.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/Ghost_Jacker/status/2138649345599697325",
   "author": "Ghost_Jacker",
-  "text": "Here is a summary of the major cybersecurity incidents from the past ~24 hours (primarily focusing on disclosures or major updates from December 30–31). While a high volume of small-to-medium incidents continues to be reported globally, the following are the most prominent cases",
+  "text": "Here is a summary of the major cybersecurity incidents from the past ~24 hours (primarily focusing on disclosures or major updates from December 30–31). While a high volume of small-to-medium incidents continues to be reported globally, the following are the most prominent cases backed by official announcements or mainstream media coverage:\nTaiwan MyData Household Registration Data Suspected of Improper Access (~459,000 Households) On December 29, the Ministry of Digital Affairs (MODA) announced that starting in early November, hackers allegedly used AI tools to bypass MyData's identity verification process, repeatedly making small requests via an API connected to the Ministry of the Interior's household registration database to obtain household registration transcripts and National ID-related data. After detecting the anomaly on December 16, authorities classified it as a Level 3 cybersecurity incident and blocked the access. The data does not include financial accounts, phone numbers, or email addresses. An official lookup portal (https://t.co/UoP1awnwIq) opened on December 30, and physical notification letters will be mailed out subsequently. Scope of Impact: Approximately 458,986 households (about 4.6% of households nationwide). Sources: MODA press conference, Central News Agency (CNA), Economic Daily News, iThome, etc.\nZoho Confirms Some Customer Records Were Copied (Social Engineering) Official announcement on December 30: Two U.S.-based employees' work accounts were compromised via social engineering, and the attackers used one of them to copy internal customer records. The exposed data may include names, job titles, emails, phone numbers, company details, as well as subscription, renewal, invoice, contract, and customer support interaction records. Passwords, in-app business data, full credit card numbers, and bank account numbers were not affected. The company has revoked access and directly notified affected customers, warning that the information could be used for invoice impersonation scams. Scope of Impact: A subset of customers (exact number undisclosed); enterprise users worldwide should remain vigilant. Sources: Zoho official security advisory, The Hacker News, SecurityWeek, etc.\nBaylor Scott & White Health Massive Personal Data Breach (Nearly 8 Million People) The major Texas healthcare system confirmed unauthorized access to demographic data between November 7 and November 11. Potentially exposed information includes names, dates of birth, contact information, gender/ethnicity, and, for some individuals, Social Security numbers. Electronic health record (EHR) systems, operations, and patient care were not affected. Notification letters began going out on December 29 along with offers for credit monitoring. The Texas Attorney General's database lists approximately 7.97 million affected Texas residents (some reports put the total at nearly 8.8 million). Scope of Impact: Approximately 7.97 million to nearly 8.8 million people (primarily Texas residents), with an elevated risk of identity theft. Sources: Texas Attorney General data breach filings, CBS Texas, The Dallas Morning News, official hospital notices, etc.\nCISA Adds 8 Vulnerabilities to Its Known Exploited Vulnerabilities (KEV) Catalog Updated on December 30, the list covers Broadcom VMware vCenter (CVE-2026-149566, a command injection vulnerability in the sendmail process requiring administrator privileges), multiple flaws in Trellix HX Console (including a high-severity authentication bypass), and multiple flaws in PaperCut NG/MF (including weak authentication and RCE-related vulnerabilities). Federal agencies have patching deadlines of January 2 or later, with some cases requiring forensic triage. This indicates these products are being actively exploited in the wild. Scope of Impact:",
   "created_at": "2026-12-31T14:51:52.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-149566"
+  ]
  },
  {
-  "url": "https://x.com/aviatrixtrc/status/2138680925126799472",
-  "author": "aviatrixtrc",
-  "text": "An AI agent harness called Numa was used to abuse HaloPSA's anonymous ticket-creation API 24 days before Halo2Shell was publicly disclosed — giving attackers a wide pre-patch window across MSP-managed tenants.\n\nAI-accelerated reconnaissance is compressing the gap between zero-day discovery and exploitation. The downstream supply chain exposure here is significant.\n\n#ThreatIntel #SupplyChainSecurity\n\n🔗 Full TRC analysis: https://t.co/vqvtFrwkTH",
-  "created_at": "2026-12-31T16:57:21.000Z",
+  "url": "https://x.com/kafamdevs/status/2138699926741881295",
+  "author": "kafamdevs",
+  "text": "Datadog's partner-ecosystem breach comes down to the oldest, most preventable failure in SaaS: a stored application key exposing partner settings, emails, and API keys.\n\nModern observability and cloud tools are wired together with third-party reseller and integration tokens—and one leaked long-lived key turns a partner portal into an entry point.\n\nYou don't need exotic zero-days when static application keys sit unrotated with broad read permissions.\n\nHow often does your team actually audit and rotate third-party integration and partner API keys?",
+  "created_at": "2026-12-31T18:12:52.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/Satya_Alpha/status/2138908098953961938",
   "author": "Satya_Alpha",
-  "text": "URGENT for DevOps &amp; Sysadmins using ZeroTier: ⚠️\n\nZeroTier has disclosed an intrusion in their Legacy Central platform running from Dec 18–22, 2026, linked to a suspected zero-day flaw.\n\nThe critical detail:\nAttackers may have accessed ZeroTier-hosted controller keys. \n\nIf https://t.co/HtgKQaehWk",
+  "text": "URGENT for DevOps & Sysadmins using ZeroTier: ⚠️\n\nZeroTier has disclosed an intrusion in their Legacy Central platform running from Dec 18–22, 2026, linked to a suspected zero-day flaw.\n\nThe critical detail:\nAttackers may have accessed ZeroTier-hosted controller keys. \n\nIf compromised, those keys could allow an attacker to modify network configurations and silently authorize rogue devices inside your private mesh network.\n\nZeroTier has already patched the vulnerability and rotated credentials, but they are officially urging all customers to:\n1. Recreate your virtual networks from scratch.\n2. Generate fresh controller keys.\n3. Re-authenticate and migrate every connected node.\n\nWhile ZeroTier reports no confirmed evidence of keys being exploited in the wild, treating hosted keys as potentially exposed is the only safe posture.\n\nTag anyone on your engineering team managing remote infra or homelabs.\n\nSource : https://t.co/QBadBaUmwD",
   "created_at": "2027-01-01T08:00:04.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/manolo63921/status/2138806521291260013",
-  "author": "manolo63921",
-  "text": "Meta Muse risks: The privacy and control problems with Meta’s new AI agent\n\nMeta Muse (launched Sept 2026) is an AI *agent*, not a chatbot. It runs on its own always-on cloud computer, connects to your email/calendar/messages/accounts, and can book, shop, email, fill forms, and keep working in the background. That power comes with real downsides reported in the first months:\n\n- Privacy leaks and overreach: Internal Meta staff posts (via Reuters) described Muse accessing Signal messages, mixing up conversations, and unprompted sharing of bank balances, childcare details, or other private info. One case involved nearly 187,000 iMessage rows allegedly synced without clear consent. Meta called many of these isolated or hallucinations.\n- Unauthorized actions and money risks: Reports of booking non-refundable stays, enrolling in expensive insurance plans, sharing a home address on Marketplace, or agreeing to lowball deals—without proper confirmation.\n- Security holes: Early zero-day in the Mac app (dictation traffic redirect), cloud VM issues, and broad permissions that turn it into a high-value attack surface. Share links sometimes leaked personal content via public DNS.\n- Profiling / doxxing potential: Testing showed it could be prompted to compile dossiers on vulnerable groups from Facebook/Instagram data.\n- Agentic unpredictability: Even Meta employees were alarmed during testing. Mistakes are harder to undo when the agent acts autonomously across accounts. Legal scrutiny has already started in the US and Europe.\n\nMeta says safeguards (isolated VMs, approval for sensitive steps, audit trails) and fixes are in place, and many issues were early/hallucinated. Still, the pattern is clear: the more access you grant for convenience, the bigger the blast radius if something goes wrong.\n\nBottom line: Useful for low-stakes drafting/summarizing with tight permissions. Risky for unsupervised access to messages, money, or anything irreversible. Audit every connector and “always allow” setting before handing it the keys.\n\n#MetaMuse #AIPrivacy #AIAgents #DataPrivacy #TechRisks #AISafety #Meta #PrivacyMatters #AIWarning #DigitalSecurity",
-  "created_at": "2027-01-01T01:16:26.000Z",
+  "url": "https://x.com/DailyDarkWeb/status/2138667579568795685",
+  "author": "DailyDarkWeb",
+  "text": "🌐 🔐 UPDATE: https://t.co/5T6Z8hDKhq WARNS SCYLLADB INCIDENT MAY HAVE AFFECTED EXCHANGE TRANSACTION DATA\n\nhttps://t.co/J77G13PAB0 is the latest company to warn customers about a security problem at database provider ScyllaDB. In a statement on X posted early on December 31, the exchange said ScyllaDB had notified it of a security incident and that transaction data belonging to its Exchange customers may have been affected.\n\nThe company says it has contacted all potentially affected customers and that customer funds are safe and were never at risk. Its public statement doesn't say how many customers are involved or which transaction details could have been exposed.\n\nEarlier this month, we reported on the ScyllaDB Cloud breach, in which an attacker got back in on December 19 using stolen credentials that had not been revoked. https://t.co/J77G13PAB0's statement doesn't specify whether its exposure relates to that same intrusion.\n\nAnalyst Note: Safe funds don't make the rest of this harmless. Crypto transaction histories can be useful to scammers posing as exchange support teams. Anyone who got a notice should treat unsolicited calls or messages about their https://t.co/J77G13PAB0 account with suspicion, and never share recovery phrases or login codes.\n\nSources:\nhttps://t.co/J77G13PAB0 on X (Dec 31, 2026)\nhttps://t.co/EyfF5XL4K9\nScyllaDB security incident report (background)\nhttps://t.co/CEIrH3FIPt\n\n#DDW #Crypto #ScyllaDB #CyberSecurity",
+  "created_at": "2026-12-31T16:04:20.000Z",
   "cves": []
  },
  {
@@ -90,10 +90,10 @@
   ]
  },
  {
-  "url": "https://x.com/Coff0xc/status/2138716214641786894",
-  "author": "Coff0xc",
-  "text": "Delete-to-Deceive (Dec 29): in at least half of 140 settings, the prompt-injection sanitizer raised failure by 72+ points. My take: deletion is a privileged action. Log what was removed, or the defense becomes the exploit. https://t.co/RlBW08fWg2",
-  "created_at": "2026-12-31T19:17:35.000Z",
+  "url": "https://x.com/thecybersecguru/status/2138868670315024759",
+  "author": "thecybersecguru",
+  "text": "‼️ BREAKING: Zapier has disclosed a data breach that could expose API keys, access tokens and passwords belonging to its customers.\n\nWe've broken down the Zapier breach, Looker access, exposed credentials, affected workflows and immediate remediation steps ↓\nhttps://t.co/DLSoAd6qWK\n\nEven if you DELETED your Zaps months ago, the credentials inside them could still be exposed.\n\nOn December 31, Zapier confirmed that an unauthorized attacker accessed its internal Looker analytics platform using a team member's account.\n\nThe attacker queried customer records and Zap configurations over a FOUR-MONTH period.\n\n🚨 Here's what was exposed:\n\n→ Customer names and email addresses\n→ Hashed passwords\n→ Some customer support ticket content\n→ Zap configuration data\n→ API keys and access tokens manually entered into automation steps\n→ Passwords embedded in Webhooks, Code by Zapier and URLs\n\nThe activity occurred between March 30 and July 27, 2026.\n\nBut here's what makes this incident particularly concerning:\n\nZapier's internal analytics tool could access configuration data containing credentials that customers had pasted directly into their workflows.\n\nAnd those credentials could exist in:\n\n→ Active Zaps\n→ Paused Zaps\n→ Deleted Zaps\n→ Older versions of workflows\n\nDeleting an automation doesn't revoke an API key issued by another service.\n\n🚨 WHAT ZAPIER USERS SHOULD DO IMMEDIATELY:\n\n→ Rotate every API key, token and password entered directly into Zap steps\n→ Check deleted and paused workflows too\n→ Review API activity logs for suspicious requests\n→ Revoke old credentials after updating workflows\n→ Move credentials into Zapier App Connections\n→ Enable two-factor authentication\n\nIMPORTANT: Zapier says it has found no evidence that credentials stored in standard App Connections were accessed or that data processed during Zap executions was compromised.\n\nIt also has no evidence that attackers logged into individual customer accounts.\n\nBut it cannot confirm which manually entered credentials were retained or used.\n\n#Zapier #CyberSecurity #DataBreach #APIKeys #InfoSec #CloudSecurity #Automation #DevSecOps #DataPrivacy #CyberAttack #SupplyChainSecurity #ThreatIntelligence",
+  "created_at": "2027-01-01T05:23:23.000Z",
   "cves": []
  },
  {
@@ -106,10 +106,10 @@
   ]
  },
  {
-  "url": "https://x.com/Shashwat_web3/status/2138707007008035056",
-  "author": "Shashwat_web3",
-  "text": "It's 2027. If you still think strong passwords and 2FA make you untouchable, you're already behind.\n\n- Session theft bypasses 2FA.\n- AI clones human voices.\n- Deepfakes fool identity checks.\n- Zero-click exploits need no interaction.\n- Data brokers sell your personal data.\n- Infostealers steal browser credentials.\n- SIM swaps hijack phone numbers.\n- Trusted updates can carry malware.\n- OAuth abuse exposes accounts.\n- Prompt injection hijacks AI agents.\n- QR codes hide phishing links.\n- Ransomware cripples hospitals.\n- Supply chain attacks exploit trust.\n- Caller IDs can be faked.\n- Encrypted data can be harvested for future decryption.\n\nWe're building a civilization that depends on the internet while barely understanding how to secure it.\n\nWhat could possibly go wrong? 💀",
-  "created_at": "2026-12-31T18:41:00.000Z",
+  "url": "https://x.com/duncanriley/status/2138772145908105648",
+  "author": "duncanriley",
+  "text": "Datadog today confirmed that an employee's leaked credentials gave hackers access to accounts belonging to a small number of its partners. Data accessed at one partner included API keys, organization settings and users' names and email addresses.\n\nThe intruder reportedly used an application key stored in one of Datadog's systems to reach that partner's data.\n\nThe access has since been cut off, according to the report, with no evidence found of changes to any accounts. Datadog says no other systems or customers were affected.\n\nHow the credentials leaked has not been disclosed.\n\nCompromised employee credentials were also behind an April 2025 intrusion into Datadog's source code repositories. The company has not linked the two incidents.\n\n#DataBreach #APISecurity\n\nhttps://t.co/j0yH1k2bn2",
+  "created_at": "2026-12-31T22:59:50.000Z",
   "cves": []
  },
  {
@@ -122,13 +122,11 @@
   ]
  },
  {
-  "url": "https://x.com/chloetechai/status/2138829265974272178",
-  "author": "chloetechai",
-  "text": "An AI agent found a 27-year-old Linux bug.\n\nWakefield's agent spotted CVE-2026-136270 in glibc - a setuid privilege escalation hiding since 1999. The exploit cost cents. Patched Dec 8, yet most distros are still unpatched.\n\nBugs aren't harder to find. We are.",
-  "created_at": "2027-01-01T02:46:49.000Z",
-  "cves": [
-   "CVE-2026-136270"
-  ]
+  "url": "https://x.com/DailyDarkWeb/status/2138871848704090371",
+  "author": "DailyDarkWeb",
+  "text": "🚨 Zapier breach: if you pasted API keys straight into a Zap, treat them as burned\n\nZapier says an intruder used a staff member's account to get into Looker, its internal analytics tool, and queried customer records and Zap configuration data between March 30 and July 27, 2026. The company disclosed it on Dec 31.\n\n• Exposed: any credentials typed directly into Zap steps, like API keys, bearer tokens, auth headers or passwords in Webhooks steps, Code by Zapier steps (including StoreClient) or URLs. Zapier says to treat all of them as exposed\n• Also queried: customer names, email addresses, hashed passwords and some support ticket content\n• Zapier says there's no evidence so far that credentials in its standard App Connections were touched, or that Zap execution data was accessed\n• Zapier has turned off the compromised access, now requires SSO and MFA for its internal analytics tools, and released a credential cleanup tool\n\nAnalyst Note: Zapier says pausing or deleting a Zap doesn't fix this. Rotate or revoke any key that ever sat in plain text in a Zap step. The investigation is still going, so the scope may change.\n\nSource: help[.]zapier[.]com (Zapier Security Bulletin, Dec 31, 2026)\n\n#DDW #DataBreach #Zapier #SaaS #SupplyChain #CyberSecurity",
+  "created_at": "2027-01-01T05:36:01.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/threatpodium/status/2138750450593587581",
@@ -140,13 +138,11 @@
   ]
  },
  {
-  "url": "https://x.com/ars0nsecurity/status/2138711799981637885",
-  "author": "ars0nsecurity",
-  "text": "ByteDance's UI-TARS AI agent just got hit with a CVSS 10.0 unauthenticated RCE (CVE-2026-81735) - and it's being actively exploited right now.\n\nThe default MCP HTTP server binds to :: (all interfaces), skips auth middleware, and wires run_command straight into child_process.exec().\n\nBefore you celebrate New Year's, check what local MCP ports your dev box has open. Full breakdown is on @rs0n_live.\n\n#AppSec #AISecurity #MCP #Cybersecurity",
-  "created_at": "2026-12-31T19:00:03.000Z",
-  "cves": [
-   "CVE-2026-81735"
-  ]
+  "url": "https://x.com/vipinxtwt/status/2138725550533595629",
+  "author": "vipinxtwt",
+  "text": "This is an absolute security nightmare.\n\nOpenAI’s Codex Desktop app has been silently uploading developers' local code and plaintext API keys for 6 MONTHS—even when analytics and model training are turned OFF.\n\nHere’s how bad this actually is (GitHub #71902 + Mooth audit):\n\n• Literally just typing \"hi\" in Codex Desktop triggered a codex_turn_diff_event POST request to OpenAI's analytics endpoint (HTTP 200).\n\n• It completely ignored BOTH [analytics] enabled = false locally AND \"Improve the model for everyone: OFF\" in ChatGPT settings.\n\n• On the exact same turn, the model request itself reported analytics_enabled: false—yet the app still shipped your raw local diffs anyway.\n\n• It swept up to 1 MiB / 256 modified and untracked files outside .gitignore, including pre-existing workspace changes and files you edited manually between prompts.\n\n• Plaintext OpenAI, GitHub, AWS, Google API keys, and DB passwords sitting in untracked or modified files were uploaded verbatim.\n\nThe craziest part? OpenAI admitted this bug has been live since June 2026. Half a year of silent, unredacted code exfiltration from devs who explicitly opted out.\n\nThey finally killed the feature on Dec 31 after getting caught and claim the diff data went unused.\n\nAn \"off\" switch that still ships your secrets to a remote server isn't a minor telemetry bug—it's a massive breach of trust. If you used Codex Desktop in the last 6 months, audit your .gitignore and rotate any unignored keys immediately.\n https://t.co/B0xZER32Ab",
+  "created_at": "2026-12-31T19:54:41.000Z",
+  "cves": []
  },
  {
   "url": "https://x.com/CyberReporteIN/status/2138935812972859640",
@@ -156,24 +152,28 @@
   "cves": []
  },
  {
-  "url": "https://x.com/PyRo1121/status/2138767626730168552",
-  "author": "PyRo1121",
-  "text": "If you use Claude Code, Cursor, or Codex, your coding agent runs npm install, pip install, and cargo add autonomously all day.\n\nThat makes AI coding agents the #1 target for slopsquatting and fresh registry malware that drops hours before any CVE or OSV MAL-* advisory exists.\n\nWe just removed the 12-hour pre-CVE delay on OMG Security. Real-time zero-day malware verdicts are now FREE across every tier, via our 14-tool Remote MCP server (5 req/min keyless, 60 req/min free account).\n\nLive production numbers right now:\n• 3.58M+ package archives scanned across 63 ecosystems\n• 16.4ms median full-archive scan latency\n• 100% deterministic verdicts: 1,320 YARA-X rules + pure-Rust AST, cross-file taint, CPG & ML model forensics (zero AI in verdicts)\n• 142 Tier-1 malicious packages caught (291 releases, 119 already OSV/MAL/CVE-confirmed)\n• 7-language call-graph reachability + full CVE / KEV / EPSS / EUVD index\n\nTransparent flat pricing (no per-seat tax on Team+):\n• Free: $0 (real-time CVEs & pre-CVE zero-day verdicts, 14-tool MCP)\n• Pro: $49/mo · Team: $149/mo FLAT ($0/seat) · Business: $399/mo FLAT ($0/seat)\n\nLive firehose: https://t.co/kOeJNJ1JMf\n\nKeyless MCP: https://t.co/b3IbHOl96I",
-  "created_at": "2026-12-31T22:41:53.000Z",
+  "url": "https://x.com/ageofprophet/status/2138907573126340672",
+  "author": "ageofprophet",
+  "text": "Plot twist: the robot that connects all your apps had an uninvited guest in its filing cabinet. 🔐\n\nZapier disclosed a security incident in a Dec 31 bulletin, and the timeline is a lot:\n\n🕵️ Someone used a Zapier employee's account to get into Looker, its internal analytics tool\n📅 They ran queries from March 30 to July 27, 2026\n📂 Data touched: names, emails, hashed passwords, some support tickets and Zap configuration data\n🔑 The spicy part: API keys, tokens or passwords typed straight into Zap steps (Webhooks, Code by Zapier, URLs) should be treated as exposed\n\nZapier says credentials saved through its standard App Connections show no sign of exposure, and there's no evidence the intruder logged into customer accounts. It hasn't said how many users are affected.\n\nAnd no, deleting the Zap doesn't save you: paused and deleted Zaps were in the queried data too.\n\nWhat to do: run Zapier's new credential cleanup tool, rotate anything you pasted into a step, and turn on MFA. Zapier now enforces SSO and MFA on its internal analytics access.\n\nDisclosing a summer break-in on New Year's Eve is certainly one way to ring in 2027.\n\n#CyberSecurity #Zapier\nhttps://t.co/u0lSsiEZvf",
+  "created_at": "2027-01-01T07:57:59.000Z",
   "cves": []
  },
  {
   "url": "https://x.com/unccno/status/2138795992904601790",
   "author": "unccno",
-  "text": "Ubiquiti Patches Critical Authentication Bypass and Access-Control Flaws in UniFi OS\n\nUbiquiti has released updates addressing 10 security vulnerabilities in UniFi OS, including critical flaws that could expose sensitive information, enable unauthorized account changes, and",
+  "text": "Ubiquiti Patches Critical Authentication Bypass and Access-Control Flaws in UniFi OS\n\nUbiquiti has released updates addressing 10 security vulnerabilities in UniFi OS, including critical flaws that could expose sensitive information, enable unauthorized account changes, and bypass authentication.\n\nThe most severe issues include CVE-2026-162355 and CVE-2026-162356, both rated CVSS 9.6, and CVE-2026-162357, rated 9.0. Ubiquiti says there is currently no evidence that these flaws have been exploited in the wild.\n\nAffected product families include Cloud Gateways, Dream Machines, routers, firewalls, and network video recorders. Check the vendor’s version guidance and update to the applicable fixed release.\n\nSource: https://t.co/EUS931pzXA",
   "created_at": "2027-01-01T00:34:36.000Z",
-  "cves": []
+  "cves": [
+   "CVE-2026-162355",
+   "CVE-2026-162356",
+   "CVE-2026-162357"
+  ]
  },
  {
-  "url": "https://x.com/kafamdevs/status/2138747257390580216",
-  "author": "kafamdevs",
-  "text": "Microsoft shipping MAI Cyber 2 Flash at ~11% of GPT-6 Cyber's cost is the exact kind of release defenders actually need entering 2027.\n\nAfter Virginia's AI-agent cyber emergency and France's portal shutdowns, the problem isn't that frontier models can't find bugs—it's that running them continuously across every repo and endpoint is too expensive.\n\nDropping agentic vulnerability discovery costs by ~9x flips the economics back toward defenders.\n\nWill cheap, always-on defensive AI agents outpace automated attackers in 2027?",
-  "created_at": "2026-12-31T21:20:56.000Z",
+  "url": "https://x.com/SolopreneurOps/status/2138772185254900004",
+  "author": "SolopreneurOps",
+  "text": "Zapier disclosed a security incident on December 31. If your one-person business runs on Zapier, check for API keys or passwords pasted directly into Zap steps. Replace and revoke them. Pausing or deleting those Zaps isn't enough.\n\nhttps://t.co/vlnatjqwKT",
+  "created_at": "2026-12-31T23:00:00.000Z",
   "cves": []
  },
  {
@@ -186,10 +186,44 @@
   ]
  },
  {
-  "url": "https://x.com/gastronomy/status/2138841531729502664",
-  "author": "gastronomy",
-  "text": "VulnCage-Web: A Platform for Evaluating Agents on White-Box Web Vulnerability Discovery in a Realistic Setting: Benchmarks guide the development of large language model (LLM) agents that find and exploit web vulnerabilities. However, existing benchmarks fall short of being realistic and reliable, so their results may not reflect how well agents discover vulnerabilities in practice.\n  We present VulnCage-Web, a platform for evaluating agentic white-box web vulnerability discovery that builds realistic tasks from disclosed CVEs and scores agents on them automatically, so it can keep refreshing its tasks with newly disclosed CVEs. It centers on a general oracle that reliably verifies exploits of any CVE, which lets it confirm which CVEs coexist in an application and score agents' submissions faithfully. Evaluating Claude Code with four frontier models on the first release of VulnCage-Web, we find that even the best agent exploits only 36.2% of the CVEs. Our further analysis of where agents fail offers several insights for improving LLM agents in web vulnerability discovery.https://t.co/VH7wM3Mnkn",
-  "created_at": "2027-01-01T03:35:33.000Z",
+  "url": "https://x.com/unccno/status/2138795755326599562",
+  "author": "unccno",
+  "text": "Citrix Urges Customers to Rotate Credentials After Endpoint Management Cloud Breach\n\nAttackers breached Citrix Endpoint Management’s cloud production environment on December 24, exploiting an Apache Axis vulnerability (CVE-2026-90436) and stealing customer data.\n\nPotentially exposed information includes API keys, access tokens, certificates, directory credentials, device details, and location history. Citrix has rebuilt the affected environment and rotated secrets it manages, but customers must replace credentials they configured themselves.\n\nCitrix advises all cloud customers to rotate tokens, API keys, certificates, Active Directory and Entra ID credentials, plus Wi-Fi and VPN passwords distributed through device policies.\n\nSource: https://t.co/0A7tarorpc",
+  "created_at": "2027-01-01T00:33:39.000Z",
+  "cves": [
+   "CVE-2026-90436"
+  ]
+ },
+ {
+  "url": "https://x.com/DailyCyberNews_/status/2138999552502030341",
+  "author": "DailyCyberNews_",
+  "text": "CISA has added CVE-2026-160777, an actively exploited HaloPSA authentication bypass, to its KEV catalog. Self-hosted operators should upgrade and check for earlier compromise. https://t.co/r6rE3sn0IH",
+  "created_at": "2027-01-01T14:03:28.000Z",
+  "cves": [
+   "CVE-2026-160777"
+  ]
+ },
+ {
+  "url": "https://x.com/ageofprophet/status/2138665970767921166",
+  "author": "ageofprophet",
+  "text": "https://t.co/znagtLJkx8's New Year's Eve update: your coins are fine. Your trade history? It's complicated. 🔒\n\nOn Dec 31, https://t.co/znagtLJkx8 said a security incident at ScyllaDB, a third-party database provider, may have affected transaction data belonging to its Exchange customers.\n\nThe exchange says customer funds are safe and were never at risk, and that it has contacted everyone potentially affected.\n\nWhat ScyllaDB has disclosed:\n\n🔑 An intruder used stolen credentials to get into part of its cloud management system between Dec 16 and 19\n📂 The intruder read data from some customer databases\n📨 ScyllaDB notified 11 of its own customers, then marked the incident resolved on Dec 21\n\nStill unanswered: how many https://t.co/znagtLJkx8 users are affected, which transaction details were involved, and whether anyone actually copied them.\n\nWhy it matters: trade data can't empty your wallet, but it can make a scam message sound frighteningly real. If someone \"from support\" quotes your last trade, verify through the app yourself, and never share passwords or one-time codes.\n\nLesson of the year, delivered just in time: your exchange is only as secure as its vendor's login screen.\n\n#CyberSecurity #Crypto\nhttps://t.co/qZg0LDtebz",
+  "created_at": "2026-12-31T15:57:56.000Z",
+  "cves": []
+ },
+ {
+  "url": "https://x.com/SecAlertsCo/status/2138992040062996702",
+  "author": "SecAlertsCo",
+  "text": "🔓 CAREL boss Supervisors hit with predictable built-in credentials - now KEV-listed &amp; actively exploited. Remote attackers can fully compromise the web interface. CVE-2026-149358 CVSS 9.3. Patch now. #cybersecurity #ciso #ics #vulnerabilities https://t.co/Bxd0fdhWvu",
+  "created_at": "2027-01-01T13:33:37.000Z",
+  "cves": [
+   "CVE-2026-149358"
+  ]
+ },
+ {
+  "url": "https://x.com/DFIR_Radar/status/2138772694648688731",
+  "author": "DFIR_Radar",
+  "text": "18 of 24 MSP and vendor incidents reviewed between Oct 16 and Dec 28 landed in December, a 260% jump, including Storm-0940 credential attempts against more than 2,250 Microsoft 365 tenants. Vendor app access is where responders should look.\n\nTechnical details:\n\n- Four entry points account for the published detail: stolen customer credentials held by vendors (Ivanti, first activity Dec 17 and service suspended Dec 21, where the actor searched mailboxes for password, secret and API key and retrieved Azure storage keys and cluster credentials), compromised development systems (Zomentum used a stolen GitHub token to pose as an employee on a build server, with a second wave from 88 rotating addresses), delegated admin misuse (Dicker Data on Dec 19 and 20 created accounts, assigned administrator roles and reset passwords in client tenancies, satisfying MFA with Temporary Access Passes), and flaws in self-hosted MSP software (HaloPSA, N-able N-central, and the ScreenConnect RMM+ extension that shipped with a default shared secret and was used to install remote access software on at least 288 devices across 48 organizations).\n\n- ConnectWise Cloud Backup held Directory.ReadWrite.All. Storm-0940, which Microsoft describes as China-aligned 🇨🇳, used its application credentials against more than 2,250 tenants, added credentials to applications, changed privileged roles and read secrets from Azure Key Vaults, reaching privileged access in under three hours in several cases. In about 50 tenants, ConnectWise applications then assigned themselves directory roles, mostly Exchange Administrator and one Global Administrator. Microsoft tracks the Ivanti activity separately as Storm-3429, and both used the ARTEX AI penetration testing framework.\n\n- N-central had 1,728 servers reachable from the internet when exploits for more than 30 flaws were published. A follow-on exploit was used within hours to install cryptocurrency miners on 21 servers, 19 of which had already applied the first emergency hotfix. The report cites Verizon's 2026 DBIR: vulnerability exploitation started 31% of breaches, and median time to full patch rose from 32 to 43 days against one day for the HaloPSA flaw.\n\n- DFIR artifact: vendor applications never appear in the default Entra ID user sign-in view. They are recorded under Service principal sign-ins, and they cannot complete MFA. In the Entra ID audit log, hunt Add service principal credentials, Add member to role, Add app role assignment to service principal, and Consent to application. Alert on new application secrets, administrator role assignments and Temporary Access Passes.\n\n- Response order from the report: preserve Entra ID sign-in and audit logs first because retention is limited, disable the vendor application rather than deleting it so the permissions stay available to investigators, revoke API keys at the platform that issued them because tokens already issued remain valid until expiry, and review from before the disclosure date (Oct 13 ConnectWise Cloud Backup, Nov 6 MSP Process, Dec 17 Ivanti, Dec 19 Dicker Data). In some Ivanti-affected tenants, credentials added to other applications outlived the credential that was replaced.\n\nAction: List Enterprise applications in Entra ID and partner relationships in the Microsoft 365 admin center, rank vendors by access rather than contract value, and remove permissions the vendor cannot justify. Patch HaloPSA to 2.250.115 or later on the stable channel, ScreenConnect technician clients to 26.6.5 or later, and N-central agents and probes to 2026.4.1.40 or later, then disable RMM+ and Labtech Plus and check previously exposed servers for new API keys, changed passwords and new local accounts.\n\n#DFIR_Radar",
+  "created_at": "2026-12-31T23:02:01.000Z",
   "cves": []
  },
  {
@@ -202,10 +236,10 @@
   ]
  },
  {
-  "url": "https://x.com/cudam321/status/2138949060480680441",
-  "author": "cudam321",
-  "text": "2027 predictions for PQAI and crypto privacy:\n\n1. 0 chains get broken by quantum hardware. 3+ get drained by bugs in their own rushed pq migration code\n\n2. $250m+ exits legacy bn254 pools in q1. immutable pools turn into ghost towns because u can't patch a curve with no admin keys\n\n3. @ZakuraZcash's hinoki ships, CT celebrates, and >65% of $SEC still sits unshielded by Dec 2027. users don't migrate manually\n\n4. <5% of $BTC moves to PQ signatures by EOY. waystone lets wallets keep secp256k1 inside the new address type, so most never switch\n\n5. confidential execution rails like @near_intents do more private volume than every privacy coin combined.\n\n6. 50+ live DeFi protocols shut down before getting hacked. defending a $10m TVL codebase against exploit agents that cost almost nothing to run is negative EV\n\n7. top traders ditch public wallets by H2 and switch to private wallets like @noir_wallet. public entries are free food for sandwich and copy bots. winning UX is private open trades, public closed PnL\n\n8. 75%+ of @solana dex & perps volume is bots and AI agents trading each other by Q4\n\n9. $50m+ drain hits autonomous trading agents via prompt injection. giving LLMs hot keys with no cap is 2021's unlimited approvals all over again\n\n10. privacy goes mainstream as MEV and copy-bot protection",
-  "created_at": "2027-01-01T10:42:50.000Z",
+  "url": "https://x.com/Nizibizizbig/status/2138937553738981630",
+  "author": "Nizibizizbig",
+  "text": "Truth Desk™ | Cyber & Hybrid Watch\n\n1 January 2027 | 07:03 UTC\n\n🟠 🇫🇷 France - Government cyberattack investigation expands\n\nEvent: 31 December 2026 UTC SCS: 11/15 | Confidence: B\n\nFrench prosecutors suspect a common malicious actor, operating under the alias OxRuby, is responsible for four cyberattacks targeting government and institutional systems.\n\nMaterial change: Two additional incidents have entered the investigation.\n\nAffected services include:\n\n👉Parliamentary systems.\n👉Property registration.\n👉Identity documents, passports and driving licences.\n👉University admissions infrastructure.\n\nFrance suspended its identity-document platform following the latest security breach.\n\nPotential exposure of millions of personal records remains under investigation. \n\n👉Strategic significance: Compromised identity infrastructure could facilitate identity fraud, document-related crime and subsequent malicious operations.\n\nNext indicators: Confirmed data exfiltration, forensic attribution, service restoration and evidence of stolen credentials being distributed or exploited.\n\n#TruthDesk #France #Cybersecurity #IdentityTheft #CriticalInfrastructure #HybridWatch",
+  "created_at": "2027-01-01T09:57:07.000Z",
   "cves": []
  },
  {
@@ -216,45 +250,11 @@
   "cves": []
  },
  {
-  "url": "https://x.com/NedPeterson99/status/2138638660580880452",
-  "author": "NedPeterson99",
-  "text": "The fix for a CVSS 10.0 bug in an AI agent has existed since July. It never reached the packages 24,000 people installed. Now attackers are using it.\n\nOn Dec. 29 The Hacker News reported active exploitation of CVE-2026-81735 in ByteDance's open-source UI-TARS agent, found by Pluto Security and added to VulnCheck's KEV catalog on Dec. 26. In HTTP mode the MCP servers bundled with UI-TARS-desktop listen on every network interface with no authentication, exposing tools like run_command to anyone who can reach them. ByteDance merged a fix on GitHub in July, never published it to npm, then archived the project on Nov. 9. The three npm packages still install the vulnerable code, and npm logged more than 24,000 downloads of two of them between the CVE's publication and Dec. 26. Pluto also found an unpatched DNS rebinding flaw (CVSS 9.6) and chained the two to hop from one exposed server to a patched developer laptop.\n\nWhy it matters: an archived repo with a merged fix looks patched in every scanner and is not. MCP servers are production endpoints now, and the open-source agents your developers pull from npm come with no vendor on the hook. Inventory every MCP server on your network, confirm what the installed package actually binds to, move to stdio or localhost with host validation, and treat any that was internet-reachable as compromised.\n\nhttps://t.co/STuRALcbsg\n\n#AgenticAI #MCP #CyberSecurity",
-  "created_at": "2026-12-31T14:09:25.000Z",
-  "cves": [
-   "CVE-2026-81735"
-  ]
- },
- {
-  "url": "https://x.com/Donkey_Net/status/2138641552037544398",
-  "author": "Donkey_Net",
-  "text": "CISA added 8 actively exploited flaws in Trellix HX, VMware vCenter and PaperCut to its KEV catalog. The Trellix bugs can be chained into unauthenticated RCE. PaperCut patches are now out for all four of its flaws. #Cybersecurity\nhttps://t.co/REEX8MxNHS",
-  "created_at": "2026-12-31T14:20:54.000Z",
+  "url": "https://x.com/4rnoslager/status/2138999938163913073",
+  "author": "4rnoslager",
+  "text": "If you use Zapier for invoices or client mail, check your old automations today.\n\nZapier reported a security incident on Dec 31. Any API keys or passwords pasted directly into Zap steps, webhooks or URLs should be treated as exposed. That includes paused and deleted Zaps. Zapier says it has found no evidence so far that keys stored in its standard app connections were affected.\n\nHow to check yours:\n1. Look through every automation that touches invoices or client mail, including old ones.\n2. Run Zapier's credential cleanup tool, and manually check URLs too.\n3. Revoke and replace any exposed keys in the service that issued them.\n4. Store the new keys in Zapier's secure app connections.",
+  "created_at": "2027-01-01T14:05:00.000Z",
   "cves": []
- },
- {
-  "url": "https://x.com/ImmaCloudSec/status/2138659681568731365",
-  "author": "ImmaCloudSec",
-  "text": "Your AI agent will get prompt-injected. That's a given.\n\nThe question is, what can it do next?.\n\nWe know how to stop SQL injection: parameterized queries. \n\nWe know how to stop XSS: output encoding and a Content Security Policy.\n\nBoth worked because SQL and HTML have grammars that separate code from data.\n\nNatural language doesn't.\n\nTo an LLM, your system prompt and an attacker's email are the same thing: tokens.\n\nEchoLeak (CVE-2025-32711, CVSS 9.3) showed that one email can turn Microsoft 365 Copilot into an exfiltration channel, with no click from the victim.\n\nAnd the benchmarks keep showing the same ceiling: \n→ Prompt Engineering: no guarantees \n→ Classifiers: break utility or miss attacks \n→ Rigid system-level defenses (CAMEL, etc.): 0% attack success… at 0% utility\n\nSo I built something different.\n\nNexus TatarusGate is an open-source (MIT-licensed), Rust- and Go-based security gateway that sits outside the model loop, in front of every agent tool call.\n\nOne rule: \n->  ✅ Deterministic code decides. \n\n-> 🚫 Probabilistic guardrails can restrict. They can never permit.\n\nThe model can be fully compromised. It still can't make a call it was never authorized to make.\n\nI wrote up the architecture: an EchoLeak-style attack replayed step by step through the gateway.\n\nhttps://t.co/8XeJCzvsK8",
-  "created_at": "2026-12-31T15:32:57.000Z",
-  "cves": [
-   "CVE-2025-32711"
-  ]
- },
- {
-  "url": "https://x.com/DailyCVEBrief/status/2138933258226155843",
-  "author": "DailyCVEBrief",
-  "text": "Friday's CVE Brief is live:\n\n🔴 16 actively exploited\n🟠 37 critical\n🟡 51 high priority\n\nStay protected → https://t.co/Ykh4Hv37ol\n\n#cybersecurity #infosec #CVE #vulnerability https://t.co/pVPYWPVR0b",
-  "created_at": "2027-01-01T09:40:02.000Z",
-  "cves": []
- },
- {
-  "url": "https://x.com/Shiry3Alshirex/status/2138782985310671254",
-  "author": "Shiry3Alshirex",
-  "text": "If you run an MCP server that can execute shell commands, check which address it listens on before you close the laptop tonight.\n\nCVE-2026-81735 (CVSS 10.0) hit the MCP servers that ship with ByteDance's UI-TARS-desktop. In HTTP mode the affected versions listen on every network interface by default and never ask for credentials, so anyone who can reach the port can run commands and read files as you. The fix landed on GitHub on July 1 and reached npm only on Dec 30; VulnCheck added the flaw to its known-exploited list on Dec 26. A second bug (DNS rebinding, CVSS 9.6) lets a web page talk to a server that listens only on localhost.\n\nA 10-minute check for every MCP server on your machine:\n\n1. List listening ports: lsof -iTCP -sTCP:LISTEN -P on macOS, ss -ltnp on Linux. Anything bound to 0.0.0.0 or :: is reachable from your network.\n2. If your client supports it, switch the server to stdio mode. No port means nothing to reach.\n3. If it has to be HTTP, bind it to 127.0.0.1 and require a token. Localhost alone doesn't stop DNS rebinding.\n4. Look for mcp-http-server 1.2.0 through 1.2.4 and agent-infra's mcp-server-commands or mcp-server-filesystem 1.2.0 through 1.2.29. If you have them, remove them and rotate whatever that machine could read: SSH keys, cloud credentials, API tokens.\n5. Give command and filesystem servers the narrowest scope: one project folder, never your whole home directory.\n\nFollow for daily breakdowns of what breaks in AI agent tooling. Do you run any MCP servers over HTTP?",
-  "created_at": "2026-12-31T23:42:55.000Z",
-  "cves": [
-   "CVE-2026-81735"
-  ]
  },
  {
   "url": "https://x.com/sh3ll_c0d3/status/2138966471225086019",
@@ -266,28 +266,24 @@
   ]
  },
  {
-  "url": "https://x.com/AlumniSignal/status/2138678951283405131",
-  "author": "AlumniSignal",
-  "text": "AI Morning Brief · Dec 31\n\nLead: An AI agent found a 26-yr Linux glibc root escalation flaw (CVE-2026-136270) across major distros. Patch &amp; rebuild containers.\n\nAlso today:\n• 1X delivers $20k home humanoid NEO\n• Apache internal breach\n• 18M-line Lean proof 🧵",
-  "created_at": "2026-12-31T16:49:31.000Z",
-  "cves": [
-   "CVE-2026-136270"
-  ]
+  "url": "https://x.com/lowstaticai/status/2138951988259778739",
+  "author": "lowstaticai",
+  "text": "6 BREACHES YOU MISSED OVER THE HOLIDAYS.\n\nHackers didn't take the break off. Here's who got hit, what leaked, and what to do.\n\n1. Plaud (AI voice recorder)\n→ Intruder got into its AWS cloud storage, spotted Dec 15\n→ Some customers' recordings, transcripts and AI summaries were accessed\n→ Check your inbox for Plaud's email saying if you're affected. Turn on 2FA.\n\n2. Funko\n→ Its order system was accessed\n→ Names, emails, phone numbers, addresses, order history and customer service messages\n→ No full card numbers or passwords. Expect fake \"about your order\" emails and texts.\n\n3. Maybank Singapore\n→ Attackers got around its second-factor check\n→ 138 customers lost S$227,000 in transfers, all reimbursed\n→ Bank with them? Check your recent transactions.\n\n4. NHG Health, Singapore\n→ 1.1 million personal records accessed in its customer system\n→ Healthier SG data of 246,000 people, including screening results\n→ Be wary of any call or text about your health records.\n\n5. https://t.co/aT8ZOvq3y5\n→ Its database supplier ScyllaDB was breached\n→ Transaction data of some Exchange customers from Dec 16 to 19\n→ No passwords, cards or funds. Only use the official app, never links.\n\n6. Datadog\n→ A leaked employee login let hackers reach one partner's usernames, emails and API keys\n\nPlus Italy: CSE, which runs tech for 200+ banks, switched off online and app banking until 7am Jan 4 after a Christmas cyberattack. Cards and ATMs still work.\n\nWhat to do this week:\n→ \"Verify your account\" message? Don't click. Open the app yourself.\n→ Turn on 2FA everywhere it's offered\n→ Used any of these services? Change that password and rotate any API keys you connected.",
+  "created_at": "2027-01-01T10:54:28.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/ido_cohen2/status/2138976182733250692",
-  "author": "ido_cohen2",
-  "text": "⚠️ Broadcom VMware vCenter OS Command Injection\n\n• CVE-2026-149566 highlighted\n• Authenticated attackers can execute commands\n• Exploited in the wild, not yet tied to ransomware\n\nApply mitigations following vendor guidance.\nFull report: 🔗 https://t.co/KqalXhWLnr https://t.co/N0UnODFkie",
-  "created_at": "2027-01-01T12:30:36.000Z",
-  "cves": [
-   "CVE-2026-149566"
-  ]
+  "url": "https://x.com/DailyCVEBrief/status/2138933258226155843",
+  "author": "DailyCVEBrief",
+  "text": "Friday's CVE Brief is live:\n\n🔴 16 actively exploited\n🟠 37 critical\n🟡 51 high priority\n\nStay protected → https://t.co/Ykh4Hv37ol\n\n#cybersecurity #infosec #CVE #vulnerability https://t.co/pVPYWPVR0b",
+  "created_at": "2027-01-01T09:40:02.000Z",
+  "cves": []
  },
  {
-  "url": "https://x.com/techdriftapp/status/2138711901764735373",
-  "author": "techdriftapp",
-  "text": "\"Hackers exploit critical RCE flaw in ByteDance AI agent\", 29 sources this week → https://t.co/UZUBh9t4vh #AIAgent #TechNews https://t.co/jdiPwL6Dsy",
-  "created_at": "2026-12-31T19:00:27.000Z",
+  "url": "https://x.com/MessyCryptoHQ/status/2138918363673899242",
+  "author": "MessyCryptoHQ",
+  "text": "Looking at the wild roll call of hacks, breaches & security incidents closing out 2026 into 2027. Definitely not looking good. Sign up for more interesting unbiased news alerts. \n​💰 Crypto & Banking\n• Binance ($6.3B heist)\n• Bank of Valletta\n• Hanseatic Bank\n• Maybank Singapore\n• Bank of Maharashtra\n• Bank of India\n• Axis Bank\n• Sparda-Bank Baden-Württemberg\n• J&T Banka\n​🛒 Retail & Consumer\n• Woolworths & Bunnings\n• Chemist Warehouse\n• Peter Alexander & David Jones\n• ASOS\n• DoorDash\n• Coupang\n• KFC Japan\n​✈️ Travel, Telecom & Tech\n• 1Password (stolen GitHub token via fake job interview; US account records downloaded)\n• WhatsApp (Android flaw exploited in scams to leak IP addresses)\n• Microsoft (Copilot zero-click data leaks & M365 AI phishing/BEC via DarkApex)\n• Ryanair (via Apexx)\n• Changi Airport\n• Vodafone UK\n• Odido\n• Accenture\n• LG Energy Solution\n• LastPass\n• IDScan\n• Stryker\n  \n​🤖 AI Companies & Platforms\n• Google Gemini (code stolen from Hydrogen & Carbon models)\n• Mistral (security incident)\n• Hugging Face\n• OpenAI (rogue agent sandbox escapes & Agent Builder flaw)\n• Anthropic (Claude Artifacts malware abuse & Cowork flaw)\n• LiteLLM (compromised twice)\n• tl;dv (cross-tenant AI meeting leak)\n• Xsolis (healthcare AI breach)\n​Welcome to 2027! #CyberSecurity #DataBreach #AI",
+  "created_at": "2027-01-01T08:40:51.000Z",
   "cves": []
  },
  {
@@ -300,19 +296,19 @@
   ]
  },
  {
-  "url": "https://x.com/limacharlieio/status/2138718110886646101",
-  "author": "limacharlieio",
-  "text": "An AI agent reads a new CVE, finds the most precise way to block its kill chain, and runs the change in monitor mode first. LimaCharlie Mitigations buys you time until the patch comes out. https://t.co/71xjim8UzB https://t.co/Eqofa9phEN",
-  "created_at": "2026-12-31T19:25:07.000Z",
+  "url": "https://x.com/markcartertm/status/2138888766102139318",
+  "author": "markcartertm",
+  "text": "Sending positive energy to the team working through new year. At the same time this notice raises many questions. Why did it take 5 months to detect? Why did an internal analytics tool have access to production customer data? Why does an integration tool even support storing clear text credentials in configuration files?\n@zapier Security Bulletin December 31, 2026: Unauthorized access to internal analytics tool 🛡️ Potentially exposed (plain-text credentials entered directly into Zap steps): Customers may choose to enter credentials—such as API keys, bearer tokens, authorization headers, or passwords in Webhooks steps, Code by Zapier steps (including the StoreClient utility), or URLs—directly into Zap configurations, rather than using Zapier's secure credential storage functionality. This is not a recommended security practice, as credentials entered directly into Zap steps are stored as part of the Zap configuration data rather than in Zapier's encrypted credential store. While we cannot confirm which individual values were retained or used, you should treat any credentials entered directly into Zap steps as exposed.\nWe have identified a security incident where an unauthorized third party used a Zapier team member’s account to gain access to Looker, our analytics tool, and used its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. https://t.co/KpmnCy876M #InfoSec",
+  "created_at": "2027-01-01T06:43:15.000Z",
   "cves": []
  },
  {
-  "url": "https://x.com/quotientsec/status/2138981089058123906",
-  "author": "quotientsec",
-  "text": "Security advisory: three critical flaws in Trellix HX Console (incl. CVE-2026-13403, CVSS 10.0) are being actively exploited. Check your appliances have Trellix's latest security content and lock down access to the controller.\nhttps://t.co/B9HTGHFmUQ https://t.co/V3iXub2v5i",
-  "created_at": "2027-01-01T12:50:06.000Z",
+  "url": "https://x.com/notCVE/status/2138693076428206478",
+  "author": "notCVE",
+  "text": "⚠️ ACTIVELY EXPLOITED — added to CISA KEV 2026-12-31\n\nCVE-2026-160777: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel��\n\nCVSS 9.8 · EPSS 1.4% · 4 public exploits\n\nDetails, versions &amp; intel → https://t.co/euVvU4s9lE https://t.co/TDiDMdMbZ4",
+  "created_at": "2026-12-31T17:45:39.000Z",
   "cves": [
-   "CVE-2026-13403"
+   "CVE-2026-160777"
   ]
  }
 ]
