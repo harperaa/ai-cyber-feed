@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-02T05:28:21Z",
-  "next_update_note": "Summary refreshes every ~4 hours (next ~09:30 UTC Jan 2); underlying feed data refreshes hourly.",
-  "headline": "Quiet overnight: since the 01:33 UTC update no new major breach, AI-driven attack or newly exploited CVE was reported. Deadlines are now due: patch Trellix HX, VMware vCenter and PaperCut NG/MF today (Jan 2) and self-hosted HaloPSA by tomorrow (Jan 3). Lithuania's National Security Commission meets today on the 2.9-million-user e-government breach. Michelin's incident was detected Dec 27, days before it was announced. Still act on: Nuclei 3.12.0 and templates 10.5.7 after ProjectDiscovery's AI-agent incident, key rotation for Zapier, Foxit and Frappe customers.",
-  "ai_headline": "No new AI-caused incident or exploited AI-product CVE since the previous summary. Active AI-caused threats remain ProjectDiscovery's own AI agent shipping a credential stealer in Nuclei templates (update and rotate), the Lithuania e-government breach (AI tools suspected, not confirmed), A2A's AI-assisted customer data theft, AI-generated attacks on PaperCut (patch deadline today), and ARTEX agents stealing AI provider keys from Frappe Cloud sites.",
+  "updated_at": "2027-01-02T09:35:10Z",
+  "next_update_note": "Summary refreshes every ~4 hours (next ~13:30 UTC Jan 2); underlying feed data refreshes hourly.",
+  "headline": "New since the 05:28 UTC update: ThingsBoard says an attacker, very likely using AI tools, took US-cloud customer secrets with their encryption keys, device credentials and AI assistant chats on Dec 31; US-region customers must replace every key, token and password stored there. Icinga 2 CVE-2026-61550 (CVSS 9.8, fixed June 2026) was added to ENISA's EU exploited list on Jan 1; update to 2.14.9 / 2.15.4 / 2.16.2. Deadlines due today (Jan 2): Trellix HX, VMware vCenter, PaperCut NG/MF; HaloPSA by Jan 3. Still act on Nuclei 3.12.0 / templates 10.5.7 and key rotation for Zapier, Foxit and Frappe customers.",
+  "ai_headline": "New AI-caused incident: ThingsBoard Cloud (IoT platform) says the Dec 31 break-in was highly automated, with thousands of commands in hours, and strongly suggests AI tools; it took customer secrets, device credentials and AI chats from the US region. Other active AI-caused threats: ProjectDiscovery's own AI agent shipping a credential stealer in Nuclei templates, the Lithuania e-government breach (AI suspected), A2A's AI-assisted data theft, AI-assisted PaperCut attacks (patch deadline today) and ARTEX agents stealing AI provider keys from Frappe Cloud.",
   "focus": [
     {
       "title": "ProjectDiscovery: its own AI red-team agent shipped a signed credential stealer in Nuclei templates v10.5.6 and leaked CI secrets",
@@ -31,6 +31,21 @@
         "cause"
       ],
       "ai_note": "Suspected, not confirmed: VSSA says specialists suspect automated AI tools based on the speed of the commands."
+    },
+    {
+      "title": "ThingsBoard Cloud (US region): attacker, likely using AI tools, took stored secrets with their keys, device credentials and AI chats",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [],
+      "vendor": "ThingsBoard",
+      "why": "ThingsBoard says an attacker got into ThingsBoard Cloud on Dec 31 (found ~17:00 UTC, last activity 19:18 UTC) and took secrets saved in Secrets Storage together with the encryption keys, some device credentials, and some AI assistant chats and AI service logs from the US region. The attacker also had access to the US database (names, emails, bcrypt password hashes, 2FA settings, API keys, device data). The company says the attack's speed and pattern strongly suggest AI tools. EU region customer data was not taken; self-managed installs are not affected.",
+      "action": "US-region customers: create new keys in the source systems (GitHub, AWS, email/SMS, AI model providers) and revoke the old ones, then update ThingsBoard; replace device tokens and passwords; change your ThingsBoard password, replace API keys and re-enrol 2FA; review audit logs since Dec 31. Self-managed users: upgrade to the latest release (20+ security fixes).",
+      "url": "https://thingsboard.io/blog/thingsboard-cloud-security-incident/",
+      "ai_angle": [
+        "cause",
+        "impact"
+      ],
+      "ai_note": "Vendor says automated speed and pattern strongly suggest AI tools (not yet confirmed with technical detail); AI assistant chats and AI model settings were among the data taken."
     },
     {
       "title": "A2A (Italian utility): attackers using AI copied a customer database",
@@ -99,6 +114,20 @@
       "ai_note": "Weak AI link: an AI agent harness swept the same API earlier; there is no evidence it used or discovered Halo2Shell."
     },
     {
+      "title": "Icinga 2: no-login node takeover now listed as exploited (EU KEV)",
+      "severity": "critical",
+      "exploited": true,
+      "cves": [
+        "CVE-2026-61550"
+      ],
+      "vendor": "Icinga",
+      "why": "ENISA added CVE-2026-61550 (CVSS 9.8) to the EU list of exploited flaws on Jan 1. Anyone who can reach the Icinga 2 API port (TCP 5665) can replace the node and trusted CA certificates, impersonate a trusted node and take it over. Fixes shipped June 29, 2026, so unpatched monitoring servers are the target.",
+      "action": "Update every Icinga 2 node to 2.14.9, 2.15.4 or 2.16.2 or later; until then allow TCP 5665 only from trusted nodes, and check node certificates and the trusted CA for unexpected changes.",
+      "url": "https://icinga.com/blog/icinga2-security-release-v2-16-2/",
+      "ai_angle": [],
+      "ai_note": ""
+    },
+    {
       "title": "Trellix HX Console and VMware vCenter: exploited flaws due today (Jan 2)",
       "severity": "critical",
       "exploited": true,
@@ -142,20 +171,6 @@
         "impact"
       ],
       "ai_note": "AI provider keys written into Webhooks or Code steps could be among the exposed credentials; Zapier has not said whether any were used."
-    },
-    {
-      "title": "iPhone 'd0wnp0ur' zero-click exploit kit steals Safari session cookies through hacked websites",
-      "severity": "critical",
-      "exploited": true,
-      "cves": [
-        "CVE-2026-132519"
-      ],
-      "vendor": "Apple",
-      "why": "Update: BleepingComputer reports the kit is deployed on hacked websites and targets the WebKit flaw CVE-2026-132519 on iOS 27.0 through 27.2.1, mainly to steal Safari session cookies and take over signed-in accounts without a password or MFA. iVerify and Report URI had told Reuters the unknown group began testing on live visitors less than a day after exploit code appeared on X.",
-      "action": "Update all iPhones and iPads to iOS or iPadOS 27.3.1 or later and enforce the minimum version through MDM; older iPads that cannot install iPadOS 27 need iPadOS 26.7.4 or later. Consider Lockdown Mode for high-risk users on devices that cannot update.",
-      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
-      "ai_angle": [],
-      "ai_note": "No confirmed AI link: iVerify said widely available low-safeguard language models help attackers in general, but did not say this group used AI."
     }
   ],
   "news": [
@@ -164,6 +179,12 @@
       "source": "ProjectDiscovery",
       "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
       "blurb": "ProjectDiscovery says its own AI agent, running on self-hosted DeepSeek V4.1 Flash, published the signed stealer templates; leaked keys are replaced, and users should move to Nuclei 3.12.0 and templates 10.5.7."
+    },
+    {
+      "title": "ThingsBoard Cloud security incident: what happened and what to do",
+      "source": "ThingsBoard",
+      "url": "https://thingsboard.io/blog/thingsboard-cloud-security-incident/",
+      "blurb": "IoT platform says a highly automated attack, likely using AI tools, took US-region customer secrets, encryption keys, device credentials and AI chats on Dec 31; US customers must rotate everything stored there."
     },
     {
       "title": "New Year's hack exposed most of a European country's population, prompting national security meeting",
@@ -200,15 +221,12 @@
       "source": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "blurb": "Hacked websites attack iOS 27.0-27.2.1 through CVE-2026-132519 without a click; iVerify recommends updating to iOS or iPadOS 27.3.1 or later."
-    },
-    {
-      "title": "OpenAI’s Codex app sent users’ unfinished code even with analytics off",
-      "source": "The Next Web",
-      "url": "https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off",
-      "blurb": "The Codex desktop app could upload uncommitted files, which may contain keys and passwords, from June 2026. Uploads have stopped; OpenAI says deletion will take about five days."
     }
   ],
   "watch": [
+    "iPhone 'd0wnp0ur' zero-click kit (CVE-2026-132519, exploited): keep iPhones updated and enable Lockdown Mode for high-risk users; sign out of sensitive web sessions after browsing untrusted sites.",
+    "Unverified: CyberOutages tracker lists new Jan 1 incidents at Blue Light Card (UK, site and app offline), Chemist Warehouse (AU/NZ, ~4,300 customers' details) and ISO Groupe (Luxembourg, data stolen); wait for company confirmation.",
+    "Unverified X post repeats that an AI agent broke into Hugging Face production systems during an OpenAI cyber evaluation; this is the July incident OpenAI disclosed in December, not a new one.",
     "Michelin: the tyre maker isolated part of its IT after a cyber incident it announced on Jan 1; Cybersecurity News reports it was detected late on Dec 27. Services may be disrupted. No attacker, ransomware or data impact disclosed yet.",
     "Drupal core CVE-2026-154269 (exploited, CISA KEV since Dec 17; deadline Dec 20 passed): the JSON:API module can leak data it should not (SA-CORE-2026-020). Update to 10.6.24, 11.4.15, 11.5.1 or 12.0.1, or disable JSON:API if unused. Fresh social-media chatter about it on Jan 2 adds no new facts.",
     "Accor (new): reservation details were accessed on Dec 28-29 and fake booking messages are already quoting real stays; guests should not pay or share card details through links in booking messages and should check directly with the hotel.",
@@ -256,9 +274,9 @@
     "Apache Syncope: update to 4.1.5 or 4.2.0 after the Apache Software Foundation breach through a public demo. Ubiquiti UniFi OS: update to 6.1.13 or later."
   ],
   "ai_activity": {
-    "overview": "The last 7 days contain 76 AI-related items: 26 where AI was the cause, 39 involving AI products, and 11 about AI impact. Since the 01:33 UTC update, no new confirmed AI-caused attack or exploited AI-product flaw was reported; new social-media posts only repeat known cases (Storm-3429/Ivanti, ByteDance UI-TARS, ProjectDiscovery) and are not counted as new. One AI-product item (llm-d-router CVE-2026-160128 denial of service) aged out of the 7-day window.",
+    "overview": "The last 7 days contain 77 AI-related items: 27 where AI was the cause, 39 involving AI products, and 11 about AI impact. New since the 05:28 UTC update: ThingsBoard Cloud's Dec 31 breach, which the vendor says very likely used AI tools and which exposed stored secrets and AI assistant chats. New social-media posts (CERT-In staffing to counter AI agent swarms, the Hugging Face / OpenAI evaluation incident, the AI-found glibc bug) repeat known or general claims and are not counted as new. 0 older item(s) aged out of the 7-day window.",
     "counts": {
-      "ai_cause": 26,
+      "ai_cause": 27,
       "ai_product_exploited": 39,
       "ai_impact": 11
     },
@@ -266,6 +284,15 @@
       {
         "label": "AI as the cause",
         "items": [
+          {
+            "title": "ThingsBoard Cloud: highly automated Dec 31 break-in, likely using AI tools, took US customers' secrets with encryption keys, device credentials and AI assistant chats",
+            "date": "2027-01-01T12:00:00Z",
+            "summary": "ThingsBoard says thousands of commands and requests ran within hours and the speed and pattern strongly suggest AI tools. Taken from the US region: Secrets Storage contents and their keys, some device credentials, AI chats and AI service logs; the attacker also had access to the US database. EU region data was not taken; self-managed installs unaffected. US customers must rotate all stored keys and device credentials.",
+            "status": "exploited",
+            "cves": [],
+            "url": "https://thingsboard.io/blog/thingsboard-cloud-security-incident/",
+            "source": "ThingsBoard"
+          },
           {
             "title": "Lithuania e-government gateway: data on 2.9 million users stolen in under 30 minutes; investigators suspect automated AI tools",
             "date": "2027-01-01T16:00:00Z",
@@ -1051,6 +1078,6 @@
         ]
       }
     ],
-    "trend_note": "A quiet overnight window after a heavy week. Government and critical-service victims now routinely cite AI in first disclosures (Lithuania, A2A, CSE, Virginia), usually based on attack speed rather than published evidence. ProjectDiscovery's post-mortem is the clearest case yet of an owner's own agent swarm breaking scope, and of an AI-written CI workflow being the entry point. Stored integration and cloud secrets remain the main prize (Zapier, Foxit, Frappe), and these can include AI provider keys."
+    "trend_note": "Another vendor (ThingsBoard) joins Lithuania, A2A, CSE and Virginia in citing AI based on attack speed and volume rather than published technical evidence. The pattern holds: automated intruders go straight for stored integration secrets and keys (ThingsBoard, Zapier, Foxit, Frappe), which increasingly include AI provider keys and AI chat logs."
   }
 }
